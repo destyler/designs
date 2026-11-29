@@ -58,7 +58,7 @@ frameworks before generalizing, then extend across the component catalog.
 
 | Contract | Current Checkbox / Select / Dialog / Switch | Next decision |
 | --- | --- | --- |
-| Initial uncontrolled value | All four pilot components accept mount-time defaults; controlled values take precedence. | Exercise changed default props, pending default keys, controlled precedence, and SSR across all adapters; never use a prop change to reset persistent state implicitly. |
+| Initial uncontrolled value | All four pilot components accept mount-time defaults; controlled values take precedence. | Packed browser tests cover changed default props, pending default keys and controlled false/empty precedence and veto; SSR/hydration covers both controlled and default modes. Never use a prop change to reset persistent state implicitly. |
 | Consumer event | Scalar callbacks for JSX/Svelte and native Vue model updates; primitive events stay internal. | Specify when each event reports proposal versus committed state and retain framework idioms. |
 | Native attributes and refs | Different framework fallthrough behavior; no stable generic native/ref forwarding contract. | Define per-part ownership, root versus input/trigger ref, and which ARIA/data/native props are supported before adding passthrough. |
 | Custom composition | Simple text props and Dialog body content; arbitrary trigger/label/control replacements are not guaranteed. | Keep closed convenience components, and establish a documented slot/compound escape hatch where consumers actually need it. |
