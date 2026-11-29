@@ -1,12 +1,12 @@
-import type { ReadyRootOptions } from './component-api'
-export type { ReadyRootOptions, ReadyRootProps } from './component-api'
+import type { ReadyRootOptions, ReadySlotProps, CheckboxSlot, SwitchSlot, SelectSlot, DialogSlot } from './component-api'
+export type { ReadyRootOptions, ReadyRootProps, ReadySlotProps, CheckboxSlot, SwitchSlot, SelectSlot, DialogSlot } from './component-api'
 /** Select option values must be unique and nonempty. Exact duplicates and "" are rejected; whitespace is preserved. Option labels must contain non-whitespace text. */
 export type Option = { value: string; label: string; disabled?: boolean };
-export type CheckboxProps = ReadyRootOptions & { label: string; description?: string; checked?: boolean; defaultChecked?: boolean; disabled?: boolean; required?: boolean; error?: string; name?: string; onCheckedChange?: (checked: boolean) => void };
-export type SelectProps = ReadyRootOptions & { label: string; description?: string; options: Option[]; value?: string; defaultValue?: string; placeholder?: string; emptyMessage?: string; disabled?: boolean; required?: boolean; error?: string; name?: string; onValueChange?: (value: string) => void };
-export type DialogProps = ReadyRootOptions & { trigger: string; title: string; description?: string; closeLabel?: string; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void };
+export type CheckboxProps = ReadyRootOptions & { slotProps?: ReadySlotProps<CheckboxSlot>; label: string; description?: string; checked?: boolean; defaultChecked?: boolean; disabled?: boolean; required?: boolean; error?: string; name?: string; onCheckedChange?: (checked: boolean) => void };
+export type SelectProps = ReadyRootOptions & { slotProps?: ReadySlotProps<SelectSlot>; label: string; description?: string; options: Option[]; value?: string; defaultValue?: string; placeholder?: string; emptyMessage?: string; disabled?: boolean; required?: boolean; error?: string; name?: string; onValueChange?: (value: string) => void };
+export type DialogProps = ReadyRootOptions & { slotProps?: ReadySlotProps<DialogSlot>; trigger: string; title: string; description?: string; closeLabel?: string; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void };
 /** Use checked for controlled state, or defaultChecked for an initial form reset baseline. */
-export type SwitchProps = ReadyRootOptions & {
+export type SwitchProps = ReadyRootOptions & { slotProps?: ReadySlotProps<SwitchSlot>;
   label: string
   description?: string
   error?: string

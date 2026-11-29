@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveFieldApi, resolveSingleSelection, toSingleSelection, resolveRootApi, attachRootRef } from '../component-api'
+import { resolveFieldApi, resolveSingleSelection, toSingleSelection, resolveRootApi, attachRootRef, resolveSlotClass } from '../component-api'
 import { validateAccessibleText } from '../accessible-text'
 import { ref, computed, nextTick, watchPostEffect, watch, useId } from 'vue'
 import { Select, createListCollection, useFieldContext } from '@destyler-ui/vue'
@@ -38,10 +38,10 @@ const root = computed(()=>resolveRootApi(props.rootProps))
 watch([()=>props.rootRef,element],([callback,node],_,onCleanup)=>{const cleanup=attachRootRef(callback,node);if(cleanup)onCleanup(cleanup)},{flush:'post'})
 </script>
 <template>
-  <div ref="element" :class="[validateText(),root.className]" v-bind="root.attributes"><Select.Root :required="required" :invalid="api.behavior.invalid" :collection="collection" :model-value="selection.primitiveValue" :name="name" :disabled="disabled" @value-change="change($event.value)">
-    <Select.Label>{{ label }}</Select.Label><Select.Control><Select.Trigger :data-placeholder-shown="current ? undefined : ''" :aria-describedby="describedBy" :aria-required="api.accessibility.required"><Select.ValueText><span>{{ options.find(item => item.value === current)?.label ?? placeholder ?? 'Choose an option' }}</span></Select.ValueText><Select.Indicator aria-hidden="true">⌄</Select.Indicator></Select.Trigger></Select.Control>
-    <p v-if="api.text.hasDescription" :id="descriptionId" class="rd-description">{{ description }}</p>
-    <p v-if="options.length === 0" class="rd-empty" :id="emptyId">{{ emptyMessage ?? 'No options available' }}</p>
-    <Select.Positioner><Select.Content><Select.Item v-for="item in options" :key="item.value" :item="item"><Select.ItemText>{{ item.label }}</Select.ItemText><Select.ItemIndicator aria-hidden="true">✓</Select.ItemIndicator></Select.Item></Select.Content></Select.Positioner><HiddenSelect :value="current" :options="options" :described-by="describedBy" />
-  </Select.Root><p v-if="error" :id="errorId" class="rd-error">{{ error }}</p></div>
+  <div ref="element" :class="[validateText(),root.className]" v-bind="root.attributes"><Select.Root :class="resolveSlotClass(slotProps,'root')" :required="required" :invalid="api.behavior.invalid" :collection="collection" :model-value="selection.primitiveValue" :name="name" :disabled="disabled" @value-change="change($event.value)">
+    <Select.Label :class="resolveSlotClass(slotProps,'label')">{{ label }}</Select.Label><Select.Control :class="resolveSlotClass(slotProps,'control')"><Select.Trigger :class="resolveSlotClass(slotProps,'trigger')" :data-placeholder-shown="current ? undefined : ''" :aria-describedby="describedBy" :aria-required="api.accessibility.required"><Select.ValueText :class="resolveSlotClass(slotProps,'valueText')"><span>{{ options.find(item => item.value === current)?.label ?? placeholder ?? 'Choose an option' }}</span></Select.ValueText><Select.Indicator :class="resolveSlotClass(slotProps,'indicator')" aria-hidden="true">⌄</Select.Indicator></Select.Trigger></Select.Control>
+    <p v-if="api.text.hasDescription" :id="descriptionId" :class="resolveSlotClass(slotProps,'description','rd-description')">{{ description }}</p>
+    <p v-if="options.length === 0" :class="resolveSlotClass(slotProps,'empty','rd-empty')" :id="emptyId">{{ emptyMessage ?? 'No options available' }}</p>
+    <Select.Positioner :class="resolveSlotClass(slotProps,'positioner')"><Select.Content :class="resolveSlotClass(slotProps,'content')"><Select.Item :class="resolveSlotClass(slotProps,'item')" v-for="item in options" :key="item.value" :item="item"><Select.ItemText :class="resolveSlotClass(slotProps,'itemText')">{{ item.label }}</Select.ItemText><Select.ItemIndicator :class="resolveSlotClass(slotProps,'itemIndicator')" aria-hidden="true">✓</Select.ItemIndicator></Select.Item></Select.Content></Select.Positioner><HiddenSelect :value="current" :options="options" :described-by="describedBy" />
+  </Select.Root><p v-if="error" :id="errorId" :class="resolveSlotClass(slotProps,'error','rd-error')">{{ error }}</p></div>
 </template>

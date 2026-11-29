@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { mergeDescriptionIds, resolveFieldApi, resolveSingleSelection, toSingleSelection, resolveRootApi, attachRootRef } from '../packages/ready/component-api.ts'
+import { mergeDescriptionIds, resolveFieldApi, resolveSingleSelection, toSingleSelection, resolveRootApi, attachRootRef, resolveSlotClass } from '../packages/ready/component-api.ts'
 
 test('field API only routes owned behavioral attributes, including explicit false', () => {
   const model = resolveFieldApi(
@@ -45,4 +45,12 @@ test('root ref attaches to its wrapper and cleans up with null', () => {
   dispose()
   assert.deepEqual(events,[node,null])
   assert.equal(attachRootRef(value=>events.push(value),null),undefined)
+})
+
+test('visual slot classes preserve required CSS hooks without routing behavior attributes', () => {
+  const slots = {control:{className:' consumer ',role:'button',disabled:true},label:{className:'  '}}
+  assert.equal(resolveSlotClass(slots,'control','rd-control'),'rd-control consumer')
+  assert.equal(resolveSlotClass(slots,'label','rd-label'),'rd-label')
+  assert.equal(resolveSlotClass(undefined,'control'),undefined)
+  assert.equal(resolveSlotClass({control:{className:42}},'control'),undefined)
 })

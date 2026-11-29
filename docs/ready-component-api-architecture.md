@@ -102,3 +102,34 @@ explicit wrapper contract for cross-framework code.
 
 Native style objects, focus/control refs and custom render slots are separate
 design decisions, not implied by this restricted wrapper contract.
+
+### Visual slots
+
+Like a slot recipe, the convenience adapter owns its anatomy and maps one
+typed visual override to each existing part. Consumers can decorate a part
+without replacing its DOM, primitive events, or accessibility contract:
+
+```ts
+// CheckboxProps
+slotProps: {
+  control: { className: 'consent-control' },
+  indicator: { className: 'consent-mark' },
+  error: { className: 'consent-error' }
+}
+```
+
+| Family | Supported slot names |
+| --- | --- |
+| Checkbox | root, control, indicator, label, description, error |
+| Switch | root, control, thumb, label, description, error |
+| Select | root, control, trigger, valueText, indicator, label, positioner, content, item, itemText, itemIndicator, description, empty, error |
+| Dialog | trigger, backdrop, positioner, content, title, description, body, closeTrigger |
+
+`slotProps` is class-only deliberately: it preserves mandatory classes (such
+as `rd-description` and `rd-button`), and never forwards arbitrary slot
+attributes or handlers. A repeated Select item applies the same override to
+every item. Conditional parts still render only when the adapter would render
+them. The hidden native input/select is not a visual slot. Dialog's body
+continues accepting framework-native children/slot/snippet without replacing
+its title, focus trap or close trigger. Arbitrary replacement of primitive
+parts and framework-specific style objects remain separate contracts.

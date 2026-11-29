@@ -40,6 +40,15 @@ const uns:S={label:'Plan',options,defaultValue:'a'};
 const dialog:D={trigger:'Open',title:'Title',open:false,onOpenChange(value){const boolean:boolean=value;}};
 const und:D={trigger:'Open',title:'Title',defaultOpen:true};
 const rootNative:C={label:'Root',rootProps:{id:'wrapper',className:'consumer',title:'Title',data:{testid:'control',enabled:false}},rootRef:node=>{const native:HTMLDivElement|null=node}};
+const checkboxSlots:C={label:'Root',slotProps:{control:{className:'custom'},indicator:{className:'mark'}}};
+const selectSlots:S={label:'Plan',options:[],slotProps:{trigger:{className:'custom'},itemIndicator:{className:'selected'}}};
+const dialogSlots:D={title:'Title',trigger:'Open',slotProps:{content:{className:'panel'},body:{className:'body'}}};
+// @ts-expect-error slot must belong to the component
+const unknownSlot:C={label:'Root',slotProps:{trigger:{className:'bad'}}};
+// @ts-expect-error slot props cannot override behavior
+const slotRole:C={label:'Root',slotProps:{control:{role:'button'}}};
+// @ts-expect-error slot class is text
+const slotWrongClass:S={label:'Plan',options:[],slotProps:{item:{className:false}}};
 // @ts-expect-error root attributes cannot alter role
 const rootRole:C={label:'Root',rootProps:{role:'button'}};
 // @ts-expect-error root data values are scalar
@@ -78,14 +87,14 @@ const wrongOpenCallback:D={trigger:'Open',title:'Title',onOpenChange(value:strin
  const command=framework==='react'?'node_modules/typescript/bin/tsc':'node_modules/vue-tsc/bin/vue-tsc.js'
  try{await writeFile(join(cwd,'check.log'),run(process.execPath,[command,'--noEmit'],cwd));console.log(framework,'PASS')}catch(error){await writeFile(join(cwd,'check.log'),error.stdout??String(error));throw error}
  const expectedLines=contract.split('\n').flatMap((line,index)=>line.includes('@ts-expect-error')?[index+2]:[])
- assert.equal(expectedLines.length,43)
+ assert.equal(expectedLines.length,46)
  await writeFile(join(cwd,'contract.ts'),contract.replaceAll('@ts-expect-error','negative case'))
  let negative='';try{run(process.execPath,[command,'--noEmit'],cwd);assert.fail('Invalid contracts unexpectedly compiled')}catch(error){if(error.code==='ERR_ASSERTION')throw error;negative=error.stdout??''}
  await writeFile(join(cwd,'contract-negative.log'),negative)
  assert.deepEqual([...negative.matchAll(/contract\.ts\((\d+),\d+\): error TS/g)].map(match=>Number(match[1])),expectedLines,negative)
- assert.equal((negative.match(/error TS/g)||[]).length,43,negative)
+ assert.equal((negative.match(/error TS/g)||[]).length,46,negative)
  await writeFile(join(cwd,'contract.ts'),contract)
- console.log(framework,'PASS exact 43 negative diagnostic locations and packed exports')
+ console.log(framework,'PASS exact 46 negative diagnostic locations and packed exports')
  if(framework==='vue'){
   await writeFile(join(cwd,'negative.vue'),`<script setup lang="ts">import {Checkbox,Select,Dialog} from '${importPath}';function bad(v:number){}</script>
 <template>

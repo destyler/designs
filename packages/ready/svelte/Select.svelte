@@ -1,6 +1,6 @@
 <script lang="ts">
   import { untrack } from 'svelte'
-  import { resolveFieldApi, resolveSingleSelection, toSingleSelection, resolveRootApi, attachRootRef } from '../component-api'
+  import { resolveFieldApi, resolveSingleSelection, toSingleSelection, resolveRootApi, attachRootRef, resolveSlotClass } from '../component-api'
   import { validateAccessibleText } from '../accessible-text'
   import { useFieldContext } from '@destyler-ui/svelte/field'
   import HiddenSelect from './HiddenSelect.svelte'
@@ -8,7 +8,7 @@
   import { Select, createListCollection } from '@destyler-ui/svelte/select'
   import type { SelectProps } from '../types'
   import { validateSelectOptions } from '../select-options'
-  let { label, options, value, defaultValue, name, required, error, description, placeholder = 'Choose an option', emptyMessage = 'No options available', disabled, onValueChange, rootProps, rootRef }: SelectProps = $props()
+  let { label, options, value, defaultValue, name, required, error, description, placeholder = 'Choose an option', emptyMessage = 'No options available', disabled, onValueChange, rootProps, rootRef, slotProps }: SelectProps = $props()
   let local = $state(untrack(() => defaultValue ?? ''))
   let element: HTMLDivElement
   const errorId=$props.id();const descriptionId=`${errorId}-description`;const emptyId=`${errorId}-empty`;const field=useFieldContext()
@@ -39,7 +39,7 @@
   const root=$derived(resolveRootApi(rootProps))
   $effect(()=>{const callback=rootRef,node=element;return untrack(()=>attachRootRef(callback,node))})
 </script>
-<div bind:this={element} class={root.className} {...root.attributes}><Select.Root {required} invalid={api.behavior.invalid} {collection} {name} value={selection.primitiveValue} {disabled} onValueChange={details => change(toSingleSelection(details.value))}>
-  <Select.Label>{accessibleLabel}</Select.Label><Select.Control><Select.Trigger data-placeholder-shown={current?undefined:''} aria-required={api.accessibility.required||undefined} aria-describedby={describedBy}><Select.ValueText {placeholder} /><Select.Indicator aria-hidden="true">⌄</Select.Indicator></Select.Trigger></Select.Control>{#if api.text.hasDescription}<p id={descriptionId} class="rd-description">{description}</p>{/if}
-  {#if options.length===0}<span id={emptyId} class="rd-empty">{accessibleEmpty}</span>{/if}<Select.Positioner><Select.Content>{#each options as item (item.value)}<Select.Item {item}><Select.ItemText>{item.label}</Select.ItemText><Select.ItemIndicator aria-hidden="true">✓</Select.ItemIndicator></Select.Item>{/each}</Select.Content></Select.Positioner><HiddenSelect descriptionId={api.text.hasDescription?descriptionId:undefined} emptyId={options.length===0?emptyId:undefined} errorId={error?errorId:undefined} invalid={api.behavior.invalid} />
-</Select.Root>{#if error}<span id={errorId} class="rd-error">{error}</span>{/if}</div>
+<div bind:this={element} class={root.className} {...root.attributes}><Select.Root class={resolveSlotClass(slotProps,'root')} {required} invalid={api.behavior.invalid} {collection} {name} value={selection.primitiveValue} {disabled} onValueChange={details => change(toSingleSelection(details.value))}>
+  <Select.Label class={resolveSlotClass(slotProps,'label')}>{accessibleLabel}</Select.Label><Select.Control class={resolveSlotClass(slotProps,'control')}><Select.Trigger class={resolveSlotClass(slotProps,'trigger')} data-placeholder-shown={current?undefined:''} aria-required={api.accessibility.required||undefined} aria-describedby={describedBy}><Select.ValueText class={resolveSlotClass(slotProps,'valueText')} {placeholder} /><Select.Indicator class={resolveSlotClass(slotProps,'indicator')} aria-hidden="true">⌄</Select.Indicator></Select.Trigger></Select.Control>{#if api.text.hasDescription}<p id={descriptionId} class={resolveSlotClass(slotProps,'description','rd-description')}>{description}</p>{/if}
+  {#if options.length===0}<span id={emptyId} class={resolveSlotClass(slotProps,'empty','rd-empty')}>{accessibleEmpty}</span>{/if}<Select.Positioner class={resolveSlotClass(slotProps,'positioner')}><Select.Content class={resolveSlotClass(slotProps,'content')}>{#each options as item (item.value)}<Select.Item class={resolveSlotClass(slotProps,'item')} {item}><Select.ItemText class={resolveSlotClass(slotProps,'itemText')}>{item.label}</Select.ItemText><Select.ItemIndicator class={resolveSlotClass(slotProps,'itemIndicator')} aria-hidden="true">✓</Select.ItemIndicator></Select.Item>{/each}</Select.Content></Select.Positioner><HiddenSelect descriptionId={api.text.hasDescription?descriptionId:undefined} emptyId={options.length===0?emptyId:undefined} errorId={error?errorId:undefined} invalid={api.behavior.invalid} />
+</Select.Root>{#if error}<span id={errorId} class={resolveSlotClass(slotProps,'error','rd-error')}>{error}</span>{/if}</div>

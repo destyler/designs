@@ -98,3 +98,16 @@ export function attachRootRef(callback: ReadyRootOptions['rootRef'], element: HT
   callback(element)
   return () => callback(null)
 }
+
+/** Visual slot overrides are intentionally distinct from behavior and native refs. */
+export type ReadySlotProps<Slot extends string> = Partial<Record<Slot, { className?: string }>>
+export type CheckboxSlot = 'root' | 'control' | 'indicator' | 'label' | 'description' | 'error'
+export type SwitchSlot = 'root' | 'control' | 'thumb' | 'label' | 'description' | 'error'
+export type SelectSlot = 'root' | 'control' | 'trigger' | 'valueText' | 'indicator' | 'label' | 'positioner' | 'content' | 'item' | 'itemText' | 'itemIndicator' | 'description' | 'empty' | 'error'
+export type DialogSlot = 'trigger' | 'backdrop' | 'positioner' | 'content' | 'title' | 'description' | 'body' | 'closeTrigger'
+
+/** Resolve just the requested visual slot, preserving Ready's mandatory CSS hooks. */
+export function resolveSlotClass<Slot extends string>(slots: ReadySlotProps<Slot> | undefined, slot: Slot, base?: string) {
+  const custom = slots?.[slot]?.className
+  return [base, typeof custom === 'string' ? custom.trim() : ''].filter(Boolean).join(' ') || undefined
+}

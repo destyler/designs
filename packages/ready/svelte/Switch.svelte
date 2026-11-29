@@ -1,13 +1,13 @@
 <script lang="ts">
   import { untrack } from 'svelte'
-  import { resolveRootApi, attachRootRef } from '../component-api'
+  import { resolveRootApi, attachRootRef, resolveSlotClass } from '../component-api'
   import { Switch as Primitive } from '@destyler-ui/svelte/switch'
   import { useFieldContext } from '@destyler-ui/svelte/field'
   import { validateAccessibleText } from '../accessible-text'
   import { describeField } from '../switch-description'
   import type { SwitchProps } from '../types'
 
-  let { label, description, error, checked, defaultChecked, disabled, required, name, value, onCheckedChange, rootProps, rootRef }: SwitchProps = $props()
+  let { label, description, error, checked, defaultChecked, disabled, required, name, value, onCheckedChange, rootProps, rootRef, slotProps }: SwitchProps = $props()
   const field = useFieldContext()
   const id = $props.id()
   let element: HTMLDivElement
@@ -18,12 +18,12 @@
 </script>
 
 <div bind:this={element} class={root.className} {...root.attributes}>
-  <Primitive.Root {checked} {defaultChecked} {disabled} {required} {name} {value}
+  <Primitive.Root class={resolveSlotClass(slotProps,'root')} {checked} {defaultChecked} {disabled} {required} {name} {value}
     invalid={Boolean(error) || field?.()?.invalid} onCheckedChange={event => onCheckedChange?.(event.checked)}>
-    <Primitive.Control><Primitive.Thumb /></Primitive.Control>
-    <Primitive.Label>{validateAccessibleText(label, 'Switch', 'label')}</Primitive.Label>
+    <Primitive.Control class={resolveSlotClass(slotProps,'control')}><Primitive.Thumb class={resolveSlotClass(slotProps,'thumb')} /></Primitive.Control>
+    <Primitive.Label class={resolveSlotClass(slotProps,'label')}>{validateAccessibleText(label, 'Switch', 'label')}</Primitive.Label>
     <Primitive.HiddenInput role="switch" aria-describedby={text.describedBy} />
   </Primitive.Root>
-  {#if text.hasDescription}<p id={text.descriptionId} class="rd-description">{description}</p>{/if}
-  {#if error}<p id={text.errorId} class="rd-error">{error}</p>{/if}
+  {#if text.hasDescription}<p id={text.descriptionId} class={resolveSlotClass(slotProps,'description','rd-description')}>{description}</p>{/if}
+  {#if error}<p id={text.errorId} class={resolveSlotClass(slotProps,'error','rd-error')}>{error}</p>{/if}
 </div>

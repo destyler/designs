@@ -33,6 +33,20 @@ try{
    const height=node=>node.evaluate(e=>e.getBoundingClientRect().height)
    const initial=product.getByRole('dialog',{name:'初始打开'})
    await initial.waitFor()
+   const classFor=(family,part)=>'.consumer-slot-'+family+'-'+part
+   const assertSlots=async (scope,family,parts)=>{
+    for(const part of parts){
+     const slot=scope.locator(classFor(family,part))
+     assert.ok(await slot.count()>0,fw+' '+family+' '+part)
+     // Only explicitly declared className is routed; role stays primitive-owned.
+     for(const role of await slot.evaluateAll(nodes=>nodes.map(node=>node.getAttribute('role'))))
+      if(!['trigger','closeTrigger','item'].includes(part))assert.notEqual(role,'button',fw+' '+family+' '+part)
+    }
+   }
+   await assertSlots(product,'dialog',['trigger','backdrop','positioner','content','title','description','body','closeTrigger'])
+   assert.equal(await initial.getAttribute('role'),'dialog')
+   assert.ok(await product.locator(classFor('dialog','trigger')).evaluate(node=>node.classList.contains('rd-button')))
+   assert.ok(await product.locator(classFor('dialog','body')).evaluate(node=>node.classList.contains('rd-dialog-body')))
    await initial.locator(':focus').waitFor()
    await page.keyboard.press('Escape')
    await initial.waitFor({state:'hidden'})
@@ -101,6 +115,12 @@ try{
     assert.ok(await wrapper.locator('[data-scope="'+family+'"]').count()>0,family)
     assert.equal(await wrapper.locator('[data-scope="'+family+'"][data-family]').count(),0)
    }
+   await assertSlots(boundary,'checkbox',['root','control','indicator','label','description','error'])
+   await assertSlots(boundary,'switch',['root','control','thumb','label','description','error'])
+   await assertSlots(boundary,'select',['root','control','trigger','valueText','indicator','label','positioner','content','description','empty','error'])
+   for(const family of ['checkbox','switch','select'])for(const part of ['description','error'])
+    assert.ok(await boundary.locator(classFor(family,part)).evaluate((node,part)=>node.classList.contains('rd-'+part),part))
+   assert.ok(await boundary.locator(classFor('select','empty')).evaluate(node=>node.classList.contains('rd-empty')))
    const data=()=>boundary.evaluate(e=>Object.fromEntries(new FormData(e)))
    const mounted=boundary.getByRole('checkbox',{name:'挂载默认'})
    const controlled=boundary.getByRole('checkbox',{name:'受控同意'})
@@ -111,12 +131,19 @@ try{
    assert.equal(await boundary.getByRole('dialog').count(),0)
    await boundary.getByRole('button',{name:'改变默认'}).click()
    assert.equal(await boundary.locator('#ready-root-checkbox').getAttribute('class'),'rd-component consumer-updated')
+   assert.equal(await boundary.locator(classFor('checkbox','control')).count(),0)
+   assert.equal(await boundary.locator(classFor('checkbox','control')+'-updated').count(),1)
    await page.waitForFunction(()=>globalThis.__readyRefs?.length===6)
    assert.deepEqual(await page.evaluate(()=>globalThis.__readyRefs.slice(4)),[null,'secondary:checkbox:DIV'])
    assert.equal(await mounted.isChecked(),true)
    await boundary.getByRole('button',{name:'加载选项'}).click()
    await page.waitForFunction(()=>new FormData(document.querySelector('#shadcn [data-boundary]')).get('pending')==='studio')
    assert.match(await pending.textContent(),/工作室/)
+   await pending.click()
+   await assertSlots(boundary,'select',['item','itemText','itemIndicator'])
+   assert.equal(await boundary.locator(classFor('select','item')).count(),2)
+   assert.equal(await boundary.locator(classFor('select','item')).first().getAttribute('role'),'option')
+   await page.keyboard.press('Escape')
    await boundary.getByText('受控同意',{exact:true}).click()
    await controlledSelect.click()
    await boundary.getByRole('option',{name:'工作室'}).click()

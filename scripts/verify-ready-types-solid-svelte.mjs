@@ -40,6 +40,15 @@ const select:S={label:'Plan',options:[{value:'a',label:'A',disabled:false}],valu
 const empty:S={label:'Plan',options:[],defaultValue:'a'};
 const dialog:D={title:'Title',trigger:'Open',open:false,defaultOpen:true,description:'',onOpenChange:value=>{const boolean:boolean=value}};
 const rootNative:C={label:'Root',rootProps:{id:'wrapper',className:'consumer',title:'Title',data:{testid:'control',enabled:false}},rootRef:node=>{const native:HTMLDivElement|null=node}};
+const checkboxSlots:C={label:'Root',slotProps:{control:{className:'custom'},indicator:{className:'mark'}}};
+const selectSlots:S={label:'Plan',options:[],slotProps:{trigger:{className:'custom'},itemIndicator:{className:'selected'}}};
+const dialogSlots:D={title:'Title',trigger:'Open',slotProps:{content:{className:'panel'},body:{className:'body'}}};
+// @ts-expect-error slot must belong to the component
+const unknownSlot:C={label:'Root',slotProps:{trigger:{className:'bad'}}};
+// @ts-expect-error slot props cannot override behavior
+const slotRole:C={label:'Root',slotProps:{control:{role:'button'}}};
+// @ts-expect-error slot class is text
+const slotWrongClass:S={label:'Plan',options:[],slotProps:{item:{className:false}}};
 // @ts-expect-error root attributes cannot alter role
 const rootRole:C={label:'Root',rootProps:{role:'button'}};
 // @ts-expect-error root data values are scalar
@@ -76,19 +85,19 @@ const extra:C={label:'C','aria-label':'Alternative'};
  const markup=framework==='solid'?`import {Checkbox,Select,Dialog} from '@destyler/ready-prototype/solid';export const fixture=<><Checkbox label="Consent" required error="Error" onCheckedChange={value=>{const v:boolean=value}}/><Select label="Plan" options={[{label:'A',value:'a'}]} onValueChange={value=>{const v:string=value}}/><Dialog title="Title" trigger="Open" onOpenChange={value=>{const v:boolean=value}}>Body</Dialog></>;`:`<script lang="ts">import {Checkbox,Select,Dialog} from '@destyler/ready-prototype/svelte';</script><Checkbox label="Consent" required error="Error" onCheckedChange={value=>{const v:boolean=value}}/><Select label="Plan" options={[{label:'A',value:'a'}]} onValueChange={value=>{const v:string=value}}/><Dialog title="Title" trigger="Open" onOpenChange={value=>{const v:boolean=value}}>Body</Dialog>`
  await writeFile(join(folder,framework==='solid'?'Fixture.tsx':'Fixture.svelte'),markup)
  const args=framework==='solid'?[join(installed,'typescript/bin/tsc'),'--noEmit','-p',join(folder,'tsconfig.json')]:[join(installed,'svelte-check/bin/svelte-check'),'--workspace',folder,'--tsconfig',join(folder,'tsconfig.json')]
- try{const log=run(process.execPath,args,folder);await writeFile(join(folder,'types.log'),log);console.log(framework,'PASS packed positive markup + 44 expected negative type cases')}
+ try{const log=run(process.execPath,args,folder);await writeFile(join(folder,'types.log'),log);console.log(framework,'PASS packed positive markup + 47 expected negative type cases')}
  catch(e){await writeFile(join(folder,'types.log'),String(e.stdout)+String(e.stderr));console.log(framework,'FAIL',String(e.stdout));process.exitCode=1}
  const contract=await readFile(join(folder,'contracts.ts'),'utf8');const expectedLines=contract.split('\n').flatMap((line,index)=>line.includes('@ts-expect-error')?[index+2]:[])
- assert.equal(expectedLines.length,44)
+ assert.equal(expectedLines.length,47)
  await writeFile(join(folder,'contracts.ts'),contract.replaceAll('@ts-expect-error','negative case'))
  let negative;try{run(process.execPath,args,folder);throw Error('Invalid cases unexpectedly compiled')}catch(e){if(!e.status)throw e;negative=stripVTControlCharacters(String(e.stdout)+String(e.stderr)).replaceAll('\r\n','\n')}
  // Hosted CI may color filenames/Error prefixes. Preserve strict diagnostics after removing presentation escapes.
  await writeFile(join(folder,'negative.log'),negative)
  const pattern=framework==='solid'?/contracts\.ts\((\d+),\d+\): error /g:/contracts\.ts:(\d+):\d+\nError:/g
  const lines=[...negative.matchAll(pattern)].map(match=>Number(match[1]));assert.deepEqual(lines,expectedLines,'Exactly one diagnostic at each intended negative fixture line')
- if(framework==='svelte')assert.match(negative,/found 44 errors and 0 warnings/)
- else assert.equal((negative.match(/error TS/g)||[]).length,44)
+ if(framework==='svelte')assert.match(negative,/found 47 errors and 0 warnings/)
+ else assert.equal((negative.match(/error TS/g)||[]).length,47)
  await writeFile(join(folder,'contracts.ts'),contract)
- console.log(framework,'PASS exact 44 diagnostic locations and packed export resolution')
+ console.log(framework,'PASS exact 47 diagnostic locations and packed export resolution')
  const pkg=JSON.parse(await readFile(join(ready,'package.json'),'utf8'));assert.ok(pkg.exports['./'+framework]);assert.ok(pkg.files.includes('accessible-text.ts'))
 }
