@@ -41,6 +41,8 @@ test(
           "midnight",
         );
         assert.ok(doc.getElementById("host-button"));
+        assert.equal(doc.getElementById("shadcn").closest("[data-rd-theme]").dataset.rdTheme, "shadcn");
+        assert.equal(doc.getElementById("nested-midnight").closest("[data-rd-theme]").dataset.rdTheme, "midnight");
         const cssFiles = (
           await readdir(join(output, framework, "assets"))
         ).filter((x) => x.endsWith(".css"));
@@ -55,6 +57,8 @@ test(
         assert.match(css, /var\(--rd-control-height,\s*42px\)/);
         assert.match(css, /var\(--rd-overlay-z,\s*40\)/);
         assert.doesNotMatch(css, /:root|@property/);
+        assert.match(css, /@scope\s*\(/);
+        assert.match(css, /--rd-border:\s*#71717a/);
         await win.happyDOM.close();
       }
     } finally {

@@ -135,3 +135,28 @@ clipping or viewport fit. In particular, inline Select content inside Dialog's
 scrollable content can still be clipped; the nested Escape tests are not evidence
 that this layout is production-ready. A portal/theme bridge would require a
 separate design and remains outside this slice.
+
+## Consumer theme extension pilot
+
+The first independent design extension is exported as a regular CSS file:
+
+```ts
+import '@destyler/ready-prototype/theme.css'
+import '@destyler/ready-prototype/themes/shadcn.css'
+```
+
+Use an existing container with `data-rd-theme="shadcn"`. No Tailwind compiler,
+Storybook runtime, framework-specific theme provider, global reset or extra
+JavaScript is required. Switch the attribute to `default` or `midnight` to
+restore the corresponding styles without mounting components again. Nested
+explicit theme boundaries isolate component recipes via CSS @scope. This pilot
+requires a browser supporting @scope; older browsers receive inherited tokens
+but not the scoped geometry rules.
+
+The component-level pilot covers Checkbox, Switch, Select and Dialog. Other
+components currently inherit the palette and tokens only; this is not a full
+Shadcn implementation or a released package. Enabled controls use a stronger
+boundary color than the reference to make their state visible. No new claim of
+screen-reader or cross-browser acceptance is made. Keep overlays within the
+verified local component tree; body portals require a separate theme contract.
+See [upstream notice](themes/SHADCN-NOTICE.md).

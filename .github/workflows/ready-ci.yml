@@ -82,3 +82,6 @@ jobs:
       - name: Verify Ready Calendar inside Dialog
         if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
         run: node scripts/test-ready-calendar-dialog-browser.mjs
+      - name: Verify packed consumer product theme isolation
+        if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
+        run: node scripts/test-ready-product-theme-browser.mjs

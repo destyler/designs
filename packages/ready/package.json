@@ -79,7 +79,9 @@
     "Timer.css",
     "theme.css",
     "README.md",
-    "THEMING.md"
+    "THEMING.md",
+    "themes/shadcn.css",
+    "themes/SHADCN-NOTICE.md"
   ],
   "exports": {
     "./react": {
@@ -101,7 +103,8 @@
     },
     "./theme.css": "./theme.css",
     "./types": "./types.ts",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./themes/shadcn.css": "./themes/shadcn.css"
   },
   "sideEffects": [
     "**/*.css"

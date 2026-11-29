@@ -42,14 +42,16 @@ export async function buildThemeContract(
       "custom",
       "nested",
       "nested-custom",
+      "shadcn",
+      "nested-midnight",
     ];
     const controls =
-      '<Checkbox label="接收更新" name="updates" /><Select label="工作空间" name="workspace" options={options} /><Dialog trigger="打开对话框" title="主题验证" closeLabel="关闭"><p>无需主题容器的默认组件。</p></Dialog>';
+      '<Checkbox label="接收更新" name="updates" /><Switch label="通知" /><Select label="工作空间" name="workspace" options={options} /><Dialog trigger="打开对话框" title="主题验证" closeLabel="关闭"><p>无需主题容器的默认组件。</p></Dialog>';
     for (const framework of ["react", "vue", "solid", "svelte"]) {
       const dir = join(temp, framework);
       await mkdir(dir);
       const extension = { vue: "vue", svelte: "svelte" }[framework] || "tsx";
-      const imp = `import {Checkbox,Select,Dialog} from '@destyler/ready-prototype/${framework}'`;
+      const imp = `import {Checkbox,Switch,Select,Dialog} from '@destyler/ready-prototype/${framework}'`;
       const options =
         "const options=[{label:'个人空间',value:'personal'},{label:'工作室',value:'studio'}]";
       const source =
@@ -67,11 +69,11 @@ export async function buildThemeContract(
       }[framework];
       await writeFile(
         join(dir, "main.tsx"),
-        `import App from './App.${extension}';import '@destyler/ready-prototype/theme.css';const ids=${JSON.stringify(ids)};${mounting};document.getElementById('toggle-theme').addEventListener('click',()=>{const scope=document.getElementById('switch-scope');scope.dataset.rdTheme=scope.dataset.rdTheme==='midnight'?'default':'midnight'});`,
+        `import App from './App.${extension}';import '@destyler/ready-prototype/theme.css';import '@destyler/ready-prototype/themes/shadcn.css';const ids=${JSON.stringify(ids)};${mounting};document.getElementById('toggle-product-theme').addEventListener('click',()=>{const scope=document.getElementById('product-scope');scope.dataset.rdTheme=scope.dataset.rdTheme==='shadcn'?'midnight':'shadcn'});document.getElementById('toggle-theme').addEventListener('click',()=>{const scope=document.getElementById('switch-scope');scope.dataset.rdTheme=scope.dataset.rdTheme==='midnight'?'default':'midnight'});`,
       );
       await writeFile(
         join(dir, "index.html"),
-        `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${framework} import-only theme contract</title><style>body{margin:24px;background:#ede8df;color:#432818;font:16px system-ui}section{margin:20px 0;padding:20px;border:1px solid #999}main{display:grid;gap:16px;max-width:440px}a{margin-right:12px}h2{font:600 18px system-ui}</style><nav>${["react", "vue", "solid", "svelte"].map((f) => `<a href="../${f}/">${f}</a>`).join("")}</nav><h1>${framework}: import CSS only</h1><p id="host-sentinel">Host: warm background / brown text remain untouched.</p><button id="host-button">Ordinary native host button</button><section><h2>No theme ancestor</h2><main id="unscoped"></main></section><section data-rd-theme="default"><h2>Explicit default</h2><main id="explicit"></main></section><button id="toggle-theme">切换下方外层主题（保留状态）</button><section id="switch-scope" data-rd-theme="midnight"><h2>Switchable Midnight / default</h2><main id="midnight"></main><section data-rd-theme="default"><h2>Nested default resets Midnight</h2><main id="nested"></main></section></section><section style="--rd-accent:#6d28d9;--rd-radius:18px"><h2>Custom tokens without a theme attribute</h2><main id="custom"></main><section data-rd-theme="midnight"><h2>Nested Midnight resets custom tokens</h2><main id="nested-custom"></main></section></section><script type="module" src="./main.tsx"></script></html>`,
+        `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${framework} import-only theme contract</title><style>body{margin:24px;background:#ede8df;color:#432818;font:16px system-ui}section{margin:20px 0;padding:20px;border:1px solid #999}main{display:grid;gap:16px;max-width:440px}a{margin-right:12px}h2{font:600 18px system-ui}</style><nav>${["react", "vue", "solid", "svelte"].map((f) => `<a href="../${f}/">${f}</a>`).join("")}</nav><h1>${framework}: import CSS only</h1><p id="host-sentinel">Host: warm background / brown text remain untouched.</p><button id="host-button">Ordinary native host button</button><section><h2>No theme ancestor</h2><main id="unscoped"></main></section><section data-rd-theme="default"><h2>Explicit default</h2><main id="explicit"></main></section><button id="toggle-theme">切换下方外层主题（保留状态）</button><section id="switch-scope" data-rd-theme="midnight"><h2>Switchable Midnight / default</h2><main id="midnight"></main><section data-rd-theme="default"><h2>Nested default resets Midnight</h2><main id="nested"></main></section></section><section style="--rd-accent:#6d28d9;--rd-radius:18px"><h2>Custom tokens without a theme attribute</h2><main id="custom"></main><section data-rd-theme="midnight"><h2>Nested Midnight resets custom tokens</h2><main id="nested-custom"></main></section></section><button id="toggle-product-theme">Switch product theme</button><section id="product-scope" data-rd-theme="shadcn"><h2>Shadcn product theme</h2><main id="shadcn"></main><section data-rd-theme="midnight"><h2>Nested Midnight</h2><main id="nested-midnight"></main></section></section><script type="module" src="./main.tsx"></script></html>`,
       );
       const plugins = {
         react: () => import("@vitejs/plugin-react").then((m) => m.default()),
