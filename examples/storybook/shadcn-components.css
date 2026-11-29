@@ -9,7 +9,7 @@
   --color-ready-background: var(--rd-surface);
   --color-ready-foreground: var(--rd-text);
   --color-ready-input: var(--story-control-border, var(--rd-border));
-  --color-ready-switch-off: var(--rd-border);
+  --color-ready-switch-off: var(--story-switch-off, var(--rd-border));
   --color-ready-muted: var(--story-code-bg);
   --color-ready-muted-foreground: var(--rd-muted);
   --color-ready-ring: var(--rd-muted);
@@ -369,4 +369,239 @@ html[data-rd-theme="shadcn"] [data-scope="aspect-ratio"][data-part="root"] {
 
 html[data-rd-theme="shadcn"] .rd-component.rd-input {
   @apply h-9 min-h-9 rounded-md border-ready-input bg-ready-background px-3 py-2 text-sm text-ready-foreground shadow-xs;
+}
+
+/* Shape and density follow the pinned New York component recipes, not
+   Ready's generic default control height. Preserve readable contrast and
+   native state/visibility. */
+html[data-rd-theme="shadcn"] .rd-component {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+html[data-rd-theme="shadcn"] .rd-component [data-scope="checkbox"][data-part="root"] {
+  @apply gap-2;
+}
+html[data-rd-theme="shadcn"] .rd-component:has([data-scope="checkbox"][data-part="root"]) > .rd-description,
+html[data-rd-theme="shadcn"] .rd-component:has([data-scope="checkbox"][data-part="root"]) > .rd-error {
+  @apply mt-1 ps-6;
+}
+html[data-rd-theme="shadcn"] .rd-component [data-scope="switch"][data-part="root"] {
+  @apply gap-2;
+}
+html[data-rd-theme="shadcn"] .rd-component [data-scope="switch"][data-part="control"] {
+  @apply justify-start;
+}
+html[data-rd-theme="shadcn"] .rd-component [data-scope="switch"][data-part="control"][data-state="checked"] {
+  @apply justify-end;
+}
+html[data-rd-theme="shadcn"] .rd-component [data-scope="tabs"][data-part="root"] {
+  @apply gap-2;
+}
+html[data-rd-theme="shadcn"] .rd-component [data-scope="tabs"][data-part="list"][data-orientation="horizontal"] {
+  @apply h-9 flex-nowrap items-center;
+}
+html[data-rd-theme="shadcn"] .rd-component [data-scope="tabs"][data-part="trigger"] {
+  @apply h-[29px] min-h-0 px-2;
+}
+html[data-rd-theme="shadcn"] .rd-component [data-scope="tabs"][data-part="content"] {
+  @apply text-sm leading-6;
+}
+html[data-rd-theme="shadcn"] .rd-component.rd-calendar {
+  /* 7 equal-size cells, independent of the available canvas width. */
+  width: min(100%, 17.5rem);
+  @apply rounded-xl p-3 shadow-xs;
+}
+html[data-rd-theme="shadcn"] .rd-calendar .rd-calendar-month {
+  @apply text-sm font-medium;
+}
+html[data-rd-theme="shadcn"] .rd-calendar [data-scope="calendar"][data-part="table"] {
+  border-spacing: 2px;
+  margin-top: 8px;
+}
+html[data-rd-theme="shadcn"] .rd-calendar [data-scope="calendar"][data-part="table-header"] {
+  @apply h-8 text-xs font-normal;
+}
+html[data-rd-theme="shadcn"] .rd-calendar [data-scope="calendar"][data-part="table-cell-trigger"] {
+  @apply h-8 min-h-8 rounded-md font-normal;
+  aspect-ratio: 1;
+}
+html[data-rd-theme="shadcn"] .rd-calendar [data-scope="calendar"][data-part="table-cell-trigger"][data-selected] {
+  @apply font-medium;
+}
+html[data-rd-theme="shadcn"] .rd-calendar [data-scope="calendar"][data-part="table-cell-trigger"][data-disabled]:not([data-selected]) {
+  opacity: .5;
+  text-decoration: none;
+}
+html[data-rd-theme="shadcn"] .rd-calendar [data-scope="calendar"]:is([data-part="prev-trigger"],[data-part="next-trigger"]) {
+  font-size: 0;
+}
+html[data-rd-theme="shadcn"] .rd-calendar [data-scope="calendar"]:is([data-part="prev-trigger"],[data-part="next-trigger"])::before {
+  content: "";
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-block-start: 1.5px solid currentColor;
+  border-inline-end: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+html[data-rd-theme="shadcn"] .rd-calendar [data-scope="calendar"][data-part="prev-trigger"]::before {
+  transform: rotate(-135deg);
+}
+html[data-rd-theme="shadcn"] .rd-component [data-scope="select"][data-part="indicator"] > span {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-inline-end: 1.5px solid currentColor;
+  border-block-end: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  font-size: 0;
+}
+html[data-rd-theme="shadcn"] .rd-component [data-scope="dialog"][data-part="content"] {
+  @apply gap-3 rounded-lg;
+  width: min(100%, 31.25rem);
+}
+html[data-rd-theme="shadcn"] .rd-component [data-scope="dialog"][data-part="title"] {
+  @apply tracking-tight;
+}
+
+/* Composed controls use a single input-group silhouette. Separate focus
+   targets keep their own native events; the ring follows the whole group. */
+html[data-rd-theme="shadcn"] .rd-combobox [data-scope="combobox"][data-part="control"] {
+  @apply gap-0 rounded-md border border-ready-input bg-ready-background shadow-xs;
+}
+html[data-rd-theme="shadcn"] .rd-combobox [data-scope="combobox"]:is([data-part="input"],[data-part="trigger"],[data-part="clear-trigger"]) {
+  @apply min-h-[34px] border-0 bg-transparent shadow-none;
+}
+html[data-rd-theme="shadcn"] .rd-combobox [data-scope="combobox"]:is([data-part="trigger"],[data-part="clear-trigger"]) {
+  @apply m-0 size-8 min-h-8 shrink-0 rounded-sm p-0 text-ready-muted-foreground hover:bg-ready-muted;
+}
+html[data-rd-theme="shadcn"] .rd-combobox [data-scope="combobox"][data-part="control"]:has(:focus-visible) {
+  @apply ring-2 ring-ready-ring/50;
+}
+html[data-rd-theme="shadcn"] .rd-combobox [data-scope="combobox"][data-part="input"]:focus-visible {
+  outline: none;
+}
+html[data-rd-theme="shadcn"] .rd-combobox [data-scope="combobox"][data-part="trigger"] > span {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-inline-end: 1.5px solid currentColor;
+  border-block-end: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  font-size: 0;
+}
+html[data-rd-theme="shadcn"] .rd-component [data-scope="number-input"][data-part="control"] {
+  @apply flex-nowrap gap-0 rounded-md border border-ready-input shadow-xs;
+}
+html[data-rd-theme="shadcn"] .rd-component [data-scope="number-input"]:is([data-part="input"],[data-part="increment-trigger"],[data-part="decrement-trigger"]) {
+  @apply min-h-[34px] rounded-none border-0 shadow-none;
+}
+html[data-rd-theme="shadcn"] .rd-component [data-scope="number-input"][data-part="decrement-trigger"] {
+  @apply rounded-l-md border-r border-story-border;
+}
+html[data-rd-theme="shadcn"] .rd-component [data-scope="number-input"][data-part="increment-trigger"] {
+  @apply rounded-r-md border-l border-story-border;
+}
+html[data-rd-theme="shadcn"] .rd-component [data-scope="otp-input"][data-part="control"] {
+  @apply gap-0;
+}
+html[data-rd-theme="shadcn"] .rd-component [data-scope="otp-input"][data-part="input"] {
+  @apply rounded-none border-r-0 shadow-none placeholder:text-ready-muted-foreground;
+}
+html[data-rd-theme="shadcn"] .rd-component [data-scope="otp-input"][data-part="input"]:first-of-type {
+  @apply rounded-l-md;
+}
+html[data-rd-theme="shadcn"] .rd-component [data-scope="otp-input"][data-part="input"]:last-of-type {
+  @apply rounded-r-md border-r;
+}
+html[data-rd-theme="shadcn"] .rd-component [data-scope="otp-input"][data-part="input"]:focus-visible {
+  @apply relative z-10;
+}
+html[data-rd-theme="shadcn"] .rd-dynamic [data-part="item-preview"] {
+  @apply gap-1 rounded-md border-0 bg-ready-muted px-2 py-0.5 text-xs font-medium;
+}
+html[data-rd-theme="shadcn"] .rd-dynamic [data-part="item-delete-trigger"] {
+  @apply min-h-5 min-w-5 px-0 text-ready-muted-foreground hover:bg-ready-background;
+}
+html[data-rd-theme="shadcn"] .rd-component [data-scope="slider"][data-part="label"],
+html[data-rd-theme="shadcn"] .rd-component .rd-progress-label,
+html[data-rd-theme="shadcn"] .rd-component [data-scope="combobox"][data-part="label"],
+html[data-rd-theme="shadcn"] .rd-component [data-scope="clipboard"][data-part="label"] {
+  @apply text-sm font-medium leading-none;
+}
+
+/* Button variants reflect purpose: only a primary action gets a filled
+   background. Neutral triggers and secondary dismiss/copy actions use outline. */
+html[data-rd-theme="shadcn"] .rd-component :is([data-scope="dialog"],[data-scope="popover"],[data-scope="tooltip"],[data-scope="collapsible"],[data-scope="floating-panel"])[data-part="trigger"],
+html[data-rd-theme="shadcn"] .rd-component [data-rd-copy-button],
+html[data-rd-theme="shadcn"] .rd-component [data-scope="menu"][data-part="trigger"] {
+  @apply border border-ready-input bg-ready-background text-ready-foreground shadow-xs hover:bg-ready-muted;
+}
+html[data-rd-theme="shadcn"] .rd-component [data-scope="dialog"][data-part="close-trigger"] {
+  @apply border-transparent bg-ready-primary text-ready-primary-foreground hover:bg-ready-primary/90;
+}
+html[data-rd-theme="shadcn"] .rd-component [data-scope="dialog"][data-part="content"] {
+  @apply rounded-xl;
+}
+html[data-rd-theme="shadcn"] .rd-steps-list > li {
+  @apply rounded-lg border border-story-border px-3 py-2;
+}
+html[data-rd-theme="shadcn"] .rd-steps-list > [data-current] {
+  @apply border-ready-input bg-ready-muted font-medium;
+}
+html[data-rd-theme="shadcn"] .rd-steps-actions button:first-child,
+html[data-rd-theme="shadcn"] .rd-timer [data-part="reset-trigger"] {
+  @apply border-ready-input bg-ready-background text-ready-foreground hover:bg-ready-muted;
+}
+html[data-rd-theme="shadcn"] .rd-tree [data-scope="tree-view"][data-part="root"] {
+  @apply rounded-lg border border-story-border p-2;
+}
+html[data-rd-theme="shadcn"] .rd-component [data-scope="fieldset"][data-part="root"],
+html[data-rd-theme="shadcn"] .rd-component[data-scope="fieldset"][data-part="root"] {
+  @apply rounded-lg border-story-border;
+}
+html[data-rd-theme="shadcn"] .rd-component[data-scope="fieldset"][data-part="root"] .rd-description {
+  @apply mb-3;
+}
+html[data-rd-theme="shadcn"] .rd-carousel [data-part="item-group"] {
+  @apply rounded-xl bg-ready-background shadow-xs;
+}
+html[data-rd-theme="shadcn"] .rd-carousel [data-part="item"] {
+  @apply flex min-h-32 items-center justify-center px-6 text-center text-sm font-medium;
+}
+html[data-rd-theme="shadcn"] .rd-carousel [data-part="control"] {
+  @apply justify-center gap-2;
+}
+html[data-rd-theme="shadcn"] .rd-carousel-status {
+  @apply text-center text-xs;
+}
+html[data-rd-theme="shadcn"] .rd-toggle-group [data-scope="toggle-group"][data-part="root"] {
+  @apply w-fit gap-0 rounded-md border border-story-border p-0.5 shadow-xs;
+}
+html[data-rd-theme="shadcn"] .rd-toggle-group [data-scope="toggle-group"][data-part="item"] {
+  @apply min-h-8 min-w-9;
+}
+html[data-rd-theme="shadcn"] [data-scope="aspect-ratio"][data-part="root"] {
+  @apply border border-story-border bg-ready-muted;
+  background-image: repeating-linear-gradient(135deg, transparent 0 11px, var(--story-hairline) 11px 12px);
+}
+html[data-rd-theme="shadcn"] [data-scope="aspect-ratio"][data-part="content"] {
+  @apply grid place-items-center text-sm font-medium text-ready-muted-foreground;
+}
+
+/* Secondary buttons use the reference outline variant. In forced colors
+   retain native UA/system focus and border affordances regardless of tokens. */
+@media (forced-colors: active) {
+  html[data-rd-theme="shadcn"] .rd-combobox [data-scope="combobox"][data-part="control"]:has(:focus-visible) {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+html[data-rd-theme="shadcn"] .rd-component:has([data-scope="switch"][data-part="root"]) > .rd-description,
+html[data-rd-theme="shadcn"] .rd-component:has([data-scope="switch"][data-part="root"]) > .rd-error {
+  @apply mt-0 ps-10;
+}
+html[data-rd-theme="shadcn"] .rd-timer [data-part="control"] > button:not([data-part]) {
+  @apply border-ready-input bg-ready-background text-ready-foreground hover:bg-ready-muted;
 }

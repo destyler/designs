@@ -162,6 +162,19 @@ try {
     })
     assert.equal(geometry.width, 32, `${framework}: actual Shadcn switch width`)
     assert.ok(Math.abs(geometry.height - 18.4) < 0.1, `${framework}: actual Shadcn switch height`)
+    // Compare the *rendered* unchecked track against the pinned Zinc input
+    // token, not a generic Ready palette. High-contrast preference restores
+    // the darker boundary without changing native state or geometry.
+    const trackColor = () => sw.evaluate(async node => {
+      await Promise.allSettled(node.getAnimations().map(animation => animation.finished))
+      return getComputedStyle(node).backgroundColor
+    })
+    const normalTrack = await trackColor()
+    assert.match(normalTrack, /oklch\(0\.92 0\.004 286\.32\)/)
+    await manager.emulateMedia({ contrast: 'more' })
+    assert.match(await trackColor(), /oklch\(0\.55 0\.016 285\.938\)/)
+    await manager.emulateMedia({ contrast: 'no-preference' })
+
     await manager.getByRole('button', { name: /Destyler Ready theme Shadcn/ }).click()
     await manager.getByText('Default', { exact: true }).click()
     await canvas.locator('html[data-rd-theme="default"]').waitFor()

@@ -139,12 +139,40 @@ const verifiers = {
   },
   async Combobox(page, host) {
     const trigger = host.locator('[data-scope="combobox"][data-part="trigger"]')
+    const group = host.locator('[data-scope="combobox"][data-part="control"]')
+    const silhouette = await group.evaluate(node => {
+      const style = getComputedStyle(node)
+      const children = Array.from(node.querySelectorAll('[data-part="input"],[data-part="trigger"]'))
+      return { border: style.borderTopWidth, radius: style.borderTopLeftRadius, gap: style.gap,
+        inner: children.map(child => getComputedStyle(child).borderTopWidth) }
+    })
+    assert.deepEqual(silhouette, { border: '1px', radius: '6px', gap: '0px', inner: ['0px', '0px'] }, 'Combobox is one bordered input group, not two unrelated boxes')
     await trigger.click()
     const option = host.getByRole('option', { name: 'Grace Hopper', exact: true })
     await option.waitFor()
     await option.click()
     await host.getByRole('combobox').filter({ visible: true }).waitFor()
     assert.equal(await host.getByRole('combobox').inputValue(), 'Grace Hopper')
+  },
+  async NumberInput(_page, host) {
+    const control = host.locator('[data-scope="number-input"][data-part="control"]')
+    const children = control.locator('button, input:not([type="hidden"])')
+    assert.equal(await control.evaluate(node => getComputedStyle(node).gap), '0px')
+    assert.ok(await children.count() >= 3, 'NumberInput preserves both step buttons and input')
+    const boxes = await children.evaluateAll(nodes => nodes.filter(node => node.getBoundingClientRect().width > 0).map(node => node.getBoundingClientRect().toJSON()).sort((a,b) => a.x-b.x))
+    assert.ok(boxes.length >= 3 && boxes.every((box, i) => !i || Math.abs(box.x-boxes[i-1].right) < 1), 'NumberInput segments visually touch')
+  },
+  async OTPInput(_page, host) {
+    const inputs = host.locator('[data-scope="otp-input"][data-part="input"]')
+    assert.equal(await inputs.count(), 6)
+    const geometry = await inputs.evaluateAll(nodes => nodes.map(node => {
+      const rect = node.getBoundingClientRect()
+      const style = getComputedStyle(node)
+      return { x: rect.x, right: rect.right, height: rect.height, radius: style.borderTopLeftRadius, borderRight: style.borderRightWidth }
+    }))
+    assert.ok(geometry.every((box, i) => box.height === 40 && (!i || Math.abs(box.x-geometry[i-1].right) < 1)), 'OTPInput slots are a contiguous 40px control')
+    assert.equal(geometry[0].radius, '6px')
+    assert.equal(geometry[5].borderRight, '1px')
   },
   async HoverCard(page, host) {
     const trigger = host.getByRole('link', { name: 'Studio workspace' })
@@ -239,7 +267,7 @@ try {
   try {
     for (const framework of frameworks) {
       const page = await mobile.newPage()
-      for (const name of ['Calendar', 'Tabs', 'Tree', 'Toast']) {
+      for (const name of ['Calendar', 'Tabs', 'Tree', 'Toast', 'OTPInput', 'NumberInput', 'Combobox']) {
         await page.goto(storyURL(origin, storyId(name, framework)))
         await assertRendered(page, name, framework)
         const scroll = await page.evaluate(() => document.documentElement.scrollWidth)
@@ -269,7 +297,7 @@ try {
   }
 
   assert.deepEqual(errors, [], 'Unexpected errors in the real Storybook and its canvases')
-  console.log('Storybook: 180 native Ready stories rendered; eleven interaction and geometry samples passed in all four runtimes; manager remount passed.')
+  console.log('Storybook: 180 native Ready stories rendered; thirteen interaction and geometry samples passed in all four runtimes; manager remount passed.')
 } finally {
   await browser?.close()
   if (server.listening) await new Promise(resolve => server.close(resolve))

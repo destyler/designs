@@ -29,3 +29,8 @@ destyler-ready-story[data-ready-story="Toast"],
 destyler-ready-story[data-ready-story="Toggle"],
 destyler-ready-story[data-ready-story="Tooltip"],
 destyler-ready-story[data-ready-story="Tour"] { width: max-content; max-width: calc(100vw - 3rem); }
+
+/* The frame sizes are component-specific, not a giant generic form. */
+html[data-rd-theme="shadcn"] destyler-ready-story[data-ready-story="Calendar"] { width: min(17.5rem, calc(100vw - 3rem)); }
+html[data-rd-theme="shadcn"] destyler-ready-story:is([data-ready-story="Select"],[data-ready-story="Combobox"],[data-ready-story="NumberInput"],[data-ready-story="OTPInput"],[data-ready-story="Slider"],[data-ready-story="Progress"],[data-ready-story="Field"],[data-ready-story="Fieldset"],[data-ready-story="Label"],[data-ready-story="Tabs"],[data-ready-story="Clipboard"],[data-ready-story="Tree"],[data-ready-story="Carousel"]) { width: min(20rem, calc(100vw - 3rem)); }
+html[data-rd-theme="shadcn"] destyler-ready-story:is([data-ready-story="QRCode"],[data-ready-story="Timer"],[data-ready-story="RadioGroup"],[data-ready-story="ColorPicker"],[data-ready-story="Switch"],[data-ready-story="Checkbox"],[data-ready-story="OTPInput"]) { width: max-content; max-width: calc(100vw - 3rem); }
