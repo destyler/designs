@@ -150,3 +150,17 @@ arbitrary nested content. Scoped rules stop at nested Ready wrappers, so
 nested components keep their own recipe. `lg` dialog width is constrained by
 the viewport; the standard keyboard/focus behavior is unchanged. This is not
 a generic Chakra style-prop engine or a promise of unsupported variant axes.
+
+### Form expansion
+
+NumberInput, Combobox and OTPInput have existing outer divs, so they reuse
+`rootProps`, `rootRef`, and typed visual slots. Combobox retains its
+mandatory `rd-combobox` class by passing its base hook to the shared root
+resolver. NumberInput separates its behavior props explicitly rather than
+letting wrapper/slot keys fall into a primitive rest spread.
+
+RadioGroup and Slider have their primitive element as the Ready root. They
+accept the visual `slotProps.root.className` and additional declared class
+slots, but do not accept the wrapper-specific ref/id/data contract. Adding
+a div merely to claim API uniformity would change layout and accessibility.
+See the family slot unions exported through the package's types subpath.

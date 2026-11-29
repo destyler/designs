@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, ref, useId } from 'vue'
+import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
+import { computed, ref, useId, watch } from 'vue'
 import { Combobox as Primitive, createListCollection, useFieldContext } from '@destyler-ui/vue'
 import { comboboxOptions, comboboxPosition, comboboxText, comboboxTranslations, filterCombobox, selectedCombobox, type ComboboxProps } from '../Combobox'
 import { describeField } from '../switch-description'
@@ -37,30 +38,33 @@ function openChange({ open: next }: { open: boolean }) {
   open.value = next
   if (!next) query.value = null
 }
+const element=ref<HTMLDivElement>()
+const readyRoot=computed(()=>resolveRootApi(props.rootProps,'rd-component rd-combobox'))
+watch([()=>props.rootRef,element],([callback,node],_,onCleanup)=>{const cleanup=attachRootRef(callback,node);if(cleanup)onCleanup(cleanup)},{flush:'post'})
 </script>
 
 <template>
-  <div class="rd-component rd-combobox">
-    <Primitive.Root :collection="collection" :model-value="valueKeys" :input-value="query ?? selected?.label ?? ''"
+  <div ref="element" :class="readyRoot.className" v-bind="readyRoot.attributes">
+    <Primitive.Root :class="resolveSlotClass(slotProps,'root')" :collection="collection" :model-value="valueKeys" :input-value="query ?? selected?.label ?? ''"
       :highlighted-value="primitiveHighlight"
       @highlight-change="highlightChange" :disabled="disabled" :placeholder="placeholder" selection-behavior="preserve" :positioning="comboboxPosition" :translations="comboboxTranslations"
       @input-value-change="inputChange" @value-change="change" @open-change="openChange">
-      <Primitive.Label>{{ text.label }}</Primitive.Label>
-      <Primitive.Control>
-        <Primitive.Input :aria-describedby="description.describedBy" />
-        <Primitive.ClearTrigger :tabindex="0"><span aria-hidden="true">×</span></Primitive.ClearTrigger>
-        <Primitive.Trigger><span aria-hidden="true">⌄</span></Primitive.Trigger>
+      <Primitive.Label :class="resolveSlotClass(slotProps,'label')">{{ text.label }}</Primitive.Label>
+      <Primitive.Control :class="resolveSlotClass(slotProps,'control')">
+        <Primitive.Input :class="resolveSlotClass(slotProps,'input')" :aria-describedby="description.describedBy" />
+        <Primitive.ClearTrigger :class="resolveSlotClass(slotProps,'clearTrigger')" :tabindex="0"><span aria-hidden="true">×</span></Primitive.ClearTrigger>
+        <Primitive.Trigger :class="resolveSlotClass(slotProps,'trigger')"><span aria-hidden="true">⌄</span></Primitive.Trigger>
       </Primitive.Control>
-      <Primitive.Positioner>
-        <Primitive.Content :aria-label="text.label">
-          <Primitive.Item v-for="item in items" :key="item.value" :item="item">
-            <Primitive.ItemText>{{ item.label }}</Primitive.ItemText>
-            <Primitive.ItemIndicator aria-hidden="true">✓</Primitive.ItemIndicator>
+      <Primitive.Positioner :class="resolveSlotClass(slotProps,'positioner')">
+        <Primitive.Content :class="resolveSlotClass(slotProps,'content')" :aria-label="text.label">
+          <Primitive.Item :class="resolveSlotClass(slotProps,'item')" v-for="item in items" :key="item.value" :item="item">
+            <Primitive.ItemText :class="resolveSlotClass(slotProps,'itemText')">{{ item.label }}</Primitive.ItemText>
+            <Primitive.ItemIndicator :class="resolveSlotClass(slotProps,'itemIndicator')" aria-hidden="true">✓</Primitive.ItemIndicator>
           </Primitive.Item>
         </Primitive.Content>
-        <p v-if="open && !items.length" role="status" aria-live="polite" class="rd-combobox-empty">{{ text.emptyMessage }}</p>
+        <p v-if="open && !items.length" role="status" aria-live="polite" :class="resolveSlotClass(slotProps,'empty','rd-combobox-empty')">{{ text.emptyMessage }}</p>
       </Primitive.Positioner>
     </Primitive.Root>
-    <p v-if="description.hasDescription" :id="description.descriptionId" class="rd-description">{{ props.description }}</p>
+    <p v-if="description.hasDescription" :id="description.descriptionId" :class="resolveSlotClass(slotProps,'description','rd-description')">{{ props.description }}</p>
   </div>
 </template>

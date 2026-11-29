@@ -29,7 +29,7 @@ for(const framework of ['react','vue']){
  const base={compilerOptions:{target:'ES2022',module:'ESNext',moduleResolution:'Bundler',strict:true,skipLibCheck:true,noEmit:true,lib:['ES2022','DOM','DOM.Iterable'],jsx:'react-jsx',esModuleInterop:true},include:['positive.tsx','positive.vue','contract.ts']}
  await writeFile(join(cwd,'tsconfig.json'),JSON.stringify(base))
  const importPath=`@destyler/ready-prototype/${framework}`
- let contract=`import {Checkbox,Select,Dialog} from '${importPath}';\n`
+ let contract=`import {Checkbox,Select,Dialog,NumberInput as ExpandedNumberInput,Combobox as ExpandedCombobox,OTPInput as ExpandedOTPInput,Slider as ExpandedSlider,RadioGroup as ExpandedRadioGroup} from '${importPath}';\n`
  contract+=framework==='react'?`import type {ComponentProps} from 'react';type C=ComponentProps<typeof Checkbox>;type S=ComponentProps<typeof Select>;type D=ComponentProps<typeof Dialog>;\n`:`type C=InstanceType<typeof Checkbox>['$props'];type S=InstanceType<typeof Select>['$props'];type D=InstanceType<typeof Dialog>['$props'];\n`
  contract+=`import type {Option} from '@destyler/ready-prototype/types';
 const options:Option[]=[{value:'a',label:'A',disabled:true}];
@@ -46,6 +46,28 @@ const dialogSlots:D={title:'Title',trigger:'Open',slotProps:{content:{className:
 const sizedCheckbox:C={label:'Size',size:'sm'};
 const sizedSelect:S={label:'Size',options:[],size:'md'};
 const sizedDialog:D={title:'Title',trigger:'Open',size:'lg'};
+${framework==='react'?`type XNumberInput=ComponentProps<typeof ExpandedNumberInput>;
+type XCombobox=ComponentProps<typeof ExpandedCombobox>;
+type XOTPInput=ComponentProps<typeof ExpandedOTPInput>;
+type XSlider=ComponentProps<typeof ExpandedSlider>;
+type XRadioGroup=ComponentProps<typeof ExpandedRadioGroup>;`:`type XNumberInput=InstanceType<typeof ExpandedNumberInput>['$props'];
+type XCombobox=InstanceType<typeof ExpandedCombobox>['$props'];
+type XOTPInput=InstanceType<typeof ExpandedOTPInput>['$props'];
+type XSlider=InstanceType<typeof ExpandedSlider>['$props'];
+type XRadioGroup=InstanceType<typeof ExpandedRadioGroup>['$props'];`}
+const numberExpanded:XNumberInput={label:'Number',rootProps:{id:'number'},slotProps:{input:{className:'input'}},rootRef:node=>{const native:HTMLDivElement|null=node}};
+const comboExpanded:XCombobox={label:'Combo',options:[],rootProps:{data:{sample:1}},slotProps:{itemText:{className:'label'}}};
+const otpExpanded:XOTPInput={label:'OTP',slotProps:{input:{className:'digit'}},rootProps:{className:'otp'}};
+const sliderExpanded:XSlider={label:'Slider',slotProps:{thumb:{className:'thumb'}}};
+const radioExpanded:XRadioGroup={label:'Radio',items:[],slotProps:{itemControl:{className:'control'}}};
+// @ts-expect-error NumberInput slot cannot override role
+const numberSlotRole:XNumberInput={label:'Number',slotProps:{input:{role:'switch'}}};
+// @ts-expect-error Combobox does not expose hiddenInput as visual slot
+const comboHidden:XCombobox={label:'Combo',options:[],slotProps:{hiddenInput:{className:'bad'}}};
+// @ts-expect-error Slider owns primitive IDs; no wrapper rootProps
+const sliderRoot:XSlider={label:'Slider',rootProps:{id:'unknown'}};
+// @ts-expect-error OTP wrapper ref is not a digit input
+const otpRef:XOTPInput={label:'OTP',rootRef:(node:HTMLInputElement|null)=>{}};
 // @ts-expect-error recipe size is not arbitrary text
 const badSize:C={label:'Size',size:'xl'};
 // @ts-expect-error recipe size is not the native numeric size attribute
@@ -94,14 +116,14 @@ const wrongOpenCallback:D={trigger:'Open',title:'Title',onOpenChange(value:strin
  const command=framework==='react'?'node_modules/typescript/bin/tsc':'node_modules/vue-tsc/bin/vue-tsc.js'
  try{await writeFile(join(cwd,'check.log'),run(process.execPath,[command,'--noEmit'],cwd));console.log(framework,'PASS')}catch(error){await writeFile(join(cwd,'check.log'),error.stdout??String(error));throw error}
  const expectedLines=contract.split('\n').flatMap((line,index)=>line.includes('@ts-expect-error')?[index+2]:[])
- assert.equal(expectedLines.length,48)
+ assert.equal(expectedLines.length,52)
  await writeFile(join(cwd,'contract.ts'),contract.replaceAll('@ts-expect-error','negative case'))
  let negative='';try{run(process.execPath,[command,'--noEmit'],cwd);assert.fail('Invalid contracts unexpectedly compiled')}catch(error){if(error.code==='ERR_ASSERTION')throw error;negative=error.stdout??''}
  await writeFile(join(cwd,'contract-negative.log'),negative)
  assert.deepEqual([...negative.matchAll(/contract\.ts\((\d+),\d+\): error TS/g)].map(match=>Number(match[1])),expectedLines,negative)
- assert.equal((negative.match(/error TS/g)||[]).length,48,negative)
+ assert.equal((negative.match(/error TS/g)||[]).length,52,negative)
  await writeFile(join(cwd,'contract.ts'),contract)
- console.log(framework,'PASS exact 48 negative diagnostic locations and packed exports')
+ console.log(framework,'PASS exact 52 negative diagnostic locations and packed exports')
  if(framework==='vue'){
   await writeFile(join(cwd,'negative.vue'),`<script setup lang="ts">import {Checkbox,Select,Dialog} from '${importPath}';function bad(v:number){}</script>
 <template>

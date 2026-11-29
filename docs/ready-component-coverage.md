@@ -198,3 +198,26 @@ publication, or complete cross-browser and assistive-technology validation.
    matrix exercised. Ready remains private/Vite-source unless distribution and
    compatibility are explicitly agreed; no website changes, publish, merge, or
    deploy follows automatically from this checklist.
+
+## Product API adoption (four-framework, local candidate)
+
+The architecture pilot and first form expansion are distinct from the
+existing 45-family implementation inventory. The shared component API does
+not change a family's primitive interaction model.
+
+| Ready families | Shared API adopted |
+| --- | --- |
+| Checkbox, Switch, Select, Dialog | Mount-time defaults; wrapper attributes/ref; typed visual slots; scoped size recipes |
+| NumberInput, Combobox, OTPInput | Wrapper attributes/ref and typed visual slots; existing behavior/defaults preserved |
+| RadioGroup, Slider | Typed visual slots, preserving existing primitive root and its IDs; no wrapper/ref or size contract |
+
+The latter five families use the actual existing component anatomy, not new
+wrapper divs where a primitive root already exists. NumberInput explicitly
+routes behavior props rather than forwarding arbitrary rest props. The
+packed four-framework browser contract exercises native number keyboard
+steps, searchable Combobox and empty status, OTP digits/serialization, radio
+selection and slider keyboard/value serialization, slot classes and root
+ref mount/teardown. Separate server rendering tests verify markup and that
+no root ref callback runs on the server. The remaining 36 families are
+implemented but have not yet adopted this shared API contract; do not
+advertise uniform slots or recipes across the catalog.

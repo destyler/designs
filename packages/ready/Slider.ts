@@ -1,6 +1,8 @@
+import type { ReadySlotProps, SliderSlot } from './component-api'
 import { validateAccessibleText } from './accessible-text';
 
 export type SliderProps = {
+  slotProps?: ReadySlotProps<SliderSlot>
   label: string;
   min?: number;
   max?: number;

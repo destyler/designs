@@ -1,5 +1,7 @@
+import type { ReadySlotProps, OTPInputSlot, ReadyRootOptions } from './component-api'
 /** Numeric OTP with positional digit values. Keep length stable during entry. */
-export interface OTPInputProps {
+export interface OTPInputProps extends ReadyRootOptions {
+  slotProps?: ReadySlotProps<OTPInputSlot>
   label: string
   length?: number
   name?: string

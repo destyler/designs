@@ -1,3 +1,4 @@
+import type { ReadySlotProps, RadioGroupSlot } from './component-api'
 import { validateAccessibleText } from './accessible-text'
 
 export interface RadioGroupItem {
@@ -8,6 +9,7 @@ export interface RadioGroupItem {
 }
 
 export interface RadioGroupProps {
+  slotProps?: ReadySlotProps<RadioGroupSlot>
   label: string
   items: readonly RadioGroupItem[]
   /** Controlled selection. Use null for no selection. */

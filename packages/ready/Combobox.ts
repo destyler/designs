@@ -1,3 +1,4 @@
+import type { ReadySlotProps, ComboboxSlot, ReadyRootOptions } from './component-api'
 import { validateAccessibleText } from './accessible-text'
 
 export interface ComboboxOption {
@@ -7,7 +8,8 @@ export interface ComboboxOption {
   disabled?: boolean
 }
 
-export interface ComboboxProps {
+export interface ComboboxProps extends ReadyRootOptions {
+  slotProps?: ReadySlotProps<ComboboxSlot>
   label: string
   options: readonly ComboboxOption[]
   value?: string

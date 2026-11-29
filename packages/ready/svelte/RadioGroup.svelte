@@ -1,22 +1,23 @@
 <script lang="ts">
+import { resolveSlotClass } from '../component-api'
   import { Radio as Primitive } from '@destyler-ui/svelte/radio'
   import { radioItemIds, validateRadioGroup, type RadioGroupProps } from '../RadioGroup'
 
-  let { label, items, value, defaultValue, disabled, name, required, orientation, onValueChange }: RadioGroupProps = $props()
+  let { label, items, value, defaultValue, disabled, name, required, orientation, onValueChange, slotProps }: RadioGroupProps = $props()
   const id = $props.id()
   const ids = radioItemIds(id)
   const options = $derived(validateRadioGroup(label, items))
 </script>
 
-<Primitive.Root class="rd-component rd-radio-group" {ids} {value} {defaultValue} {disabled} {name}
+<Primitive.Root class={resolveSlotClass(slotProps,'root','rd-component rd-radio-group')} {ids} {value} {defaultValue} {disabled} {name}
   {orientation} aria-required={required || undefined} aria-disabled={disabled || undefined}
   onValueChange={event => onValueChange?.(event.value)}>
-  <Primitive.Label>{label}</Primitive.Label>
-  <div class="rd-radio-group-items">
+  <Primitive.Label class={resolveSlotClass(slotProps,'label')}>{label}</Primitive.Label>
+  <div class={resolveSlotClass(slotProps,'items','rd-radio-group-items')}>
     {#each options as item (item.value)}
-      <Primitive.Item value={item.value} disabled={item.disabled}>
-        <Primitive.ItemControl />
-        <Primitive.ItemText>{item.label}</Primitive.ItemText>
+      <Primitive.Item class={resolveSlotClass(slotProps,'item')} value={item.value} disabled={item.disabled}>
+        <Primitive.ItemControl class={resolveSlotClass(slotProps,'itemControl')} />
+        <Primitive.ItemText class={resolveSlotClass(slotProps,'itemText')}>{item.label}</Primitive.ItemText>
         <Primitive.ItemHiddenInput {required} />
       </Primitive.Item>
     {/each}

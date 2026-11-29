@@ -1,4 +1,5 @@
 <script lang="ts">
+import { resolveSlotClass } from '../component-api'
   import { Slider as Primitive } from '@destyler-ui/svelte/slider';
   import { resolveSlider, type SliderProps } from '../Slider';
 
@@ -6,12 +7,12 @@
   const resolved = $derived(resolveSlider(props));
 </script>
 
-<Primitive.Root class="rd-component rd-slider" min={resolved.min} max={resolved.max} step={resolved.step}
+<Primitive.Root class={resolveSlotClass(props.slotProps,'root','rd-component rd-slider')} min={resolved.min} max={resolved.max} step={resolved.step}
   value={resolved.value} defaultValue={resolved.defaultValue} name={props.name} disabled={props.disabled}
   thumbAlignment="center" onValueChange={event => props.onValueChange?.(event.value[0])}>
-  <Primitive.Label>{resolved.label}</Primitive.Label>
-  <div class="rd-slider-control-wrap"><Primitive.Control>
-    <Primitive.Track><Primitive.Range /></Primitive.Track>
-    <Primitive.Thumb index={0}><Primitive.HiddenInput disabled={props.disabled} /></Primitive.Thumb>
+  <Primitive.Label class={resolveSlotClass(props.slotProps,'label')}>{resolved.label}</Primitive.Label>
+  <div class={resolveSlotClass(props.slotProps,'controlWrap','rd-slider-control-wrap')}><Primitive.Control class={resolveSlotClass(props.slotProps,'control')}>
+    <Primitive.Track class={resolveSlotClass(props.slotProps,'track')}><Primitive.Range class={resolveSlotClass(props.slotProps,'range')} /></Primitive.Track>
+    <Primitive.Thumb class={resolveSlotClass(props.slotProps,'thumb')} index={0}><Primitive.HiddenInput disabled={props.disabled} /></Primitive.Thumb>
   </Primitive.Control></div>
 </Primitive.Root>

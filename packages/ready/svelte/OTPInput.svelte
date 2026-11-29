@@ -1,10 +1,12 @@
 <script lang="ts">
+  import { untrack } from 'svelte'
+import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
   import { onMount } from 'svelte'
   import { OtpInput as Primitive } from '@destyler-ui/svelte/otp-input'
   import { otpComplete, otpDigitCount, otpDigits, otpLabel, otpPaste, otpProposedDigits, syncOtpDigits, watchOtpReset } from '../OTPInput'
   import type { OTPInputProps } from '../OTPInput'
 
-  let { label, length, name, value, defaultValue, required, disabled, mask, onValueChange }: OTPInputProps = $props()
+  let { label, length, name, value, defaultValue, required, disabled, mask, onValueChange, slotProps, rootProps, rootRef }: OTPInputProps = $props()
   const count = $derived(otpDigitCount(length))
   const text = $derived(otpLabel(label))
   const id = $props.id()
@@ -29,16 +31,18 @@
     const next = otpPaste(event, digits, index)
     if (next) change(next)
   }
+  const readyRoot=$derived(resolveRootApi(rootProps))
+  $effect(()=>{const callback=rootRef,node=element;return untrack(()=>attachRootRef(callback,node))})
 </script>
 
-<div bind:this={element} class="rd-component">
-  <Primitive.Root value={digits} type="numeric" disabled={Boolean(disabled)} {mask} role="group" aria-labelledby={id}
+<div bind:this={element} class={readyRoot.className} {...readyRoot.attributes}>
+  <Primitive.Root class={resolveSlotClass(slotProps,'root')} value={digits} type="numeric" disabled={Boolean(disabled)} {mask} role="group" aria-labelledby={id}
     translations={{ inputLabel: (index, n) => `${text} (${index + 1}/${n})` }}
     onValueChange={event => { const next = otpProposedDigits(count, event.value); if (next) change(next) }}>
-    <span id={id} class="rd-otp-label">{text}</span>
-    <Primitive.Control>
+    <span id={id} class={resolveSlotClass(slotProps,'label','rd-otp-label')}>{text}</span>
+    <Primitive.Control class={resolveSlotClass(slotProps,'control')}>
       {#each digits as _, index (index)}
-        <Primitive.Input {index} {required} pattern="[0-9]" autocomplete={index === 0 ? 'one-time-code' : 'off'}
+        <Primitive.Input class={resolveSlotClass(slotProps,'input')} {index} {required} pattern="[0-9]" autocomplete={index === 0 ? 'one-time-code' : 'off'}
           onpaste={event => paste(event, index)} />
       {/each}
     </Primitive.Control>

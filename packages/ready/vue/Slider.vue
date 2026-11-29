@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { resolveSlotClass } from '../component-api'
 import { computed } from 'vue';
 import { Slider as Primitive } from '@destyler-ui/vue';
 import { resolveSlider, type SliderProps } from '../Slider';
@@ -15,13 +16,13 @@ function onChange(event: { value: number[] }) {
 </script>
 
 <template>
-  <Primitive.Root class="rd-component rd-slider" :min="resolved.min" :max="resolved.max" :step="resolved.step"
+  <Primitive.Root :class="resolveSlotClass(slotProps,'root','rd-component rd-slider')" :min="resolved.min" :max="resolved.max" :step="resolved.step"
     :model-value="resolved.value" :default-value="resolved.defaultValue" :name="name" :disabled="disabled"
     thumb-alignment="center" @value-change="onChange">
-    <Primitive.Label>{{ resolved.label }}</Primitive.Label>
-    <div class="rd-slider-control-wrap"><Primitive.Control>
-      <Primitive.Track><Primitive.Range /></Primitive.Track>
-      <Primitive.Thumb :index="0"><Primitive.HiddenInput :disabled="disabled" /></Primitive.Thumb>
+    <Primitive.Label :class="resolveSlotClass(slotProps,'label')">{{ resolved.label }}</Primitive.Label>
+    <div :class="resolveSlotClass(slotProps,'controlWrap','rd-slider-control-wrap')"><Primitive.Control :class="resolveSlotClass(slotProps,'control')">
+      <Primitive.Track :class="resolveSlotClass(slotProps,'track')"><Primitive.Range :class="resolveSlotClass(slotProps,'range')" /></Primitive.Track>
+      <Primitive.Thumb :class="resolveSlotClass(slotProps,'thumb')" :index="0"><Primitive.HiddenInput :disabled="disabled" /></Primitive.Thumb>
     </Primitive.Control></div>
   </Primitive.Root>
 </template>

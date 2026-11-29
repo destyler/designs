@@ -80,7 +80,7 @@ export interface ReadyRootOptions {
   rootRef?: (element: HTMLDivElement | null) => void
 }
 const reservedData = new Set(['scope', 'part', 'state'])
-export function resolveRootApi(props?: ReadyRootProps) {
+export function resolveRootApi(props?: ReadyRootProps, base = 'rd-component') {
   const attributes: Record<string, string | undefined> = {}
   if (typeof props?.id === 'string') attributes.id = props.id
   if (typeof props?.title === 'string') attributes.title = props.title
@@ -89,7 +89,7 @@ export function resolveRootApi(props?: ReadyRootProps) {
     if (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') attributes['data-' + key] = String(value)
   }
   const className = typeof props?.className === 'string' ? props.className.trim() : ''
-  return { attributes, className: ['rd-component', className].filter(Boolean).join(' ') }
+  return { attributes, className: [base, className].filter(Boolean).join(' ') }
 }
 
 /** Adapters call this after commit, and dispose before callback replacement/unmount. */
@@ -122,3 +122,9 @@ export function resolveRecipeApi(recipe: ReadyRecipe, options: ReadyRecipeOption
   const size = options.size === 'sm' || options.size === 'lg' ? options.size : 'md'
   return { 'data-rd-recipe': recipe, 'data-rd-size': size }
 }
+
+export type NumberInputSlot = 'root' | 'label' | 'control' | 'decrementTrigger' | 'input' | 'incrementTrigger' | 'description' | 'error'
+export type ComboboxSlot = 'root' | 'label' | 'control' | 'input' | 'clearTrigger' | 'trigger' | 'positioner' | 'content' | 'item' | 'itemText' | 'itemIndicator' | 'empty' | 'description'
+export type OTPInputSlot = 'root' | 'label' | 'control' | 'input'
+export type RadioGroupSlot = 'root' | 'label' | 'items' | 'item' | 'itemControl' | 'itemText'
+export type SliderSlot = 'root' | 'label' | 'controlWrap' | 'control' | 'track' | 'range' | 'thumb'

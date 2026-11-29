@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, ref, useId, watchPostEffect } from 'vue'
+import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
+import { computed, ref, useId, watchPostEffect, watch } from 'vue'
 import { NumberInput as Primitive, useFieldContext } from '@destyler-ui/vue'
 import { numberInputOptions, type NumberInputProps } from '../NumberInput'
 import { describeField } from '../switch-description'
@@ -18,21 +19,23 @@ function change({ value }: { value: string }) {
   emit('update:value', value)
   emit('valueChange', value)
 }
+const readyRoot=computed(()=>resolveRootApi(props.rootProps))
+watch([()=>props.rootRef,root],([callback,node],_,onCleanup)=>{const cleanup=attachRootRef(callback,node);if(cleanup)onCleanup(cleanup)},{flush:'post'})
 </script>
 
 <template>
-  <div ref="root" class="rd-component">
-    <Primitive.Root v-bind="options" :name="name" :form="form" :model-value="value" :default-value="defaultValue"
+  <div ref="root" :class="readyRoot.className" v-bind="readyRoot.attributes">
+    <Primitive.Root :class="resolveSlotClass(slotProps,'root')" v-bind="options" :name="name" :form="form" :model-value="value" :default-value="defaultValue"
       :disabled="disabled" :required="required" :read-only="readOnly"
       :invalid="Boolean(error) || field?.invalid" @value-change="change">
-      <Primitive.Label>{{ label }}</Primitive.Label>
-      <Primitive.Control>
-        <Primitive.DecrementTrigger><span aria-hidden="true">−</span></Primitive.DecrementTrigger>
-        <Primitive.Input :aria-describedby="text.describedBy" />
-        <Primitive.IncrementTrigger><span aria-hidden="true">+</span></Primitive.IncrementTrigger>
+      <Primitive.Label :class="resolveSlotClass(slotProps,'label')">{{ label }}</Primitive.Label>
+      <Primitive.Control :class="resolveSlotClass(slotProps,'control')">
+        <Primitive.DecrementTrigger :class="resolveSlotClass(slotProps,'decrementTrigger')"><span aria-hidden="true">−</span></Primitive.DecrementTrigger>
+        <Primitive.Input :class="resolveSlotClass(slotProps,'input')" :aria-describedby="text.describedBy" />
+        <Primitive.IncrementTrigger :class="resolveSlotClass(slotProps,'incrementTrigger')"><span aria-hidden="true">+</span></Primitive.IncrementTrigger>
       </Primitive.Control>
     </Primitive.Root>
-    <p v-if="text.hasDescription" :id="text.descriptionId" class="rd-description">{{ description }}</p>
-    <p v-if="error" :id="text.errorId" class="rd-error">{{ error }}</p>
+    <p v-if="text.hasDescription" :id="text.descriptionId" :class="resolveSlotClass(slotProps,'description','rd-description')">{{ description }}</p>
+    <p v-if="error" :id="text.errorId" :class="resolveSlotClass(slotProps,'error','rd-error')">{{ error }}</p>
   </div>
 </template>
