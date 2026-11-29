@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { resolveFieldApi, resolveSingleSelection, toSingleSelection } from '../component-api'
+import { resolveFieldApi, resolveSingleSelection, toSingleSelection, resolveRootApi, attachRootRef } from '../component-api'
 import { validateAccessibleText } from '../accessible-text'
-import { ref, computed, nextTick, watchPostEffect, useId } from 'vue'
+import { ref, computed, nextTick, watchPostEffect, watch, useId } from 'vue'
 import { Select, createListCollection, useFieldContext } from '@destyler-ui/vue'
 import HiddenSelect from './HiddenSelect.vue'
 import type { SelectProps } from '../types'
@@ -33,10 +33,12 @@ function change(values: string[]) {
   // Read the latest parent value after callbacks, including ignored controlled resets.
   void nextTick(() => setTimeout(syncHidden, 0))
 }
-function validateText() { validateAccessibleText(props.label, 'Select', 'label'); validateAccessibleText(props.emptyMessage ?? 'No options available', 'Select', 'emptyMessage'); return 'rd-component' }
+function validateText() { validateAccessibleText(props.label, 'Select', 'label'); validateAccessibleText(props.emptyMessage ?? 'No options available', 'Select', 'emptyMessage'); return undefined }
+const root = computed(()=>resolveRootApi(props.rootProps))
+watch([()=>props.rootRef,element],([callback,node],_,onCleanup)=>{const cleanup=attachRootRef(callback,node);if(cleanup)onCleanup(cleanup)},{flush:'post'})
 </script>
 <template>
-  <div ref="element" :class="validateText()"><Select.Root :required="required" :invalid="api.behavior.invalid" :collection="collection" :model-value="selection.primitiveValue" :name="name" :disabled="disabled" @value-change="change($event.value)">
+  <div ref="element" :class="[validateText(),root.className]" v-bind="root.attributes"><Select.Root :required="required" :invalid="api.behavior.invalid" :collection="collection" :model-value="selection.primitiveValue" :name="name" :disabled="disabled" @value-change="change($event.value)">
     <Select.Label>{{ label }}</Select.Label><Select.Control><Select.Trigger :data-placeholder-shown="current ? undefined : ''" :aria-describedby="describedBy" :aria-required="api.accessibility.required"><Select.ValueText><span>{{ options.find(item => item.value === current)?.label ?? placeholder ?? 'Choose an option' }}</span></Select.ValueText><Select.Indicator aria-hidden="true">⌄</Select.Indicator></Select.Trigger></Select.Control>
     <p v-if="api.text.hasDescription" :id="descriptionId" class="rd-description">{{ description }}</p>
     <p v-if="options.length === 0" class="rd-empty" :id="emptyId">{{ emptyMessage ?? 'No options available' }}</p>

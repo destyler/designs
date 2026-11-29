@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { mergeDescriptionIds, resolveFieldApi, resolveSingleSelection, toSingleSelection } from '../packages/ready/component-api.ts'
+import { mergeDescriptionIds, resolveFieldApi, resolveSingleSelection, toSingleSelection, resolveRootApi, attachRootRef } from '../packages/ready/component-api.ts'
 
 test('field API only routes owned behavioral attributes, including explicit false', () => {
   const model = resolveFieldApi(
@@ -30,4 +30,19 @@ test('single selection preserves a pending controlled key separately from visibl
   assert.deepEqual(resolveSingleSelection('',options),{requested:'',primitiveValue:[],visibleValue:''})
   assert.equal(toSingleSelection([]),'')
   assert.equal(toSingleSelection(['first','second']),'first')
+})
+
+test('root prop router preserves the wrapper class and excludes primitive state or arbitrary attributes', () => {
+  assert.deepEqual(resolveRootApi({id:'wrapper',title:'Title',className:' custom ',data:{testid:'root',count:2,visible:false,scope:'bad',part:'bad',state:'bad','rd-theme':'bad','BAD':'bad',ignored:undefined},role:'button',onClick(){}}), {
+    attributes:{id:'wrapper',title:'Title','data-testid':'root','data-count':'2','data-visible':'false'},className:'rd-component custom',
+  })
+  assert.deepEqual(resolveRootApi(),{attributes:{},className:'rd-component'})
+})
+test('root ref attaches to its wrapper and cleans up with null', () => {
+  const events=[], node={tagName:'DIV'}
+  const dispose=attachRootRef(value=>events.push(value),node)
+  assert.deepEqual(events,[node])
+  dispose()
+  assert.deepEqual(events,[node,null])
+  assert.equal(attachRootRef(value=>events.push(value),null),undefined)
 })

@@ -39,6 +39,13 @@ const select:S={label:'Plan',options,value:'a',required:true,error:'Invalid',onV
 const uns:S={label:'Plan',options,defaultValue:'a'};
 const dialog:D={trigger:'Open',title:'Title',open:false,onOpenChange(value){const boolean:boolean=value;}};
 const und:D={trigger:'Open',title:'Title',defaultOpen:true};
+const rootNative:C={label:'Root',rootProps:{id:'wrapper',className:'consumer',title:'Title',data:{testid:'control',enabled:false}},rootRef:node=>{const native:HTMLDivElement|null=node}};
+// @ts-expect-error root attributes cannot alter role
+const rootRole:C={label:'Root',rootProps:{role:'button'}};
+// @ts-expect-error root data values are scalar
+const rootObject:C={label:'Root',rootProps:{data:{invalid:{}}}};
+// @ts-expect-error wrapper ref cannot be an input ref
+const rootInput:C={label:'Root',rootRef:(node:HTMLInputElement|null)=>{}};
 // @ts-expect-error required label
 const missing:C={};
 // @ts-expect-error checked is boolean
@@ -71,14 +78,14 @@ const wrongOpenCallback:D={trigger:'Open',title:'Title',onOpenChange(value:strin
  const command=framework==='react'?'node_modules/typescript/bin/tsc':'node_modules/vue-tsc/bin/vue-tsc.js'
  try{await writeFile(join(cwd,'check.log'),run(process.execPath,[command,'--noEmit'],cwd));console.log(framework,'PASS')}catch(error){await writeFile(join(cwd,'check.log'),error.stdout??String(error));throw error}
  const expectedLines=contract.split('\n').flatMap((line,index)=>line.includes('@ts-expect-error')?[index+2]:[])
- assert.equal(expectedLines.length,40)
+ assert.equal(expectedLines.length,43)
  await writeFile(join(cwd,'contract.ts'),contract.replaceAll('@ts-expect-error','negative case'))
  let negative='';try{run(process.execPath,[command,'--noEmit'],cwd);assert.fail('Invalid contracts unexpectedly compiled')}catch(error){if(error.code==='ERR_ASSERTION')throw error;negative=error.stdout??''}
  await writeFile(join(cwd,'contract-negative.log'),negative)
  assert.deepEqual([...negative.matchAll(/contract\.ts\((\d+),\d+\): error TS/g)].map(match=>Number(match[1])),expectedLines,negative)
- assert.equal((negative.match(/error TS/g)||[]).length,40,negative)
+ assert.equal((negative.match(/error TS/g)||[]).length,43,negative)
  await writeFile(join(cwd,'contract.ts'),contract)
- console.log(framework,'PASS exact 40 negative diagnostic locations and packed exports')
+ console.log(framework,'PASS exact 43 negative diagnostic locations and packed exports')
  if(framework==='vue'){
   await writeFile(join(cwd,'negative.vue'),`<script setup lang="ts">import {Checkbox,Select,Dialog} from '${importPath}';function bad(v:number){}</script>
 <template>

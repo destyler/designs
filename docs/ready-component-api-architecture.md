@@ -60,7 +60,7 @@ frameworks before generalizing, then extend across the component catalog.
 | --- | --- | --- |
 | Initial uncontrolled value | All four pilot components accept mount-time defaults; controlled values take precedence. | Packed browser tests cover changed default props, pending default keys and controlled false/empty precedence and veto; SSR/hydration covers both controlled and default modes. Never use a prop change to reset persistent state implicitly. |
 | Consumer event | Scalar callbacks for JSX/Svelte and native Vue model updates; primitive events stay internal. | Specify when each event reports proposal versus committed state and retain framework idioms. |
-| Native attributes and refs | Different framework fallthrough behavior; no stable generic native/ref forwarding contract. | Define per-part ownership, root versus input/trigger ref, and which ARIA/data/native props are supported before adding passthrough. |
+| Native attributes and refs | Checkbox, Switch, Select and Dialog expose a shared explicit outer-wrapper contract; primitive attributes remain owned by the primitive. | Define a separate input/trigger ref and slot contract only where use cases require it; do not treat wrapper refs as focus refs. |
 | Custom composition | Simple text props and Dialog body content; arbitrary trigger/label/control replacements are not guaranteed. | Keep closed convenience components, and establish a documented slot/compound escape hatch where consumers actually need it. |
 | Design variants | Theme scope and tokens exist; a standard size/variant contract is not yet general. | Add typed, component-specific variant rules only after the behavioral API is solid. |
 
@@ -73,3 +73,32 @@ Checkbox and Select use the primitive mount baseline for native form reset; the
 Ready state initializes from defaultChecked/defaultValue once. Dialog initializes
 from defaultOpen once. Explicit controlled false or an empty string wins over the
 default; default props are not dynamic state controls.
+
+### Explicit wrapper access (four-family pilot)
+
+The component's own wrapper is distinct from the primitive root, native
+form input and trigger. Each pilot accepts:
+
+```ts
+rootProps: {
+  id: 'preferences-consent',
+  className: 'settings-field',
+  title: 'Preference',
+  data: { testid: 'consent', compact: true }
+}
+rootRef: (element: HTMLDivElement | null) => { /* store wrapper only */ }
+```
+
+The pure router merges the required `rd-component` class with the consumer
+class, emits id/title and scalar `data-*` attributes, and ignores arbitrary
+properties, reserved scope/part/state/`rd-*` metadata and invalid data names.
+It never changes primitive IDs, roles, ARIA, behavior props or event handlers.
+The four adapters call the wrapper callback after commit and dispose it with
+null at callback replacement or unmount. Do not focus a wrapper expecting
+the keyboard interaction of the actual input or trigger. SSR renders the
+attributes without running the callback. Vue's existing top-level native
+attribute fallthrough remains compatible but is not a portable API; use the
+explicit wrapper contract for cross-framework code.
+
+Native style objects, focus/control refs and custom render slots are separate
+design decisions, not implied by this restricted wrapper contract.

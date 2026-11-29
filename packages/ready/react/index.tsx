@@ -1,4 +1,4 @@
-import { resolveFieldApi, resolveSingleSelection, toSingleSelection } from '../component-api';
+import { resolveFieldApi, resolveSingleSelection, toSingleSelection, resolveRootApi, attachRootRef } from '../component-api';
 import { validateAccessibleText } from '../accessible-text';
 import { validateSelectOptions } from '../select-options';
 import { useState, useId, useRef, useEffect, type ReactNode } from 'react';
@@ -8,9 +8,10 @@ export function Checkbox(props: CheckboxProps) {
  validateAccessibleText(props.label, 'Checkbox', 'label');
  const [local, setLocal] = useState(props.defaultChecked ?? false);
  const descriptionId=useId(); const errorId=useId(), field=useFieldContext(), container=useRef<HTMLDivElement>(null);
+ const root=resolveRootApi(props.rootProps); useEffect(()=>attachRootRef(props.rootRef, container.current),[props.rootRef]);
  const api=resolveFieldApi(props,{description:descriptionId,error:errorId},field); const describedBy=api.accessibility.describedBy;
  useEffect(()=>{container.current?.querySelector('input')?.setCustomValidity(props.error ?? '');},[props.error]);
- return <div ref={container} className="rd-component"><C.Root {...api.behavior} checked={props.checked ?? local} onCheckedChange={d => { const value=d.checked === true; setLocal(value); props.onCheckedChange?.(value); }}><C.Control aria-describedby={describedBy}><C.Indicator><span aria-hidden="true">✓</span></C.Indicator></C.Control><C.Label>{props.label}</C.Label><C.HiddenInput aria-describedby={describedBy} /></C.Root>{api.text.hasDescription && <p id={descriptionId} className="rd-description">{props.description}</p>}{props.error && <p id={errorId} className="rd-error">{props.error}</p>}</div>;
+ return <div ref={container} className={root.className} {...root.attributes}><C.Root {...api.behavior} checked={props.checked ?? local} onCheckedChange={d => { const value=d.checked === true; setLocal(value); props.onCheckedChange?.(value); }}><C.Control aria-describedby={describedBy}><C.Indicator><span aria-hidden="true">✓</span></C.Indicator></C.Control><C.Label>{props.label}</C.Label><C.HiddenInput aria-describedby={describedBy} /></C.Root>{api.text.hasDescription && <p id={descriptionId} className="rd-description">{props.description}</p>}{props.error && <p id={errorId} className="rd-error">{props.error}</p>}</div>;
 }
 // Preserve the primitive's requested reset baseline, but serialize only available options.
 function HiddenSelect({value,options,describedBy}:{value:string;options:Option[];describedBy?:string}) {
@@ -27,7 +28,7 @@ export function Select(props: SelectProps) {
  const selection=resolveSingleSelection(requested,props.options);const value=selection.visibleValue;
  const descriptionId=useId(); const emptyId=useId(); const errorId=useId(), field=useFieldContext();
  const api=resolveFieldApi(props,{description:descriptionId,error:errorId,empty:emptyId},field,props.options.length===0); const describedBy=api.accessibility.describedBy;
- const container=useRef<HTMLDivElement>(null); const current=useRef(value);current.current=value;
+ const container=useRef<HTMLDivElement>(null); const root=resolveRootApi(props.rootProps);useEffect(()=>attachRootRef(props.rootRef,container.current),[props.rootRef]); const current=useRef(value);current.current=value;
  useEffect(()=>{container.current?.querySelector('select')?.setCustomValidity(props.error ?? '');},[props.error]);
  const sync=()=>{const input=container.current?.querySelector('select');if(input?.isConnected){for(const option of input.options)option.toggleAttribute('selected',option.value===current.current);input.value=current.current;}};
  useEffect(()=>{
@@ -39,15 +40,15 @@ export function Select(props: SelectProps) {
   return ()=>{clearTimeout(timer);observer.disconnect();};
  },[value,props.options]);
  const collection=createListCollection({items:validateSelectOptions(props.options)});
- return <div ref={container} className="rd-component"><S.Root {...api.behavior} collection={collection} value={selection.primitiveValue} onValueChange={d=>{const next=toSingleSelection(d.value);setLocal(next);props.onValueChange?.(next);setTimeout(sync,0);}}><S.Label>{props.label}</S.Label><S.Control><S.Trigger data-placeholder-shown={value ? undefined : ''} aria-describedby={describedBy} aria-required={api.accessibility.required}><S.ValueText><span>{props.options.find(option=>option.value===value)?.label ?? props.placeholder ?? 'Choose an option'}</span></S.ValueText><S.Indicator><span aria-hidden="true">⌄</span></S.Indicator></S.Trigger></S.Control>{api.text.hasDescription && <p id={descriptionId} className="rd-description">{props.description}</p>}{props.options.length===0 && <p className="rd-empty" id={emptyId}>{props.emptyMessage ?? 'No options available'}</p>}<S.Positioner><S.Content>{props.options.map(option=><S.Item key={option.value} item={option}><S.ItemText>{option.label}</S.ItemText><S.ItemIndicator><span aria-hidden="true">✓</span></S.ItemIndicator></S.Item>)}</S.Content></S.Positioner><HiddenSelect value={value} options={props.options} describedBy={describedBy} /></S.Root>{props.error && <p id={errorId} className="rd-error">{props.error}</p>}</div>;
+ return <div ref={container} className={root.className} {...root.attributes}><S.Root {...api.behavior} collection={collection} value={selection.primitiveValue} onValueChange={d=>{const next=toSingleSelection(d.value);setLocal(next);props.onValueChange?.(next);setTimeout(sync,0);}}><S.Label>{props.label}</S.Label><S.Control><S.Trigger data-placeholder-shown={value ? undefined : ''} aria-describedby={describedBy} aria-required={api.accessibility.required}><S.ValueText><span>{props.options.find(option=>option.value===value)?.label ?? props.placeholder ?? 'Choose an option'}</span></S.ValueText><S.Indicator><span aria-hidden="true">⌄</span></S.Indicator></S.Trigger></S.Control>{api.text.hasDescription && <p id={descriptionId} className="rd-description">{props.description}</p>}{props.options.length===0 && <p className="rd-empty" id={emptyId}>{props.emptyMessage ?? 'No options available'}</p>}<S.Positioner><S.Content>{props.options.map(option=><S.Item key={option.value} item={option}><S.ItemText>{option.label}</S.ItemText><S.ItemIndicator><span aria-hidden="true">✓</span></S.ItemIndicator></S.Item>)}</S.Content></S.Positioner><HiddenSelect value={value} options={props.options} describedBy={describedBy} /></S.Root>{props.error && <p id={errorId} className="rd-error">{props.error}</p>}</div>;
 }
 // Own the optional description link: the primitive only detects its presence when opening.
 export function Dialog(props: DialogProps & { children?: ReactNode }) {
  validateAccessibleText(props.trigger, 'Dialog', 'trigger');
  validateAccessibleText(props.title, 'Dialog', 'title');
  validateAccessibleText(props.closeLabel ?? 'Close', 'Dialog', 'closeLabel');
- const [local,setLocal]=useState(props.defaultOpen ?? false); const descriptionId=useId();
- return <div className="rd-component"><D.Root open={props.open ?? local} onOpenChange={d=>{setLocal(d.open);props.onOpenChange?.(d.open);}}><D.Trigger className="rd-button">{props.trigger}</D.Trigger><D.Backdrop /><D.Positioner><D.Content aria-describedby={props.description ? descriptionId : undefined}><D.Title>{props.title}</D.Title>{props.description && <D.Description id={descriptionId}>{props.description}</D.Description>}<div className="rd-dialog-body">{props.children}</div><D.CloseTrigger className="rd-button">{props.closeLabel ?? 'Close'}</D.CloseTrigger></D.Content></D.Positioner></D.Root></div>;
+ const [local,setLocal]=useState(props.defaultOpen ?? false); const descriptionId=useId(); const container=useRef<HTMLDivElement>(null); const root=resolveRootApi(props.rootProps);useEffect(()=>attachRootRef(props.rootRef,container.current),[props.rootRef]);
+ return <div ref={container} className={root.className} {...root.attributes}><D.Root open={props.open ?? local} onOpenChange={d=>{setLocal(d.open);props.onOpenChange?.(d.open);}}><D.Trigger className="rd-button">{props.trigger}</D.Trigger><D.Backdrop /><D.Positioner><D.Content aria-describedby={props.description ? descriptionId : undefined}><D.Title>{props.title}</D.Title>{props.description && <D.Description id={descriptionId}>{props.description}</D.Description>}<div className="rd-dialog-body">{props.children}</div><D.CloseTrigger className="rd-button">{props.closeLabel ?? 'Close'}</D.CloseTrigger></D.Content></D.Positioner></D.Root></div>;
 }
 
 export { Switch } from './Switch'

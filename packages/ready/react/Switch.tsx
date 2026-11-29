@@ -2,15 +2,19 @@ import { useEffect, useId, useRef } from 'react'
 import { Switch as Primitive, useFieldContext } from '@destyler-ui/react'
 import { validateAccessibleText } from '../accessible-text'
 import { describeField } from '../switch-description'
+import { resolveRootApi, attachRootRef } from '../component-api'
 import type { SwitchProps } from '../types'
 
-export function Switch({ label, description, error, checked, defaultChecked, disabled, required, name, value, onCheckedChange }: SwitchProps) {
+export function Switch({ label, description, error, checked, defaultChecked, disabled, required, name, value, onCheckedChange, rootProps, rootRef }: SwitchProps) {
+  const container=useRef<HTMLDivElement>(null)
+  const root=resolveRootApi(rootProps)
+  useEffect(()=>attachRootRef(rootRef,container.current),[rootRef])
   const id = useId()
   const input = useRef<HTMLInputElement>(null)
   const field = useFieldContext()
   const { hasDescription, descriptionId, errorId, describedBy } = describeField(id, description, error, field?.ariaDescribedby)
   useEffect(() => { input.current?.setCustomValidity(error ?? '') }, [error])
-  return <div className="rd-component">
+  return <div ref={container} className={root.className} {...root.attributes}>
     <Primitive.Root checked={checked} defaultChecked={defaultChecked} disabled={disabled} required={required} name={name} value={value} invalid={Boolean(error) || field?.invalid} onCheckedChange={event => onCheckedChange?.(event.checked)}>
       <Primitive.Control><Primitive.Thumb /></Primitive.Control>
       <Primitive.Label>{validateAccessibleText(label, 'Switch', 'label')}</Primitive.Label>

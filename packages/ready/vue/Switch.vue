@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, useId, ref, watchPostEffect } from 'vue'
+import { resolveRootApi, attachRootRef } from '../component-api'
+import { computed, useId, ref, watchPostEffect, watch } from 'vue'
 import { Switch as Primitive, useFieldContext } from '@destyler-ui/vue'
 import { validateAccessibleText } from '../accessible-text'
 import { describeField } from '../switch-description'
@@ -18,10 +19,12 @@ function change({ checked }: { checked: boolean }) {
   emit('update:checked', checked)
   emit('checkedChange', checked)
 }
+const root = computed(()=>resolveRootApi(props.rootProps))
+watch([()=>props.rootRef,element],([callback,node],_,onCleanup)=>{const cleanup=attachRootRef(callback,node);if(cleanup)onCleanup(cleanup)},{flush:'post'})
 </script>
 
 <template>
-  <div ref="element" class="rd-component">
+  <div ref="element" :class="root.className" v-bind="root.attributes">
     <Primitive.Root :checked="checked" :default-checked="defaultChecked" :disabled="disabled" :required="required" :name="name" :value="value"
       :invalid="Boolean(error) || field?.invalid" @checked-change="change">
       <Primitive.Control><Primitive.Thumb /></Primitive.Control>

@@ -66,3 +66,35 @@ export function resolveSingleSelection(requested: string, options: readonly {val
 export function toSingleSelection(values: readonly string[]): string {
   return values[0] ?? ''
 }
+
+/** Native wrapper customization; primitive-owned state/ARIA is not forwarded. */
+export interface ReadyRootProps {
+  id?: string
+  className?: string
+  title?: string
+  data?: Readonly<Record<string, string | number | boolean | undefined>>
+}
+export interface ReadyRootOptions {
+  rootProps?: ReadyRootProps
+  /** The outer div, not a primitive control or hidden native input. */
+  rootRef?: (element: HTMLDivElement | null) => void
+}
+const reservedData = new Set(['scope', 'part', 'state'])
+export function resolveRootApi(props?: ReadyRootProps) {
+  const attributes: Record<string, string | undefined> = {}
+  if (typeof props?.id === 'string') attributes.id = props.id
+  if (typeof props?.title === 'string') attributes.title = props.title
+  for (const [key, value] of Object.entries(props?.data ?? {})) {
+    if (!/^[a-z][a-z0-9-]*$/.test(key) || reservedData.has(key) || key.startsWith('rd-')) continue
+    if (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') attributes['data-' + key] = String(value)
+  }
+  const className = typeof props?.className === 'string' ? props.className.trim() : ''
+  return { attributes, className: ['rd-component', className].filter(Boolean).join(' ') }
+}
+
+/** Adapters call this after commit, and dispose before callback replacement/unmount. */
+export function attachRootRef(callback: ReadyRootOptions['rootRef'], element: HTMLDivElement | undefined | null) {
+  if (!callback || !element) return
+  callback(element)
+  return () => callback(null)
+}

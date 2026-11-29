@@ -1,19 +1,23 @@
 <script lang="ts">
+  import { untrack } from 'svelte'
+  import { resolveRootApi, attachRootRef } from '../component-api'
   import { Switch as Primitive } from '@destyler-ui/svelte/switch'
   import { useFieldContext } from '@destyler-ui/svelte/field'
   import { validateAccessibleText } from '../accessible-text'
   import { describeField } from '../switch-description'
   import type { SwitchProps } from '../types'
 
-  let { label, description, error, checked, defaultChecked, disabled, required, name, value, onCheckedChange }: SwitchProps = $props()
+  let { label, description, error, checked, defaultChecked, disabled, required, name, value, onCheckedChange, rootProps, rootRef }: SwitchProps = $props()
   const field = useFieldContext()
   const id = $props.id()
   let element: HTMLDivElement
   const text = $derived(describeField(id, description, error, field?.()?.ariaDescribedby))
   $effect(() => { element?.querySelector('input')?.setCustomValidity(error ?? '') })
+  const root=$derived(resolveRootApi(rootProps))
+  $effect(()=>{const callback=rootRef,node=element;return untrack(()=>attachRootRef(callback,node))})
 </script>
 
-<div bind:this={element} class="rd-component">
+<div bind:this={element} class={root.className} {...root.attributes}>
   <Primitive.Root {checked} {defaultChecked} {disabled} {required} {name} {value}
     invalid={Boolean(error) || field?.()?.invalid} onCheckedChange={event => onCheckedChange?.(event.checked)}>
     <Primitive.Control><Primitive.Thumb /></Primitive.Control>
