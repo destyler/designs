@@ -1,8 +1,9 @@
 <script lang="ts">
+  import type { DialogProps } from '../types'
   import { validateAccessibleText } from '../accessible-text'
   import type { Snippet } from 'svelte'
   import { Dialog } from '@destyler-ui/svelte/dialog'
-  let { trigger, title, closeLabel = 'Close', description, open, onOpenChange, children }: { trigger: string; title: string; closeLabel?: string; description?: string; open?: boolean; onOpenChange?: (value: boolean) => void; children?: Snippet } = $props()
+  let { trigger, title, closeLabel = 'Close', description, open, onOpenChange, children }: DialogProps & { children?: Snippet } = $props()
   let local = $state(false)
   // Own the optional description link; primitive presence detection runs only on open.
   const descriptionId = $props.id()

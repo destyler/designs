@@ -12,6 +12,7 @@
     "types.ts",
     "select-options.ts",
     "accessible-text.ts",
+    "component-api.ts",
     "switch-description.ts",
     "Progress.ts",
     "Collapsible.ts",

@@ -1,8 +1,7 @@
+import { resolveFieldApi } from './component-api'
 export function describeField(id: string, description?: string, error?: string, inherited?: string) {
   const descriptionId = `${id}-description`
   const errorId = `${id}-error`
-  const hasDescription = Boolean(description?.trim())
-  const ids = [...new Set([inherited, hasDescription && descriptionId, error && errorId]
-    .filter(Boolean).join(' ').split(/\s+/).filter(Boolean))]
-  return { hasDescription, descriptionId, errorId, describedBy: ids.join(' ') || undefined }
+  const field = resolveFieldApi({description, error}, {description: descriptionId, error: errorId}, {ariaDescribedby: inherited})
+  return { hasDescription: field.text.hasDescription, descriptionId, errorId, describedBy: field.accessibility.describedBy }
 }
