@@ -26,7 +26,7 @@
 {#if name === 'Separator'}<p>Workspace details</p>{/if}
 <DemoComponent {...demo.args} {...slots} {...controller ? { controller } : {}} {...demo.child ? { children: content } : {}} />
 {#if name === 'Separator'}<p>Notification preferences</p>{/if}
-{#if forId}<input id={forId} class="story-input" />{/if}
+{#if forId}<input id={forId} class="rd-component rd-input" />{/if}
 {#if demo.action}
-  <button type="button" class="rd-button story-action" onclick={() => demo.action && controller?.show(demo.action.message)}>{demo.action.label}</button>
+  <button type="button" class="rd-component rd-button" onclick={() => demo.action && controller?.show(demo.action.message)}>{demo.action.label}</button>
 {/if}

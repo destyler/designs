@@ -18,7 +18,7 @@ export const mountDemo: Mount = (target, name, { args, child, slots, action }) =
       get children() { return typeof child === 'string' ? child : child ? <components.Field {...child.args} /> : undefined },
     })}
     {name === 'Separator' && <p>Notification preferences</p>}
-    {forId && <input id={forId} class="story-input" />}
-    {action && <button type="button" class="rd-button story-action" onClick={() => controller?.show(action.message)}>{action.label}</button>}
+    {forId && <input id={forId} class="rd-component rd-input" />}
+    {action && <button type="button" class="rd-component rd-button" onClick={() => controller?.show(action.message)}>{action.label}</button>}
   </>, target)
 }

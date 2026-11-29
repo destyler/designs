@@ -31,6 +31,7 @@ export function getUsageSource(name: string, framework: Framework, demo: Demo): 
     args.htmlFor = args.for
     delete args.for
   }
+  const classAttribute = framework === "React" ? "className" : "class"
   const labelKey = framework === 'React' ? 'htmlFor' : 'for'
   const imports = new Set([name])
   if (demo.child && typeof demo.child !== 'string') imports.add(demo.child.component)
@@ -74,19 +75,22 @@ export function getUsageSource(name: string, framework: Framework, demo: Demo): 
     ? `${opening}>\n${indent(children.join('\n'), 2)}\n</${name}>`
     : `${opening}${attributes.length > 2 ? '' : ' '}/>`
   const markup = name === 'Separator' ? ['<p>Workspace details</p>', preview, '<p>Notification preferences</p>'] : [preview]
-  if (name === 'Label') markup.push(`<input id="${attrText(String(args[labelKey]))}" />`)
+  if (name === 'Label') markup.push(`<input id="${attrText(String(args[labelKey]))}" ${classAttribute}="rd-component rd-input" />`)
 
   const setup: string[] = []
   if (demo.action) {
     setup.push(framework === 'React' ? 'const [controller] = useState(createToastController)' : 'const controller = createToastController()')
     setup.push(`function notify() {\n  controller.show(${indent(literal(demo.action.message), 2).trimStart()})\n}`)
     const handler = jsx ? 'onClick={notify}' : vue ? '@click="notify"' : 'onclick={notify}'
-    markup.push(`<button type="button" ${handler}>${text(demo.action.label)}</button>`)
+    markup.push(`<button type="button" ${classAttribute}="rd-component rd-button" ${handler}>${text(demo.action.label)}</button>`)
   }
 
   const importsCode = [
     `import { ${[...imports].join(', ')} } from '${packageName}/${framework.toLowerCase()}'`,
     `import '${packageName}/theme.css'`,
+    "// For the Shadcn preview, save the downloaded CSS beside this file.",
+    "// Set data-rd-theme=\"shadcn\" on the app's <html> element.",
+    "import './shadcn-ready.css'",
   ]
   if (!vue) {
     const library = framework === 'React' ? 'react' : framework === 'Solid' ? 'solid-js' : 'svelte'

@@ -40,10 +40,12 @@ try {
     const framework = name.toLowerCase()
     const dir = join(scratch, framework)
     await mkdir(dir)
+    await writeFile(join(dir, 'shadcn-ready.css'), await readFile(join(artifactDir, 'storybook-style', 'shadcn-ready.css')))
     for (const [component, demo] of entries) {
       const source = getUsageSource(component, name, demo)
       assert.ok(source.includes(`from '@destyler/ready-prototype/${framework}'`), `${name} ${component}: incorrect package import`)
       assert.ok(source.includes("import '@destyler/ready-prototype/theme.css'"), `${name} ${component}: missing theme import`)
+      assert.ok(source.includes("import './shadcn-ready.css'"), `${name} ${component}: missing actual Shadcn theme import`)
       assert.doesNotMatch(source, /\bv-bind\s*=|\{\s*\.\.\./, `${name} ${component}: consumer code must use explicit props`)
       const assertAttributes = (componentName, args) => {
         const opening = source.match(new RegExp(`<${componentName}(?=\\s|>)((?:[^>]|=>)*)>`))?.[1]

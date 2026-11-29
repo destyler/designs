@@ -125,7 +125,7 @@ Serve artifacts/ready with any static server to use the cross-framework links.
 ## Consuming the private source package
 
 For the complete checkout → tarball → clean Vite application commands and minimal
-React/Vue/Solid/Svelte source, follow the [executable quickstart](https://github.com/destyler/designs/blob/feat/ready-components-pilot/docs/ready-quickstart.md).
+React/Vue/Solid/Svelte source, follow the [executable quickstart](https://github.com/destyler/designs/blob/cd6b8fb858dbcacea48e7d889178844cdfb1baa3/docs/ready-quickstart.md).
 The quickstart generator lives in the repository, not inside this tarball.
 For built-in and custom theme usage, read [THEMING.md](./THEMING.md).
 

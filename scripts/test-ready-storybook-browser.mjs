@@ -64,6 +64,10 @@ const verifiers = {
     const overview = host.getByRole('tab', { name: 'Overview', exact: true })
     const members = host.getByRole('tab', { name: 'Members', exact: true })
     assert.equal(await overview.getAttribute('aria-selected'), 'true')
+    for (const tab of await host.getByRole('tab').all()) {
+      assert.equal(await tab.evaluate(node => getComputedStyle(node).whiteSpace), 'nowrap', 'Tab labels must not split words')
+      assert.ok(await tab.evaluate(node => node.scrollWidth <= node.clientWidth), 'Tab label fits its button')
+    }
     await host.getByText('See recent activity.', { exact: true }).waitFor()
     await members.click()
     await host.getByText('Manage workspace members.', { exact: true }).waitFor()
@@ -71,6 +75,10 @@ const verifiers = {
     assert.equal(await overview.getAttribute('aria-selected'), 'false')
   },
   async Calendar(page, host) {
+    for (const part of ['prev-trigger', 'next-trigger']) {
+      const bounds = await host.locator(`[data-scope="calendar"][data-part="${part}"]`).boundingBox()
+      assert.ok(bounds && bounds.width >= 32 && bounds.height >= 32, 'Calendar navigation must be a usable square control')
+    }
     const selected = host.locator('[data-part="table-cell-trigger"][data-selected]').first()
     const day = number => host.locator('[data-part="table-cell-trigger"]').filter({ hasText: new RegExp(`^${number}$`) }).first()
     assert.equal(await selected.innerText(), '15')
@@ -113,10 +121,59 @@ const verifiers = {
     assert.ok(await active(trigger), 'Dialog Escape restores focus to its trigger')
   },
   async Toast(page, host) {
-    await host.getByRole('button', { name: 'Show notification', exact: true }).click()
+    const button = host.getByRole('button', { name: 'Show notification', exact: true })
+    assert.equal(await button.evaluate(node => getComputedStyle(node).height), '36px', 'Toast demo must not render a browser-default button')
+    await button.click()
     await notice(page).waitFor()
     await page.getByRole('button', { name: 'Dismiss Settings saved', exact: true }).click()
     await notice(page).waitFor({ state: 'hidden' })
+  },
+  async Select(page, host) {
+    const trigger = host.locator('[data-scope="select"][data-part="trigger"]')
+    await trigger.click()
+    const studio = host.getByRole('option', { name: 'Studio', exact: true })
+    await studio.waitFor()
+    await studio.click()
+    await trigger.getByText('Studio', { exact: true }).waitFor()
+    await host.locator('[data-scope="select"][data-part="content"]:visible').waitFor({ state: 'hidden' })
+  },
+  async Combobox(page, host) {
+    const trigger = host.locator('[data-scope="combobox"][data-part="trigger"]')
+    await trigger.click()
+    const option = host.getByRole('option', { name: 'Grace Hopper', exact: true })
+    await option.waitFor()
+    await option.click()
+    await host.getByRole('combobox').filter({ visible: true }).waitFor()
+    assert.equal(await host.getByRole('combobox').inputValue(), 'Grace Hopper')
+  },
+  async HoverCard(page, host) {
+    const trigger = host.getByRole('link', { name: 'Studio workspace' })
+    const content = host.locator('[data-scope="hover-card"][data-part="content"]')
+    await page.mouse.move(0, 0)
+    await trigger.hover()
+    await content.waitFor({ state: 'visible' })
+    await trigger.focus()
+    await page.keyboard.press('Escape')
+    await content.waitFor({ state: 'hidden' })
+  },
+  async Menu(page, host) {
+    const trigger = host.locator('[data-scope="menu"][data-part="trigger"]')
+    await trigger.click()
+    await host.getByRole('menuitem', { name: 'Rename' }).waitFor()
+    await host.locator('[data-scope="menu"][data-part="content"]:focus').waitFor()
+    await page.keyboard.press('Escape')
+    await host.locator('[data-scope="menu"][data-part="content"]:visible').waitFor({ state: 'hidden' })
+  },
+  async Tree(_page, host) {
+    const branch = host.locator('[data-scope="tree-view"][data-part="branch-control"]').first()
+    const trigger = branch.locator('[data-part="branch-trigger"]')
+    const label = branch.locator('[data-part="branch-text"]')
+    const item = host.locator('[data-scope="tree-view"][data-part="item"]').first()
+    assert.equal(await branch.evaluate(node => getComputedStyle(node).display), 'flex')
+    assert.equal(await item.evaluate(node => getComputedStyle(node).display), 'flex')
+    const a = await trigger.boundingBox(), b = await label.boundingBox(), c = await item.boundingBox(), d = await branch.boundingBox()
+    assert.ok(a && b && c && d && Math.abs(a.y + a.height / 2 - b.y - b.height / 2) < 2, 'Folder chevron and title are aligned')
+    assert.ok(c.x > d.x, 'Children are indented relative to their parent')
   },
   async Splitter(_page, host) {
     await host.getByText('Files and folders', { exact: true }).waitFor()
@@ -176,6 +233,24 @@ try {
   const failures = results.filter(result => result.status === 'rejected').map(result => result.reason)
   if (failures.length) throw new AggregateError(failures, failures.map(error => error.message).join('\n'))
 
+  // A component's initial desktop render is insufficient: validate narrow
+  // layout in each native runtime without masking document overflow.
+  const mobile = await browser.newContext({ viewport: { width: 360, height: 640 } })
+  try {
+    for (const framework of frameworks) {
+      const page = await mobile.newPage()
+      for (const name of ['Calendar', 'Tabs', 'Tree', 'Toast']) {
+        await page.goto(storyURL(origin, storyId(name, framework)))
+        await assertRendered(page, name, framework)
+        const scroll = await page.evaluate(() => document.documentElement.scrollWidth)
+        assert.ok(scroll <= 360, `${name}/${framework} overflows at 360px: ${scroll}`)
+      }
+      await page.close()
+    }
+  } finally {
+    await mobile.close()
+  }
+
   // The real Storybook manager changes stories within its preview frame.
   // Changing the runtime and back must dispose the prior toast host, which
   // enforces at most one host per document and owns any visible notification.
@@ -194,7 +269,7 @@ try {
   }
 
   assert.deepEqual(errors, [], 'Unexpected errors in the real Storybook and its canvases')
-  console.log('Storybook: 180 native Ready stories rendered; six interaction samples passed in all four runtimes; manager remount passed.')
+  console.log('Storybook: 180 native Ready stories rendered; eleven interaction and geometry samples passed in all four runtimes; manager remount passed.')
 } finally {
   await browser?.close()
   if (server.listening) await new Promise(resolve => server.close(resolve))

@@ -58,6 +58,7 @@ try {
   assert.match(await snippet.textContent(), /from ['"]@destyler\/ready-prototype\/react['"]/)
   assert.match(await snippet.textContent(), /label="Email me product updates"/)
   assert.match(await snippet.textContent(), /name="product-updates"/)
+  assert.match(await snippet.textContent(), /import ['"]\.\/shadcn-ready\.css['"]/)
   assert.doesNotMatch(await snippet.textContent(), /v-bind=|\{\s*\.\.\./)
   assert.equal(await canvas.locator('[data-ready-source]').count(), 0, 'No custom source card in the canvas')
 

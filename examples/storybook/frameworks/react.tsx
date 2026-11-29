@@ -16,8 +16,8 @@ export const mountDemo: Mount = (target, name, { args, child, slots, action }) =
     {name === 'Separator' && <p>Workspace details</p>}
     {createElement(Component, props, content)}
     {name === 'Separator' && <p>Notification preferences</p>}
-    {forId && <input id={forId} className="story-input" />}
-    {action && <button type="button" className="rd-button story-action" onClick={() => controller?.show(action.message)}>{action.label}</button>}
+    {forId && <input id={forId} className="rd-component rd-input" />}
+    {action && <button type="button" className="rd-component rd-button" onClick={() => controller?.show(action.message)}>{action.label}</button>}
   </>)
   return () => root.unmount()
 }

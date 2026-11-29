@@ -14,8 +14,8 @@ export const mountDemo: Mount = (target, name, { args, child, slots, action }) =
         name === 'Separator' && h('p', 'Workspace details'),
         h(Component, { ...args, ...(controller ? { controller } : {}) }, provided),
         name === 'Separator' && h('p', 'Notification preferences'),
-        forId && h('input', { id: forId, class: 'story-input' }),
-        action && h('button', { type: 'button', class: 'rd-button story-action', onClick: () => controller?.show(action.message) }, action.label),
+        forId && h('input', { id: forId, class: 'rd-component rd-input' }),
+        action && h('button', { type: 'button', class: 'rd-component rd-button', onClick: () => controller?.show(action.message) }, action.label),
       ]
     },
   })

@@ -8,23 +8,24 @@
   --radius-story: var(--rd-radius);
 }
 
-destyler-ready-story {
-  @apply block;
-  width: min(30rem, calc(100vw - 3rem));
-}
-destyler-ready-story[data-wide] { width: min(44rem, calc(100vw - 3rem)); }
+destyler-ready-story { @apply block; }
 
 destyler-ready-story > div:first-child {
   @apply min-w-0;
 }
-html[data-rd-theme="shadcn"] destyler-ready-story > div:first-child {
-  @apply rounded-story border border-solid border-story-border bg-story-surface px-4 py-5 shadow-xs sm:px-6 sm:py-6;
-}
-
-destyler-ready-story .story-input {
-  @apply mt-2 block rounded-story border border-solid bg-story-surface p-2 text-story-text;
-  width: min(100%, 18rem);
-  border-color: var(--rd-border);
-  font: inherit;
-}
-destyler-ready-story .story-action { @apply mt-4; }
+/* Storybook already provides the preview surface. Do not add a decorative
+   card around every component or force a small control to span the canvas. */
+destyler-ready-story { width: min(22rem, calc(100vw - 3rem)); }
+destyler-ready-story[data-wide] { width: min(36rem, calc(100vw - 3rem)); }
+destyler-ready-story[data-ready-story="Calendar"] { width: min(24rem, calc(100vw - 3rem)); }
+destyler-ready-story[data-ready-story="Tabs"] { width: min(24rem, calc(100vw - 3rem)); }
+destyler-ready-story[data-ready-story="Avatar"],
+destyler-ready-story[data-ready-story="Dialog"],
+destyler-ready-story[data-ready-story="FloatingPanel"],
+destyler-ready-story[data-ready-story="HoverCard"],
+destyler-ready-story[data-ready-story="Menu"],
+destyler-ready-story[data-ready-story="Popover"],
+destyler-ready-story[data-ready-story="Toast"],
+destyler-ready-story[data-ready-story="Toggle"],
+destyler-ready-story[data-ready-story="Tooltip"],
+destyler-ready-story[data-ready-story="Tour"] { width: max-content; max-width: calc(100vw - 3rem); }

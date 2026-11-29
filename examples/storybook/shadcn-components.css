@@ -15,9 +15,11 @@
   --color-ready-ring: var(--rd-muted);
 }
 
-html[data-rd-theme="shadcn"] .rd-component .rd-button {
+html[data-rd-theme="shadcn"] .rd-component .rd-button,
+html[data-rd-theme="shadcn"] .rd-component.rd-button {
   @apply inline-flex h-9 min-h-9 items-center justify-center gap-2 rounded-md border border-transparent bg-ready-primary px-4 py-2 text-sm font-medium text-ready-primary-foreground shadow-xs transition-colors hover:bg-ready-primary/90 disabled:opacity-50;
 }
+html[data-rd-theme="shadcn"] .rd-component.rd-button:focus-visible,
 html[data-rd-theme="shadcn"] .rd-component :is(.rd-button, [data-part="trigger"], [data-part="close-trigger"]):focus-visible {
   @apply outline-2 outline-offset-2 outline-ready-ring;
 }
@@ -81,10 +83,11 @@ html[data-rd-theme="shadcn"] .rd-component [data-scope="dialog"][data-part="clos
   @apply justify-self-end border-ready-input bg-ready-background text-ready-foreground hover:bg-ready-muted;
 }
 html[data-rd-theme="shadcn"] .rd-component [data-scope="tabs"][data-part="list"] {
-  @apply w-fit gap-0 rounded-lg bg-ready-muted p-[3px] text-ready-muted-foreground;
+  @apply w-fit max-w-full gap-0 rounded-lg bg-ready-muted p-[3px] text-ready-muted-foreground;
 }
 html[data-rd-theme="shadcn"] .rd-component [data-scope="tabs"][data-part="trigger"] {
-  @apply min-h-7 flex-1 rounded-md border border-transparent bg-transparent px-2 py-1 text-sm font-medium text-ready-muted-foreground;
+  @apply min-h-8 flex-none whitespace-nowrap rounded-md border border-transparent bg-transparent px-3 py-1 text-sm font-medium text-ready-muted-foreground;
+  overflow-wrap: normal;
 }
 html[data-rd-theme="shadcn"] .rd-component [data-scope="tabs"][data-part="trigger"][data-selected] {
   @apply bg-ready-background text-ready-foreground shadow-sm;
@@ -302,7 +305,10 @@ html[data-rd-theme="shadcn"] .rd-calendar {
   @apply rounded-lg border-story-border p-3 text-sm;
 }
 html[data-rd-theme="shadcn"] .rd-calendar [data-scope="calendar"]:is([data-part="table-cell-trigger"],[data-part="prev-trigger"],[data-part="next-trigger"]) {
-  @apply min-h-8 min-w-0 rounded-md text-sm;
+  @apply min-h-8 rounded-md text-sm;
+}
+html[data-rd-theme="shadcn"] .rd-calendar [data-scope="calendar"]:is([data-part="prev-trigger"],[data-part="next-trigger"]) {
+  @apply inline-flex size-8 min-w-8 items-center justify-center border-story-border text-lg leading-none;
 }
 html[data-rd-theme="shadcn"] .rd-calendar [data-scope="calendar"]:is([data-part="table-cell-trigger"],[data-part="prev-trigger"],[data-part="next-trigger"]):not([data-selected]):not([data-disabled]):not(:disabled):hover {
   @apply bg-ready-muted;
@@ -310,10 +316,13 @@ html[data-rd-theme="shadcn"] .rd-calendar [data-scope="calendar"]:is([data-part=
 html[data-rd-theme="shadcn"] .rd-calendar [data-part="table-cell-trigger"][data-selected] {
   @apply bg-ready-primary text-ready-primary-foreground;
 }
-html[data-rd-theme="shadcn"] .rd-tree [data-scope="tree"]:is([data-part="item"],[data-part="branch-control"]) {
+html[data-rd-theme="shadcn"] .rd-tree [data-scope="tree-view"]:is([data-part="item"],[data-part="branch-control"]) {
   @apply min-h-8 rounded-md px-2 py-1.5 text-sm hover:bg-ready-muted;
 }
-html[data-rd-theme="shadcn"] .rd-tree [data-scope="tree"]:is([data-part="item"],[data-part="branch-control"])[data-selected] {
+html[data-rd-theme="shadcn"] .rd-tree [data-scope="tree-view"][data-part="item"] {
+  padding-inline-start: 1.75rem;
+}
+html[data-rd-theme="shadcn"] .rd-tree [data-scope="tree-view"]:is([data-part="item"],[data-part="branch-control"])[data-selected] {
   @apply bg-ready-muted text-ready-foreground;
 }
 html[data-rd-theme="shadcn"] .rd-steps-list {
@@ -356,4 +365,8 @@ html[data-rd-theme="shadcn"] [data-scope="aspect-ratio"][data-part="root"] {
   html[data-rd-theme="shadcn"] .rd-splitter [data-scope="splitter"][data-part="resize-trigger"]::after {
     border-color: ButtonText;
   }
+}
+
+html[data-rd-theme="shadcn"] .rd-component.rd-input {
+  @apply h-9 min-h-9 rounded-md border-ready-input bg-ready-background px-3 py-2 text-sm text-ready-foreground shadow-xs;
 }

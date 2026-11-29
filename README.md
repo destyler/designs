@@ -147,9 +147,9 @@ Sample inputs live in [the Storybook catalog](examples/storybook/catalog.ts) and
 its fixture files. The npm dev and build scripts generate one CSF file per
 component; restart the dev command after adding or removing a component.
 
-Known review blocker: the inline Calendar currently renders and responds to
-input, but the locked Calendar primitive expects a dismissable content
-anchor, which causes a browser error in all four Calendar stories. The
-browser check reports that error rather than ignoring it. Simply adding the
-popover anchor intercepts Escape outside the inline Calendar, so the Ready
-implementation is unchanged pending a proper inline behavior fix.
+The Ready Calendar uses the mount-time inline mode of UI 0.0.6 (Core 0.3.6).
+The strict Chromium check renders all 180 stories and separately exercises
+a real inline Calendar inside Dialog in all four native runtimes, including
+Escape and focus restoration. Geometry checks cover usable Calendar
+navigation, unbroken Tabs labels, Tree indentation and the Toast demo button.
+The Shadcn canvas shows each component directly, without a decorative card.

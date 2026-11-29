@@ -37,7 +37,7 @@
     "build:ready:docs": "tsc --noEmit -p examples/ready-docs/tsconfig.json && node scripts/ready-docs.mjs",
     "prestorybook": "node scripts/generate-ready-stories.mjs",
     "storybook": "storybook dev --host 127.0.0.1 -p 6006 --no-open --disable-telemetry",
-    "prebuild:storybook": "node scripts/generate-ready-stories.mjs",
+    "prebuild:storybook": "node scripts/copy-notices.mjs && node scripts/generate-ready-stories.mjs",
     "build:storybook": "storybook build --output-dir artifacts/storybook --disable-telemetry",
     "check:storybook": "vue-tsc --noEmit -p .storybook/tsconfig.json && tsc --noEmit -p .storybook/tsconfig.solid.json && svelte-check --tsconfig ./.storybook/tsconfig.svelte.json",
     "test:storybook": "node scripts/test-ready-storybook-browser.mjs",
