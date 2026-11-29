@@ -127,6 +127,25 @@ try {
   await docs.getByRole('link', { name: 'Download Shadcn CSS' }).first().waitFor()
   assert.match(await docs.getByRole('link', { name: 'Download Shadcn CSS' }).first().getAttribute('href'), /styles\/shadcn-ready\.css$/)
 
+  // Each native Docs example runs in a separate iframe. The default 100px
+  // height visibly clipped Calendar and Tree while all canvas tests passed.
+  for (const component of ['calendar', 'tree', 'select', 'signature']) {
+    await manager.goto(`${origin}/?path=/docs/ready-${component}--docs`)
+    const frames = manager.frameLocator('#storybook-preview-iframe')
+    await frames.getByRole('link', { name: 'Install Ready' }).first().waitFor()
+    for (const framework of ['react', 'vue', 'solid', 'svelte']) {
+      const frame = frames.frameLocator(`iframe[src*="id=ready-${component}--${framework}"]`).last()
+      const story = frame.locator('[data-ready-story][data-status="ready"]')
+      await story.locator(':scope > div > *:visible').first().waitFor()
+      const dimensions = await story.evaluate(node => ({
+        height: innerHeight, scrollHeight: document.documentElement.scrollHeight,
+        bottom: node.getBoundingClientRect().bottom,
+      }))
+      assert.ok(dimensions.bottom <= dimensions.height && dimensions.scrollHeight <= dimensions.height,
+        `${component}/${framework} Docs iframe clips content: ${JSON.stringify(dimensions)}`)
+    }
+  }
+
   // Check actual control geometry, not only theme tokens or canvas chrome.
   for (const framework of ['react', 'vue', 'solid', 'svelte']) {
     await manager.goto(`${origin}/?path=/story/ready-switch--${framework}`)

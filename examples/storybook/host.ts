@@ -61,6 +61,19 @@ class ReadyStory extends HTMLElement {
 const tag = 'destyler-ready-story'
 if (!customElements.get(tag)) customElements.define(tag, ReadyStory)
 
+// Docs intentionally uses isolated iframes for native runtimes. Storybook's
+// default 100px iframe clips taller controls and hides open overlays. Reserve
+// enough space for the actual content and its expanded interaction state.
+const docsHeight: Record<string, number> = {
+  AspectRatio: 280, Calendar: 420, Carousel: 240, Collapse: 420,
+  Collapsible: 220, Combobox: 360, Dialog: 420, Dynamic: 240,
+  Edit: 200, Fieldset: 220, FileUpload: 280, FloatingPanel: 440,
+  HoverCard: 300, Menu: 300, NavigationMenu: 320, Popover: 380,
+  QRCode: 260, RadioGroup: 220, Select: 340, Signature: 360,
+  Splitter: 230, Steps: 340, Toast: 280, Tooltip: 200, Tour: 420,
+  Tree: 290,
+}
+
 export function nativeStory(name: string, framework: Framework, demo: Demo) {
   // The HTML renderer reuses the same node on a toolbar update, preserving
   // native state. Changing stories disconnects it; returning mounts afresh.
@@ -68,6 +81,7 @@ export function nativeStory(name: string, framework: Framework, demo: Demo) {
   return {
     parameters: {
       docs: {
+        story: { height: `${docsHeight[name] ?? 180}px` },
         source: {
           code: getUsageSource(name, framework, demo),
           type: 'code' as const,
