@@ -1,3 +1,4 @@
+import type { ReadySlotProps, FileUploadSlot } from './component-api'
 import { validateAccessibleText } from './accessible-text'
 
 /**
@@ -5,6 +6,7 @@ import { validateAccessibleText } from './accessible-text'
  * Read accepted files via onFilesChange; there is no name, required, or automatic form reset.
  */
 export interface FileUploadProps {
+  slotProps?: ReadySlotProps<FileUploadSlot>
   label: string
   triggerLabel?: string
   disabled?: boolean

@@ -29,7 +29,7 @@ for(const framework of ['react','vue']){
  const base={compilerOptions:{target:'ES2022',module:'ESNext',moduleResolution:'Bundler',strict:true,skipLibCheck:true,noEmit:true,lib:['ES2022','DOM','DOM.Iterable'],jsx:'react-jsx',esModuleInterop:true},include:['positive.tsx','positive.vue','contract.ts']}
  await writeFile(join(cwd,'tsconfig.json'),JSON.stringify(base))
  const importPath=`@destyler/ready-prototype/${framework}`
- let contract=`import {Checkbox,Select,Dialog,NumberInput as ExpandedNumberInput,Combobox as ExpandedCombobox,OTPInput as ExpandedOTPInput,Slider as ExpandedSlider,RadioGroup as ExpandedRadioGroup} from '${importPath}';\n`
+ let contract=`import {Checkbox,Select,Dialog,NumberInput as ExpandedNumberInput,Combobox as ExpandedCombobox,OTPInput as ExpandedOTPInput,Slider as ExpandedSlider,RadioGroup as ExpandedRadioGroup,Field as BatchField,Label as BatchLabel,Fieldset as BatchFieldset,FileUpload as BatchFileUpload,Toggle as BatchToggle,ToggleGroup as BatchToggleGroup,Dynamic as BatchDynamic} from '${importPath}';\n`
  contract+=framework==='react'?`import type {ComponentProps} from 'react';type C=ComponentProps<typeof Checkbox>;type S=ComponentProps<typeof Select>;type D=ComponentProps<typeof Dialog>;\n`:`type C=InstanceType<typeof Checkbox>['$props'];type S=InstanceType<typeof Select>['$props'];type D=InstanceType<typeof Dialog>['$props'];\n`
  contract+=`import type {Option} from '@destyler/ready-prototype/types';
 const options:Option[]=[{value:'a',label:'A',disabled:true}];
@@ -60,6 +60,34 @@ const comboExpanded:XCombobox={label:'Combo',options:[],rootProps:{data:{sample:
 const otpExpanded:XOTPInput={label:'OTP',slotProps:{input:{className:'digit'}},rootProps:{className:'otp'}};
 const sliderExpanded:XSlider={label:'Slider',slotProps:{thumb:{className:'thumb'}}};
 const radioExpanded:XRadioGroup={label:'Radio',items:[],slotProps:{itemControl:{className:'control'}}};
+${framework==='react'?`type XField=ComponentProps<typeof BatchField>;
+type XLabel=ComponentProps<typeof BatchLabel>;
+type XFieldset=ComponentProps<typeof BatchFieldset>;
+type XFileUpload=ComponentProps<typeof BatchFileUpload>;
+type XToggle=ComponentProps<typeof BatchToggle>;
+type XToggleGroup=ComponentProps<typeof BatchToggleGroup>;
+type XDynamic=ComponentProps<typeof BatchDynamic>;`:`type XField=InstanceType<typeof BatchField>['$props'];
+type XLabel=InstanceType<typeof BatchLabel>['$props'];
+type XFieldset=InstanceType<typeof BatchFieldset>['$props'];
+type XFileUpload=InstanceType<typeof BatchFileUpload>['$props'];
+type XToggle=InstanceType<typeof BatchToggle>['$props'];
+type XToggleGroup=InstanceType<typeof BatchToggleGroup>['$props'];
+type XDynamic=InstanceType<typeof BatchDynamic>['$props'];`}
+const fieldBatch:XField={label:'Field',slotProps:{input:{className:'input'}}};
+const labelBatch:XLabel={${framework==='react'?'htmlFor':'for'}:'input',slotProps:{root:{className:'label'}}};
+const fieldsetBatch:XFieldset={legend:'Legend',slotProps:{legend:{className:'legend'}}};
+const uploadBatch:XFileUpload={label:'Files',slotProps:{itemDeleteTrigger:{className:'delete'}}};
+const toggleBatch:XToggle={label:'Toggle',rootProps:{id:'toggle'},slotProps:{root:{className:'button'}}};
+const groupBatch:XToggleGroup={label:'Group',items:[],rootProps:{data:{consumer:true}},slotProps:{item:{className:'item'}}};
+const dynamicBatch:XDynamic={label:'Tags',slotProps:{addTrigger:{className:'add'}}};
+// @ts-expect-error native field role cannot be overridden
+const fieldRole:XField={label:'Field',slotProps:{input:{role:'button'}}};
+// @ts-expect-error file input is not a visual slot
+const uploadHidden:XFileUpload={label:'Files',slotProps:{hiddenInput:{className:'no'}}};
+// @ts-expect-error direct fieldset root does not accept wrapper props
+const fieldsetRoot:XFieldset={legend:'Legend',rootProps:{id:'bad'}};
+// @ts-expect-error ToggleGroup has item not trigger slot
+const toggleSlot:XToggleGroup={label:'Group',items:[],slotProps:{trigger:{className:'bad'}}};
 // @ts-expect-error NumberInput slot cannot override role
 const numberSlotRole:XNumberInput={label:'Number',slotProps:{input:{role:'switch'}}};
 // @ts-expect-error Combobox does not expose hiddenInput as visual slot
@@ -116,14 +144,14 @@ const wrongOpenCallback:D={trigger:'Open',title:'Title',onOpenChange(value:strin
  const command=framework==='react'?'node_modules/typescript/bin/tsc':'node_modules/vue-tsc/bin/vue-tsc.js'
  try{await writeFile(join(cwd,'check.log'),run(process.execPath,[command,'--noEmit'],cwd));console.log(framework,'PASS')}catch(error){await writeFile(join(cwd,'check.log'),error.stdout??String(error));throw error}
  const expectedLines=contract.split('\n').flatMap((line,index)=>line.includes('@ts-expect-error')?[index+2]:[])
- assert.equal(expectedLines.length,52)
+ assert.equal(expectedLines.length,56)
  await writeFile(join(cwd,'contract.ts'),contract.replaceAll('@ts-expect-error','negative case'))
  let negative='';try{run(process.execPath,[command,'--noEmit'],cwd);assert.fail('Invalid contracts unexpectedly compiled')}catch(error){if(error.code==='ERR_ASSERTION')throw error;negative=error.stdout??''}
  await writeFile(join(cwd,'contract-negative.log'),negative)
  assert.deepEqual([...negative.matchAll(/contract\.ts\((\d+),\d+\): error TS/g)].map(match=>Number(match[1])),expectedLines,negative)
- assert.equal((negative.match(/error TS/g)||[]).length,52,negative)
+ assert.equal((negative.match(/error TS/g)||[]).length,56,negative)
  await writeFile(join(cwd,'contract.ts'),contract)
- console.log(framework,'PASS exact 52 negative diagnostic locations and packed exports')
+ console.log(framework,'PASS exact 56 negative diagnostic locations and packed exports')
  if(framework==='vue'){
   await writeFile(join(cwd,'negative.vue'),`<script setup lang="ts">import {Checkbox,Select,Dialog} from '${importPath}';function bad(v:number){}</script>
 <template>

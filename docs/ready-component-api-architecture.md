@@ -164,3 +164,9 @@ accept the visual `slotProps.root.className` and additional declared class
 slots, but do not accept the wrapper-specific ref/id/data contract. Adding
 a div merely to claim API uniformity would change layout and accessibility.
 See the family slot unions exported through the package's types subpath.
+
+The next form batch extends the same visual slot contract to Field, Label,
+Fieldset, FileUpload and Dynamic, keeping their native/primitive roots and
+semantic IDs intact. Toggle and ToggleGroup reuse the existing div wrapper
+contract. React Field now explicitly routes native input attributes rather
+than leaking wrapper or visual slot metadata through a rest spread.

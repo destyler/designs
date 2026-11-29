@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { resolveSlotClass } from '../component-api'
 import { Label as Primitive } from '@destyler-ui/vue'
 import type { LabelProps } from '../Label'
 
@@ -7,7 +8,7 @@ const props = defineProps<LabelProps>()
 </script>
 
 <template>
-  <Primitive.Root class="rd-component" :for="props.for">
+  <Primitive.Root :class="resolveSlotClass(props.slotProps,'root','rd-component')" :for="props.for">
     <slot />
   </Primitive.Root>
 </template>

@@ -128,3 +128,11 @@ export type ComboboxSlot = 'root' | 'label' | 'control' | 'input' | 'clearTrigge
 export type OTPInputSlot = 'root' | 'label' | 'control' | 'input'
 export type RadioGroupSlot = 'root' | 'label' | 'items' | 'item' | 'itemControl' | 'itemText'
 export type SliderSlot = 'root' | 'label' | 'controlWrap' | 'control' | 'track' | 'range' | 'thumb'
+
+export type FieldSlot = 'root' | 'label' | 'input' | 'description' | 'error'
+export type LabelSlot = 'root'
+export type FieldsetSlot = 'root' | 'legend' | 'description'
+export type FileUploadSlot = 'root' | 'label' | 'trigger' | 'itemGroup' | 'item' | 'itemName' | 'itemDeleteTrigger' | 'status'
+export type ToggleSlot = 'root'
+export type ToggleGroupSlot = 'root' | 'item'
+export type DynamicSlot = 'root' | 'label' | 'control' | 'item' | 'itemPreview' | 'itemText' | 'itemDeleteTrigger' | 'input' | 'clearTrigger' | 'addTrigger' | 'count' | 'hint' | 'error'

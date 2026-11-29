@@ -1,6 +1,8 @@
+import type { ReadySlotProps, DynamicSlot } from './component-api'
 import { validateAccessibleText } from './accessible-text';
 
 export type DynamicProps = {
+  slotProps?: ReadySlotProps<DynamicSlot>
   /** Visible label for the tag input. */
   label: string;
   /** Initial tags; later changes do not change the current list. */

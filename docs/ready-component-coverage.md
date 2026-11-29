@@ -210,14 +210,21 @@ not change a family's primitive interaction model.
 | Checkbox, Switch, Select, Dialog | Mount-time defaults; wrapper attributes/ref; typed visual slots; scoped size recipes |
 | NumberInput, Combobox, OTPInput | Wrapper attributes/ref and typed visual slots; existing behavior/defaults preserved |
 | RadioGroup, Slider | Typed visual slots, preserving existing primitive root and its IDs; no wrapper/ref or size contract |
+| Toggle, ToggleGroup | Existing wrapper attributes/ref and typed visual slots |
+| Field, Label, Fieldset, FileUpload, Dynamic | Typed visual slots on existing primitive/native roots, preserving semantic IDs and form ownership |
 
-The latter five families use the actual existing component anatomy, not new
+The form expansion families use the actual existing component anatomy, not new
 wrapper divs where a primitive root already exists. NumberInput explicitly
 routes behavior props rather than forwarding arbitrary rest props. The
 packed four-framework browser contract exercises native number keyboard
 steps, searchable Combobox and empty status, OTP digits/serialization, radio
 selection and slider keyboard/value serialization, slot classes and root
 ref mount/teardown. Separate server rendering tests verify markup and that
-no root ref callback runs on the server. The remaining 36 families are
+no root ref callback runs on the server. The remaining 29 families are
 implemented but have not yet adopted this shared API contract; do not
 advertise uniform slots or recipes across the catalog.
+
+The second form expansion adds a packed browser check of native external label
+focus, Field input serialization, fieldset semantics, file picker selection and
+removal, pressed toggles, Dynamic tags and JSON submission. It also checks
+wrapper callback lifecycle for Toggle/ToggleGroup.

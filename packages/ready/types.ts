@@ -1,5 +1,5 @@
 import type { ReadyRootOptions, ReadySlotProps, CheckboxSlot, SwitchSlot, SelectSlot, DialogSlot, ReadyRecipeOptions, ReadySize, ReadyRecipe } from './component-api'
-export type { NumberInputSlot, ComboboxSlot, OTPInputSlot, RadioGroupSlot, SliderSlot, ReadyRootOptions, ReadyRootProps, ReadySlotProps, CheckboxSlot, SwitchSlot, SelectSlot, DialogSlot, ReadyRecipeOptions, ReadySize, ReadyRecipe } from './component-api'
+export type { FieldSlot, LabelSlot, FieldsetSlot, FileUploadSlot, ToggleSlot, ToggleGroupSlot, DynamicSlot, NumberInputSlot, ComboboxSlot, OTPInputSlot, RadioGroupSlot, SliderSlot, ReadyRootOptions, ReadyRootProps, ReadySlotProps, CheckboxSlot, SwitchSlot, SelectSlot, DialogSlot, ReadyRecipeOptions, ReadySize, ReadyRecipe } from './component-api'
 /** Select option values must be unique and nonempty. Exact duplicates and "" are rejected; whitespace is preserved. Option labels must contain non-whitespace text. */
 export type Option = { value: string; label: string; disabled?: boolean };
 export type CheckboxProps = ReadyRootOptions & ReadyRecipeOptions & { slotProps?: ReadySlotProps<CheckboxSlot>; label: string; description?: string; checked?: boolean; defaultChecked?: boolean; disabled?: boolean; required?: boolean; error?: string; name?: string; onCheckedChange?: (checked: boolean) => void };
