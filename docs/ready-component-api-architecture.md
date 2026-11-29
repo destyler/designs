@@ -53,3 +53,18 @@ ARIA/ref/slot escape hatches and variant needs component by component. Do not
 expose a generic native-prop passthrough without a per-slot ownership
 contract. Verify representative closed and slotted components in all four
 frameworks before generalizing, then extend across the component catalog.
+
+## Current product API gaps to resolve before a stable release
+
+| Contract | Current Checkbox / Select / Dialog / Switch | Next decision |
+| --- | --- | --- |
+| Initial uncontrolled value | Switch accepts a default; other three expose local state without a default prop. | Introduce explicit defaultChecked/defaultValue/defaultOpen with native reset and parent veto tests; never use a prop change to reset persistent state implicitly. |
+| Consumer event | Scalar callbacks for JSX/Svelte and native Vue model updates; primitive events stay internal. | Specify when each event reports proposal versus committed state and retain framework idioms. |
+| Native attributes and refs | Different framework fallthrough behavior; no stable generic native/ref forwarding contract. | Define per-part ownership, root versus input/trigger ref, and which ARIA/data/native props are supported before adding passthrough. |
+| Custom composition | Simple text props and Dialog body content; arbitrary trigger/label/control replacements are not guaranteed. | Keep closed convenience components, and establish a documented slot/compound escape hatch where consumers actually need it. |
+| Design variants | Theme scope and tokens exist; a standard size/variant contract is not yet general. | Add typed, component-specific variant rules only after the behavioral API is solid. |
+
+This matrix is a product roadmap, not a claim these gaps have been implemented.
+The current pure helper never emits unknown input keys, but Vue's automatic
+root attribute inheritance is independent and must be considered explicitly in
+a future native-prop policy. Do not claim cross-framework passthrough parity yet.
