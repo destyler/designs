@@ -1,13 +1,13 @@
 <script lang="ts">
   import { untrack } from 'svelte'
-  import { resolveRootApi, attachRootRef, resolveSlotClass } from '../component-api'
+  import { resolveRootApi, attachRootRef, resolveSlotClass, resolveRecipeApi } from '../component-api'
   import { Switch as Primitive } from '@destyler-ui/svelte/switch'
   import { useFieldContext } from '@destyler-ui/svelte/field'
   import { validateAccessibleText } from '../accessible-text'
   import { describeField } from '../switch-description'
   import type { SwitchProps } from '../types'
 
-  let { label, description, error, checked, defaultChecked, disabled, required, name, value, onCheckedChange, rootProps, rootRef, slotProps }: SwitchProps = $props()
+  let { label, description, error, checked, defaultChecked, disabled, required, name, value, onCheckedChange, rootProps, rootRef, slotProps, size }: SwitchProps = $props()
   const field = useFieldContext()
   const id = $props.id()
   let element: HTMLDivElement
@@ -17,7 +17,7 @@
   $effect(()=>{const callback=rootRef,node=element;return untrack(()=>attachRootRef(callback,node))})
 </script>
 
-<div bind:this={element} class={root.className} {...root.attributes}>
+<div bind:this={element} class={root.className} {...root.attributes} {...resolveRecipeApi('switch',{size})}>
   <Primitive.Root class={resolveSlotClass(slotProps,'root')} {checked} {defaultChecked} {disabled} {required} {name} {value}
     invalid={Boolean(error) || field?.()?.invalid} onCheckedChange={event => onCheckedChange?.(event.checked)}>
     <Primitive.Control class={resolveSlotClass(slotProps,'control')}><Primitive.Thumb class={resolveSlotClass(slotProps,'thumb')} /></Primitive.Control>

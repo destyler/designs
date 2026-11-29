@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveRootApi, attachRootRef, resolveSlotClass } from '../component-api'
+import { resolveRootApi, attachRootRef, resolveSlotClass, resolveRecipeApi } from '../component-api'
 import { computed, useId, ref, watchPostEffect, watch } from 'vue'
 import { Switch as Primitive, useFieldContext } from '@destyler-ui/vue'
 import { validateAccessibleText } from '../accessible-text'
@@ -24,7 +24,7 @@ watch([()=>props.rootRef,element],([callback,node],_,onCleanup)=>{const cleanup=
 </script>
 
 <template>
-  <div ref="element" :class="root.className" v-bind="root.attributes">
+  <div ref="element" :class="root.className" v-bind="{...root.attributes,...resolveRecipeApi('switch',{size})}">
     <Primitive.Root :class="resolveSlotClass(slotProps,'root')" :checked="checked" :default-checked="defaultChecked" :disabled="disabled" :required="required" :name="name" :value="value"
       :invalid="Boolean(error) || field?.invalid" @checked-change="change">
       <Primitive.Control :class="resolveSlotClass(slotProps,'control')"><Primitive.Thumb :class="resolveSlotClass(slotProps,'thumb')" /></Primitive.Control>

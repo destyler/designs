@@ -2,10 +2,10 @@ import { useEffect, useId, useRef } from 'react'
 import { Switch as Primitive, useFieldContext } from '@destyler-ui/react'
 import { validateAccessibleText } from '../accessible-text'
 import { describeField } from '../switch-description'
-import { resolveRootApi, attachRootRef, resolveSlotClass } from '../component-api'
+import { resolveRootApi, attachRootRef, resolveSlotClass, resolveRecipeApi } from '../component-api'
 import type { SwitchProps } from '../types'
 
-export function Switch({ label, description, error, checked, defaultChecked, disabled, required, name, value, onCheckedChange, rootProps, rootRef, slotProps }: SwitchProps) {
+export function Switch({ label, description, error, checked, defaultChecked, disabled, required, name, value, onCheckedChange, rootProps, rootRef, slotProps, size }: SwitchProps) {
   const container=useRef<HTMLDivElement>(null)
   const root=resolveRootApi(rootProps)
   useEffect(()=>attachRootRef(rootRef,container.current),[rootRef])
@@ -14,7 +14,7 @@ export function Switch({ label, description, error, checked, defaultChecked, dis
   const field = useFieldContext()
   const { hasDescription, descriptionId, errorId, describedBy } = describeField(id, description, error, field?.ariaDescribedby)
   useEffect(() => { input.current?.setCustomValidity(error ?? '') }, [error])
-  return <div ref={container} className={root.className} {...root.attributes}>
+  return <div ref={container} className={root.className} {...root.attributes} {...resolveRecipeApi('switch',{size})}>
     <Primitive.Root className={resolveSlotClass(slotProps,'root')} checked={checked} defaultChecked={defaultChecked} disabled={disabled} required={required} name={name} value={value} invalid={Boolean(error) || field?.invalid} onCheckedChange={event => onCheckedChange?.(event.checked)}>
       <Primitive.Control className={resolveSlotClass(slotProps,'control')}><Primitive.Thumb className={resolveSlotClass(slotProps,'thumb')} /></Primitive.Control>
       <Primitive.Label className={resolveSlotClass(slotProps,'label')}>{validateAccessibleText(label, 'Switch', 'label')}</Primitive.Label>

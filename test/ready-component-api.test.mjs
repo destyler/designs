@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { mergeDescriptionIds, resolveFieldApi, resolveSingleSelection, toSingleSelection, resolveRootApi, attachRootRef, resolveSlotClass } from '../packages/ready/component-api.ts'
+import { mergeDescriptionIds, resolveFieldApi, resolveSingleSelection, toSingleSelection, resolveRootApi, attachRootRef, resolveSlotClass, resolveRecipeApi } from '../packages/ready/component-api.ts'
 
 test('field API only routes owned behavioral attributes, including explicit false', () => {
   const model = resolveFieldApi(
@@ -53,4 +53,11 @@ test('visual slot classes preserve required CSS hooks without routing behavior a
   assert.equal(resolveSlotClass(slots,'label','rd-label'),'rd-label')
   assert.equal(resolveSlotClass(undefined,'control'),undefined)
   assert.equal(resolveSlotClass({control:{className:42}},'control'),undefined)
+})
+
+test('recipe routes only size with md as the default and ignores unsupported runtime values', () => {
+  assert.deepEqual(resolveRecipeApi('checkbox',{size:'sm',checked:true,slotProps:{}}),{'data-rd-recipe':'checkbox','data-rd-size':'sm'})
+  assert.deepEqual(resolveRecipeApi('dialog',{size:'lg'}),{'data-rd-recipe':'dialog','data-rd-size':'lg'})
+  assert.deepEqual(resolveRecipeApi('select',{}),{'data-rd-recipe':'select','data-rd-size':'md'})
+  assert.deepEqual(resolveRecipeApi('switch',{size:'xl'}),{'data-rd-recipe':'switch','data-rd-size':'md'})
 })

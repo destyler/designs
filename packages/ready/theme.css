@@ -188,3 +188,33 @@
 .rd-carousel-status { margin:6px 0 0; color:var(--rd-muted,#536176); font-size:.875rem; }
 
 .rd-component.rd-input { box-sizing:border-box; display:block; margin-block-start:8px; width:min(100%,18rem); min-height:var(--rd-control-height,42px); padding:6px 12px; border:1px solid var(--rd-border,#7b8799); border-radius:var(--rd-radius,10px); background:var(--rd-surface,#fff); color:var(--rd-text,#172033); font:inherit; }
+
+/* Recipe size overrides. Scope stops at nested Ready wrappers so a Dialog's
+   size is not inherited by a nested Dialog or other component. md is the
+   selected theme's original geometry (including no explicit size). */
+@scope (.rd-component[data-rd-recipe="checkbox"]) to (.rd-component) {
+  :scope[data-rd-size="sm"] [data-scope="checkbox"][data-part="control"] { width:14px; height:14px; flex:none; font-size:10px; }
+  :scope[data-rd-size="sm"] [data-scope="checkbox"][data-part="root"] { min-height:24px; }
+  :scope[data-rd-size="sm"] [data-scope="checkbox"][data-part="indicator"] svg { width:10px; height:10px; }
+  :scope[data-rd-size="lg"] [data-scope="checkbox"][data-part="control"] { width:28px; height:28px; flex:none; font-size:18px; }
+  :scope[data-rd-size="lg"] [data-scope="checkbox"][data-part="root"] { min-height:44px; }
+  :scope[data-rd-size="lg"] [data-scope="checkbox"][data-part="indicator"] svg { width:18px; height:18px; }
+}
+@scope (.rd-component[data-rd-recipe="switch"]) to (.rd-component) {
+  :scope[data-rd-size="sm"] [data-scope="switch"][data-part="root"] { min-height:24px; }
+  :scope[data-rd-size="sm"] [data-scope="switch"][data-part="control"] { width:28px; height:16px; padding-inline:1px; }
+  :scope[data-rd-size="sm"] [data-scope="switch"][data-part="thumb"] { width:12px; height:12px; }
+  :scope[data-rd-size="lg"] [data-scope="switch"][data-part="root"] { min-height:48px; }
+  :scope[data-rd-size="lg"] [data-scope="switch"][data-part="control"] { width:52px; height:30px; padding-inline:3px; }
+  :scope[data-rd-size="lg"] [data-scope="switch"][data-part="thumb"] { width:22px; height:22px; }
+}
+@scope (.rd-component[data-rd-recipe="select"]) to (.rd-component) {
+  :scope[data-rd-size="sm"] [data-scope="select"][data-part="trigger"] { min-height:32px; padding:4px 10px; }
+  :scope[data-rd-size="sm"] [data-scope="select"][data-part="item"] { padding:4px 8px; }
+  :scope[data-rd-size="lg"] [data-scope="select"][data-part="trigger"] { min-height:52px; padding:12px 16px; }
+  :scope[data-rd-size="lg"] [data-scope="select"][data-part="item"] { padding:12px; }
+}
+@scope (.rd-component[data-rd-recipe="dialog"]) to (.rd-component) {
+  :scope[data-rd-size="sm"] [data-scope="dialog"][data-part="content"] { width:min(320px,100%); padding:16px; }
+  :scope[data-rd-size="lg"] [data-scope="dialog"][data-part="content"] { width:min(640px,100%); padding:32px; }
+}

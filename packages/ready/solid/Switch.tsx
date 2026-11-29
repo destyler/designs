@@ -3,7 +3,7 @@ import { Switch as Primitive } from '@destyler-ui/solid/switch'
 import { useFieldContext } from '@destyler-ui/solid/field'
 import { validateAccessibleText } from '../accessible-text'
 import { describeField } from '../switch-description'
-import { resolveRootApi, attachRootRef, resolveSlotClass } from '../component-api'
+import { resolveRootApi, attachRootRef, resolveSlotClass, resolveRecipeApi } from '../component-api'
 import type { SwitchProps } from '../types'
 
 export function Switch(props: SwitchProps) {
@@ -15,7 +15,7 @@ export function Switch(props: SwitchProps) {
   let input: HTMLInputElement | undefined
   const text = createMemo(() => describeField(id, props.description, props.error, field?.()?.ariaDescribedby))
   createEffect(() => input?.setCustomValidity(props.error ?? ''))
-  return <div ref={container} class={root().className} {...root().attributes}>
+  return <div ref={container} class={root().className} {...root().attributes} {...resolveRecipeApi('switch',props)}>
     <Primitive.Root class={resolveSlotClass(props.slotProps,'root')} checked={props.checked} defaultChecked={props.defaultChecked} disabled={props.disabled} required={props.required}
       name={props.name} value={props.value} invalid={Boolean(props.error) || field?.()?.invalid}
       onCheckedChange={event => props.onCheckedChange?.(event.checked)}>

@@ -111,3 +111,14 @@ export function resolveSlotClass<Slot extends string>(slots: ReadySlotProps<Slot
   const custom = slots?.[slot]?.className
   return [base, typeof custom === 'string' ? custom.trim() : ''].filter(Boolean).join(' ') || undefined
 }
+
+/** Shared recipe input, separate from field behavior and visual slot classes. */
+export type ReadySize = 'sm' | 'md' | 'lg'
+export type ReadyRecipe = 'checkbox' | 'switch' | 'select' | 'dialog'
+export interface ReadyRecipeOptions { size?: ReadySize }
+
+/** Only known variants are translated to private wrapper metadata. */
+export function resolveRecipeApi(recipe: ReadyRecipe, options: ReadyRecipeOptions) {
+  const size = options.size === 'sm' || options.size === 'lg' ? options.size : 'md'
+  return { 'data-rd-recipe': recipe, 'data-rd-size': size }
+}

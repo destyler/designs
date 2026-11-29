@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveRootApi, attachRootRef, resolveSlotClass } from '../component-api'
+import { resolveRootApi, attachRootRef, resolveSlotClass, resolveRecipeApi } from '../component-api'
 import type { DialogProps } from '../types'
 import { validateAccessibleText } from '../accessible-text'
 import { ref, computed, useId, watch } from 'vue'
@@ -17,7 +17,7 @@ const root = computed(()=>resolveRootApi(props.rootProps))
 watch([()=>props.rootRef,element],([callback,node],_,onCleanup)=>{const cleanup=attachRootRef(callback,node);if(cleanup)onCleanup(cleanup)},{flush:'post'})
 </script>
 <template>
-  <div ref="element" :class="[validateText(),root.className]" v-bind="root.attributes"><Dialog.Root :open="current" @open-change="change($event.open)">
+  <div ref="element" :class="[validateText(),root.className]" v-bind="{...root.attributes,...resolveRecipeApi('dialog',{size})}"><Dialog.Root :open="current" @open-change="change($event.open)">
     <Dialog.Trigger :class="resolveSlotClass(slotProps,'trigger','rd-button')">{{ trigger }}</Dialog.Trigger><Dialog.Backdrop :class="resolveSlotClass(slotProps,'backdrop')" /><Dialog.Positioner :class="resolveSlotClass(slotProps,'positioner')"><Dialog.Content :class="resolveSlotClass(slotProps,'content')" :aria-describedby="description ? descriptionId : undefined">
       <Dialog.Title :class="resolveSlotClass(slotProps,'title')">{{ title }}</Dialog.Title><Dialog.Description :class="resolveSlotClass(slotProps,'description')" v-if="description" :id="descriptionId">{{ description }}</Dialog.Description><div :class="resolveSlotClass(slotProps,'body','rd-dialog-body')"><slot /></div><Dialog.CloseTrigger :class="resolveSlotClass(slotProps,'closeTrigger','rd-button')">{{ closeLabel ?? 'Close' }}</Dialog.CloseTrigger>
     </Dialog.Content></Dialog.Positioner>

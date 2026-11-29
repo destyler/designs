@@ -62,7 +62,7 @@ frameworks before generalizing, then extend across the component catalog.
 | Consumer event | Scalar callbacks for JSX/Svelte and native Vue model updates; primitive events stay internal. | Specify when each event reports proposal versus committed state and retain framework idioms. |
 | Native attributes and refs | Checkbox, Switch, Select and Dialog expose a shared explicit outer-wrapper contract; primitive attributes remain owned by the primitive. | Define a separate input/trigger ref and slot contract only where use cases require it; do not treat wrapper refs as focus refs. |
 | Custom composition | Simple text props and Dialog body content; arbitrary trigger/label/control replacements are not guaranteed. | Keep closed convenience components, and establish a documented slot/compound escape hatch where consumers actually need it. |
-| Design variants | Theme scope and tokens exist; a standard size/variant contract is not yet general. | Add typed, component-specific variant rules only after the behavioral API is solid. |
+| Design variants | Four pilot families have scoped size recipes; md preserves each theme. Other variants and families are not yet covered. | Expand recipes to other components with concrete consumer needs; avoid inventing unsupported variant axes. |
 
 This matrix is a product roadmap, not a claim these gaps have been implemented.
 The current pure helper never emits unknown input keys, but Vue's automatic
@@ -133,3 +133,20 @@ them. The hidden native input/select is not a visual slot. Dialog's body
 continues accepting framework-native children/slot/snippet without replacing
 its title, focus trap or close trigger. Arbitrary replacement of primitive
 parts and framework-specific style objects remain separate contracts.
+
+### Recipe variants
+
+The first concrete recipe axis is `size: 'sm' | 'md' | 'lg'` on Checkbox,
+Switch, Select and Dialog. The adapters pass the size only to a shared recipe
+resolver, which emits `data-rd-recipe` and `data-rd-size` on the wrapper.
+Those attributes are reserved, and no numeric native input size or primitive
+behavior is overridden. Omission and `md` preserve the selected theme's
+original geometry; unknown JavaScript sizes fall back to `md`.
+
+The CSS recipe explicitly sizes each family's controls: checkbox and switch
+visual controls and their hit area, select trigger and option spacing, and
+dialog panel width/padding. Dialog's size does not resize its trigger or
+arbitrary nested content. Scoped rules stop at nested Ready wrappers, so
+nested components keep their own recipe. `lg` dialog width is constrained by
+the viewport; the standard keyboard/focus behavior is unchanged. This is not
+a generic Chakra style-prop engine or a promise of unsupported variant axes.
