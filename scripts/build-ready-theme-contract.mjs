@@ -46,7 +46,7 @@ export async function buildThemeContract(
       "nested-midnight",
     ];
     const controls =
-      '<Checkbox label="接收更新" name="updates" /><Switch label="通知" /><Select label="工作空间" name="workspace" options={options} /><Dialog trigger="打开对话框" title="主题验证" closeLabel="关闭"><p>无需主题容器的默认组件。</p></Dialog>';
+      '<Checkbox label="接收更新" name="updates" /><Switch label="通知" /><Select label="工作空间" name="workspace" options={options} /><Dialog trigger="打开对话框" title="主题验证" closeLabel="关闭"><p>无需主题容器的默认组件。</p></Dialog><form data-defaults><Checkbox label="默认同意" name="consent" defaultChecked={true} /><Select label="默认空间" name="space" options={options} defaultValue="studio" /><button type="reset">重置默认值</button></form>';
     for (const framework of ["react", "vue", "solid", "svelte"]) {
       const dir = join(temp, framework);
       await mkdir(dir);
@@ -54,18 +54,19 @@ export async function buildThemeContract(
       const imp = `import {Checkbox,Switch,Select,Dialog} from '@destyler/ready-prototype/${framework}'`;
       const options =
         "const options=[{label:'个人空间',value:'personal'},{label:'工作室',value:'studio'}]";
+      const initialDialog = '<Dialog trigger="初始对话框" title="初始打开" defaultOpen={true} closeLabel="关闭初始对话框"><p>初始内容</p></Dialog>';
       const source =
         framework === "vue"
-          ? `<script setup>${imp};${options}</script><template>${controls.replace("options={options}", ':options="options"')}</template>`
+          ? `<script setup>${imp};${options};defineProps({initialDialog:Boolean})</script><template><template v-if="initialDialog">${initialDialog.replace("defaultOpen={true}",':default-open="true"')}</template>${controls.replaceAll("options={options}", ':options="options"').replace("defaultChecked={true}", ':default-checked="true"').replace("defaultValue=", "default-value=")}</template>`
           : framework === "svelte"
-            ? `<script>${imp};${options}</script>${controls}`
-            : `${imp};${options};export default function App(){return <>${controls}</>}`;
+            ? `<script>${imp};${options};let {initialDialog=false}=$props()</script>{#if initialDialog}${initialDialog}{/if}${controls}`
+            : `${imp};${options};export default function App(props){return <>{props.initialDialog&&${initialDialog}}${controls}</>}`;
       await writeFile(join(dir, `App.${extension}`), source);
       const mounting = {
-        react: `import {createRoot} from 'react-dom/client';for(const id of ids)createRoot(document.getElementById(id)).render(<App/>);`,
-        vue: `import {createApp} from 'vue';for(const id of ids){const app=createApp(App);app.config.idPrefix=id;app.mount('#'+id);}`,
-        solid: `import {render} from 'solid-js/web';for(const id of ids)render(()=> <App/>,document.getElementById(id));`,
-        svelte: `import {mount} from 'svelte';for(const id of ids)mount(App,{target:document.getElementById(id)});`,
+        react: `import {createRoot} from 'react-dom/client';for(const id of ids)createRoot(document.getElementById(id)).render(<App initialDialog={id==='shadcn'}/>);`,
+        vue: `import {createApp} from 'vue';for(const id of ids){const app=createApp(App,{initialDialog:id==='shadcn'});app.config.idPrefix=id;app.mount('#'+id);}`,
+        solid: `import {render} from 'solid-js/web';for(const id of ids)render(()=> <App initialDialog={id==='shadcn'}/>,document.getElementById(id));`,
+        svelte: `import {mount} from 'svelte';for(const id of ids)mount(App,{target:document.getElementById(id),props:{initialDialog:id==='shadcn'}});`,
       }[framework];
       await writeFile(
         join(dir, "main.tsx"),

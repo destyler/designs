@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { untrack } from 'svelte'
   import { resolveFieldApi, resolveSingleSelection, toSingleSelection } from '../component-api'
   import { validateAccessibleText } from '../accessible-text'
   import { useFieldContext } from '@destyler-ui/svelte/field'
@@ -7,8 +8,8 @@
   import { Select, createListCollection } from '@destyler-ui/svelte/select'
   import type { SelectProps } from '../types'
   import { validateSelectOptions } from '../select-options'
-  let { label, options, value, name, required, error, description, placeholder = 'Choose an option', emptyMessage = 'No options available', disabled, onValueChange }: SelectProps = $props()
-  let local = $state('')
+  let { label, options, value, defaultValue, name, required, error, description, placeholder = 'Choose an option', emptyMessage = 'No options available', disabled, onValueChange }: SelectProps = $props()
+  let local = $state(untrack(() => defaultValue ?? ''))
   let element: HTMLDivElement
   const errorId=$props.id();const descriptionId=`${errorId}-description`;const emptyId=`${errorId}-empty`;const field=useFieldContext()
   const api=$derived(resolveFieldApi({description,error,required,disabled,name},{description:descriptionId,error:errorId,empty:emptyId},field?.(),options.length===0))

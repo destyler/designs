@@ -33,12 +33,12 @@ for(const framework of ['solid','svelte']){
  await writeFile(join(folder,'contracts.ts'),`${props}
 import {Checkbox,Select,Dialog} from '@destyler/ready-prototype/${framework}';
 type C=ComponentProps<typeof Checkbox>;type S=ComponentProps<typeof Select>;type D=ComponentProps<typeof Dialog>;
-const uncontrolled:C={label:'Consent',required:true,error:'Error',onCheckedChange:value=>{const boolean:boolean=value}};
+const uncontrolled:C={label:'Consent',defaultChecked:true,required:true,error:'Error',onCheckedChange:value=>{const boolean:boolean=value}};
 const controlled:C={label:'Consent',checked:true,disabled:false,name:'check'};
 const releasing:C={label:'Consent',checked:undefined};
 const select:S={label:'Plan',options:[{value:'a',label:'A',disabled:false}],value:'a',required:true,error:'Error',onValueChange:value=>{const string:string=value}};
-const empty:S={label:'Plan',options:[]};
-const dialog:D={title:'Title',trigger:'Open',open:false,description:'',onOpenChange:value=>{const boolean:boolean=value}};
+const empty:S={label:'Plan',options:[],defaultValue:'a'};
+const dialog:D={title:'Title',trigger:'Open',open:false,defaultOpen:true,description:'',onOpenChange:value=>{const boolean:boolean=value}};
 // @ts-expect-error label is required
 const noLabel:C={};
 // @ts-expect-error checked is boolean
@@ -57,8 +57,8 @@ const noOptions:S={label:'S'};
 const wrongDisabled:S={label:'S',options:[{label:'A',value:'a',disabled:'yes'}]};
 // @ts-expect-error Select callback receives string
 const wrongSelectCallback:S={label:'S',options:[],onValueChange:(value:boolean)=>{}};
-// @ts-expect-error defaultValue is not part of this pilot's API
-const unsupportedDefault:S={label:'S',options:[],defaultValue:'a'};
+// @ts-expect-error defaultValue is a scalar string
+const wrongDefault:S={label:'S',options:[],defaultValue:['a']};
 // @ts-expect-error title is required
 const noTitle:D={trigger:'Open'};
 // @ts-expect-error open is boolean

@@ -6,7 +6,7 @@ import { Checkbox as C, Select as S, Dialog as D, createListCollection, useField
 import type { CheckboxProps, SelectProps, DialogProps, Option } from '../types';
 export function Checkbox(props: CheckboxProps) {
  validateAccessibleText(props.label, 'Checkbox', 'label');
- const [local, setLocal] = useState(false);
+ const [local, setLocal] = useState(props.defaultChecked ?? false);
  const descriptionId=useId(); const errorId=useId(), field=useFieldContext(), container=useRef<HTMLDivElement>(null);
  const api=resolveFieldApi(props,{description:descriptionId,error:errorId},field); const describedBy=api.accessibility.describedBy;
  useEffect(()=>{container.current?.querySelector('input')?.setCustomValidity(props.error ?? '');},[props.error]);
@@ -22,7 +22,7 @@ function HiddenSelect({value,options,describedBy}:{value:string;options:Option[]
 export function Select(props: SelectProps) {
  validateAccessibleText(props.label, 'Select', 'label');
  validateAccessibleText(props.emptyMessage ?? 'No options available', 'Select', 'emptyMessage');
- const [local,setLocal]=useState(''); const requested=props.value ?? local;
+ const [local,setLocal]=useState(props.defaultValue ?? ''); const requested=props.value ?? local;
  // Retain the requested key while async/missing options render an actual empty selection.
  const selection=resolveSingleSelection(requested,props.options);const value=selection.visibleValue;
  const descriptionId=useId(); const emptyId=useId(); const errorId=useId(), field=useFieldContext();
@@ -46,7 +46,7 @@ export function Dialog(props: DialogProps & { children?: ReactNode }) {
  validateAccessibleText(props.trigger, 'Dialog', 'trigger');
  validateAccessibleText(props.title, 'Dialog', 'title');
  validateAccessibleText(props.closeLabel ?? 'Close', 'Dialog', 'closeLabel');
- const [local,setLocal]=useState(false); const descriptionId=useId();
+ const [local,setLocal]=useState(props.defaultOpen ?? false); const descriptionId=useId();
  return <div className="rd-component"><D.Root open={props.open ?? local} onOpenChange={d=>{setLocal(d.open);props.onOpenChange?.(d.open);}}><D.Trigger className="rd-button">{props.trigger}</D.Trigger><D.Backdrop /><D.Positioner><D.Content aria-describedby={props.description ? descriptionId : undefined}><D.Title>{props.title}</D.Title>{props.description && <D.Description id={descriptionId}>{props.description}</D.Description>}<div className="rd-dialog-body">{props.children}</div><D.CloseTrigger className="rd-button">{props.closeLabel ?? 'Close'}</D.CloseTrigger></D.Content></D.Positioner></D.Root></div>;
 }
 

@@ -7,7 +7,7 @@ import { Checkbox as C, Select as S, Dialog as D, createListCollection, useField
 import type { CheckboxProps, SelectProps, DialogProps } from '../types';
 export function Checkbox(props: CheckboxProps) {
  const label=createMemo(()=>validateAccessibleText(props.label,'Checkbox','label'));
- const [local, setLocal] = createSignal(false);
+ const [local, setLocal] = createSignal(props.defaultChecked ?? false);
  const errorId=createUniqueId();const descriptionId=`${errorId}-description`;const field=useFieldContext();let container:HTMLDivElement|undefined;
  const api=createMemo(()=>resolveFieldApi(props,{description:descriptionId,error:errorId},field?.()));const describedBy=()=>api().accessibility.describedBy;
  createEffect(()=>{const error=props.error??'';container?.querySelector('input')?.setCustomValidity(error)});
@@ -17,7 +17,7 @@ export function Select(props: SelectProps) {
  const emptyMessage=createMemo(()=>validateAccessibleText(props.emptyMessage ?? 'No options available','Select','emptyMessage'));
  const emptyId=createUniqueId();
  const label=createMemo(()=>validateAccessibleText(props.label,'Select','label'));
- const [local,setLocal]=createSignal(''); const requested=() => props.value ?? local();
+ const [local,setLocal]=createSignal(props.defaultValue ?? ''); const requested=() => props.value ?? local();
  // Keep the primitive requested value as its reset baseline; normalize only the native control.
  const selection=createMemo(()=>resolveSingleSelection(requested(),props.options));const value=()=>selection().visibleValue;
  let container: HTMLDivElement | undefined;
@@ -33,7 +33,7 @@ export function Dialog(props: DialogProps & { children?: JSX.Element }) {
  const closeLabel=createMemo(()=>validateAccessibleText(props.closeLabel ?? 'Close','Dialog','closeLabel'));
  const trigger=createMemo(()=>validateAccessibleText(props.trigger,'Dialog','trigger'));
  const title=createMemo(()=>validateAccessibleText(props.title,'Dialog','title'));
- const [local,setLocal]=createSignal(false); const descriptionId=createUniqueId();
+ const [local,setLocal]=createSignal(props.defaultOpen ?? false); const descriptionId=createUniqueId();
  return <div class="rd-component"><D.Root open={props.open ?? local()} onOpenChange={d=>{setLocal(d.open);props.onOpenChange?.(d.open);}}><D.Trigger class="rd-button">{trigger()}</D.Trigger><D.Backdrop /><D.Positioner><D.Content aria-describedby={props.description ? descriptionId : undefined}><D.Title>{title()}</D.Title>{props.description && <D.Description id={descriptionId}>{props.description}</D.Description>}<div class="rd-dialog-body">{props.children}</div><D.CloseTrigger class="rd-button">{closeLabel()}</D.CloseTrigger></D.Content></D.Positioner></D.Root></div>;
 }
 

@@ -6,7 +6,7 @@ import { ref, computed, useId, watchPostEffect } from 'vue'
 import { Checkbox, useFieldContext } from '@destyler-ui/vue'
 const props = withDefaults(defineProps<Omit<CheckboxProps, 'onCheckedChange'>>(), { checked: undefined, required: undefined, disabled: undefined })
 const emit = defineEmits<{ 'update:checked': [value: boolean]; checkedChange: [value: boolean] }>()
-const local = ref(false)
+const local = ref(props.defaultChecked ?? false)
 const element=ref<HTMLDivElement>(), errorId=useId(), field=useFieldContext()
 const descriptionId=useId()
 const api = computed(() => resolveFieldApi(props, {description:descriptionId,error:errorId}, field?.value))

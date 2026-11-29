@@ -1,11 +1,12 @@
 <script lang="ts">
+  import { untrack } from 'svelte'
   import { resolveFieldApi } from '../component-api'
   import type { CheckboxProps } from '../types'
   import { validateAccessibleText } from '../accessible-text'
   import { useFieldContext } from '@destyler-ui/svelte/field'
   import { Checkbox } from '@destyler-ui/svelte/checkbox'
-  let { label, checked, name, required, error, description, disabled, onCheckedChange }: CheckboxProps = $props()
-  let local = $state(false)
+  let { label, checked, defaultChecked, name, required, error, description, disabled, onCheckedChange }: CheckboxProps = $props()
+  let local = $state(untrack(() => defaultChecked ?? false))
   let element:HTMLDivElement
   const errorId=$props.id();const descriptionId=`${errorId}-description`;const field=useFieldContext()
   const api=$derived(resolveFieldApi({description,error,required,disabled,name},{description:descriptionId,error:errorId},field?.()))

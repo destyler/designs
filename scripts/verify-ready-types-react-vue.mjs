@@ -34,11 +34,11 @@ for(const framework of ['react','vue']){
  contract+=`import type {Option} from '@destyler/ready-prototype/types';
 const options:Option[]=[{value:'a',label:'A',disabled:true}];
 const cb:C={label:'Consent',checked:true,required:true,error:'Required',onCheckedChange(value){const boolean:boolean=value;}};
-const uncb:C={label:'Consent'};
+const uncb:C={label:'Consent',defaultChecked:true};
 const select:S={label:'Plan',options,value:'a',required:true,error:'Invalid',onValueChange(value){const string:string=value;}};
-const uns:S={label:'Plan',options};
+const uns:S={label:'Plan',options,defaultValue:'a'};
 const dialog:D={trigger:'Open',title:'Title',open:false,onOpenChange(value){const boolean:boolean=value;}};
-const und:D={trigger:'Open',title:'Title'};
+const und:D={trigger:'Open',title:'Title',defaultOpen:true};
 // @ts-expect-error required label
 const missing:C={};
 // @ts-expect-error checked is boolean

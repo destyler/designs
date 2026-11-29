@@ -5,7 +5,7 @@ import { ref, computed, useId } from 'vue'
 import { Dialog } from '@destyler-ui/vue'
 const props = withDefaults(defineProps<Omit<DialogProps, 'onOpenChange'>>(), { open: undefined })
 const emit = defineEmits<{ 'update:open': [value: boolean]; openChange: [value: boolean] }>()
-const local = ref(false)
+const local = ref(props.defaultOpen ?? false)
 // Own the optional description link; primitive presence detection runs only on open.
 const descriptionId = useId()
 const current = computed(() => props.open ?? local.value)

@@ -8,7 +8,7 @@ import type { SelectProps } from '../types'
 import { validateSelectOptions } from '../select-options'
 const props = withDefaults(defineProps<Omit<SelectProps, 'onValueChange'>>(), { required: undefined, disabled: undefined })
 const emit = defineEmits<{ 'update:value': [value: string]; valueChange: [value: string] }>()
-const local = ref('')
+const local = ref(props.defaultValue ?? '')
 const element = ref<HTMLDivElement>()
 const emptyId=useId(), errorId=useId(), field=useFieldContext()
 const descriptionId=useId()

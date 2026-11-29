@@ -1,10 +1,11 @@
 <script lang="ts">
+  import { untrack } from 'svelte'
   import type { DialogProps } from '../types'
   import { validateAccessibleText } from '../accessible-text'
   import type { Snippet } from 'svelte'
   import { Dialog } from '@destyler-ui/svelte/dialog'
-  let { trigger, title, closeLabel = 'Close', description, open, onOpenChange, children }: DialogProps & { children?: Snippet } = $props()
-  let local = $state(false)
+  let { trigger, title, closeLabel = 'Close', description, open, defaultOpen, onOpenChange, children }: DialogProps & { children?: Snippet } = $props()
+  let local = $state(untrack(() => defaultOpen ?? false))
   // Own the optional description link; primitive presence detection runs only on open.
   const descriptionId = $props.id()
   const accessibleClose=$derived(validateAccessibleText(closeLabel,'Dialog','closeLabel'))
