@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { access, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises'
+import { access, mkdir, mkdtemp, readdir, readFile, rm, symlink, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { catalog } from '../examples/storybook/catalog.ts'
@@ -25,6 +25,9 @@ async function assertLinkedContents(path) {
   assert.deepEqual(linked, await readFile(join(root, path)), `Storybook link has stale contents: ${path}`)
 }
 await assertLinkedContents('docs/ready-quickstart.md')
+for (const name of await readdir(readyPackage)) {
+  if (name.endsWith('.css') || name === 'package.json') await assertLinkedContents(`packages/ready/${name}`)
+}
 assert.equal(entries.length, 45, 'Expected the complete Ready catalog')
 await mkdir(artifactDir, { recursive: true })
 const scratch = await mkdtemp(join(artifactDir, 'storybook-source-check-'))
