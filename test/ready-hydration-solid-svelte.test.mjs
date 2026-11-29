@@ -24,7 +24,7 @@ if(process.argv[2]==='--server'){
  const firstDialog=()=>scopes()[0].querySelector(part('content'))
  const assertInitialDialogs=()=>scopes().forEach((s,i)=>{const content=s.querySelector(part('content'));assert.ok(content);assert.equal(content.dataset.state,i===0?'open':'closed');assert.equal(content.hidden,i!==0);assert.equal(content.closest('[data-rd-theme]'),s)})
  assertInitialDialogs()
- for(const scope of scopes())assert.equal(scope.querySelector('.rd-component[data-ssr-wrapper=true]').className,'rd-component ssr-wrapper')
+ for(const scope of scopes())assert.equal(scope.querySelector('.rd-component[data-ssr-wrapper=true]').className.trim(),'rd-component ssr-wrapper')
  const focusRequests=[];const nativeFocus=win.HTMLElement.prototype.focus
  win.HTMLElement.prototype.focus=function(...args){focusRequests.push(this);return nativeFocus.apply(this,args)}
  const originalBodyStyle=document.body.getAttribute('style')

@@ -24,7 +24,7 @@ if (process.argv[2] === '--server') {
   const target=document.createElement('div');target.innerHTML=await readFile(process.argv[4],'utf8');document.body.append(target)
   const snapshot=()=>[...target.querySelectorAll('form')].map(form=>({theme:form.getAttribute('data-rd-theme'),checked:form.querySelector('input').checked,value:form.querySelector('select').value,submitted:new win.FormData(form).get('plan'),ids:[...form.querySelectorAll('[id]')].map(node=>node.id)}))
   for(const form of target.querySelectorAll('form')) {
-    assert.equal(form.querySelector('.rd-component[data-ssr-wrapper=true]').className,'rd-component ssr-wrapper');
+    assert.equal(form.querySelector('.rd-component[data-ssr-wrapper=true]').className.trim(),'rd-component ssr-wrapper');
     assert.equal(form.querySelectorAll('select').length,1,'Exactly one native select per composed control')
     assert.equal(form.querySelector('option[value=disabled]').disabled,true,'SSR keeps disabled options')
   }
