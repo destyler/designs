@@ -210,6 +210,8 @@ not change a family's primitive interaction model.
 | Checkbox, Switch, Select, Dialog | Mount-time defaults; wrapper attributes/ref; typed visual slots; scoped size recipes |
 | NumberInput, Combobox, OTPInput | Wrapper attributes/ref and typed visual slots; existing behavior/defaults preserved |
 | RadioGroup, Slider | Typed visual slots, preserving existing primitive root and its IDs; no wrapper/ref or size contract |
+| Clipboard, Timer | Existing wrapper attributes/ref and typed visual slots |
+| ColorPicker, Edit, QRCode, Signature | Typed visual slots on existing primitive/native roots; preserve IDs |
 | FloatingPanel, Popover, Toast, Tooltip, Tour | Existing wrapper attributes/ref and typed visual slots |
 | HoverCard, Menu | Typed visual slots on the existing span or context-owned root |
 | Calendar, Collapse, Splitter, Tree | Existing wrapper attributes/ref and typed visual slots, including recursive Tree anatomy |
@@ -226,9 +228,7 @@ packed four-framework browser contract exercises native number keyboard
 steps, searchable Combobox and empty status, OTP digits/serialization, radio
 selection and slider keyboard/value serialization, slot classes and root
 ref mount/teardown. Separate server rendering tests verify markup and that
-no root ref callback runs on the server. The remaining 6 families are
-implemented but have not yet adopted this shared API contract; do not
-advertise uniform slots or recipes across the catalog.
+no root ref callback runs on the server. All 45 families have adopted the visual slot contract, with wrapper attributes/ref only where explicitly listed. Recipe variants remain limited to the four supported families.
 
 The second form expansion adds a packed browser check of native external label
 focus, Field input serialization, fieldset semantics, file picker selection and
@@ -240,3 +240,5 @@ The layout batch preserves native landmark and tab semantics, pagination items a
 The collection/navigation batch extends the shared API to eight more families (32 of 45). Calendar retains the inline root and grid keyboard guard. Tree propagates the slot contract through every recursively rendered node. Splitter preserves its original wrapper and panel/handle IDs. Steps preserves the native navigation landmark; NavigationMenu preserves native links and the keyboard disclosure contract.
 
 The overlay batch extends adoption to 39 of 45 families. FloatingPanel and Tooltip retain their internal DOM listeners; Toast preserves its controller host lifecycle; Tour preserves native dialog/session ownership. HoverCard retains the native anchor and description; Menu keeps its context-owned capture handlers.
+
+The final specialized controls batch completes visual-slot adoption for all 45 consumer families. Clipboard and Timer reuse their existing wrappers; ColorPicker, Edit, QRCode and Signature retain their primitive/native roots. The QRCode numeric display size remains distinct from recipe size. This is an API adoption milestone, not a release: independently installed package builds, styling customization, broader interaction and accessibility acceptance remain separate gates.

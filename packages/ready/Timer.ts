@@ -1,6 +1,8 @@
+import type { ReadySlotProps, TimerSlot, ReadyRootOptions } from './component-api'
 import { validateAccessibleText } from './accessible-text'
 
-export interface TimerProps {
+export interface TimerProps extends ReadyRootOptions {
+  slotProps?: ReadySlotProps<TimerSlot>
   label: string
   startLabel?: string
   pauseLabel?: string

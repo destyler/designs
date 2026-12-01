@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { resolveSlotClass } from '../component-api'
 import { computed, ref, useId } from 'vue'
 import { ColorPicker as Primitive, parseColor } from '@destyler-ui/vue'
 import { colorPickerModel, commitColorInput, handleColorInputKey, initialColor, type ColorPickerProps } from '../ColorPicker'
@@ -26,16 +27,16 @@ function onKeyDown(event: KeyboardEvent) {
 </script>
 
 <template>
-  <Primitive.Root class="rd-component rd-color-picker" :model-value="selected" :disabled="props.disabled"
+  <Primitive.Root :class="resolveSlotClass(props.slotProps, 'root', 'rd-component rd-color-picker')" :model-value="selected" :disabled="props.disabled"
     @value-change="({ value }) => change(value.toString('hex'))">
-    <label :for="id">{{ model.label }}</label>
-    <Primitive.Control>
-      <input :id="id" class="rd-color-hex" type="text" :value="model.color" :disabled="props.disabled"
+    <label :class="resolveSlotClass(props.slotProps, 'label')" :for="id">{{ model.label }}</label>
+    <Primitive.Control :class="resolveSlotClass(props.slotProps, 'control')">
+      <input :id="id" :class="resolveSlotClass(props.slotProps, 'input', 'rd-color-hex')" type="text" :value="model.color" :disabled="props.disabled"
         autocomplete="off" :spellcheck="false" @blur="onBlur" @keydown="onKeyDown" />
-      <Primitive.ValueSwatch aria-hidden="true" />
+      <Primitive.ValueSwatch :class="resolveSlotClass(props.slotProps, 'valueSwatch')" aria-hidden="true" />
     </Primitive.Control>
-    <Primitive.SwatchGroup v-if="model.presets.length" aria-label="Preset colors">
-      <Primitive.SwatchTrigger v-for="preset in model.presets" :key="preset" :value="preset"
+    <Primitive.SwatchGroup :class="resolveSlotClass(props.slotProps, 'swatchGroup')" v-if="model.presets.length" aria-label="Preset colors">
+      <Primitive.SwatchTrigger :class="resolveSlotClass(props.slotProps, 'swatchTrigger')" v-for="preset in model.presets" :key="preset" :value="preset"
         :aria-label="`Select ${preset}`" :aria-pressed="preset === model.color" />
     </Primitive.SwatchGroup>
   </Primitive.Root>

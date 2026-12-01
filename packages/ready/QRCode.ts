@@ -1,6 +1,8 @@
+import type { ReadySlotProps, QRCodeSlot } from './component-api'
 import { validateAccessibleText } from './accessible-text'
 
 export interface QRCodeProps {
+  slotProps?: ReadySlotProps<QRCodeSlot>
   /** Nonblank Unicode text, at most 256 UTF-8 bytes; encoded locally and unchanged. */
   value: string
   /** The SVG image's accessible name. */

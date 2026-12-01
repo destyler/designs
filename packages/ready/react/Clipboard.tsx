@@ -1,4 +1,5 @@
-import { useLayoutEffect, useId, useRef, useState } from 'react'
+import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
+import { useLayoutEffect, useId, useRef, useState, useEffect } from 'react'
 import { Clipboard as Primitive } from '@destyler-ui/react'
 import { attachClipboard, clipboardStatus, clipboardText, type ClipboardPhase, type ClipboardProps } from '../Clipboard'
 
@@ -15,14 +16,16 @@ export function Clipboard(props: ClipboardProps) {
     return () => { instance.dispose(); controller.current = null }
   }, [])
   useLayoutEffect(() => { controller.current?.invalidate() }, [props.value])
-  return <div ref={root} className="rd-component rd-clipboard">
-    <Primitive.Root ids={{ input: id }} value={state.value}>
-      <Primitive.Label>{state.label}</Primitive.Label>
-      <Primitive.Control>
-        <input id={id} type="text" readOnly value={state.value} data-rd-copy-value="" />
-        <button className="rd-button" type="button" data-rd-copy-button="" disabled={state.value === ''} aria-disabled={phase === 'pending' || undefined}>{state.copyLabel}</button>
+  const readyRoot=resolveRootApi(props.rootProps,'rd-component rd-clipboard')
+  useEffect(()=>attachRootRef(props.rootRef,root.current),[props.rootRef])
+  return <div ref={root} className={readyRoot.className} {...readyRoot.attributes}>
+    <Primitive.Root className={resolveSlotClass(props.slotProps, 'root')} ids={{ input: id }} value={state.value}>
+      <Primitive.Label className={resolveSlotClass(props.slotProps, 'label')}>{state.label}</Primitive.Label>
+      <Primitive.Control className={resolveSlotClass(props.slotProps, 'control')}>
+        <input className={resolveSlotClass(props.slotProps, 'input')} id={id} type="text" readOnly value={state.value} data-rd-copy-value="" />
+        <button className={resolveSlotClass(props.slotProps, 'copyTrigger', 'rd-button')} type="button" data-rd-copy-button="" disabled={state.value === ''} aria-disabled={phase === 'pending' || undefined}>{state.copyLabel}</button>
       </Primitive.Control>
-      <div role="status" aria-live="polite">{clipboardStatus(phase, state)}</div>
+      <div className={resolveSlotClass(props.slotProps, 'status')} role="status" aria-live="polite">{clipboardStatus(phase, state)}</div>
     </Primitive.Root>
   </div>
 }

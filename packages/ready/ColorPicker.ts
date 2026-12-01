@@ -1,6 +1,8 @@
+import type { ReadySlotProps, ColorPickerSlot } from './component-api'
 import { validateAccessibleText } from './accessible-text'
 
 export interface ColorPickerProps {
+  slotProps?: ReadySlotProps<ColorPickerSlot>
   label: string
   /** An opaque color in #RRGGBB format, when controlled. */
   value?: string

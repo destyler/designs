@@ -162,3 +162,10 @@ export type ToastSlot = 'root' | 'title' | 'description' | 'closeTrigger' | 'reg
 export type TooltipSlot = 'trigger' | 'positioner' | 'content'
 export type HoverCardSlot = 'root' | 'trigger' | 'positioner' | 'content' | 'title' | 'description'
 export type TourSlot = 'trigger' | 'header' | 'actions' | 'content' | 'progress' | 'closeTrigger' | 'title' | 'description' | 'backTrigger' | 'nextTrigger'
+
+export type ClipboardSlot = 'root' | 'label' | 'control' | 'input' | 'copyTrigger' | 'status'
+export type ColorPickerSlot = 'root' | 'control' | 'valueSwatch' | 'swatchGroup' | 'swatchTrigger' | 'label' | 'input'
+export type EditSlot = 'root' | 'label' | 'area' | 'preview' | 'input' | 'control' | 'editTrigger' | 'submitTrigger' | 'cancelTrigger'
+export type QRCodeSlot = 'root' | 'frame' | 'pattern'
+export type SignatureSlot = 'root' | 'label' | 'hint' | 'control' | 'guide' | 'segment' | 'segmentPath' | 'actions' | 'status' | 'clearTrigger'
+export type TimerSlot = 'root' | 'area' | 'control' | 'actionTrigger' | 'resetTrigger'

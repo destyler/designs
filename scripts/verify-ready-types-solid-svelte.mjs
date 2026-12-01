@@ -31,7 +31,7 @@ for(const framework of ['solid','svelte']){
  if(framework==='svelte')await writeFile(join(folder,'svelte.config.js'),'export default {}')
  const props=framework==='solid'?`import type {ComponentProps} from 'solid-js';`:`import type {ComponentProps} from 'svelte';`
  await writeFile(join(folder,'contracts.ts'),`${props}
-import {Checkbox,Select,Dialog,NumberInput as ExpandedNumberInput,Combobox as ExpandedCombobox,OTPInput as ExpandedOTPInput,Slider as ExpandedSlider,RadioGroup as ExpandedRadioGroup,Field as BatchField,Label as BatchLabel,Fieldset as BatchFieldset,FileUpload as BatchFileUpload,Toggle as BatchToggle,ToggleGroup as BatchToggleGroup,Dynamic as BatchDynamic,Tabs as LayoutTabs,Pagination as LayoutPagination,Collapsible as LayoutCollapsible,Progress as LayoutProgress,Breadcrumbs as LayoutBreadcrumbs,Avatar as LayoutAvatar,Separator as LayoutSeparator,AspectRatio as LayoutAspectRatio,Calendar as CollectionCalendar,Carousel as CollectionCarousel,Collapse as CollectionCollapse,NavigationMenu as CollectionNavigationMenu,ScrollArea as CollectionScrollArea,Splitter as CollectionSplitter,Steps as CollectionSteps,Tree as CollectionTree,FloatingPanel as OverlayFloatingPanel,HoverCard as OverlayHoverCard,Menu as OverlayMenu,Popover as OverlayPopover,Toast as OverlayToast,Tooltip as OverlayTooltip,Tour as OverlayTour} from '@destyler/ready-prototype/${framework}';
+import {Checkbox,Select,Dialog,NumberInput as ExpandedNumberInput,Combobox as ExpandedCombobox,OTPInput as ExpandedOTPInput,Slider as ExpandedSlider,RadioGroup as ExpandedRadioGroup,Field as BatchField,Label as BatchLabel,Fieldset as BatchFieldset,FileUpload as BatchFileUpload,Toggle as BatchToggle,ToggleGroup as BatchToggleGroup,Dynamic as BatchDynamic,Tabs as LayoutTabs,Pagination as LayoutPagination,Collapsible as LayoutCollapsible,Progress as LayoutProgress,Breadcrumbs as LayoutBreadcrumbs,Avatar as LayoutAvatar,Separator as LayoutSeparator,AspectRatio as LayoutAspectRatio,Calendar as CollectionCalendar,Carousel as CollectionCarousel,Collapse as CollectionCollapse,NavigationMenu as CollectionNavigationMenu,ScrollArea as CollectionScrollArea,Splitter as CollectionSplitter,Steps as CollectionSteps,Tree as CollectionTree,FloatingPanel as OverlayFloatingPanel,HoverCard as OverlayHoverCard,Menu as OverlayMenu,Popover as OverlayPopover,Toast as OverlayToast,Tooltip as OverlayTooltip,Tour as OverlayTour,Clipboard as FinalClipboard,ColorPicker as FinalColorPicker,Edit as FinalEdit,QRCode as FinalQRCode,Signature as FinalSignature,Timer as FinalTimer} from '@destyler/ready-prototype/${framework}';
 type C=ComponentProps<typeof Checkbox>;type S=ComponentProps<typeof Select>;type D=ComponentProps<typeof Dialog>;
 const uncontrolled:C={label:'Consent',defaultChecked:true,required:true,error:'Error',onCheckedChange:value=>{const boolean:boolean=value}};
 const controlled:C={label:'Consent',checked:true,disabled:false,name:'check'};
@@ -137,6 +137,25 @@ const hoverRef:XHoverCardOverlay={label:'Profile',href:'#x',description:'Text',r
 const popoverHandler:XPopoverOverlay={trigger:'Open',title:'Title',slotProps:{closeTrigger:{onClick:()=>{}}}};
 // @ts-expect-error root ref is not native dialog ref
 const tourRef:XTourOverlay={label:'Tour',steps:[],rootRef:(node:HTMLDialogElement|null)=>{}};
+
+type XClipboardFinal=ComponentProps<typeof FinalClipboard>;
+const finalClipboard:XClipboardFinal={label:'Copy',value:'sample',rootProps:{id:'copy'},slotProps:{input:{className:'value'}}};
+type XColorPickerFinal=ComponentProps<typeof FinalColorPicker>;
+const finalColorPicker:XColorPickerFinal={label:'Color',defaultValue:'#112233',slotProps:{swatchTrigger:{className:'swatch'}}};
+type XEditFinal=ComponentProps<typeof FinalEdit>;
+const finalEdit:XEditFinal={label:'Edit',slotProps:{submitTrigger:{className:'save'}}};
+type XQRCodeFinal=ComponentProps<typeof FinalQRCode>;
+const finalQRCode:XQRCodeFinal={label:'QR',value:'test',size:128,slotProps:{frame:{className:'svg'}}};
+type XSignatureFinal=ComponentProps<typeof FinalSignature>;
+const finalSignature:XSignatureFinal={label:'Draw',slotProps:{segmentPath:{className:'stroke'}}};
+type XTimerFinal=ComponentProps<typeof FinalTimer>;
+const finalTimer:XTimerFinal={label:'Timer',rootProps:{id:'timer'},slotProps:{resetTrigger:{className:'reset'}}};
+// @ts-expect-error QR size is a numeric display size, not a recipe variant
+const qrSize:XQRCodeFinal={label:'QR',value:'sample',size:'sm'};
+// @ts-expect-error Signature owns the primitive root ID
+const signRoot:XSignatureFinal={label:'Draw',rootProps:{id:'override'}};
+// @ts-expect-error native input role is not a slot style
+const editRole:XEditFinal={label:'Edit',slotProps:{input:{role:'button'}}};
 // @ts-expect-error native field role cannot be overridden
 const fieldRole:XField={label:'Field',slotProps:{input:{role:'button'}}};
 // @ts-expect-error file input is not a visual slot
@@ -199,19 +218,19 @@ const extra:C={label:'C','aria-label':'Alternative'};
  const markup=framework==='solid'?`import {Checkbox,Select,Dialog} from '@destyler/ready-prototype/solid';export const fixture=<><Checkbox label="Consent" required error="Error" onCheckedChange={value=>{const v:boolean=value}}/><Select label="Plan" options={[{label:'A',value:'a'}]} onValueChange={value=>{const v:string=value}}/><Dialog title="Title" trigger="Open" onOpenChange={value=>{const v:boolean=value}}>Body</Dialog></>;`:`<script lang="ts">import {Checkbox,Select,Dialog} from '@destyler/ready-prototype/svelte';</script><Checkbox label="Consent" required error="Error" onCheckedChange={value=>{const v:boolean=value}}/><Select label="Plan" options={[{label:'A',value:'a'}]} onValueChange={value=>{const v:string=value}}/><Dialog title="Title" trigger="Open" onOpenChange={value=>{const v:boolean=value}}>Body</Dialog>`
  await writeFile(join(folder,framework==='solid'?'Fixture.tsx':'Fixture.svelte'),markup)
  const args=framework==='solid'?[join(installed,'typescript/bin/tsc'),'--noEmit','-p',join(folder,'tsconfig.json')]:[join(installed,'svelte-check/bin/svelte-check'),'--workspace',folder,'--tsconfig',join(folder,'tsconfig.json')]
- try{const log=run(process.execPath,args,folder);await writeFile(join(folder,'types.log'),log);console.log(framework,'PASS packed positive markup + 66 expected negative type cases')}
+ try{const log=run(process.execPath,args,folder);await writeFile(join(folder,'types.log'),log);console.log(framework,'PASS packed positive markup + 69 expected negative type cases')}
  catch(e){await writeFile(join(folder,'types.log'),String(e.stdout)+String(e.stderr));console.log(framework,'FAIL',String(e.stdout));process.exitCode=1}
  const contract=await readFile(join(folder,'contracts.ts'),'utf8');const expectedLines=contract.split('\n').flatMap((line,index)=>line.includes('@ts-expect-error')?[index+2]:[])
- assert.equal(expectedLines.length,66)
+ assert.equal(expectedLines.length,69)
  await writeFile(join(folder,'contracts.ts'),contract.replaceAll('@ts-expect-error','negative case'))
  let negative;try{run(process.execPath,args,folder);throw Error('Invalid cases unexpectedly compiled')}catch(e){if(!e.status)throw e;negative=stripVTControlCharacters(String(e.stdout)+String(e.stderr)).replaceAll('\r\n','\n')}
  // Hosted CI may color filenames/Error prefixes. Preserve strict diagnostics after removing presentation escapes.
  await writeFile(join(folder,'negative.log'),negative)
  const pattern=framework==='solid'?/contracts\.ts\((\d+),\d+\): error /g:/contracts\.ts:(\d+):\d+\nError:/g
  const lines=[...negative.matchAll(pattern)].map(match=>Number(match[1]));assert.deepEqual(lines,expectedLines,'Exactly one diagnostic at each intended negative fixture line')
- if(framework==='svelte')assert.match(negative,/found 66 errors and 0 warnings/)
- else assert.equal((negative.match(/error TS/g)||[]).length,66)
+ if(framework==='svelte')assert.match(negative,/found 69 errors and 0 warnings/)
+ else assert.equal((negative.match(/error TS/g)||[]).length,69)
  await writeFile(join(folder,'contracts.ts'),contract)
- console.log(framework,'PASS exact 66 diagnostic locations and packed export resolution')
+ console.log(framework,'PASS exact 69 diagnostic locations and packed export resolution')
  const pkg=JSON.parse(await readFile(join(ready,'package.json'),'utf8'));assert.ok(pkg.exports['./'+framework]);assert.ok(pkg.files.includes('accessible-text.ts'))
 }

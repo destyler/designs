@@ -182,3 +182,7 @@ Calendar, Collapse, Splitter and Tree use their existing div wrappers for native
 ### Overlays and status
 
 FloatingPanel, Popover, Toast, Tooltip and Tour reuse their existing div wrappers and preserve internal focus, host, controller and modal session ownership. HoverCard retains the span and native anchor, not a div wrapper. Menu preserves the context-owned DOM and its capture handlers; its root is a visual slot rather than a wrapper-ref contract. The slot classes apply only to visible parts; aria-describedby references, IDs, primitive callbacks and native dialog behavior remain owned by the adapters.
+
+### Specialized controls
+
+Clipboard and Timer reuse their existing div wrappers; ColorPicker, QRCode, Edit and Signature retain their primitive/native roots and their own state, semantic IDs, and event handling. QRCode size remains a numeric display size rather than an arbitrary recipe variant. Signature segmentPath classes apply to completed and draft SVG paths without taking ownership of drawing events. The visual slot contract is now present on all 45 consumer families; this does not extend the pilot recipe axes or make every native element a ref target.

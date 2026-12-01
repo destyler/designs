@@ -1,16 +1,20 @@
-import { createMemo } from 'solid-js'
+import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
+import { createMemo, createEffect, onCleanup, untrack } from 'solid-js'
 import { Timer as Primitive } from '@destyler-ui/solid/timer'
 import { readyTimerInterval, resetReadyTimer, timerAction, timerActionLabel, timerDisplay, timerText, type TimerProps } from '../Timer'
 
 export function Timer(props: TimerProps) {
   const text = createMemo(() => timerText(props))
-  return <div class="rd-component rd-timer">
-    <Primitive.Root role="group" aria-label={text().label} interval={readyTimerInterval}>
+  let wrapper: HTMLDivElement | undefined
+  const readyRoot=createMemo(()=>resolveRootApi(props.rootProps,'rd-component rd-timer'))
+  createEffect(()=>{const callback=props.rootRef;const cleanup=untrack(()=>attachRootRef(callback,wrapper));if(cleanup)onCleanup(cleanup)})
+  return <div class={readyRoot().className} {...readyRoot().attributes} ref={wrapper}>
+    <Primitive.Root class={resolveSlotClass(props.slotProps, 'root')} role="group" aria-label={text().label} interval={readyTimerInterval}>
       <Primitive.Context>{timer => <>
-        <Primitive.Area aria-live="off">{timerDisplay(timer().formattedTime)}</Primitive.Area>
-        <Primitive.Control>
-          <Primitive.ActionTrigger action={timerAction(timer())} class="rd-button">{timerActionLabel(timer(), text())}</Primitive.ActionTrigger>
-          <button type="button" class="rd-button" onClick={() => resetReadyTimer(timer())}>{text().resetLabel}</button>
+        <Primitive.Area class={resolveSlotClass(props.slotProps, 'area')} aria-live="off">{timerDisplay(timer().formattedTime)}</Primitive.Area>
+        <Primitive.Control class={resolveSlotClass(props.slotProps, 'control')}>
+          <Primitive.ActionTrigger action={timerAction(timer())} class={resolveSlotClass(props.slotProps, 'actionTrigger', 'rd-button')}>{timerActionLabel(timer(), text())}</Primitive.ActionTrigger>
+          <button type="button" class={resolveSlotClass(props.slotProps, 'resetTrigger', 'rd-button')} onClick={() => resetReadyTimer(timer())}>{text().resetLabel}</button>
         </Primitive.Control>
       </>}</Primitive.Context>
     </Primitive.Root>
