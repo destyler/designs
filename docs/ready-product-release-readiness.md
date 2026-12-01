@@ -58,6 +58,30 @@ version/release policy and project license before enabling publication.
 The private package currently has no declared license for its own code;
 the shadcn adaptation notice is not a substitute for that decision.
 
+### Compiled React distribution experiment
+
+The source package is unchanged. The opt-in
+`scripts/verify-ready-compiled-react.mjs <consumer pnpm-lock.yaml>`
+generates an isolated private React-only archive with ESM JavaScript and
+declarations, preserving individual modules and external React/UI peers.
+The emitted relative module specifiers point to real JavaScript files
+(including declaration imports). The CSS and theme exports remain independent.
+
+At the native-ref implementation checkpoint, the private experiment passed
+a seeded offline pnpm installation and node_modules-free frozen reinstall
+with the exact archive integrity, bundler and NodeNext type checking,
+Vite production build, and direct Node ESM SSR without a TS/JSX loader.
+All 45 component exports and the toast-controller export resolved; the four
+pilot controls rendered on the server without invoking their native refs.
+The standalone production browser quickstart at 360px passed the default
+value, custom slot radius, option selection and dialog Escape checks.
+These are React-only experimental results, not a published or selected
+distribution. The Vue, Solid, and Svelte delivery contracts still require
+their own verification; a fresh registry resolution remains unverified.
+The build emitted the existing upstream @destyler/date interop and chunk-size
+warnings, not an application build failure.
+
+
 ## Remaining acceptance gates
 
 - Four-family native focus pilot: Checkbox/Switch inputRef and Select/Dialog triggerRef, separate from wrapper refs; expand only when a use case and native ownership justify it.

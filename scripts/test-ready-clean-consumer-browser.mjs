@@ -5,10 +5,12 @@ import { join, extname, resolve } from 'node:path'
 import { chromium } from 'playwright'
 
 const directory=process.argv[2]
-if(!directory)throw Error('Usage: node scripts/test-ready-clean-consumer-browser.mjs <consumer evidence directory>')
+if(!directory)throw Error('Usage: node scripts/test-ready-clean-consumer-browser.mjs <consumer evidence directory> [react|vue|solid|svelte]')
+const frameworks=process.argv[3]?[process.argv[3]]:['react','vue','solid','svelte']
+assert.ok(frameworks.every(framework=>['react','vue','solid','svelte'].includes(framework)))
 const root=resolve(directory)
 const results=JSON.parse(await readFile(join(root,'results.json'),'utf8'))
-assert.equal(results.length,4)
+assert.equal(results.length,frameworks.length)
 assert.ok(results.every(result=>result.build==='pass'&&result.types==='pass'))
 const media={'.html':'text/html','.js':'text/javascript','.css':'text/css'}
 let current
@@ -23,7 +25,7 @@ let browser
 try{
   await new Promise((resolve,reject)=>server.listen(0,'127.0.0.1',resolve).once('error',reject))
   browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']})
-  for(const framework of ['react','vue','solid','svelte']){
+  for(const framework of frameworks){
     current=framework
     const page=await browser.newPage({viewport:{width:360,height:740}})
     page.setDefaultTimeout(10000)
