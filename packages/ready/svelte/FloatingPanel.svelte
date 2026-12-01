@@ -1,9 +1,10 @@
 <script lang="ts">
+  import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
   import { untrack, type Snippet } from 'svelte'
   import { FloatingPanel as Primitive } from '@destyler-ui/svelte/floating-panel'
   import { connectFloatingPanelFocus, floatingPanelGeometry, floatingPanelText, type FloatingPanelProps } from '../FloatingPanel'
 
-  let { trigger, title, moveHint, closeLabel, open, defaultOpen, onOpenChange, children }:
+  let { trigger, title, moveHint, closeLabel, open, defaultOpen, onOpenChange, children, slotProps, rootProps, rootRef }:
     FloatingPanelProps & { children?: Snippet } = $props()
   const text = $derived(floatingPanelText(trigger, title, moveHint, closeLabel))
   const id = $props.id()
@@ -17,19 +18,21 @@
     if (open === undefined) localOpen = next
     onOpenChange?.(next)
   }
+  const readyRoot=$derived(resolveRootApi(rootProps,'rd-component rd-floating-panel'))
+  $effect(()=>{const callback=rootRef,node=root;return untrack(()=>attachRootRef(callback,node))})
 </script>
 
-<div class="rd-component rd-floating-panel" bind:this={root}>
+<div class={readyRoot.className} {...readyRoot.attributes} bind:this={root}>
   <Primitive.Root {...floatingPanelGeometry} {ids} open={expanded} closeOnEscape allowOverflow={false} resizable={false} onOpenChange={change}>
-    <Primitive.Trigger class="rd-button" aria-haspopup="dialog" aria-expanded={expanded}>{text.trigger}</Primitive.Trigger>
-    <Primitive.Positioner>
-      <Primitive.Content aria-describedby={hintId}>
-        <Primitive.Header>
-          <Primitive.DragTrigger><Primitive.Title>{text.title}</Primitive.Title></Primitive.DragTrigger>
-          <Primitive.CloseTrigger class="rd-button">{text.closeLabel}</Primitive.CloseTrigger>
+    <Primitive.Trigger class={resolveSlotClass(slotProps, 'trigger', 'rd-button')} aria-haspopup="dialog" aria-expanded={expanded}>{text.trigger}</Primitive.Trigger>
+    <Primitive.Positioner class={resolveSlotClass(slotProps, 'positioner')}>
+      <Primitive.Content class={resolveSlotClass(slotProps, 'content')} aria-describedby={hintId}>
+        <Primitive.Header class={resolveSlotClass(slotProps, 'header')}>
+          <Primitive.DragTrigger class={resolveSlotClass(slotProps, 'dragTrigger')}><Primitive.Title class={resolveSlotClass(slotProps, 'title')}>{text.title}</Primitive.Title></Primitive.DragTrigger>
+          <Primitive.CloseTrigger class={resolveSlotClass(slotProps, 'closeTrigger', 'rd-button')}>{text.closeLabel}</Primitive.CloseTrigger>
         </Primitive.Header>
-        <p id={hintId} class="rd-floating-panel-hint">{text.moveHint}</p>
-        <Primitive.Body>{@render children?.()}</Primitive.Body>
+        <p id={hintId} class={resolveSlotClass(slotProps, 'hint', 'rd-floating-panel-hint')}>{text.moveHint}</p>
+        <Primitive.Body class={resolveSlotClass(slotProps, 'body')}>{@render children?.()}</Primitive.Body>
       </Primitive.Content>
     </Primitive.Positioner>
   </Primitive.Root>

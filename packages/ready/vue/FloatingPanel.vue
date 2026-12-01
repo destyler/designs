@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, useId } from 'vue'
+import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
+import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
 import { FloatingPanel as Primitive } from '@destyler-ui/vue'
 import { connectFloatingPanelFocus, floatingPanelGeometry, floatingPanelText, type FloatingPanelProps } from '../FloatingPanel'
 
@@ -11,7 +12,7 @@ const ids = { title: `${id}-title` }
 const hintId = `${id}-movement`
 const localOpen = ref(props.defaultOpen ?? false)
 const expanded = computed(() => props.open ?? localOpen.value)
-const root = ref<HTMLElement>()
+const root = ref<HTMLDivElement>()
 let disconnect: (() => void) | undefined
 onMounted(() => { if (root.value) disconnect = connectFloatingPanelFocus(root.value) })
 onBeforeUnmount(() => disconnect?.())
@@ -20,21 +21,23 @@ function change({ open: next }: { open: boolean }) {
   emit('update:open', next)
   emit('openChange', next)
 }
+const readyRoot=computed(()=>resolveRootApi(props.rootProps,'rd-component rd-floating-panel'))
+watch([()=>props.rootRef,root],([callback,node],_,onCleanup)=>{const cleanup=attachRootRef(callback,node);if(cleanup)onCleanup(cleanup)},{flush:'post'})
 </script>
 
 <template>
-  <div ref="root" class="rd-component rd-floating-panel">
+  <div ref="root" :class="readyRoot.className" v-bind="readyRoot.attributes">
     <Primitive.Root v-bind="floatingPanelGeometry" :ids="ids" :open="expanded" :close-on-escape="true"
       :allow-overflow="false" :resizable="false" @open-change="change">
-      <Primitive.Trigger class="rd-button" aria-haspopup="dialog" :aria-expanded="expanded">{{ text.trigger }}</Primitive.Trigger>
-      <Primitive.Positioner>
-        <Primitive.Content :aria-describedby="hintId">
-          <Primitive.Header>
-            <Primitive.DragTrigger><Primitive.Title>{{ text.title }}</Primitive.Title></Primitive.DragTrigger>
-            <Primitive.CloseTrigger class="rd-button">{{ text.closeLabel }}</Primitive.CloseTrigger>
+      <Primitive.Trigger :class="resolveSlotClass(props.slotProps, 'trigger', 'rd-button')" aria-haspopup="dialog" :aria-expanded="expanded">{{ text.trigger }}</Primitive.Trigger>
+      <Primitive.Positioner :class="resolveSlotClass(props.slotProps, 'positioner')">
+        <Primitive.Content :class="resolveSlotClass(props.slotProps, 'content')" :aria-describedby="hintId">
+          <Primitive.Header :class="resolveSlotClass(props.slotProps, 'header')">
+            <Primitive.DragTrigger :class="resolveSlotClass(props.slotProps, 'dragTrigger')"><Primitive.Title :class="resolveSlotClass(props.slotProps, 'title')">{{ text.title }}</Primitive.Title></Primitive.DragTrigger>
+            <Primitive.CloseTrigger :class="resolveSlotClass(props.slotProps, 'closeTrigger', 'rd-button')">{{ text.closeLabel }}</Primitive.CloseTrigger>
           </Primitive.Header>
-          <p :id="hintId" class="rd-floating-panel-hint">{{ text.moveHint }}</p>
-          <Primitive.Body><slot /></Primitive.Body>
+          <p :id="hintId" :class="resolveSlotClass(props.slotProps, 'hint', 'rd-floating-panel-hint')">{{ text.moveHint }}</p>
+          <Primitive.Body :class="resolveSlotClass(props.slotProps, 'body')"><slot /></Primitive.Body>
         </Primitive.Content>
       </Primitive.Positioner>
     </Primitive.Root>

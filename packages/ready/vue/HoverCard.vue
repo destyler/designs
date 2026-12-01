@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { resolveSlotClass } from '../component-api'
 import { computed, onBeforeUnmount, ref, useId } from 'vue';
 import { useHoverCard } from '@destyler-ui/vue';
 import { createHoverCardIntent, hoverCardPart, hoverCardPositioning, hoverCardTiming,
@@ -19,16 +20,16 @@ function onKeyDown(event: KeyboardEvent) {
 </script>
 
 <template>
-  <span class="rd-component rd-hover-card">
-    <a v-bind="hoverCardPart(api.getTriggerProps())" :href="config.href" :aria-describedby="descriptionId"
+  <span :class="resolveSlotClass(props.slotProps, 'root', 'rd-component rd-hover-card')">
+    <a :class="resolveSlotClass(props.slotProps, 'trigger')" v-bind="hoverCardPart(api.getTriggerProps())" :href="config.href" :aria-describedby="descriptionId"
       @pointerenter="intent.enter('trigger', $event.pointerType)" @pointerleave="intent.leave('trigger', $event.pointerType)"
       @focus="intent.focus" @blur="intent.blur" @keydown="onKeyDown">{{ config.label }}</a>
     <span :id="descriptionId" hidden>{{ config.title ? `${config.title}. ` : '' }}{{ config.description }}</span>
-    <span v-bind="api.getPositionerProps()">
-      <span v-bind="hoverCardPart(api.getContentProps())" aria-hidden="true"
+    <span v-bind="api.getPositionerProps()" :class="resolveSlotClass(props.slotProps, 'positioner')">
+      <span v-bind="hoverCardPart(api.getContentProps())" :class="resolveSlotClass(props.slotProps, 'content')" aria-hidden="true"
         @pointerenter="intent.enter('card', $event.pointerType)" @pointerleave="intent.leave('card', $event.pointerType)">
-        <strong v-if="config.title">{{ config.title }}</strong>
-        <span>{{ config.description }}</span>
+        <strong :class="resolveSlotClass(props.slotProps, 'title')" v-if="config.title">{{ config.title }}</strong>
+        <span :class="resolveSlotClass(props.slotProps, 'description')">{{ config.description }}</span>
       </span>
     </span>
   </span>

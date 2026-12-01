@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref } from 'vue';
+import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
+import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { useTour } from '@destyler-ui/vue';
 import { createTourSession, prepareTour, tourDialogProps, tourLabel, tourOptions, type TourOutcome, type TourProps } from '../Tour';
 
@@ -18,21 +19,24 @@ const action = computed(() => api.value.lastStep
 function start(event: MouseEvent) {
   session.start(dialog.value, event.currentTarget as HTMLButtonElement, api.value.start);
 }
+const wrapper = ref<HTMLDivElement>()
+const readyRoot=computed(()=>resolveRootApi(props.rootProps,'rd-component rd-tour'))
+watch([()=>props.rootRef,wrapper],([callback,node],_,onCleanup)=>{const cleanup=attachRootRef(callback,node);if(cleanup)onCleanup(cleanup)},{flush:'post'})
 </script>
 
 <template>
-  <div class="rd-component rd-tour">
-    <button type="button" aria-haspopup="dialog" class="rd-tour-start" @click="start">{{ tourLabel(label) }}</button>
-    <dialog v-bind="tourDialogProps(api.getContentProps())" ref="dialog" @cancel="session.cancel" @close="session.close">
-      <header class="rd-tour-head">
-        <span v-bind="api.getProgressTextProps()" role="status">{{ Math.max(1, api.stepIndex + 1) }} of {{ api.totalSteps }}</span>
-        <button v-bind="api.getCloseTriggerProps()">Close</button>
+  <div :class="readyRoot.className" v-bind="readyRoot.attributes" ref="wrapper">
+    <button type="button" aria-haspopup="dialog" :class="resolveSlotClass(props.slotProps, 'trigger', 'rd-tour-start')" @click="start">{{ tourLabel(label) }}</button>
+    <dialog :class="resolveSlotClass(props.slotProps, 'content')" v-bind="tourDialogProps(api.getContentProps())" ref="dialog" @cancel="session.cancel" @close="session.close">
+      <header :class="resolveSlotClass(props.slotProps, 'header', 'rd-tour-head')">
+        <span :class="resolveSlotClass(props.slotProps, 'progress')" v-bind="api.getProgressTextProps()" role="status">{{ Math.max(1, api.stepIndex + 1) }} of {{ api.totalSteps }}</span>
+        <button :class="resolveSlotClass(props.slotProps, 'closeTrigger')" v-bind="api.getCloseTriggerProps()">Close</button>
       </header>
-      <h2 v-bind="api.getTitleProps()">{{ step.title }}</h2>
-      <p v-bind="api.getDescriptionProps()">{{ step.description }}</p>
-      <div class="rd-tour-actions">
-        <button v-bind="api.getActionTriggerProps({ action: { label: 'Back', action: 'prev' } })">Back</button>
-        <button v-bind="action">{{ api.lastStep ? 'Finish' : 'Next' }}</button>
+      <h2 :class="resolveSlotClass(props.slotProps, 'title')" v-bind="api.getTitleProps()">{{ step.title }}</h2>
+      <p :class="resolveSlotClass(props.slotProps, 'description')" v-bind="api.getDescriptionProps()">{{ step.description }}</p>
+      <div :class="resolveSlotClass(props.slotProps, 'actions', 'rd-tour-actions')">
+        <button :class="resolveSlotClass(props.slotProps, 'backTrigger')" v-bind="api.getActionTriggerProps({ action: { label: 'Back', action: 'prev' } })">Back</button>
+        <button :class="resolveSlotClass(props.slotProps, 'nextTrigger')" v-bind="action">{{ api.lastStep ? 'Finish' : 'Next' }}</button>
       </div>
     </dialog>
   </div>

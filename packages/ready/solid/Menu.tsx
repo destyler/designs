@@ -1,3 +1,4 @@
+import { resolveSlotClass } from '../component-api'
 import { createMemo, createUniqueId, For, onCleanup } from 'solid-js'
 import { Menu as Primitive } from '@destyler-ui/solid/menu'
 import { allowMenuTab, emitMenuSelection, matchMenuClick, menuPosition, prepareMenu, preserveMenuOutsideFocus, type MenuProps } from '../Menu'
@@ -8,7 +9,7 @@ export function Menu(props: MenuProps) {
   return <Primitive.Root positioning={menuPosition} closeOnSelect loopFocus
     onSelect={event => emitMenuSelection(entries(), event.value, props.onSelect)}
     onOpenChange={event => props.onOpenChange?.(event.open)} onFocusOutside={preserveMenuOutsideFocus}>
-    <Primitive.Context>{api => <div class="rd-component rd-menu" ref={element => {
+    <Primitive.Context>{api => <div class={resolveSlotClass(props.slotProps, 'root', 'rd-component rd-menu')} ref={element => {
       const click = (event: MouseEvent) => matchMenuClick(event, api())
       element.addEventListener('click', click, true)
       element.addEventListener('keydown', allowMenuTab, true)
@@ -17,12 +18,12 @@ export function Menu(props: MenuProps) {
         element.removeEventListener('keydown', allowMenuTab, true)
       })
     }}>
-      <Primitive.Trigger disabled={entries().every(item => item.disabled)}>
+      <Primitive.Trigger class={resolveSlotClass(props.slotProps, 'trigger')} disabled={entries().every(item => item.disabled)}>
         {props.trigger}<span aria-hidden="true">⌄</span>
       </Primitive.Trigger>
-      <Primitive.Positioner>
-        <Primitive.Content>
-          <For each={entries()}>{item => <Primitive.Item value={item.id} valueText={item.label} disabled={item.disabled}>
+      <Primitive.Positioner class={resolveSlotClass(props.slotProps, 'positioner')}>
+        <Primitive.Content class={resolveSlotClass(props.slotProps, 'content')}>
+          <For each={entries()}>{item => <Primitive.Item class={resolveSlotClass(props.slotProps, 'item')} value={item.id} valueText={item.label} disabled={item.disabled}>
             {item.label}
           </Primitive.Item>}</For>
         </Primitive.Content>

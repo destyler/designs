@@ -1,6 +1,8 @@
+import type { ReadySlotProps, FloatingPanelSlot, ReadyRootOptions } from './component-api'
 import { validateAccessibleText } from './accessible-text'
 
-export interface FloatingPanelProps {
+export interface FloatingPanelProps extends ReadyRootOptions {
+  slotProps?: ReadySlotProps<FloatingPanelSlot>
   trigger: string
   title: string
   moveHint?: string

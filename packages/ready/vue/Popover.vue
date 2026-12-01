@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, useId } from 'vue'
+import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
+import { computed, useId, ref, watch } from 'vue'
 import { Popover as Primitive } from '@destyler-ui/vue'
 import { popoverPositioning, popoverText } from '../Popover'
 import type { PopoverProps } from '../Popover'
@@ -13,19 +14,22 @@ function change({ open }: { open: boolean }) {
   emit('update:open', open)
   emit('openChange', open)
 }
+const wrapper = ref<HTMLDivElement>()
+const readyRoot=computed(()=>resolveRootApi(props.rootProps,'rd-component rd-popover'))
+watch([()=>props.rootRef,wrapper],([callback,node],_,onCleanup)=>{const cleanup=attachRootRef(callback,node);if(cleanup)onCleanup(cleanup)},{flush:'post'})
 </script>
 
 <template>
-  <div class="rd-component rd-popover">
+  <div :class="readyRoot.className" v-bind="readyRoot.attributes" ref="wrapper">
     <Primitive.Root :open="open" :default-open="defaultOpen" :modal="false" :portalled="false"
       :positioning="popoverPositioning" :ids="ids" @open-change="change">
-      <Primitive.Trigger class="rd-button">{{ text.trigger }}</Primitive.Trigger>
-      <Primitive.Positioner>
-        <Primitive.Content :aria-labelledby="ids.title" :aria-describedby="text.description ? ids.description : undefined">
-          <Primitive.Title>{{ text.title }}</Primitive.Title>
-          <Primitive.Description v-if="text.description">{{ text.description }}</Primitive.Description>
-          <div class="rd-popover-body"><slot /></div>
-          <Primitive.CloseTrigger class="rd-button" :aria-label="text.closeLabel">{{ text.closeLabel }}</Primitive.CloseTrigger>
+      <Primitive.Trigger :class="resolveSlotClass(props.slotProps, 'trigger', 'rd-button')">{{ text.trigger }}</Primitive.Trigger>
+      <Primitive.Positioner :class="resolveSlotClass(props.slotProps, 'positioner')">
+        <Primitive.Content :class="resolveSlotClass(props.slotProps, 'content')" :aria-labelledby="ids.title" :aria-describedby="text.description ? ids.description : undefined">
+          <Primitive.Title :class="resolveSlotClass(props.slotProps, 'title')">{{ text.title }}</Primitive.Title>
+          <Primitive.Description :class="resolveSlotClass(props.slotProps, 'description')" v-if="text.description">{{ text.description }}</Primitive.Description>
+          <div :class="resolveSlotClass(props.slotProps, 'body', 'rd-popover-body')"><slot /></div>
+          <Primitive.CloseTrigger :class="resolveSlotClass(props.slotProps, 'closeTrigger', 'rd-button')" :aria-label="text.closeLabel">{{ text.closeLabel }}</Primitive.CloseTrigger>
         </Primitive.Content>
       </Primitive.Positioner>
     </Primitive.Root>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { Tooltip as Primitive } from '@destyler-ui/vue'
 import { attachTooltipPolicy, tooltipPositioning, tooltipText, type TooltipProps } from '../Tooltip'
 
@@ -10,14 +11,16 @@ const open = ref(false)
 let cleanup: (() => void) | undefined
 onMounted(() => { if (root.value) cleanup = attachTooltipPolicy(root.value, value => { open.value = value }) })
 onUnmounted(() => cleanup?.())
+const readyRoot=computed(()=>resolveRootApi(props.rootProps,'rd-component rd-tooltip'))
+watch([()=>props.rootRef,root],([callback,node],_,onCleanup)=>{const cleanup=attachRootRef(callback,node);if(cleanup)onCleanup(cleanup)},{flush:'post'})
 </script>
 
 <template>
-  <div ref="root" class="rd-component rd-tooltip">
+  <div ref="root" :class="readyRoot.className" v-bind="readyRoot.attributes">
     <Primitive.Root :open="open" interactive :close-on-escape="false" :close-on-click="false" :close-on-pointer-down="false" :close-on-scroll="false"
       :lazy-mount="false" :unmount-on-exit="false" :positioning="tooltipPositioning">
-      <Primitive.Trigger type="button" class="rd-button">{{ copy.trigger }}</Primitive.Trigger>
-      <Primitive.Positioner><Primitive.Content>{{ copy.text }}</Primitive.Content></Primitive.Positioner>
+      <Primitive.Trigger type="button" :class="resolveSlotClass(props.slotProps, 'trigger', 'rd-button')">{{ copy.trigger }}</Primitive.Trigger>
+      <Primitive.Positioner :class="resolveSlotClass(props.slotProps, 'positioner')"><Primitive.Content :class="resolveSlotClass(props.slotProps, 'content')">{{ copy.text }}</Primitive.Content></Primitive.Positioner>
     </Primitive.Root>
   </div>
 </template>

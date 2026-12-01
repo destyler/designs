@@ -1,6 +1,8 @@
+import type { ReadySlotProps, HoverCardSlot } from './component-api'
 import { validateAccessibleText } from './accessible-text';
 
 export type HoverCardProps = {
+  slotProps?: ReadySlotProps<HoverCardSlot>;
   /** Visible native link label. */
   label: string;
   /** Native destination: a relative URL, fragment, HTTP(S), mailto or tel. */

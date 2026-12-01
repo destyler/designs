@@ -29,7 +29,7 @@ for(const framework of ['react','vue']){
  const base={compilerOptions:{target:'ES2022',module:'ESNext',moduleResolution:'Bundler',strict:true,skipLibCheck:true,noEmit:true,lib:['ES2022','DOM','DOM.Iterable'],jsx:'react-jsx',esModuleInterop:true},include:['positive.tsx','positive.vue','contract.ts']}
  await writeFile(join(cwd,'tsconfig.json'),JSON.stringify(base))
  const importPath=`@destyler/ready-prototype/${framework}`
- let contract=`import {Checkbox,Select,Dialog,NumberInput as ExpandedNumberInput,Combobox as ExpandedCombobox,OTPInput as ExpandedOTPInput,Slider as ExpandedSlider,RadioGroup as ExpandedRadioGroup,Field as BatchField,Label as BatchLabel,Fieldset as BatchFieldset,FileUpload as BatchFileUpload,Toggle as BatchToggle,ToggleGroup as BatchToggleGroup,Dynamic as BatchDynamic,Tabs as LayoutTabs,Pagination as LayoutPagination,Collapsible as LayoutCollapsible,Progress as LayoutProgress,Breadcrumbs as LayoutBreadcrumbs,Avatar as LayoutAvatar,Separator as LayoutSeparator,AspectRatio as LayoutAspectRatio,Calendar as CollectionCalendar,Carousel as CollectionCarousel,Collapse as CollectionCollapse,NavigationMenu as CollectionNavigationMenu,ScrollArea as CollectionScrollArea,Splitter as CollectionSplitter,Steps as CollectionSteps,Tree as CollectionTree} from '${importPath}';\n`
+ let contract=`import {Checkbox,Select,Dialog,NumberInput as ExpandedNumberInput,Combobox as ExpandedCombobox,OTPInput as ExpandedOTPInput,Slider as ExpandedSlider,RadioGroup as ExpandedRadioGroup,Field as BatchField,Label as BatchLabel,Fieldset as BatchFieldset,FileUpload as BatchFileUpload,Toggle as BatchToggle,ToggleGroup as BatchToggleGroup,Dynamic as BatchDynamic,Tabs as LayoutTabs,Pagination as LayoutPagination,Collapsible as LayoutCollapsible,Progress as LayoutProgress,Breadcrumbs as LayoutBreadcrumbs,Avatar as LayoutAvatar,Separator as LayoutSeparator,AspectRatio as LayoutAspectRatio,Calendar as CollectionCalendar,Carousel as CollectionCarousel,Collapse as CollectionCollapse,NavigationMenu as CollectionNavigationMenu,ScrollArea as CollectionScrollArea,Splitter as CollectionSplitter,Steps as CollectionSteps,Tree as CollectionTree,FloatingPanel as OverlayFloatingPanel,HoverCard as OverlayHoverCard,Menu as OverlayMenu,Popover as OverlayPopover,Toast as OverlayToast,Tooltip as OverlayTooltip,Tour as OverlayTour} from '${importPath}';\n`
  contract+=framework==='react'?`import type {ComponentProps} from 'react';type C=ComponentProps<typeof Checkbox>;type S=ComponentProps<typeof Select>;type D=ComponentProps<typeof Dialog>;\n`:`type C=InstanceType<typeof Checkbox>['$props'];type S=InstanceType<typeof Select>['$props'];type D=InstanceType<typeof Dialog>['$props'];\n`
  contract+=`import type {Option} from '@destyler/ready-prototype/types';
 const options:Option[]=[{value:'a',label:'A',disabled:true}];
@@ -126,6 +126,27 @@ const scrollBad:XScrollAreaCollection={label:'Scroll',orientation:'diagonal'};
 const treeBad:XTreeCollection={label:'Files',items:[],slotProps:{branchText:{role:'button'}}};
 // @ts-expect-error native nav cannot receive a wrapper ref
 const stepsBad:XStepsCollection={label:'Steps',items:[],rootRef:()=>{}};
+
+type XFloatingPanelOverlay=${framework==='react'?'ComponentProps<typeof OverlayFloatingPanel>':"InstanceType<typeof OverlayFloatingPanel>['$props']"};
+const overlayFloatingPanel:XFloatingPanelOverlay={trigger:'Float',title:'Title',rootProps:{id:'float'},slotProps:{dragTrigger:{className:'drag'}}};
+type XHoverCardOverlay=${framework==='react'?'ComponentProps<typeof OverlayHoverCard>':"InstanceType<typeof OverlayHoverCard>['$props']"};
+const overlayHoverCard:XHoverCardOverlay={label:'Profile',href:'#profile',description:'Description',slotProps:{trigger:{className:'link'}}};
+type XMenuOverlay=${framework==='react'?'ComponentProps<typeof OverlayMenu>':"InstanceType<typeof OverlayMenu>['$props']"};
+const overlayMenu:XMenuOverlay={trigger:'Actions',items:[],slotProps:{item:{className:'item'}}};
+type XPopoverOverlay=${framework==='react'?'ComponentProps<typeof OverlayPopover>':"InstanceType<typeof OverlayPopover>['$props']"};
+const overlayPopover:XPopoverOverlay={trigger:'Open',title:'Title',rootProps:{id:'popover'},slotProps:{content:{className:'panel'}}};
+type XToastOverlay=${framework==='react'?'ComponentProps<typeof OverlayToast>':"InstanceType<typeof OverlayToast>['$props']"};
+const overlayToast:XToastOverlay={controller:{show:()=>undefined,dismiss:()=>{}},slotProps:{title:{className:'title'}}};
+type XTooltipOverlay=${framework==='react'?'ComponentProps<typeof OverlayTooltip>':"InstanceType<typeof OverlayTooltip>['$props']"};
+const overlayTooltip:XTooltipOverlay={trigger:'Hint',text:'Text',rootProps:{id:'tooltip'},slotProps:{content:{className:'tip'}}};
+type XTourOverlay=${framework==='react'?'ComponentProps<typeof OverlayTour>':"InstanceType<typeof OverlayTour>['$props']"};
+const overlayTour:XTourOverlay={label:'Tour',steps:[],slotProps:{nextTrigger:{className:'next'}}};
+// @ts-expect-error native anchor is not a div wrapper
+const hoverRef:XHoverCardOverlay={label:'Profile',href:'#x',description:'Text',rootRef:()=>{}};
+// @ts-expect-error no arbitrary event override on close slot
+const popoverHandler:XPopoverOverlay={trigger:'Open',title:'Title',slotProps:{closeTrigger:{onClick:()=>{}}}};
+// @ts-expect-error root ref is not native dialog ref
+const tourRef:XTourOverlay={label:'Tour',steps:[],rootRef:(node:HTMLDialogElement|null)=>{}};
 // @ts-expect-error native field role cannot be overridden
 const fieldRole:XField={label:'Field',slotProps:{input:{role:'button'}}};
 // @ts-expect-error file input is not a visual slot
@@ -190,14 +211,14 @@ const wrongOpenCallback:D={trigger:'Open',title:'Title',onOpenChange(value:strin
  const command=framework==='react'?'node_modules/typescript/bin/tsc':'node_modules/vue-tsc/bin/vue-tsc.js'
  try{await writeFile(join(cwd,'check.log'),run(process.execPath,[command,'--noEmit'],cwd));console.log(framework,'PASS')}catch(error){await writeFile(join(cwd,'check.log'),error.stdout??String(error));throw error}
  const expectedLines=contract.split('\n').flatMap((line,index)=>line.includes('@ts-expect-error')?[index+2]:[])
- assert.equal(expectedLines.length,62)
+ assert.equal(expectedLines.length,65)
  await writeFile(join(cwd,'contract.ts'),contract.replaceAll('@ts-expect-error','negative case'))
  let negative='';try{run(process.execPath,[command,'--noEmit'],cwd);assert.fail('Invalid contracts unexpectedly compiled')}catch(error){if(error.code==='ERR_ASSERTION')throw error;negative=error.stdout??''}
  await writeFile(join(cwd,'contract-negative.log'),negative)
  assert.deepEqual([...negative.matchAll(/contract\.ts\((\d+),\d+\): error TS/g)].map(match=>Number(match[1])),expectedLines,negative)
- assert.equal((negative.match(/error TS/g)||[]).length,62,negative)
+ assert.equal((negative.match(/error TS/g)||[]).length,65,negative)
  await writeFile(join(cwd,'contract.ts'),contract)
- console.log(framework,'PASS exact 62 negative diagnostic locations and packed exports')
+ console.log(framework,'PASS exact 65 negative diagnostic locations and packed exports')
  if(framework==='vue'){
   await writeFile(join(cwd,'negative.vue'),`<script setup lang="ts">import {Checkbox,Select,Dialog} from '${importPath}';function bad(v:number){}</script>
 <template>

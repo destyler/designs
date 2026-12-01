@@ -178,3 +178,7 @@ Tabs and Breadcrumbs reuse their existing wrapper contract. Pagination, Collapsi
 ### Collections and navigation
 
 Calendar, Collapse, Splitter and Tree use their existing div wrappers for native attributes/ref. Splitter preserves its mandatory rd-splitter hook; Calendar retains its inline grid guard. Tree passes the same typed slot classes through recursive nodes. Carousel, NavigationMenu, ScrollArea and Steps use existing native/primitive roots, never introduce wrapper refs, and preserve navigation/link semantics. Repeated items, panels and recursive nodes receive a shared class for each anatomy slot, not extra behavioral props.
+
+### Overlays and status
+
+FloatingPanel, Popover, Toast, Tooltip and Tour reuse their existing div wrappers and preserve internal focus, host, controller and modal session ownership. HoverCard retains the span and native anchor, not a div wrapper. Menu preserves the context-owned DOM and its capture handlers; its root is a visual slot rather than a wrapper-ref contract. The slot classes apply only to visible parts; aria-describedby references, IDs, primitive callbacks and native dialog behavior remain owned by the adapters.

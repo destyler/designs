@@ -210,6 +210,8 @@ not change a family's primitive interaction model.
 | Checkbox, Switch, Select, Dialog | Mount-time defaults; wrapper attributes/ref; typed visual slots; scoped size recipes |
 | NumberInput, Combobox, OTPInput | Wrapper attributes/ref and typed visual slots; existing behavior/defaults preserved |
 | RadioGroup, Slider | Typed visual slots, preserving existing primitive root and its IDs; no wrapper/ref or size contract |
+| FloatingPanel, Popover, Toast, Tooltip, Tour | Existing wrapper attributes/ref and typed visual slots |
+| HoverCard, Menu | Typed visual slots on the existing span or context-owned root |
 | Calendar, Collapse, Splitter, Tree | Existing wrapper attributes/ref and typed visual slots, including recursive Tree anatomy |
 | Carousel, NavigationMenu, ScrollArea, Steps | Typed visual slots on existing primitive/native roots |
 | Tabs, Breadcrumbs | Existing wrapper attributes/ref and typed visual slots |
@@ -224,7 +226,7 @@ packed four-framework browser contract exercises native number keyboard
 steps, searchable Combobox and empty status, OTP digits/serialization, radio
 selection and slider keyboard/value serialization, slot classes and root
 ref mount/teardown. Separate server rendering tests verify markup and that
-no root ref callback runs on the server. The remaining 13 families are
+no root ref callback runs on the server. The remaining 6 families are
 implemented but have not yet adopted this shared API contract; do not
 advertise uniform slots or recipes across the catalog.
 
@@ -236,3 +238,5 @@ wrapper callback lifecycle for Toggle/ToggleGroup.
 The layout batch preserves native landmark and tab semantics, pagination items and ellipsis, disclosure trigger, progress label association, avatar fallback, separator orientation and aspect-ratio geometry. Tabs and Breadcrumbs expose their existing outer div; Vue Collapsible and Progress preserve their existing wrapper, while their visual root slot targets the primitive like the other adapters. Shared API adoption is now 24 of 45 families.
 
 The collection/navigation batch extends the shared API to eight more families (32 of 45). Calendar retains the inline root and grid keyboard guard. Tree propagates the slot contract through every recursively rendered node. Splitter preserves its original wrapper and panel/handle IDs. Steps preserves the native navigation landmark; NavigationMenu preserves native links and the keyboard disclosure contract.
+
+The overlay batch extends adoption to 39 of 45 families. FloatingPanel and Tooltip retain their internal DOM listeners; Toast preserves its controller host lifecycle; Tour preserves native dialog/session ownership. HoverCard retains the native anchor and description; Menu keeps its context-owned capture handlers.

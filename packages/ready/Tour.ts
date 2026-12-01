@@ -1,8 +1,10 @@
+import type { ReadySlotProps, TourSlot, ReadyRootOptions } from './component-api'
 import { validateAccessibleText } from './accessible-text';
 
 export type TourStep = { id: string; title: string; description: string };
 export type TourOutcome = 'finished' | 'dismissed';
-export type TourProps = {
+export type TourProps = ReadyRootOptions & {
+  slotProps?: ReadySlotProps<TourSlot>;
   /** Visible name of the button that starts the tour. */
   label: string;
   /** A nonempty, fixed sequence of centered text-only steps. Read at mount. */

@@ -1,3 +1,4 @@
+import type { ReadySlotProps, ToastSlot, ReadyRootOptions } from './component-api'
 import { validateAccessibleText } from './accessible-text'
 
 export interface ToastMessage {
@@ -14,7 +15,8 @@ export interface ToastController {
   dismiss(id: string): void
 }
 
-export interface ToastProps {
+export interface ToastProps extends ReadyRootOptions {
+  slotProps?: ReadySlotProps<ToastSlot>
   controller: ToastController
   label?: string
 }
