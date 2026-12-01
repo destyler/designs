@@ -209,6 +209,41 @@ installation, frozen reinstall, types and production builds. The installed
 published date module was restored in the Next fixture and the clean build
 again failed on the upstream missing default export.
 
+The user subsequently authorized fixing the problem while deferring the
+public Designs name. Core's local fix commit
+`6461e68559e597e6a530ab2ee0726ea2cd8ffb2d` corrects both the runtime
+interop and the packed consumer gate, which previously accepted this exact
+missing-default warning. The gate now requires zero baseline warnings and
+deliberately restores the bad static default access as a negative control,
+in addition to missing namespace and named-export controls.
+
+The genuine Core date tarball was built from that source using Node 24.16.0,
+the repository's tsdown configuration, locked tsdown 0.23.1/Rolldown 1.2.13,
+and pnpm pack. All 277 date unit tests in 11 files passed. The date-specific
+portion of the packed consumer gate passed native and Chromium runtime
+assertions, 216 ISO cases per peer per runtime, strict types for all three
+resolution modes, zero baseline Vite 8.3.4 warnings and all export controls
+for exact peer versions 3.0.0, 3.10.1 and 3.12.4. The unrelated workspace
+package portions of that gate were not rerun in the sparse checkout.
+
+A new independent Next.js 16.4.6 project installed the privately built
+Core date tarball and the exact newest Designs unified tarball (not a patched
+node_modules). Package lock integrity and single installed copy were
+verified. Both Turbopack and Webpack production builds and real browser
+interactions at 360px passed, including server-page Select, controlled
+Select callback, Dialog Escape, theme CSS, and inline Calendar date
+selection and next-month navigation. Reproduce with:
+
+```sh
+node scripts/verify-ready-next-consumer.mjs <ready.tgz> --date-archive <core-date.tgz>
+```
+
+The optional date archive is a deliberate local dependency; omit it when
+testing the actual published dependency after the normal Core release.
+This proves the local fix without manual dependency edits, but not public
+npm availability, remote CI, or permission to publish.
+
+
 
 ## Remaining acceptance gates
 
