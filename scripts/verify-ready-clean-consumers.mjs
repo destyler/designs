@@ -45,7 +45,7 @@ for (const [framework, config] of Object.entries(configurations)) {
   if (documented) run('node', [join(root, 'scripts/create-ready-consumer.mjs'), framework, cwd, join(folder, packed.filename)], root)
   else await writeFile(join(cwd, 'package.json'), JSON.stringify({ name: `ready-clean-${framework}`, private: true, type: 'module', dependencies }, null, 2))
   try {
-    const installArgs = pnpm ? ['install','--ignore-scripts',...(process.argv.includes('--offline')?['--offline']:[]),'--config.fetch-retries=0','--config.fetch-timeout=30000'] : ['install', '--no-audit', '--no-fund', '--cache', '/tmp/ready-clean-npm-cache', '--fetch-retries=0', '--fetch-timeout=30000']
+    const installArgs = pnpm ? ['install','--ignore-scripts',...(process.argv.includes('--offline')?['--offline']:[])] : ['install', '--no-audit', '--no-fund', '--cache', '/tmp/ready-clean-npm-cache', '--fetch-retries=0', '--fetch-timeout=30000']
     if(seedLocks) await writeFile(join(cwd,'pnpm-lock.yaml'),await readFile(join(seedLocks,framework,'pnpm-lock.yaml')))
     await writeFile(join(cwd, 'install.log'), run(manager, [...installArgs,...(seedLocks?['--no-frozen-lockfile']:[])], cwd))
     if (pnpm) {

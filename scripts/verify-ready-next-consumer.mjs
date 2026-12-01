@@ -17,7 +17,7 @@ assert.ok(ready,'Usage: node scripts/verify-ready-next-consumer.mjs <Ready tarba
 if(dateIndex>=0)assert.ok(date,'--date-archive requires a local tarball')
 const directory=await mkdtemp('/tmp/ready-next-verified-')
 console.log('Next consumer evidence:',directory)
-const manifest={private:true,type:'module',scripts:{build:'next build',start:'next start'},dependencies:{next:'16.4.6',react:'19.2.0','react-dom':'19.2.0','@destyler-ui/react':'0.0.6','@destyler/ready-prototype':'file:'+ready,...(date?{'@destyler/date':'file:'+date}:{})}}
+const manifest={private:true,type:'module',scripts:{build:'next build',start:'next start'},dependencies:{next:'16.4.6',react:'19.2.0','react-dom':'19.2.0','@destyler-ui/react':'0.0.7','@destyler/ready-prototype':'file:'+ready,...(date?{'@destyler/date':'file:'+date}:{})}}
 await mkdir(join(directory,'app'))
 await writeFile(join(directory,'package.json'),JSON.stringify(manifest,null,2))
 await writeFile(join(directory,'app/layout.jsx'),`import '@destyler/ready-prototype/theme.css'
@@ -45,6 +45,18 @@ for(const [name,archive] of [['@destyler/ready-prototype',ready],['@destyler/dat
  const [,entry]=entries[0]
  assert.ok(entry.resolved.startsWith('file:'))
  assert.equal(entry.integrity,'sha512-'+createHash('sha512').update(await readFile(archive)).digest('base64'))
+}
+if(!date){
+ const ui=lock.packages['node_modules/@destyler-ui/react']
+ assert.equal(ui.version,'0.0.7')
+ const core=Object.entries(lock.packages).filter(([name])=>/node_modules\/@destyler\//.test(name)&&!name.endsWith('/ready-prototype'))
+ assert.ok(core.length>0)
+ for(const [name,entry] of core){
+  assert.equal(entry.version,'0.3.7',name)
+  assert.ok(entry.resolved.startsWith('https://registry.npmjs.org/'),name)
+ }
+ assert.ok(core.some(([name])=>name.endsWith('/calendar'))&&core.some(([name])=>name.endsWith('/date')))
+ console.log('PASS registry dependency graph: UI 0.0.7, '+core.length+' Core 0.3.7 packages')
 }
 async function inspectBrowser(bundler){
  const reservation=createServer()

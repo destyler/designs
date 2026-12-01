@@ -189,7 +189,7 @@ Sample inputs live in [the Storybook catalog](examples/storybook/catalog.ts) and
 its fixture files. The npm dev and build scripts generate one CSF file per
 component; restart the dev command after adding or removing a component.
 
-The Ready Calendar uses the mount-time inline mode of UI 0.0.6 (Core 0.3.6).
+The Ready Calendar uses the mount-time inline mode of UI 0.0.7 (Core 0.3.7).
 The strict Chromium check renders all 180 stories and separately exercises
 a real inline Calendar inside Dialog in all four native runtimes, including
 Escape and focus restoration. Geometry checks cover usable Calendar

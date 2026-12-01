@@ -245,6 +245,42 @@ npm availability, remote CI, or permission to publish.
 
 
 
+## Published Core and UI integration (2026-12-01)
+
+Core [0.3.7](https://github.com/destyler/destyler/releases/tag/v0.3.7) and
+UI [0.0.7](https://github.com/destyler/ui/releases/tag/v0.0.7) were published
+through their standard main-based release workflows. The four UI manifests
+require `^0.3.7`; updating only UI React in a real existing UI 0.0.6/Core
+0.3.6 npm lock (without dependency overrides) moved all 69 Core packages to
+0.3.7 and passed strict-peer frozen `npm ci`.
+
+The private Ready prototype now pins the four UI adapters to 0.0.7; name,
+version, publication status and licensing remain unchanged. The updated
+source passed 353/353 tests. Fresh framework-specific compiled archives
+passed frozen pnpm installs, NodeNext declarations, production Vite builds
+and React/Vue native SSR or Solid/Svelte compiler SSR fixtures. The new
+unified tarball (`sha512-NtPgrSxHhuA+joHUYurQuoTzxK4/DhfI7hnVv0xeVcS50aH4154QB77zzWPOO0naZN8hs2trnovryUPaLAiBJA==`)
+passed four independent seeded-lock/frozen pnpm documented consumers,
+production builds, types and actual Chromium 360px interaction checks.
+All four locks resolved UI 0.0.7 and Calendar/Date 0.3.7.
+
+A clean independent Next.js 16.4.6 consumer installed the exact unified
+archive plus registry UI 0.0.7 and 69 Core 0.3.7 packages with no local Core
+archive or node_modules modification. Turbopack and Webpack production
+builds, server-page Select, controlled Select, Dialog Escape, theme CSS and
+Calendar selection/month navigation passed in Chromium at 360px.
+
+```sh
+node scripts/verify-ready-next-consumer.mjs <ready.tgz>
+```
+
+A pnpm 11.5.3 config CLI timeout typed as a string caused an unrelated
+consumer-runner failure. The runner now uses pnpm defaults, retaining the
+existing 180-second subprocess timeout and frozen lock assertions; rerun
+passed. The compiled consumer opt-in environment `READY_CONSUMER_ONLINE=1`
+allows new registry versions to refresh seed locks before frozen offline
+reinstall. None of these checks publishes the private Ready candidate.
+
 ## Remaining acceptance gates
 
 - Four-family native focus pilot: Checkbox/Switch inputRef and Select/Dialog triggerRef, separate from wrapper refs; expand only when a use case and native ownership justify it.
