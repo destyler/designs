@@ -58,12 +58,14 @@ version/release policy and project license before enabling publication.
 The private package currently has no declared license for its own code;
 the shadcn adaptation notice is not a substitute for that decision.
 
-### Compiled React distribution experiment
+### Compiled React and Vue distribution experiments
 
 The source package is unchanged. The opt-in
-`scripts/verify-ready-compiled-react.mjs <consumer pnpm-lock.yaml>`
-generates an isolated private React-only archive with ESM JavaScript and
-declarations, preserving individual modules and external React/UI peers.
+`scripts/verify-ready-compiled.mjs <consumer pnpm-lock.yaml> [react|vue]`
+generates an isolated private single-framework archive with ESM JavaScript
+and declarations, preserving individual modules and external framework/UI
+peers. React uses tsc; Vue uses vue-tsc declarations with a Vite SFC
+library build. No raw TSX or Vue SFC is packed in these archives.
 The emitted relative module specifiers point to real JavaScript files
 (including declaration imports). The CSS and theme exports remain independent.
 
@@ -75,9 +77,12 @@ All 45 component exports and the toast-controller export resolved; the four
 pilot controls rendered on the server without invoking their native refs.
 The standalone production browser quickstart at 360px passed the default
 value, custom slot radius, option selection and dialog Escape checks.
-These are React-only experimental results, not a published or selected
-distribution. The Vue, Solid, and Svelte delivery contracts still require
-their own verification; a fresh registry resolution remains unverified.
+The Vue experiment also passed the same independent install, NodeNext and
+Vue SFC type checking, production build, and direct Node ESM SSR with the
+compiled render functions. Both NodeNext tests reject a button callback
+passed to the native checkbox input ref. These are experimental results,
+not a published or selected distribution. Solid and Svelte require
+separate verification; a fresh registry resolution remains unverified.
 The build emitted the existing upstream @destyler/date interop and chunk-size
 warnings, not an application build failure.
 
