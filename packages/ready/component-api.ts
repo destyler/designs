@@ -99,6 +99,35 @@ export function attachRootRef(callback: ReadyRootOptions['rootRef'], element: HT
   return () => callback(null)
 }
 
+/** Native focus targets are distinct from the outer layout wrapper. */
+export interface ReadyInputRefOptions {
+  inputRef?: (element: HTMLInputElement | null) => void
+}
+export interface ReadyTriggerRefOptions {
+  triggerRef?: (element: HTMLButtonElement | null) => void
+}
+const nativeControl = {
+  checkbox: 'input[type="checkbox"]',
+  switch: 'input[type="checkbox"]',
+  select: 'button[data-scope="select"][data-part="trigger"]',
+  dialog: 'button[data-scope="dialog"][data-part="trigger"]',
+} as const
+type NativeControl = keyof typeof nativeControl
+type NativeElement<F extends NativeControl> = F extends 'checkbox' | 'switch' ? HTMLInputElement : HTMLButtonElement
+/** The pilot controls have one stable, always-mounted focus target. Never bind a nested Ready component. */
+export function attachNativeRef<F extends NativeControl>(
+  family: F,
+  callback: ((element: NativeElement<F> | null) => void) | undefined,
+  wrapper: HTMLDivElement | undefined | null,
+) {
+  if (!callback || !wrapper) return
+  const element = [...wrapper.querySelectorAll<NativeElement<F>>(nativeControl[family])]
+    .find(node => node.closest('.rd-component') === wrapper)
+  if (!element) return
+  callback(element)
+  return () => callback(null)
+}
+
 /** Visual slot overrides are intentionally distinct from behavior and native refs. */
 export type ReadySlotProps<Slot extends string> = Partial<Record<Slot, { className?: string }>>
 export type CheckboxSlot = 'root' | 'control' | 'indicator' | 'label' | 'description' | 'error'

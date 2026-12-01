@@ -1,13 +1,13 @@
 <script lang="ts">
   import { untrack } from 'svelte'
-  import { resolveRootApi, attachRootRef, resolveSlotClass, resolveRecipeApi } from '../component-api'
+  import { resolveRootApi, attachRootRef, attachNativeRef, resolveSlotClass, resolveRecipeApi } from '../component-api'
   import { Switch as Primitive } from '@destyler-ui/svelte/switch'
   import { useFieldContext } from '@destyler-ui/svelte/field'
   import { validateAccessibleText } from '../accessible-text'
   import { describeField } from '../switch-description'
   import type { SwitchProps } from '../types'
 
-  let { label, description, error, checked, defaultChecked, disabled, required, name, value, onCheckedChange, rootProps, rootRef, slotProps, size }: SwitchProps = $props()
+  let { label, description, error, checked, defaultChecked, disabled, required, name, value, onCheckedChange, rootProps, rootRef, inputRef, slotProps, size }: SwitchProps = $props()
   const field = useFieldContext()
   const id = $props.id()
   let element: HTMLDivElement
@@ -15,6 +15,7 @@
   $effect(() => { element?.querySelector('input')?.setCustomValidity(error ?? '') })
   const root=$derived(resolveRootApi(rootProps))
   $effect(()=>{const callback=rootRef,node=element;return untrack(()=>attachRootRef(callback,node))})
+  $effect(()=>{const callback=inputRef,node=element;return untrack(()=>attachNativeRef('switch',callback,node))})
 </script>
 
 <div bind:this={element} class={root.className} {...root.attributes} {...resolveRecipeApi('switch',{size})}>

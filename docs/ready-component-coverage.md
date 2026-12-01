@@ -207,7 +207,7 @@ not change a family's primitive interaction model.
 
 | Ready families | Shared API adopted |
 | --- | --- |
-| Checkbox, Switch, Select, Dialog | Mount-time defaults; wrapper attributes/ref; typed visual slots; scoped size recipes |
+| Checkbox, Switch, Select, Dialog | Mount-time defaults; wrapper attributes/ref; native inputRef (Checkbox/Switch) or triggerRef (Select/Dialog); typed visual slots; scoped size recipes |
 | NumberInput, Combobox, OTPInput | Wrapper attributes/ref and typed visual slots; existing behavior/defaults preserved |
 | RadioGroup, Slider | Typed visual slots, preserving existing primitive root and its IDs; no wrapper/ref or size contract |
 | Clipboard, Timer | Existing wrapper attributes/ref and typed visual slots |

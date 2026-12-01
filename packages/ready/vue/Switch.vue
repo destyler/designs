@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveRootApi, attachRootRef, resolveSlotClass, resolveRecipeApi } from '../component-api'
+import { resolveRootApi, attachRootRef, attachNativeRef, resolveSlotClass, resolveRecipeApi } from '../component-api'
 import { computed, useId, ref, watchPostEffect, watch } from 'vue'
 import { Switch as Primitive, useFieldContext } from '@destyler-ui/vue'
 import { validateAccessibleText } from '../accessible-text'
@@ -21,6 +21,7 @@ function change({ checked }: { checked: boolean }) {
 }
 const root = computed(()=>resolveRootApi(props.rootProps))
 watch([()=>props.rootRef,element],([callback,node],_,onCleanup)=>{const cleanup=attachRootRef(callback,node);if(cleanup)onCleanup(cleanup)},{flush:'post'})
+watch([()=>props.inputRef,element],([callback,node],_,onCleanup)=>{const cleanup=attachNativeRef('switch',callback,node);if(cleanup)onCleanup(cleanup)},{flush:'post'})
 </script>
 
 <template>

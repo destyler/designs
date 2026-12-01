@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveRootApi, attachRootRef, resolveSlotClass, resolveRecipeApi } from '../component-api'
+import { resolveRootApi, attachRootRef, attachNativeRef, resolveSlotClass, resolveRecipeApi } from '../component-api'
 import type { DialogProps } from '../types'
 import { validateAccessibleText } from '../accessible-text'
 import { ref, computed, useId, watch } from 'vue'
@@ -15,6 +15,7 @@ function change(value: boolean) { local.value = value; emit('update:open', value
 function validateText() { validateAccessibleText(props.trigger, 'Dialog', 'trigger'); validateAccessibleText(props.title, 'Dialog', 'title'); validateAccessibleText(props.closeLabel ?? 'Close', 'Dialog', 'closeLabel'); return undefined }
 const root = computed(()=>resolveRootApi(props.rootProps))
 watch([()=>props.rootRef,element],([callback,node],_,onCleanup)=>{const cleanup=attachRootRef(callback,node);if(cleanup)onCleanup(cleanup)},{flush:'post'})
+watch([()=>props.triggerRef,element],([callback,node],_,onCleanup)=>{const cleanup=attachNativeRef('dialog',callback,node);if(cleanup)onCleanup(cleanup)},{flush:'post'})
 </script>
 <template>
   <div ref="element" :class="[validateText(),root.className]" v-bind="{...root.attributes,...resolveRecipeApi('dialog',{size})}"><Dialog.Root :open="current" @open-change="change($event.open)">

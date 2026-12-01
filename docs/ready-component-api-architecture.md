@@ -60,7 +60,7 @@ frameworks before generalizing, then extend across the component catalog.
 | --- | --- | --- |
 | Initial uncontrolled value | All four pilot components accept mount-time defaults; controlled values take precedence. | Packed browser tests cover changed default props, pending default keys and controlled false/empty precedence and veto; SSR/hydration covers both controlled and default modes. Never use a prop change to reset persistent state implicitly. |
 | Consumer event | Scalar callbacks for JSX/Svelte and native Vue model updates; primitive events stay internal. | Specify when each event reports proposal versus committed state and retain framework idioms. |
-| Native attributes and refs | Checkbox, Switch, Select and Dialog expose a shared explicit outer-wrapper contract; primitive attributes remain owned by the primitive. | Define a separate input/trigger ref and slot contract only where use cases require it; do not treat wrapper refs as focus refs. |
+| Native attributes and refs | Checkbox, Switch, Select and Dialog expose a shared explicit outer-wrapper contract; primitive attributes remain owned by the primitive. | Native inputRef (Checkbox, Switch) and triggerRef (Select, Dialog) expose the actual focusable native controls separately; do not treat wrapper refs as focus refs. |
 | Custom composition | Simple text props and Dialog body content; arbitrary trigger/label/control replacements are not guaranteed. | Keep closed convenience components, and establish a documented slot/compound escape hatch where consumers actually need it. |
 | Design variants | Four pilot families have scoped size recipes; md preserves each theme. Other variants and families are not yet covered. | Expand recipes to other components with concrete consumer needs; avoid inventing unsupported variant axes. |
 
@@ -100,8 +100,20 @@ attributes without running the callback. Vue's existing top-level native
 attribute fallthrough remains compatible but is not a portable API; use the
 explicit wrapper contract for cross-framework code.
 
-Native style objects, focus/control refs and custom render slots are separate
-design decisions, not implied by this restricted wrapper contract.
+### Native focus access (four-family pilot)
+
+Checkbox and Switch expose `inputRef: (element: HTMLInputElement | null) => void`
+for their native checkbox input. Select and Dialog expose
+`triggerRef: (element: HTMLButtonElement | null) => void` for their visible
+button, not the hidden Select form element. Native focus, keyboard handling and
+form submission still belong to the primitive. The adapter locates its own
+always-mounted native control after commit, excludes nested Ready wrappers,
+and calls the old callback with null on replacement/unmount. It does not
+replace the primitive's ref, event handler or IDs. SSR never invokes these
+callbacks. Other families do not yet advertise a native ref.
+
+Native style objects and custom render slots are separate design decisions,
+not implied by this restricted wrapper contract.
 
 ### Visual slots
 

@@ -2,13 +2,14 @@ import { useEffect, useId, useRef } from 'react'
 import { Switch as Primitive, useFieldContext } from '@destyler-ui/react'
 import { validateAccessibleText } from '../accessible-text'
 import { describeField } from '../switch-description'
-import { resolveRootApi, attachRootRef, resolveSlotClass, resolveRecipeApi } from '../component-api'
+import { resolveRootApi, attachRootRef, attachNativeRef, resolveSlotClass, resolveRecipeApi } from '../component-api'
 import type { SwitchProps } from '../types'
 
-export function Switch({ label, description, error, checked, defaultChecked, disabled, required, name, value, onCheckedChange, rootProps, rootRef, slotProps, size }: SwitchProps) {
+export function Switch({ label, description, error, checked, defaultChecked, disabled, required, name, value, onCheckedChange, rootProps, rootRef, inputRef, slotProps, size }: SwitchProps) {
   const container=useRef<HTMLDivElement>(null)
   const root=resolveRootApi(rootProps)
   useEffect(()=>attachRootRef(rootRef,container.current),[rootRef])
+  useEffect(()=>attachNativeRef('switch',inputRef,container.current),[inputRef])
   const id = useId()
   const input = useRef<HTMLInputElement>(null)
   const field = useFieldContext()

@@ -24,7 +24,9 @@ All 45 consumer families expose typed `slotProps` for the visible parts of their
 actual anatomy. These are classes only; they do not replace native roles,
 event handlers, IDs or internal state. The supported families with an existing
 div also accept `rootProps` and `rootRef` for that wrapper, not the native
-input or trigger. See the [API coverage](https://github.com/destyler/designs/blob/main/docs/ready-component-coverage.md)
+input or trigger. Checkbox and Switch additionally accept `inputRef` (native
+checkbox input); Select and Dialog accept `triggerRef` (native button), both
+with null on callback replacement/unmount. See the [API coverage](https://github.com/destyler/designs/blob/main/docs/ready-component-coverage.md)
 for the exact family matrix; the four pilot size recipes are Checkbox, Switch,
 Select and Dialog, not every component. QRCode's numeric size is separate.
 
@@ -32,7 +34,8 @@ Select and Dialog, not every component. QRCode's numeric size is separate.
 <Select label="Workspace" options={[{ label: 'Studio', value: 'studio' }]}
   defaultValue="studio" size="sm"
   slotProps={{ trigger: { className: 'workspace-trigger' } }}
-  rootProps={{ id: 'workspace' }} />
+  rootProps={{ id: 'workspace' }}
+  triggerRef={button => { /* keep native button for focus */ }} />
 ```
 
 Use `defaultChecked`, `defaultValue` and `defaultOpen` as initial values

@@ -115,6 +115,11 @@ try{
    const boundary=product.locator('[data-boundary]')
    await page.waitForFunction(()=>globalThis.__readyRefs?.length===4)
    assert.deepEqual((await page.evaluate(()=>globalThis.__readyRefs)).sort(),['checkbox:DIV','dialog:DIV','select:DIV','switch:DIV'])
+   await page.waitForFunction(()=>globalThis.__nativeRefs?.length===4)
+   assert.deepEqual((await page.evaluate(()=>globalThis.__nativeRefs)).sort(),['checkbox:INPUT','dialog:BUTTON','select:BUTTON','switch:INPUT'])
+   for(const family of ['checkbox','switch','select','dialog']){
+    assert.equal(await page.evaluate(family=>{const node=globalThis.__nativeNodes[family];node.focus();return document.activeElement===node && node.isConnected},family),true,fw+' native focus '+family)
+   }
    for(const family of ['checkbox','dialog','select','switch']){
     const wrapper=boundary.locator('#ready-root-'+family)
     assert.equal(await wrapper.getAttribute('class'),'rd-component consumer-root')
@@ -149,6 +154,11 @@ try{
    const pending=boundary.locator('[data-scope="select"][data-part="trigger"]').first()
    const controlledSelect=boundary.locator('[data-scope="select"][data-part="trigger"]').nth(1)
    assert.deepEqual(await data(),{mounted:'on',pending:'',controlledSpace:''})
+   await page.evaluate(()=>globalThis.__nativeNodes.checkbox.focus())
+   await page.keyboard.press('Space')
+   await page.waitForFunction(()=>!new FormData(document.querySelector('#shadcn [data-boundary]')).has('mounted'))
+   await page.keyboard.press('Space')
+   await page.waitForFunction(()=>new FormData(document.querySelector('#shadcn [data-boundary]')).get('mounted')==='on')
    assert.equal(await controlled.isChecked(),false)
    assert.equal(await boundary.getByRole('dialog').count(),0)
    await boundary.getByRole('button',{name:'改变默认'}).click()
@@ -157,6 +167,8 @@ try{
    assert.equal(await boundary.locator(classFor('checkbox','control')+'-updated').count(),1)
    await page.waitForFunction(()=>globalThis.__readyRefs?.length===6)
    assert.deepEqual(await page.evaluate(()=>globalThis.__readyRefs.slice(4)),[null,'secondary:checkbox:DIV'])
+   await page.waitForFunction(()=>globalThis.__nativeRefs?.length===6)
+   assert.deepEqual(await page.evaluate(()=>globalThis.__nativeRefs.slice(4)),[null,'secondary:INPUT'])
    for(const [family,part,,lg] of recipeControls){
     const wrapper=boundary.locator('#ready-root-'+family)
     assert.equal(await wrapper.getAttribute('data-rd-size'),'lg')
@@ -436,6 +448,9 @@ try{
    await boundary.waitFor({state:'detached'})
    await page.waitForFunction(()=>globalThis.__readyRefs?.length===10)
    assert.deepEqual(await page.evaluate(()=>globalThis.__readyRefs.slice(6)),[null,null,null,null])
+   await page.waitForFunction(()=>globalThis.__nativeRefs?.length===10)
+   assert.deepEqual(await page.evaluate(()=>globalThis.__nativeRefs.slice(6)),[null,null,null,null])
+   assert.equal(await page.evaluate(()=>Object.values(globalThis.__nativeNodes).every(node=>!node.isConnected)),true)
    await page.waitForFunction(()=>globalThis.__expandedRefs?.length===6)
    assert.deepEqual(await page.evaluate(()=>globalThis.__expandedRefs.slice(3)),[null,null,null])
    await page.waitForFunction(()=>globalThis.__finalRefs?.length===4)

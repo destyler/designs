@@ -60,7 +60,7 @@ the shadcn adaptation notice is not a substitute for that decision.
 
 ## Remaining acceptance gates
 
-- Confirm native input/trigger ref contracts separately from wrapper refs.
+- Four-family native focus pilot: Checkbox/Switch inputRef and Select/Dialog triggerRef, separate from wrapper refs; expand only when a use case and native ownership justify it.
   Direct primitive roots own IDs and do not accept an arbitrary wrapper API.
 - Keep component-specific behavior and visual axes separate: QR size is
   numeric geometry, Tabs and ScrollArea orientation affects semantics.

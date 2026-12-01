@@ -1,4 +1,4 @@
-import { resolveFieldApi, resolveSingleSelection, toSingleSelection, resolveRootApi, attachRootRef, resolveSlotClass, resolveRecipeApi } from '../component-api';
+import { resolveFieldApi, resolveSingleSelection, toSingleSelection, resolveRootApi, attachRootRef, attachNativeRef, resolveSlotClass, resolveRecipeApi } from '../component-api';
 import { validateAccessibleText } from '../accessible-text';
 import { validateSelectOptions } from '../select-options';
 import { useState, useId, useRef, useEffect, type ReactNode } from 'react';
@@ -8,7 +8,7 @@ export function Checkbox(props: CheckboxProps) {
  validateAccessibleText(props.label, 'Checkbox', 'label');
  const [local, setLocal] = useState(props.defaultChecked ?? false);
  const descriptionId=useId(); const errorId=useId(), field=useFieldContext(), container=useRef<HTMLDivElement>(null);
- const root=resolveRootApi(props.rootProps); useEffect(()=>attachRootRef(props.rootRef, container.current),[props.rootRef]);
+ const root=resolveRootApi(props.rootProps); useEffect(()=>attachRootRef(props.rootRef, container.current),[props.rootRef]);useEffect(()=>attachNativeRef('checkbox',props.inputRef,container.current),[props.inputRef]);
  const api=resolveFieldApi(props,{description:descriptionId,error:errorId},field); const describedBy=api.accessibility.describedBy;
  useEffect(()=>{container.current?.querySelector('input')?.setCustomValidity(props.error ?? '');},[props.error]);
  return <div ref={container} className={root.className} {...root.attributes} {...resolveRecipeApi('checkbox',props)}><C.Root className={resolveSlotClass(props.slotProps,'root')} {...api.behavior} checked={props.checked ?? local} onCheckedChange={d => { const value=d.checked === true; setLocal(value); props.onCheckedChange?.(value); }}><C.Control className={resolveSlotClass(props.slotProps,'control')} aria-describedby={describedBy}><C.Indicator className={resolveSlotClass(props.slotProps,'indicator')}><span aria-hidden="true">✓</span></C.Indicator></C.Control><C.Label className={resolveSlotClass(props.slotProps,'label')}>{props.label}</C.Label><C.HiddenInput aria-describedby={describedBy} /></C.Root>{api.text.hasDescription && <p id={descriptionId} className={resolveSlotClass(props.slotProps,'description','rd-description')}>{props.description}</p>}{props.error && <p id={errorId} className={resolveSlotClass(props.slotProps,'error','rd-error')}>{props.error}</p>}</div>;
@@ -28,7 +28,7 @@ export function Select(props: SelectProps) {
  const selection=resolveSingleSelection(requested,props.options);const value=selection.visibleValue;
  const descriptionId=useId(); const emptyId=useId(); const errorId=useId(), field=useFieldContext();
  const api=resolveFieldApi(props,{description:descriptionId,error:errorId,empty:emptyId},field,props.options.length===0); const describedBy=api.accessibility.describedBy;
- const container=useRef<HTMLDivElement>(null); const root=resolveRootApi(props.rootProps);useEffect(()=>attachRootRef(props.rootRef,container.current),[props.rootRef]); const current=useRef(value);current.current=value;
+ const container=useRef<HTMLDivElement>(null); const root=resolveRootApi(props.rootProps);useEffect(()=>attachRootRef(props.rootRef,container.current),[props.rootRef]);useEffect(()=>attachNativeRef('select',props.triggerRef,container.current),[props.triggerRef]); const current=useRef(value);current.current=value;
  useEffect(()=>{container.current?.querySelector('select')?.setCustomValidity(props.error ?? '');},[props.error]);
  const sync=()=>{const input=container.current?.querySelector('select');if(input?.isConnected){for(const option of input.options)option.toggleAttribute('selected',option.value===current.current);input.value=current.current;}};
  useEffect(()=>{
@@ -47,7 +47,7 @@ export function Dialog(props: DialogProps & { children?: ReactNode }) {
  validateAccessibleText(props.trigger, 'Dialog', 'trigger');
  validateAccessibleText(props.title, 'Dialog', 'title');
  validateAccessibleText(props.closeLabel ?? 'Close', 'Dialog', 'closeLabel');
- const [local,setLocal]=useState(props.defaultOpen ?? false); const descriptionId=useId(); const container=useRef<HTMLDivElement>(null); const root=resolveRootApi(props.rootProps);useEffect(()=>attachRootRef(props.rootRef,container.current),[props.rootRef]);
+ const [local,setLocal]=useState(props.defaultOpen ?? false); const descriptionId=useId(); const container=useRef<HTMLDivElement>(null); const root=resolveRootApi(props.rootProps);useEffect(()=>attachRootRef(props.rootRef,container.current),[props.rootRef]);useEffect(()=>attachNativeRef('dialog',props.triggerRef,container.current),[props.triggerRef]);
  return <div ref={container} className={root.className} {...root.attributes} {...resolveRecipeApi('dialog',props)}><D.Root open={props.open ?? local} onOpenChange={d=>{setLocal(d.open);props.onOpenChange?.(d.open);}}><D.Trigger className={resolveSlotClass(props.slotProps,'trigger','rd-button')}>{props.trigger}</D.Trigger><D.Backdrop className={resolveSlotClass(props.slotProps,'backdrop')} /><D.Positioner className={resolveSlotClass(props.slotProps,'positioner')}><D.Content className={resolveSlotClass(props.slotProps,'content')} aria-describedby={props.description ? descriptionId : undefined}><D.Title className={resolveSlotClass(props.slotProps,'title')}>{props.title}</D.Title>{props.description && <D.Description className={resolveSlotClass(props.slotProps,'description')} id={descriptionId}>{props.description}</D.Description>}<div className={resolveSlotClass(props.slotProps,'body','rd-dialog-body')}>{props.children}</div><D.CloseTrigger className={resolveSlotClass(props.slotProps,'closeTrigger','rd-button')}>{props.closeLabel ?? 'Close'}</D.CloseTrigger></D.Content></D.Positioner></D.Root></div>;
 }
 

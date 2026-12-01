@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveFieldApi, resolveRootApi, attachRootRef, resolveSlotClass, resolveRecipeApi } from '../component-api'
+import { resolveFieldApi, resolveRootApi, attachRootRef, attachNativeRef, resolveSlotClass, resolveRecipeApi } from '../component-api'
 import type { CheckboxProps } from '../types'
 import { validateAccessibleText } from '../accessible-text'
 import { ref, computed, useId, watchPostEffect, watch } from 'vue'
@@ -16,6 +16,7 @@ const current = computed({ get: () => props.checked ?? local.value, set: value =
 function validateText() { validateAccessibleText(props.label, 'Checkbox', 'label'); return undefined }
 const root = computed(()=>resolveRootApi(props.rootProps))
 watch([()=>props.rootRef,element],([callback,node],_,onCleanup)=>{const cleanup=attachRootRef(callback,node);if(cleanup)onCleanup(cleanup)},{flush:'post'})
+watch([()=>props.inputRef,element],([callback,node],_,onCleanup)=>{const cleanup=attachNativeRef('checkbox',callback,node);if(cleanup)onCleanup(cleanup)},{flush:'post'})
 </script>
 <template>
   <div ref="element" :class="[validateText(),root.className]" v-bind="{...root.attributes,...resolveRecipeApi('checkbox',{size})}"><Checkbox.Root :class="resolveSlotClass(slotProps,'root')" :required="required" :invalid="api.behavior.invalid" :checked="current" :name="name" :disabled="disabled" @checked-change="current = $event.checked === true">

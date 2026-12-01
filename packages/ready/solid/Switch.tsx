@@ -3,13 +3,14 @@ import { Switch as Primitive } from '@destyler-ui/solid/switch'
 import { useFieldContext } from '@destyler-ui/solid/field'
 import { validateAccessibleText } from '../accessible-text'
 import { describeField } from '../switch-description'
-import { resolveRootApi, attachRootRef, resolveSlotClass, resolveRecipeApi } from '../component-api'
+import { resolveRootApi, attachRootRef, attachNativeRef, resolveSlotClass, resolveRecipeApi } from '../component-api'
 import type { SwitchProps } from '../types'
 
 export function Switch(props: SwitchProps) {
   let container:HTMLDivElement|undefined
   const root=createMemo(()=>resolveRootApi(props.rootProps))
   createEffect(()=>{const callback=props.rootRef;const cleanup=untrack(()=>attachRootRef(callback,container));if(cleanup)onCleanup(cleanup)})
+  createEffect(()=>{const callback=props.inputRef;const cleanup=untrack(()=>attachNativeRef('switch',callback,container));if(cleanup)onCleanup(cleanup)})
   const id = createUniqueId()
   const field = useFieldContext()
   let input: HTMLInputElement | undefined

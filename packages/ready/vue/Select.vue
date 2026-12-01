@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveFieldApi, resolveSingleSelection, toSingleSelection, resolveRootApi, attachRootRef, resolveSlotClass, resolveRecipeApi } from '../component-api'
+import { resolveFieldApi, resolveSingleSelection, toSingleSelection, resolveRootApi, attachRootRef, attachNativeRef, resolveSlotClass, resolveRecipeApi } from '../component-api'
 import { validateAccessibleText } from '../accessible-text'
 import { ref, computed, nextTick, watchPostEffect, watch, useId } from 'vue'
 import { Select, createListCollection, useFieldContext } from '@destyler-ui/vue'
@@ -36,6 +36,7 @@ function change(values: string[]) {
 function validateText() { validateAccessibleText(props.label, 'Select', 'label'); validateAccessibleText(props.emptyMessage ?? 'No options available', 'Select', 'emptyMessage'); return undefined }
 const root = computed(()=>resolveRootApi(props.rootProps))
 watch([()=>props.rootRef,element],([callback,node],_,onCleanup)=>{const cleanup=attachRootRef(callback,node);if(cleanup)onCleanup(cleanup)},{flush:'post'})
+watch([()=>props.triggerRef,element],([callback,node],_,onCleanup)=>{const cleanup=attachNativeRef('select',callback,node);if(cleanup)onCleanup(cleanup)},{flush:'post'})
 </script>
 <template>
   <div ref="element" :class="[validateText(),root.className]" v-bind="{...root.attributes,...resolveRecipeApi('select',{size})}"><Select.Root :class="resolveSlotClass(slotProps,'root')" :required="required" :invalid="api.behavior.invalid" :collection="collection" :model-value="selection.primitiveValue" :name="name" :disabled="disabled" @value-change="change($event.value)">
