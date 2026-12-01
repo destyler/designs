@@ -2,7 +2,7 @@ import type { Demo } from './demo-types'
 import type { Framework } from './host'
 
 const packageName = '@destyler/ready-prototype'
-const implementationRevision = '1bb2fc439dc83082951074662caccf461b74c527'
+const implementationRevision = '673c543ec56fff9c564e5650e266d9cbb986fa7f'
 const barrelComponents = new Set(['Checkbox', 'Select', 'Dialog'])
 const indent = (code: string, spaces: number) => code.split('\n').map(line => line ? ' '.repeat(spaces) + line : line).join('\n')
 const literal = (value: unknown) => JSON.stringify(value, null, 2)
