@@ -61,7 +61,7 @@ the shadcn adaptation notice is not a substitute for that decision.
 ### Compiled React and Vue distribution experiments
 
 The source package is unchanged. The opt-in
-`scripts/verify-ready-compiled.mjs <consumer pnpm-lock.yaml> [react|vue]`
+`scripts/verify-ready-compiled.mjs <consumer pnpm-lock.yaml> [react|vue|solid|svelte] [Svelte packager directory]`
 generates an isolated private single-framework archive with ESM JavaScript
 and declarations, preserving individual modules and external framework/UI
 peers. React uses tsc; Vue uses vue-tsc declarations with a Vite SFC
@@ -119,12 +119,47 @@ slot style and dialog checks on both client-rendered and hydrated pages.
 Both experiments use seeded offline pnpm locks and frozen reinstallation;
 the Svelte packaging tool itself was installed into an isolated temporary
 workspace. This establishes viable compiler-compatible distribution paths,
-not a finalized package manifest or toolchain. The two generated archives
-and hydration fixtures are experimental; reproduce them from repository
-scripts before accepting a public package. Actual publication still needs
-an explicit package naming, license, version and CI/release choice.
+not a finalized package manifest or toolchain. The four framework archives and Solid/Svelte hydration fixtures are now
+reproducible from the repository verifier. The Svelte packager argument points
+to an isolated, preinstalled @sveltejs/package 2.5.8 directory, not a new
+repository dependency. Its temporary repository-dependency symlink is removed
+before independent consumer installation. Actual publication still needs an
+explicit package naming, license, version and CI/release choice.
 
 
+
+## Proposed distribution principle
+
+Use a common component model, typed visual slots, props, behavior and
+theme contract without forcing framework internals through a common
+renderer. Preserve framework-native lifecycle and compilation targets.
+The product owner confirmed this direction. The current private candidate
+does not reserve a public npm name or establish licensing.
+
+An additional unified private archive was assembled using
+`scripts/assemble-ready-distribution.mjs <react evidence> <vue evidence> <solid evidence> <svelte evidence>`.
+Each framework has a separate runtime directory, with framework-native
+entry conditions and one shared CSS export. The unified tarball is 209,295
+bytes compressed (1,537,684 bytes unpacked, 856 files). All four fresh
+consumer directories installed this exact tarball with seeded offline locks,
+removed node_modules and performed frozen reinstall, and proved only their
+selected UI peer was installed. Bundler and NodeNext types, Vite production
+builds, native React/Vue SSR, compiler-built Solid/Svelte SSR, all four
+360px browser quickstarts and both hydrated browser quickstarts passed.
+The evidence integrity was
+`sha512-zJUP9e2Mi7lD/xbxb0VhyXWyRyhVHG/9MRvlvmshp0hoWXy02e2f+dAQkrU8n6BaNxlqX9hrIYTSv9U92xx8yg==`.
+The source package is unchanged. The verifier accepts the exact archive
+through `--archive <path>`. A single package with four subpath exports is
+therefore a viable product option; the public name, license and release
+strategy still require owner review.
+
+The latest component-source checkpoint with Svelte declaration collision
+fixes and pinned usage links (`a4a578a`) passed the full local regression
+353/353, with no failures or skips. The four independent experimental
+archives also passed installation, frozen reinstall, type checks,
+production builds, SSR (native Node for React/Vue; consumer compiler for
+Solid/Svelte), and standalone 360px browser tests. Solid/Svelte hydration
+pages passed separately.
 
 ## Remaining acceptance gates
 

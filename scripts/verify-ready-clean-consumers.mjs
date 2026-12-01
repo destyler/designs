@@ -1,8 +1,9 @@
 // Opt-in network verification, not part of the offline unit test suite.
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { mkdtemp, mkdir, readFile, writeFile, readdir, rm } from 'node:fs/promises'
-import { join } from 'node:path'
+import { mkdtemp, mkdir, readFile, writeFile, readdir, rm, cp } from 'node:fs/promises'
+import { join, basename, resolve } from 'node:path'
+import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 const pnpm = process.argv.includes('--pnpm')
 const manager = pnpm ? 'pnpm' : 'npm'
@@ -15,7 +16,17 @@ const root = fileURLToPath(new URL('../', import.meta.url))
 const folder = await mkdtemp('/tmp/ready-clean-consumers-')
 console.log(`Consumer evidence: ${folder} (${manager})`)
 const run = (command, args, cwd) => execFileSync(command, args, { cwd, encoding: 'utf8', timeout:180000, maxBuffer:16*1024*1024, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, NODE_PATH: '' } })
-const [packed] = JSON.parse(run('npm', ['pack', './packages/ready', '--json', '--ignore-scripts', '--pack-destination', folder, '--cache', '/tmp/ready-clean-npm-cache'], root))
+const archiveIndex=process.argv.indexOf('--archive')
+let packed
+if(archiveIndex>=0){
+  assert.ok(process.argv[archiveIndex+1],'--archive requires a local tarball')
+  const archive=resolve(process.argv[archiveIndex+1])
+  const filename=basename(archive)
+  assert.ok(filename.endsWith('.tgz'))
+  await cp(archive,join(folder,filename))
+  const integrity='sha512-'+createHash('sha512').update(await readFile(archive)).digest('base64')
+  packed={filename,integrity}
+}else [packed]=JSON.parse(run('npm', ['pack', './packages/ready', '--json', '--ignore-scripts', '--pack-destination', folder, '--cache', '/tmp/ready-clean-npm-cache'], root))
 await writeFile(join(folder,'pack.json'),JSON.stringify(packed,null,2))
 const versions = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'))
 const configurations = {
