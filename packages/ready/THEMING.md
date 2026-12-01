@@ -160,3 +160,32 @@ boundary color than the reference to make their state visible. No new claim of
 screen-reader or cross-browser acceptance is made. Keep overlays within the
 verified local component tree; body portals require a separate theme contract.
 See [upstream notice](themes/SHADCN-NOTICE.md).
+
+## Styling slots and cascade layers
+
+For a one-off override, pass a named visual slot class, for example
+`slotProps={{ trigger: { className: 'workspace-trigger' } }}` on Select. In the
+normal unlayered import mode, match the specificity of the library rules or
+override semantic variables. A later class selector alone may not win against
+an anatomy selector. The class does not forward behavior or arbitrary DOM props.
+
+For an application that uses layered utilities, put the **library imports** in
+a lower-priority CSS layer instead of importing the same CSS again from JS:
+
+```css
+@layer ready, utilities;
+@import '@destyler/ready-prototype/theme.css' layer(ready);
+@import '@destyler/ready-prototype/themes/shadcn.css' layer(ready);
+@layer utilities {
+  .workspace-trigger { border-radius: 2px; background-color: rgb(240 228 255); }
+}
+```
+
+Import this CSS entry once from the application. The shadcn import is optional.
+The example deliberately prioritizes the later utility layer over the library
+selectors; it does not require Tailwind itself. Preserve the ordering when
+combining it with a Tailwind or another utility compilation pipeline, and don't
+import unlayered copies of Ready CSS as well. The packed Vite browser fixture
+`scripts/test-ready-layered-theme-browser.mjs` verifies the computed override
+on all four framework adapters and a nested unmodified theme. This does not
+claim unrestricted third-party bundler compatibility.

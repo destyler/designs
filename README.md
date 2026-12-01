@@ -1,4 +1,46 @@
-# Destyler designs · component comparison
+# Destyler Designs
+
+A library of ready-to-use styled components for **React, Vue, Solid and Svelte**, built on the unstyled Destyler UI primitives. Designs owns composition, defaults, accessibility conventions and styling; UI/Core own reusable low-level behavior.
+
+## Use the component library
+
+The current candidate contains 45 consumer component families. It is still a private Vite-source package, not a published npm release. To try the exact candidate in a new application, follow the [consumer quickstart](docs/ready-quickstart.md).
+
+```tsx
+import { Select } from '@destyler/ready-prototype/react'
+import '@destyler/ready-prototype/theme.css'
+
+<Select label="Workspace" options={[
+  { label: 'Personal', value: 'personal' },
+  { label: 'Studio', value: 'studio' },
+]} defaultValue="studio" size="sm"
+  slotProps={{ trigger: { className: 'workspace-trigger' } }} />
+```
+
+Use the corresponding framework entry for Vue, Solid or Svelte. The shared internal API separates behavior/defaults, named visual slots and theme recipe variants; framework adapters manage their own native rendering and reactive lifecycle.
+
+- [Component API and scope](docs/ready-component-api-architecture.md)
+- [Component inventory and acceptance gates](docs/ready-component-coverage.md)
+- [Package usage and supported component contracts](packages/ready/README.md)
+- [Theme customization and limitations](packages/ready/THEMING.md)
+- [Current release-readiness gates](docs/ready-product-release-readiness.md)
+
+## Development and acceptance
+
+```sh
+npm ci
+npm run check:ready
+npm run test:ci
+node scripts/verify-ready-clean-consumers.mjs --pnpm --documented
+```
+
+Storybook and the Astro comparison are development and verification surfaces, not the library's consumer API. A green preview alone does not qualify a release; check the independent consuming projects, real browser behavior, types and SSR, accessibility and the package distribution policy.
+
+## Historical experiments and comparison gallery
+
+The sections below document the prior CSS-only and comparison proof of concept. They are retained for reproducibility and describe that historical surface, not the current Ready product contract.
+
+### Historical component comparison
 
 A separate design layer for **real, unstyled Destyler UI components**. This repository does not add styles to `destyler/ui` or the underlying state machines.
 

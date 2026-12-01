@@ -7,6 +7,7 @@ import { execFileSync } from "node:child_process";
 const root = fileURLToPath(new URL("../", import.meta.url));
 export async function buildThemeContract(
   out = resolve(root, "artifacts/ready-theme-contract"),
+  { layered = false } = {},
 ) {
   const temp = await mkdtemp(join(root, "node_modules/.theme-contract-"));
   try {
@@ -75,9 +76,14 @@ export async function buildThemeContract(
         solid: `import {render} from 'solid-js/web';for(const id of ids)render(()=> <App initialDialog={id==='shadcn'}/>,document.getElementById(id));`,
         svelte: `import {mount} from 'svelte';for(const id of ids)mount(App,{target:document.getElementById(id),props:{initialDialog:id==='shadcn'}});`,
       }[framework];
+      if (layered) await writeFile(join(dir, 'styles.css'), `@layer ready, utilities;
+@import '@destyler/ready-prototype/theme.css' layer(ready);
+@import '@destyler/ready-prototype/themes/shadcn.css' layer(ready);
+@layer utilities { .consumer-slot-select-trigger { border-radius: 2px; background-color: rgb(240 228 255); } }`)
+      const cssImports = layered ? "import './styles.css';" : "import '@destyler/ready-prototype/theme.css';import '@destyler/ready-prototype/themes/shadcn.css';"
       await writeFile(
         join(dir, "main.tsx"),
-        `import App from './App.${extension}';import '@destyler/ready-prototype/theme.css';import '@destyler/ready-prototype/themes/shadcn.css';const ids=${JSON.stringify(ids)};${mounting};document.getElementById('toggle-product-theme').addEventListener('click',()=>{const scope=document.getElementById('product-scope');scope.dataset.rdTheme=scope.dataset.rdTheme==='shadcn'?'midnight':'shadcn'});document.getElementById('toggle-theme').addEventListener('click',()=>{const scope=document.getElementById('switch-scope');scope.dataset.rdTheme=scope.dataset.rdTheme==='midnight'?'default':'midnight'});`,
+        `import App from './App.${extension}';${cssImports}const ids=${JSON.stringify(ids)};${mounting};document.getElementById('toggle-product-theme').addEventListener('click',()=>{const scope=document.getElementById('product-scope');scope.dataset.rdTheme=scope.dataset.rdTheme==='shadcn'?'midnight':'shadcn'});document.getElementById('toggle-theme').addEventListener('click',()=>{const scope=document.getElementById('switch-scope');scope.dataset.rdTheme=scope.dataset.rdTheme==='midnight'?'default':'midnight'});`,
       );
       await writeFile(
         join(dir, "index.html"),

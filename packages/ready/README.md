@@ -1,4 +1,4 @@
-# Ready component slice (private experiment)
+# Ready components (private release candidate)
 
 Composed controls for React, Vue, Solid and Svelte over one semantic CSS contract.
 Use the explicit framework package subpath and import theme.css once. Components
@@ -17,6 +17,27 @@ Field help, errors and empty-list descriptions remain additive.
 Controlled values are optional; absent values use local state. Vue uses update:checked, update:value and update:open events, consumed as
 v-model:checked, v-model:value and v-model:open. Hidden form inputs, native disabled handling and primitive ARIA are
 retained. No library defaults or published packages change.
+
+## Composed API and customization
+
+All 45 consumer families expose typed `slotProps` for the visible parts of their
+actual anatomy. These are classes only; they do not replace native roles,
+event handlers, IDs or internal state. The supported families with an existing
+div also accept `rootProps` and `rootRef` for that wrapper, not the native
+input or trigger. See the [API coverage](https://github.com/destyler/designs/blob/main/docs/ready-component-coverage.md)
+for the exact family matrix; the four pilot size recipes are Checkbox, Switch,
+Select and Dialog, not every component. QRCode's numeric size is separate.
+
+```tsx
+<Select label="Workspace" options={[{ label: 'Studio', value: 'studio' }]}
+  defaultValue="studio" size="sm"
+  slotProps={{ trigger: { className: 'workspace-trigger' } }}
+  rootProps={{ id: 'workspace' }} />
+```
+
+Use `defaultChecked`, `defaultValue` and `defaultOpen` as initial values
+on supported controls. A supplied controlled value takes precedence. The
+framework adapters preserve their native event conventions.
 
 ## Additional components
 

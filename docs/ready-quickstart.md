@@ -1,4 +1,4 @@
-# Ready: from checkout to a private Vite consumer
+# Designs Ready: trial in a real application
 
 This guide uses the private source package, not a published npm package. Use the
 recommended Node 24.22.1/npm 11.9.0 environment (verified), with registry access
@@ -16,8 +16,10 @@ archive disappears, a fresh-cache `npm ci` fails with ENOENT. For a real app, ke
 the archive at `vendor/destyler/<source-commit>/` inside the app, install through
 that relative path, and commit the archive, package.json and package-lock.json
 together. A new checkout must obtain those same archive bytes before `npm ci`.
-See the package README for the persistent archive contract. The instructions here
-validate npm only; they do not establish pnpm compatibility.
+See the package README for the persistent archive contract. With pnpm, retain the
+archive and pnpm-lock.yaml instead. The pnpm verification below uses pnpm 11.5.3
+and ignores dependency lifecycle scripts; the pinned Vite toolchain builds using
+its installed platform-specific dependencies.
 
 Run this in the **designs repository root**. Choose exactly one framework:
 
@@ -28,22 +30,22 @@ work="$(mktemp -d /tmp/ready-guide-XXXXXX)"
 npm pack ./packages/ready --pack-destination "$work" --cache /tmp/ready-npm-cache
 node scripts/create-ready-consumer.mjs "$framework" "$work/app" "$work/destyler-ready-prototype-0.0.0.tgz"
 cd "$work/app"
-npm install --cache /tmp/ready-npm-cache
-npm run check
-npm run build
-npm run dev
+pnpm install --ignore-scripts
+pnpm run check
+pnpm run build
+pnpm run dev
 ```
 
 The tarball filename includes the current package version (currently `0.0.0`);
 use the filename printed by `npm pack` if that changes. No repository dependency
 installation is needed to run the pack/generator commands. After `cd`, commands
-run in the **new consumer**, not in the checkout. `npm run dev` starts a local
+run in the **new consumer**, not in the checkout. `pnpm run dev` starts a local
 server; open its printed URL yourself. Stop it with Ctrl+C. This does not publish
 to npm or deploy anything.
 
 The generator creates a normal editable `package.json`, `vite.config.mjs`,
 `tsconfig.json` and the files below. It refuses to overwrite a nonempty directory.
-It installs nothing itself; inspect the files before running `npm install`.
+It installs nothing itself; inspect the files before running `pnpm install`.
 The generated manifest pins the versions from the repository manifest:
 
 | Framework | Runtime/UI peer | Compiler and types |
@@ -84,11 +86,15 @@ Remove `class="brand"` to see the unmodified theme. See the package's
   padding: 24px;
 }
 .rd-component { margin-block: 16px; }
+.brand .rd-component .workspace-trigger { border-radius: 4px; }
 ```
 
 ## 3. Minimal framework entry
 
-These examples intentionally use local, uncontrolled state. Supply `checked`,
+These examples intentionally use local, uncontrolled state. Select starts with
+Studio selected, uses the small recipe and a named visual slot class for its
+trigger. The app stylesheet adjusts that specific slot without changing state,
+native semantics or keyboard behavior. Supply `checked`,
 `value` or `open` and handle the matching callbacks for controlled applications;
 Vue uses `v-model:checked`, `v-model:value`, `v-model:open`. Select values must be
 unique nonempty strings. This example is not a form submission or validation
@@ -104,7 +110,7 @@ import './app.css'
 
 createRoot(document.getElementById('app')!).render(<>
   <Checkbox label="Email updates" description="Only important product news." name="updates" />
-  <Select label="Plan" description="You can change this later." options={[{ value: 'starter', label: 'Starter' }, { value: 'studio', label: 'Studio' }]} />
+  <Select label="Plan" description="You can change this later." defaultValue="studio" size="sm" slotProps={{ trigger: { className: 'workspace-trigger' } }} options={[{ value: 'starter', label: 'Starter' }, { value: 'studio', label: 'Studio' }]} />
   <Dialog trigger="About this plan" title="Your workspace"><p>Choose the plan that fits.</p></Dialog>
 </>)
 ```
@@ -119,7 +125,7 @@ import './app.css'
 
 render(() => <>
   <Checkbox label="Email updates" description="Only important product news." name="updates" />
-  <Select label="Plan" description="You can change this later." options={[{ value: 'starter', label: 'Starter' }, { value: 'studio', label: 'Studio' }]} />
+  <Select label="Plan" description="You can change this later." defaultValue="studio" size="sm" slotProps={{ trigger: { className: 'workspace-trigger' } }} options={[{ value: 'starter', label: 'Starter' }, { value: 'studio', label: 'Studio' }]} />
   <Dialog trigger="About this plan" title="Your workspace"><p>Choose the plan that fits.</p></Dialog>
 </>, document.getElementById('app')!)
 ```
@@ -146,7 +152,7 @@ import { Checkbox, Select, Dialog } from '@destyler/ready-prototype/vue'
 </script>
 <template>
   <Checkbox label="Email updates" description="Only important product news." name="updates" />
-  <Select label="Plan" description="You can change this later." :options="[{ value: 'starter', label: 'Starter' }, { value: 'studio', label: 'Studio' }]" />
+  <Select label="Plan" description="You can change this later." default-value="studio" size="sm" :slot-props="{ trigger: { className: 'workspace-trigger' } }" :options="[{ value: 'starter', label: 'Starter' }, { value: 'studio', label: 'Studio' }]" />
   <Dialog trigger="About this plan" title="Your workspace"><p>Choose the plan that fits.</p></Dialog>
 </template>
 ```
@@ -167,22 +173,27 @@ mount(App, { target: document.getElementById('app')! })
   import { Checkbox, Select, Dialog } from '@destyler/ready-prototype/svelte'
 </script>
 <Checkbox label="Email updates" description="Only important product news." name="updates" />
-<Select label="Plan" description="You can change this later." options={[{ value: 'starter', label: 'Starter' }, { value: 'studio', label: 'Studio' }]} />
+<Select label="Plan" description="You can change this later." defaultValue="studio" size="sm" slotProps={{ trigger: { className: 'workspace-trigger' } }} options={[{ value: 'starter', label: 'Starter' }, { value: 'studio', label: 'Studio' }]} />
 <Dialog trigger="About this plan" title="Your workspace"><p>Choose the plan that fits.</p></Dialog>
 ```
 
 ## Verification and limits
 
 From the **repository root**, run
-`node scripts/verify-ready-clean-consumers.mjs --documented` to pack, generate
+`node scripts/verify-ready-clean-consumers.mjs --pnpm --documented` to pack, generate
 these exact examples in four fresh `/tmp` consumers, install, check peer trees,
-compile and type-check. Logs and lockfiles remain in its printed directory. This
+compile and type-check, then verify a frozen lockfile reinstall with no existing
+node_modules. Logs and lockfiles remain in its printed directory. For npm, omit
+`--pnpm`. For a registry interruption, `--offline --seed-locks <directory>`
+retains the previous consumer dependency locks and updates the local tarball;
+this verifies the locked dependency set rather than a fresh online resolution. This
 is opt-in because it needs the registry; it is not part of the default unit suite.
 Use `--visual-docs` instead of `--documented` to additionally compile and type-check
 all 16 visual-documentation snippets (12 minimal component examples and four
 controlled Select examples with an explicit clear action), plus their separately
 copied theme files.
-This checks generated source/assets, not rendered browser appearance.
+This checks generated source/assets, not rendered browser appearance. For the
+consumer utility-layer cascade test, see the theme guide.
 
 The package stays a Vite-compiled TS/TSX/Vue/Svelte source package with no root
 component export. Installation/build/type checking does not prove native browser
