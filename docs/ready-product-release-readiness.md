@@ -161,6 +161,30 @@ production builds, SSR (native Node for React/Vue; consumer compiler for
 Solid/Svelte), and standalone 360px browser tests. Solid/Svelte hydration
 pages passed separately.
 
+## React App Router release gate
+
+On December 1, an independently installed exact unified private tarball was
+tested in Next.js 16.4.6. The production build failed in both Turbopack and
+Webpack because the published `@destyler/date@0.3.6` reaches for a non-existent
+`default` export of `@internationalized/date`. This is an upstream dependency
+blocker, not a Vite or ordinary Node SSR failure. The old archive also lacked
+a React client entry boundary: after a temporary diagnostic-only change in the
+isolated installed date dependency (using Reflect.get for its optional
+default), the App Router build reached page collection but failed because
+createContext was not available in the RSC environment.
+
+The local Ready React public entry now declares and preserves its client
+boundary (`461decd`). A new private archived candidate with the unchanged
+published peers and the isolated diagnostic date workaround compiled its
+Next.js production pages. A production server browser test at 360px
+passed the Server Component page importing a Select with serializable props,
+a controlled Client Component Select, both option changes, dialog Escape,
+theme CSS and no page errors. No upstream package or published registry
+artifact was changed. The diagnostic workaround does not constitute
+out-of-the-box Next.js compatibility: fix and release the upstream
+date dependency through the normal Core/UI dependency workflow, then repeat
+the clean Next production test against actual published versions.
+
 ## Remaining acceptance gates
 
 - Four-family native focus pilot: Checkbox/Switch inputRef and Select/Dialog triggerRef, separate from wrapper refs; expand only when a use case and native ownership justify it.
