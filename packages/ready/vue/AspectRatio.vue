@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { resolveSlotClass } from '../component-api'
 import { AspectRatio as Primitive } from '@destyler-ui/vue';
 import { type AspectRatioProps, validateAspectRatio } from '../AspectRatio';
 
@@ -7,7 +8,7 @@ const props = defineProps<AspectRatioProps>();
 </script>
 
 <template>
-  <Primitive.Root :ratio="validateAspectRatio(props.ratio)">
-    <Primitive.Content><slot /></Primitive.Content>
+  <Primitive.Root :class="resolveSlotClass(props.slotProps, 'root')" :ratio="validateAspectRatio(props.ratio)">
+    <Primitive.Content :class="resolveSlotClass(props.slotProps, 'content')"><slot /></Primitive.Content>
   </Primitive.Root>
 </template>

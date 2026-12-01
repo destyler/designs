@@ -31,7 +31,7 @@ for(const framework of ['solid','svelte']){
  if(framework==='svelte')await writeFile(join(folder,'svelte.config.js'),'export default {}')
  const props=framework==='solid'?`import type {ComponentProps} from 'solid-js';`:`import type {ComponentProps} from 'svelte';`
  await writeFile(join(folder,'contracts.ts'),`${props}
-import {Checkbox,Select,Dialog,NumberInput as ExpandedNumberInput,Combobox as ExpandedCombobox,OTPInput as ExpandedOTPInput,Slider as ExpandedSlider,RadioGroup as ExpandedRadioGroup,Field as BatchField,Label as BatchLabel,Fieldset as BatchFieldset,FileUpload as BatchFileUpload,Toggle as BatchToggle,ToggleGroup as BatchToggleGroup,Dynamic as BatchDynamic} from '@destyler/ready-prototype/${framework}';
+import {Checkbox,Select,Dialog,NumberInput as ExpandedNumberInput,Combobox as ExpandedCombobox,OTPInput as ExpandedOTPInput,Slider as ExpandedSlider,RadioGroup as ExpandedRadioGroup,Field as BatchField,Label as BatchLabel,Fieldset as BatchFieldset,FileUpload as BatchFileUpload,Toggle as BatchToggle,ToggleGroup as BatchToggleGroup,Dynamic as BatchDynamic,Tabs as LayoutTabs,Pagination as LayoutPagination,Collapsible as LayoutCollapsible,Progress as LayoutProgress,Breadcrumbs as LayoutBreadcrumbs,Avatar as LayoutAvatar,Separator as LayoutSeparator,AspectRatio as LayoutAspectRatio} from '@destyler/ready-prototype/${framework}';
 type C=ComponentProps<typeof Checkbox>;type S=ComponentProps<typeof Select>;type D=ComponentProps<typeof Dialog>;
 const uncontrolled:C={label:'Consent',defaultChecked:true,required:true,error:'Error',onCheckedChange:value=>{const boolean:boolean=value}};
 const controlled:C={label:'Consent',checked:true,disabled:false,name:'check'};
@@ -70,6 +70,29 @@ const uploadBatch:XFileUpload={label:'Files',slotProps:{itemDeleteTrigger:{class
 const toggleBatch:XToggle={label:'Toggle',rootProps:{id:'toggle'},slotProps:{root:{className:'button'}}};
 const groupBatch:XToggleGroup={label:'Group',items:[],rootProps:{data:{consumer:true}},slotProps:{item:{className:'item'}}};
 const dynamicBatch:XDynamic={label:'Tags',slotProps:{addTrigger:{className:'add'}}};
+
+type XTabsLayout=ComponentProps<typeof LayoutTabs>;
+const layoutTabs:XTabsLayout={label:'Tabs',items:[],orientation:'vertical',rootProps:{id:'tabs'},slotProps:{trigger:{className:'tab'}}};
+type XPaginationLayout=ComponentProps<typeof LayoutPagination>;
+const layoutPagination:XPaginationLayout={label:'Pages',count:20,slotProps:{item:{className:'item'}}};
+type XCollapsibleLayout=ComponentProps<typeof LayoutCollapsible>;
+const layoutCollapsible:XCollapsibleLayout={trigger:'Open',slotProps:{content:{className:'panel'}}};
+type XProgressLayout=ComponentProps<typeof LayoutProgress>;
+const layoutProgress:XProgressLayout={label:'Progress',value:30,slotProps:{track:{className:'track'}}};
+type XBreadcrumbsLayout=ComponentProps<typeof LayoutBreadcrumbs>;
+const layoutBreadcrumbs:XBreadcrumbsLayout={items:[],rootProps:{id:'trail'},slotProps:{link:{className:'link'}}};
+type XAvatarLayout=ComponentProps<typeof LayoutAvatar>;
+const layoutAvatar:XAvatarLayout={alt:'Ada',slotProps:{fallback:{className:'fallback'}}};
+type XSeparatorLayout=ComponentProps<typeof LayoutSeparator>;
+const layoutSeparator:XSeparatorLayout={orientation:'vertical',slotProps:{root:{className:'divider'}}};
+type XAspectRatioLayout=ComponentProps<typeof LayoutAspectRatio>;
+const layoutAspectRatio:XAspectRatioLayout={ratio:2,slotProps:{content:{className:'media'}}};
+// @ts-expect-error orientation is not a styling-only arbitrary value
+const layoutBadOrientation:XTabsLayout={label:'Tabs',items:[],orientation:'diagonal'};
+// @ts-expect-error primitive root has no wrapper props
+const layoutBadRoot:XPaginationLayout={label:'Pages',count:1,rootProps:{id:'bad'}};
+// @ts-expect-error unknown visual slot
+const layoutBadSlot:XAvatarLayout={alt:'Ada',slotProps:{trigger:{className:'bad'}}};
 // @ts-expect-error native field role cannot be overridden
 const fieldRole:XField={label:'Field',slotProps:{input:{role:'button'}}};
 // @ts-expect-error file input is not a visual slot
@@ -132,19 +155,19 @@ const extra:C={label:'C','aria-label':'Alternative'};
  const markup=framework==='solid'?`import {Checkbox,Select,Dialog} from '@destyler/ready-prototype/solid';export const fixture=<><Checkbox label="Consent" required error="Error" onCheckedChange={value=>{const v:boolean=value}}/><Select label="Plan" options={[{label:'A',value:'a'}]} onValueChange={value=>{const v:string=value}}/><Dialog title="Title" trigger="Open" onOpenChange={value=>{const v:boolean=value}}>Body</Dialog></>;`:`<script lang="ts">import {Checkbox,Select,Dialog} from '@destyler/ready-prototype/svelte';</script><Checkbox label="Consent" required error="Error" onCheckedChange={value=>{const v:boolean=value}}/><Select label="Plan" options={[{label:'A',value:'a'}]} onValueChange={value=>{const v:string=value}}/><Dialog title="Title" trigger="Open" onOpenChange={value=>{const v:boolean=value}}>Body</Dialog>`
  await writeFile(join(folder,framework==='solid'?'Fixture.tsx':'Fixture.svelte'),markup)
  const args=framework==='solid'?[join(installed,'typescript/bin/tsc'),'--noEmit','-p',join(folder,'tsconfig.json')]:[join(installed,'svelte-check/bin/svelte-check'),'--workspace',folder,'--tsconfig',join(folder,'tsconfig.json')]
- try{const log=run(process.execPath,args,folder);await writeFile(join(folder,'types.log'),log);console.log(framework,'PASS packed positive markup + 57 expected negative type cases')}
+ try{const log=run(process.execPath,args,folder);await writeFile(join(folder,'types.log'),log);console.log(framework,'PASS packed positive markup + 60 expected negative type cases')}
  catch(e){await writeFile(join(folder,'types.log'),String(e.stdout)+String(e.stderr));console.log(framework,'FAIL',String(e.stdout));process.exitCode=1}
  const contract=await readFile(join(folder,'contracts.ts'),'utf8');const expectedLines=contract.split('\n').flatMap((line,index)=>line.includes('@ts-expect-error')?[index+2]:[])
- assert.equal(expectedLines.length,57)
+ assert.equal(expectedLines.length,60)
  await writeFile(join(folder,'contracts.ts'),contract.replaceAll('@ts-expect-error','negative case'))
  let negative;try{run(process.execPath,args,folder);throw Error('Invalid cases unexpectedly compiled')}catch(e){if(!e.status)throw e;negative=stripVTControlCharacters(String(e.stdout)+String(e.stderr)).replaceAll('\r\n','\n')}
  // Hosted CI may color filenames/Error prefixes. Preserve strict diagnostics after removing presentation escapes.
  await writeFile(join(folder,'negative.log'),negative)
  const pattern=framework==='solid'?/contracts\.ts\((\d+),\d+\): error /g:/contracts\.ts:(\d+):\d+\nError:/g
  const lines=[...negative.matchAll(pattern)].map(match=>Number(match[1]));assert.deepEqual(lines,expectedLines,'Exactly one diagnostic at each intended negative fixture line')
- if(framework==='svelte')assert.match(negative,/found 57 errors and 0 warnings/)
- else assert.equal((negative.match(/error TS/g)||[]).length,57)
+ if(framework==='svelte')assert.match(negative,/found 60 errors and 0 warnings/)
+ else assert.equal((negative.match(/error TS/g)||[]).length,60)
  await writeFile(join(folder,'contracts.ts'),contract)
- console.log(framework,'PASS exact 57 diagnostic locations and packed export resolution')
+ console.log(framework,'PASS exact 60 diagnostic locations and packed export resolution')
  const pkg=JSON.parse(await readFile(join(ready,'package.json'),'utf8'));assert.ok(pkg.exports['./'+framework]);assert.ok(pkg.files.includes('accessible-text.ts'))
 }

@@ -170,3 +170,7 @@ Fieldset, FileUpload and Dynamic, keeping their native/primitive roots and
 semantic IDs intact. Toggle and ToggleGroup reuse the existing div wrapper
 contract. React Field now explicitly routes native input attributes rather
 than leaking wrapper or visual slot metadata through a rest spread.
+
+### Layout and navigation
+
+Tabs and Breadcrumbs reuse their existing wrapper contract. Pagination, Collapsible, Progress, Avatar, Separator and AspectRatio expose only their typed visual classes on the existing primitive roots. Vue Collapsible and Progress retain their existing outer div but resolve the root slot on the primitive element. Orientation remains a behavioral and semantic prop routed to the underlying primitive, not an arbitrary visual variant. No new wrapper or native role override is introduced.

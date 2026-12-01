@@ -1,9 +1,11 @@
 <script setup lang="ts">
+import { resolveSlotClass } from '../component-api'
 import { computed } from 'vue';
 import { Collapsible as Primitive } from '@destyler-ui/vue';
+import type { CollapsibleProps } from '../Collapsible';
 import { validateAccessibleText } from '../accessible-text';
 
-const props = withDefaults(defineProps<{ trigger: string; open?: boolean; defaultOpen?: boolean; disabled?: boolean }>(), {
+const props = withDefaults(defineProps<Omit<CollapsibleProps, 'onOpenChange'>>(), {
   open: undefined, defaultOpen: undefined, disabled: undefined,
 });
 const emit = defineEmits<{ 'update:open': [open: boolean]; openChange: [open: boolean] }>();
@@ -16,9 +18,9 @@ function change({ open }: { open: boolean }) {
 
 <template>
   <div class="rd-component">
-    <Primitive.Root :open="open" :default-open="defaultOpen" :disabled="disabled" @open-change="change">
-      <Primitive.Trigger class="rd-button" :disabled="disabled">{{ text }}</Primitive.Trigger>
-      <Primitive.Content><slot /></Primitive.Content>
+    <Primitive.Root :class="resolveSlotClass(props.slotProps, 'root')" :open="open" :default-open="defaultOpen" :disabled="disabled" @open-change="change">
+      <Primitive.Trigger :class="resolveSlotClass(props.slotProps, 'trigger', 'rd-button')" :disabled="disabled">{{ text }}</Primitive.Trigger>
+      <Primitive.Content :class="resolveSlotClass(props.slotProps, 'content')"><slot /></Primitive.Content>
     </Primitive.Root>
   </div>
 </template>

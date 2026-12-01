@@ -1,8 +1,9 @@
 <script lang="ts">
+  import { resolveSlotClass } from '../component-api'
   import { Separator as Primitive } from '@destyler-ui/svelte/separator';
   import type { SeparatorProps } from '../Separator';
 
-  let { orientation = 'horizontal' }: SeparatorProps = $props();
+  let { orientation = 'horizontal', slotProps }: SeparatorProps = $props();
 </script>
 
-<Primitive.Root class="rd-component" {orientation} />
+<Primitive.Root class={resolveSlotClass(slotProps, 'root', 'rd-component')} {orientation} />

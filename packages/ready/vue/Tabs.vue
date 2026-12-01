@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
+import { computed, ref, watch } from 'vue'
 import { Tabs as Primitive } from '@destyler-ui/vue'
 import { validateTabs } from '../Tabs.model'
 import type { TabsItem, TabsProps } from '../Tabs.types'
@@ -13,18 +14,21 @@ function change({ value }: { value: string | null }) {
   emit('update:value', value)
   emit('valueChange', value)
 }
+const element = ref<HTMLDivElement>()
+const readyRoot = computed(() => resolveRootApi(props.rootProps))
+watch([() => props.rootRef, element], ([callback, node], _, onCleanup) => { const cleanup = attachRootRef(callback, node); if (cleanup) onCleanup(cleanup) }, { flush: 'post' })
 </script>
 
 <template>
-  <div class="rd-component">
-    <Primitive.Root :model-value="value" :default-value="initial"
+  <div ref="element" :class="readyRoot.className" v-bind="readyRoot.attributes">
+    <Primitive.Root :class="resolveSlotClass(props.slotProps, 'root')" :model-value="value" :default-value="initial"
       :orientation="orientation ?? 'horizontal'" :activation-mode="activationMode ?? 'automatic'"
       loop-focus composite @value-change="change">
-      <Primitive.List :aria-label="label">
-        <Primitive.Trigger v-for="item in items" :key="item.value"
+      <Primitive.List :class="resolveSlotClass(props.slotProps, 'list')" :aria-label="label">
+        <Primitive.Trigger :class="resolveSlotClass(props.slotProps, 'trigger')" v-for="item in items" :key="item.value"
           :value="item.value" :disabled="item.disabled">{{ item.label }}</Primitive.Trigger>
       </Primitive.List>
-      <Primitive.Content v-for="item in items" :key="item.value" :value="item.value">
+      <Primitive.Content :class="resolveSlotClass(props.slotProps, 'content')" v-for="item in items" :key="item.value" :value="item.value">
         <slot name="panel" :item="item">{{ item.content }}</slot>
       </Primitive.Content>
     </Primitive.Root>

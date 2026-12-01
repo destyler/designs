@@ -29,7 +29,7 @@ for(const framework of ['react','vue']){
  const base={compilerOptions:{target:'ES2022',module:'ESNext',moduleResolution:'Bundler',strict:true,skipLibCheck:true,noEmit:true,lib:['ES2022','DOM','DOM.Iterable'],jsx:'react-jsx',esModuleInterop:true},include:['positive.tsx','positive.vue','contract.ts']}
  await writeFile(join(cwd,'tsconfig.json'),JSON.stringify(base))
  const importPath=`@destyler/ready-prototype/${framework}`
- let contract=`import {Checkbox,Select,Dialog,NumberInput as ExpandedNumberInput,Combobox as ExpandedCombobox,OTPInput as ExpandedOTPInput,Slider as ExpandedSlider,RadioGroup as ExpandedRadioGroup,Field as BatchField,Label as BatchLabel,Fieldset as BatchFieldset,FileUpload as BatchFileUpload,Toggle as BatchToggle,ToggleGroup as BatchToggleGroup,Dynamic as BatchDynamic} from '${importPath}';\n`
+ let contract=`import {Checkbox,Select,Dialog,NumberInput as ExpandedNumberInput,Combobox as ExpandedCombobox,OTPInput as ExpandedOTPInput,Slider as ExpandedSlider,RadioGroup as ExpandedRadioGroup,Field as BatchField,Label as BatchLabel,Fieldset as BatchFieldset,FileUpload as BatchFileUpload,Toggle as BatchToggle,ToggleGroup as BatchToggleGroup,Dynamic as BatchDynamic,Tabs as LayoutTabs,Pagination as LayoutPagination,Collapsible as LayoutCollapsible,Progress as LayoutProgress,Breadcrumbs as LayoutBreadcrumbs,Avatar as LayoutAvatar,Separator as LayoutSeparator,AspectRatio as LayoutAspectRatio} from '${importPath}';\n`
  contract+=framework==='react'?`import type {ComponentProps} from 'react';type C=ComponentProps<typeof Checkbox>;type S=ComponentProps<typeof Select>;type D=ComponentProps<typeof Dialog>;\n`:`type C=InstanceType<typeof Checkbox>['$props'];type S=InstanceType<typeof Select>['$props'];type D=InstanceType<typeof Dialog>['$props'];\n`
  contract+=`import type {Option} from '@destyler/ready-prototype/types';
 const options:Option[]=[{value:'a',label:'A',disabled:true}];
@@ -80,6 +80,29 @@ const uploadBatch:XFileUpload={label:'Files',slotProps:{itemDeleteTrigger:{class
 const toggleBatch:XToggle={label:'Toggle',rootProps:{id:'toggle'},slotProps:{root:{className:'button'}}};
 const groupBatch:XToggleGroup={label:'Group',items:[],rootProps:{data:{consumer:true}},slotProps:{item:{className:'item'}}};
 const dynamicBatch:XDynamic={label:'Tags',slotProps:{addTrigger:{className:'add'}}};
+
+type XTabsLayout=${framework==='react'?'ComponentProps<typeof LayoutTabs>':"InstanceType<typeof LayoutTabs>['$props']"};
+const layoutTabs:XTabsLayout={label:'Tabs',items:[],orientation:'vertical',rootProps:{id:'tabs'},slotProps:{trigger:{className:'tab'}}};
+type XPaginationLayout=${framework==='react'?'ComponentProps<typeof LayoutPagination>':"InstanceType<typeof LayoutPagination>['$props']"};
+const layoutPagination:XPaginationLayout={label:'Pages',count:20,slotProps:{item:{className:'item'}}};
+type XCollapsibleLayout=${framework==='react'?'ComponentProps<typeof LayoutCollapsible>':"InstanceType<typeof LayoutCollapsible>['$props']"};
+const layoutCollapsible:XCollapsibleLayout={trigger:'Open',slotProps:{content:{className:'panel'}}};
+type XProgressLayout=${framework==='react'?'ComponentProps<typeof LayoutProgress>':"InstanceType<typeof LayoutProgress>['$props']"};
+const layoutProgress:XProgressLayout={label:'Progress',value:30,slotProps:{track:{className:'track'}}};
+type XBreadcrumbsLayout=${framework==='react'?'ComponentProps<typeof LayoutBreadcrumbs>':"InstanceType<typeof LayoutBreadcrumbs>['$props']"};
+const layoutBreadcrumbs:XBreadcrumbsLayout={items:[],rootProps:{id:'trail'},slotProps:{link:{className:'link'}}};
+type XAvatarLayout=${framework==='react'?'ComponentProps<typeof LayoutAvatar>':"InstanceType<typeof LayoutAvatar>['$props']"};
+const layoutAvatar:XAvatarLayout={alt:'Ada',slotProps:{fallback:{className:'fallback'}}};
+type XSeparatorLayout=${framework==='react'?'ComponentProps<typeof LayoutSeparator>':"InstanceType<typeof LayoutSeparator>['$props']"};
+const layoutSeparator:XSeparatorLayout={orientation:'vertical',slotProps:{root:{className:'divider'}}};
+type XAspectRatioLayout=${framework==='react'?'ComponentProps<typeof LayoutAspectRatio>':"InstanceType<typeof LayoutAspectRatio>['$props']"};
+const layoutAspectRatio:XAspectRatioLayout={ratio:2,slotProps:{content:{className:'media'}}};
+// @ts-expect-error orientation is not a styling-only arbitrary value
+const layoutBadOrientation:XTabsLayout={label:'Tabs',items:[],orientation:'diagonal'};
+// @ts-expect-error primitive root has no wrapper props
+const layoutBadRoot:XPaginationLayout={label:'Pages',count:1,rootProps:{id:'bad'}};
+// @ts-expect-error unknown visual slot
+const layoutBadSlot:XAvatarLayout={alt:'Ada',slotProps:{trigger:{className:'bad'}}};
 // @ts-expect-error native field role cannot be overridden
 const fieldRole:XField={label:'Field',slotProps:{input:{role:'button'}}};
 // @ts-expect-error file input is not a visual slot
@@ -144,14 +167,14 @@ const wrongOpenCallback:D={trigger:'Open',title:'Title',onOpenChange(value:strin
  const command=framework==='react'?'node_modules/typescript/bin/tsc':'node_modules/vue-tsc/bin/vue-tsc.js'
  try{await writeFile(join(cwd,'check.log'),run(process.execPath,[command,'--noEmit'],cwd));console.log(framework,'PASS')}catch(error){await writeFile(join(cwd,'check.log'),error.stdout??String(error));throw error}
  const expectedLines=contract.split('\n').flatMap((line,index)=>line.includes('@ts-expect-error')?[index+2]:[])
- assert.equal(expectedLines.length,56)
+ assert.equal(expectedLines.length,59)
  await writeFile(join(cwd,'contract.ts'),contract.replaceAll('@ts-expect-error','negative case'))
  let negative='';try{run(process.execPath,[command,'--noEmit'],cwd);assert.fail('Invalid contracts unexpectedly compiled')}catch(error){if(error.code==='ERR_ASSERTION')throw error;negative=error.stdout??''}
  await writeFile(join(cwd,'contract-negative.log'),negative)
  assert.deepEqual([...negative.matchAll(/contract\.ts\((\d+),\d+\): error TS/g)].map(match=>Number(match[1])),expectedLines,negative)
- assert.equal((negative.match(/error TS/g)||[]).length,56,negative)
+ assert.equal((negative.match(/error TS/g)||[]).length,59,negative)
  await writeFile(join(cwd,'contract.ts'),contract)
- console.log(framework,'PASS exact 56 negative diagnostic locations and packed exports')
+ console.log(framework,'PASS exact 59 negative diagnostic locations and packed exports')
  if(framework==='vue'){
   await writeFile(join(cwd,'negative.vue'),`<script setup lang="ts">import {Checkbox,Select,Dialog} from '${importPath}';function bad(v:number){}</script>
 <template>

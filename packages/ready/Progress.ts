@@ -1,6 +1,8 @@
+import type { ReadySlotProps, ProgressSlot } from './component-api'
 import { validateAccessibleText } from './accessible-text';
 
 export type ProgressProps = {
+  slotProps?: ReadySlotProps<ProgressSlot>;
   label: string;
   /** Pass null for indeterminate progress. */
   value: number | null;

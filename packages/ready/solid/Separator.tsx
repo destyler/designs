@@ -1,6 +1,7 @@
+import { resolveSlotClass } from '../component-api'
 import { Separator as Primitive } from '@destyler-ui/solid/separator';
 import type { SeparatorProps } from '../Separator';
 
 export function Separator(props: SeparatorProps) {
-  return <Primitive.Root class="rd-component" orientation={props.orientation ?? 'horizontal'} />;
+  return <Primitive.Root class={resolveSlotClass(props.slotProps, 'root', 'rd-component')} orientation={props.orientation ?? 'horizontal'} />;
 }

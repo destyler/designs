@@ -1,15 +1,16 @@
 <script lang="ts">
+  import { resolveSlotClass } from '../component-api'
   import { Progress as Primitive } from '@destyler-ui/svelte/progress';
   import { resolveProgress, type ProgressProps } from '../Progress';
 
-  let { label, value, min, max }: ProgressProps = $props();
+  let { label, value, min, max, slotProps }: ProgressProps = $props();
   const labelId = $props.id();
   const resolved = $derived(resolveProgress({ label, value, min, max }));
 </script>
 
-<Primitive.Root class="rd-component" value={resolved.value} min={resolved.min} max={resolved.max}>
-  <span id={labelId} class="rd-progress-label">{resolved.label}</span>
-  <Primitive.Track aria-labelledby={labelId}>
-    <Primitive.Range />
+<Primitive.Root class={resolveSlotClass(slotProps, 'root', 'rd-component')} value={resolved.value} min={resolved.min} max={resolved.max}>
+  <span id={labelId} class={resolveSlotClass(slotProps, 'label', 'rd-progress-label')}>{resolved.label}</span>
+  <Primitive.Track class={resolveSlotClass(slotProps, 'track')} aria-labelledby={labelId}>
+    <Primitive.Range class={resolveSlotClass(slotProps, 'range')} />
   </Primitive.Track>
 </Primitive.Root>

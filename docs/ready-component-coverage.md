@@ -210,6 +210,8 @@ not change a family's primitive interaction model.
 | Checkbox, Switch, Select, Dialog | Mount-time defaults; wrapper attributes/ref; typed visual slots; scoped size recipes |
 | NumberInput, Combobox, OTPInput | Wrapper attributes/ref and typed visual slots; existing behavior/defaults preserved |
 | RadioGroup, Slider | Typed visual slots, preserving existing primitive root and its IDs; no wrapper/ref or size contract |
+| Tabs, Breadcrumbs | Existing wrapper attributes/ref and typed visual slots |
+| Pagination, Collapsible, Progress, Avatar, Separator, AspectRatio | Typed visual slots on the existing primitive roots |
 | Toggle, ToggleGroup | Existing wrapper attributes/ref and typed visual slots |
 | Field, Label, Fieldset, FileUpload, Dynamic | Typed visual slots on existing primitive/native roots, preserving semantic IDs and form ownership |
 
@@ -220,7 +222,7 @@ packed four-framework browser contract exercises native number keyboard
 steps, searchable Combobox and empty status, OTP digits/serialization, radio
 selection and slider keyboard/value serialization, slot classes and root
 ref mount/teardown. Separate server rendering tests verify markup and that
-no root ref callback runs on the server. The remaining 29 families are
+no root ref callback runs on the server. The remaining 21 families are
 implemented but have not yet adopted this shared API contract; do not
 advertise uniform slots or recipes across the catalog.
 
@@ -228,3 +230,5 @@ The second form expansion adds a packed browser check of native external label
 focus, Field input serialization, fieldset semantics, file picker selection and
 removal, pressed toggles, Dynamic tags and JSON submission. It also checks
 wrapper callback lifecycle for Toggle/ToggleGroup.
+
+The layout batch preserves native landmark and tab semantics, pagination items and ellipsis, disclosure trigger, progress label association, avatar fallback, separator orientation and aspect-ratio geometry. Tabs and Breadcrumbs expose their existing outer div; Vue Collapsible and Progress preserve their existing wrapper, while their visual root slot targets the primitive like the other adapters. Shared API adoption is now 24 of 45 families.

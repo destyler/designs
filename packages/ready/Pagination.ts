@@ -1,6 +1,8 @@
+import type { ReadySlotProps, PaginationSlot } from './component-api'
 import { validateAccessibleText } from './accessible-text'
 
 export type PaginationProps = {
+  slotProps?: ReadySlotProps<PaginationSlot>;
   /** Accessible name of this navigation landmark. */
   label: string
   /** Total number of items, not number of pages. */

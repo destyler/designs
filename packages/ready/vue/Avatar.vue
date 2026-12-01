@@ -1,15 +1,16 @@
 <script setup lang="ts">
+import { resolveSlotClass } from '../component-api'
 import { computed } from 'vue';
 import { Avatar as Primitive } from '@destyler-ui/vue';
-import { resolveAvatar } from '../Avatar';
+import { resolveAvatar, type AvatarProps } from '../Avatar';
 
-const props = defineProps<{ alt: string; src?: string; fallback?: string }>();
+const props = defineProps<AvatarProps>();
 const resolved = computed(() => resolveAvatar(props));
 </script>
 
 <template>
-  <Primitive.Root :key="resolved.source ?? ''" class="rd-component rd-avatar" :role="resolved.label ? 'img' : undefined" :aria-label="resolved.label" :aria-hidden="resolved.label ? undefined : true">
-    <Primitive.Image v-if="resolved.source" :src="resolved.source" alt="" aria-hidden="true" />
-    <Primitive.Fallback aria-hidden="true">{{ resolved.text }}</Primitive.Fallback>
+  <Primitive.Root :key="resolved.source ?? ''" :class="resolveSlotClass(props.slotProps, 'root', 'rd-component rd-avatar')" :role="resolved.label ? 'img' : undefined" :aria-label="resolved.label" :aria-hidden="resolved.label ? undefined : true">
+    <Primitive.Image :class="resolveSlotClass(props.slotProps, 'image')" v-if="resolved.source" :src="resolved.source" alt="" aria-hidden="true" />
+    <Primitive.Fallback :class="resolveSlotClass(props.slotProps, 'fallback')" aria-hidden="true">{{ resolved.text }}</Primitive.Fallback>
   </Primitive.Root>
 </template>

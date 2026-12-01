@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { resolveSlotClass } from '../component-api'
 import { Pagination as UI } from '@destyler-ui/vue'
 import { computed, ref, watch } from 'vue'
 import { paginationState, type PaginationProps } from '../Pagination'
@@ -20,20 +21,20 @@ function change({ page }: { page: number }) {
 
 <template>
   <UI.Root
-    class="rd-component rd-pagination"
+    :class="resolveSlotClass(props.slotProps, 'root', 'rd-component rd-pagination')"
     :count="state.count"
     :page-size="state.pageSize"
     :page="state.page"
     :translations="state.translations"
     @page-change="change"
   >
-    <UI.PrevTrigger>{{ state.translations.prevTriggerLabel }}</UI.PrevTrigger>
+    <UI.PrevTrigger :class="resolveSlotClass(props.slotProps, 'prevTrigger')">{{ state.translations.prevTriggerLabel }}</UI.PrevTrigger>
     <UI.Context v-slot="{ pages }">
       <template v-for="(entry, index) in pages" :key="entry.type === 'page' ? entry.value : `gap-${index}`">
-        <UI.Item v-if="entry.type === 'page'" v-bind="entry">{{ entry.value }}</UI.Item>
-        <UI.Ellipsis v-else :index="index" aria-hidden="true">…</UI.Ellipsis>
+        <UI.Item :class="resolveSlotClass(props.slotProps, 'item')" v-if="entry.type === 'page'" v-bind="entry">{{ entry.value }}</UI.Item>
+        <UI.Ellipsis :class="resolveSlotClass(props.slotProps, 'ellipsis')" v-else :index="index" aria-hidden="true">…</UI.Ellipsis>
       </template>
     </UI.Context>
-    <UI.NextTrigger>{{ state.translations.nextTriggerLabel }}</UI.NextTrigger>
+    <UI.NextTrigger :class="resolveSlotClass(props.slotProps, 'nextTrigger')">{{ state.translations.nextTriggerLabel }}</UI.NextTrigger>
   </UI.Root>
 </template>
