@@ -1,3 +1,5 @@
+import { useEffect, useRef } from 'react'
+import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import { Splitter as Primitive } from '@destyler-ui/react';
 import type { ReactNode } from 'react';
 import { preventSplitterHover, resolveSplitter, splitterFirstSize, splitterPanels, type SplitterProps } from '../Splitter';
@@ -10,16 +12,19 @@ type Props = SplitterProps & {
 export function Splitter(props: Props) {
   const layout = resolveSplitter(props);
 
+  const wrapper = useRef<HTMLDivElement>(null)
+  const readyRoot = resolveRootApi(props.rootProps,'rd-splitter')
+  useEffect(() => attachRootRef(props.rootRef, wrapper.current), [props.rootRef])
   return (
-    <div className="rd-splitter" onPointerOverCapture={event => preventSplitterHover(event)} data-orientation={layout.orientation}>
-      <Primitive.Root defaultSize={layout.defaultSize} orientation={layout.orientation} onSizeChange={({ size }) => {
+    <div ref={wrapper} className={readyRoot.className} {...readyRoot.attributes} onPointerOverCapture={event => preventSplitterHover(event)} data-orientation={layout.orientation}>
+      <Primitive.Root className={resolveSlotClass(props.slotProps, 'root')} defaultSize={layout.defaultSize} orientation={layout.orientation} onSizeChange={({ size }) => {
         const first = splitterFirstSize(size);
         if (first !== undefined) props.onSizeChange?.(first);
       }}>
-        <Primitive.Panel id={splitterPanels.first}>{props.first}</Primitive.Panel>
-        <Primitive.ResizeTrigger id={splitterPanels.handle} step={layout.step} disabled={layout.disabled}
+        <Primitive.Panel className={resolveSlotClass(props.slotProps, 'panel')} id={splitterPanels.first}>{props.first}</Primitive.Panel>
+        <Primitive.ResizeTrigger className={resolveSlotClass(props.slotProps, 'resizeTrigger')} id={splitterPanels.handle} step={layout.step} disabled={layout.disabled}
           type="button" tabIndex={layout.disabled ? -1 : 0} aria-disabled={layout.disabled || undefined} aria-label={layout.label} />
-        <Primitive.Panel id={splitterPanels.second}>{props.second}</Primitive.Panel>
+        <Primitive.Panel className={resolveSlotClass(props.slotProps, 'panel')} id={splitterPanels.second}>{props.second}</Primitive.Panel>
       </Primitive.Root>
     </div>
   );

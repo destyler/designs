@@ -1,3 +1,4 @@
+import type { ReadySlotProps, CollapseSlot, ReadyRootOptions } from './component-api'
 export interface CollapseItem {
   /** Stable, unique, nonempty value without whitespace. */
   value: string
@@ -6,7 +7,8 @@ export interface CollapseItem {
   content?: string
 }
 
-export interface CollapseProps {
+export interface CollapseProps extends ReadyRootOptions {
+  slotProps?: ReadySlotProps<CollapseSlot>
   items: readonly CollapseItem[]
   value?: readonly string[]
   defaultValue?: readonly string[]

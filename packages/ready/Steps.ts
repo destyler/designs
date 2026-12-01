@@ -1,3 +1,4 @@
+import type { ReadySlotProps, StepsSlot } from './component-api'
 import { validateAccessibleText } from './accessible-text'
 
 export interface StepsItem {
@@ -8,6 +9,7 @@ export interface StepsItem {
 }
 
 export interface StepsProps {
+  slotProps?: ReadySlotProps<StepsSlot>
   label: string
   items: readonly StepsItem[]
   /** The current index; items.length represents completion. */

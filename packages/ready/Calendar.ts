@@ -1,6 +1,8 @@
+import type { ReadySlotProps, CalendarSlot, ReadyRootOptions } from './component-api'
 import { validateAccessibleText } from './accessible-text'
 
-export interface CalendarProps {
+export interface CalendarProps extends ReadyRootOptions {
+  slotProps?: ReadySlotProps<CalendarSlot>
   label: string
   value?: string | null
   defaultValue?: string | null

@@ -1,3 +1,4 @@
+import type { ReadySlotProps, CarouselSlot } from './component-api'
 import { validateAccessibleText } from './accessible-text'
 
 export interface CarouselItem {
@@ -10,6 +11,7 @@ export interface CarouselItem {
 }
 
 export interface CarouselProps {
+  slotProps?: ReadySlotProps<CarouselSlot>
   label: string
   items: readonly CarouselItem[]
   /** Called with the zero-based page after successful navigation. */

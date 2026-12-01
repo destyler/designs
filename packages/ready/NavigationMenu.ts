@@ -1,3 +1,4 @@
+import type { ReadySlotProps, NavigationMenuSlot } from './component-api'
 import { validateAccessibleText } from './accessible-text'
 
 export interface NavigationMenuLink {
@@ -18,6 +19,7 @@ export type NavigationMenuItem = NavigationMenuLink | NavigationMenuGroup
 
 /** One-level disclosure groups and native links; selection uses click or keyboard, not hover. */
 export interface NavigationMenuProps {
+  slotProps?: ReadySlotProps<NavigationMenuSlot>
   label: string
   items: readonly NavigationMenuItem[]
   /** Active group ID, or null when the disclosure closes. */

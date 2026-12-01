@@ -1,27 +1,32 @@
 <script lang="ts">
+  import { untrack } from 'svelte'
+  import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
   import type { Snippet } from 'svelte'
   import { Collapse as Primitive } from '@destyler-ui/svelte/collapse'
   import { collapseItems, collapseValue } from '../Collapse'
   import type { CollapseItem, CollapseProps } from '../Collapse'
 
   let { items, value, defaultValue, multiple, collapsible, disabled, orientation = 'vertical',
-    headingLevel = 3, onValueChange, panel }: CollapseProps & { panel?: Snippet<[CollapseItem]> } = $props()
+    headingLevel = 3, onValueChange, panel, slotProps, rootProps, rootRef }: CollapseProps & { panel?: Snippet<[CollapseItem]> } = $props()
   const known = $derived(collapseItems(items))
+  let element: HTMLDivElement
+  const readyRoot=$derived(resolveRootApi(rootProps))
+  $effect(()=>{const callback=rootRef,node=element;return untrack(()=>attachRootRef(callback,node))})
 </script>
 
-<div class="rd-component">
-  <Primitive.Root value={collapseValue(known, multiple, value)}
+<div bind:this={element} class={readyRoot.className} {...readyRoot.attributes}>
+  <Primitive.Root class={resolveSlotClass(slotProps, 'root')} value={collapseValue(known, multiple, value)}
     defaultValue={value === undefined ? collapseValue(known, multiple, defaultValue) : undefined}
     {multiple} {collapsible} {disabled} {orientation} onValueChange={event => onValueChange?.([...event.value])}>
     {#each items as item (item.value)}
-      <Primitive.Item value={item.value} disabled={Boolean(disabled || item.disabled)}>
-        <div class="rd-collapse-heading" role="heading" aria-level={headingLevel}>
-          <Primitive.ItemTrigger>
+      <Primitive.Item class={resolveSlotClass(slotProps, 'item')} value={item.value} disabled={Boolean(disabled || item.disabled)}>
+        <div class={resolveSlotClass(slotProps, 'heading', 'rd-collapse-heading')} role="heading" aria-level={headingLevel}>
+          <Primitive.ItemTrigger class={resolveSlotClass(slotProps, 'itemTrigger')}>
             <span>{item.label}</span>
-            <Primitive.ItemIndicator>⌄</Primitive.ItemIndicator>
+            <Primitive.ItemIndicator class={resolveSlotClass(slotProps, 'itemIndicator')}>⌄</Primitive.ItemIndicator>
           </Primitive.ItemTrigger>
         </div>
-        <Primitive.ItemContent>{#if panel}{@render panel(item)}{:else}{item.content}{/if}</Primitive.ItemContent>
+        <Primitive.ItemContent class={resolveSlotClass(slotProps, 'itemContent')}>{#if panel}{@render panel(item)}{:else}{item.content}{/if}</Primitive.ItemContent>
       </Primitive.Item>
     {/each}
   </Primitive.Root>

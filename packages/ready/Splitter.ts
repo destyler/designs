@@ -1,4 +1,6 @@
-export type SplitterProps = {
+import type { ReadySlotProps, SplitterSlot, ReadyRootOptions } from './component-api'
+export type SplitterProps = ReadyRootOptions & {
+  slotProps?: ReadySlotProps<SplitterSlot>;
   /** Accessible name of the first pane, used to name the resize handle. */
   label: string;
   /** Initial percentage occupied by the first pane; defaults to 50 within the allowed bounds. */

@@ -174,3 +174,7 @@ than leaking wrapper or visual slot metadata through a rest spread.
 ### Layout and navigation
 
 Tabs and Breadcrumbs reuse their existing wrapper contract. Pagination, Collapsible, Progress, Avatar, Separator and AspectRatio expose only their typed visual classes on the existing primitive roots. Vue Collapsible and Progress retain their existing outer div but resolve the root slot on the primitive element. Orientation remains a behavioral and semantic prop routed to the underlying primitive, not an arbitrary visual variant. No new wrapper or native role override is introduced.
+
+### Collections and navigation
+
+Calendar, Collapse, Splitter and Tree use their existing div wrappers for native attributes/ref. Splitter preserves its mandatory rd-splitter hook; Calendar retains its inline grid guard. Tree passes the same typed slot classes through recursive nodes. Carousel, NavigationMenu, ScrollArea and Steps use existing native/primitive roots, never introduce wrapper refs, and preserve navigation/link semantics. Repeated items, panels and recursive nodes receive a shared class for each anatomy slot, not extra behavioral props.

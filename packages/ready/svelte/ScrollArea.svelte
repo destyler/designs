@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { resolveSlotClass } from '../component-api'
   import type { Snippet } from 'svelte'
   import { ScrollArea as Primitive } from '@destyler-ui/svelte/scroll-area'
   import { scrollAreaOptions, type ScrollAreaProps } from '../ScrollArea'
@@ -8,8 +9,8 @@
   let style = $derived(`height:auto;max-height:${options.style.maxHeight};overflow-x:${options.style.overflowX};overflow-y:${options.style.overflowY};scrollbar-width:auto`)
 </script>
 
-<Primitive.Root class="rd-component rd-scroll-area">
-  <Primitive.Viewport role="region" aria-label={options.label} {style} data-rd-orientation={options.orientation}>
-    <Primitive.Content>{@render props.children?.()}</Primitive.Content>
+<Primitive.Root class={resolveSlotClass(props.slotProps, 'root', 'rd-component rd-scroll-area')}>
+  <Primitive.Viewport class={resolveSlotClass(props.slotProps, 'viewport')} role="region" aria-label={options.label} {style} data-rd-orientation={options.orientation}>
+    <Primitive.Content class={resolveSlotClass(props.slotProps, 'content')}>{@render props.children?.()}</Primitive.Content>
   </Primitive.Viewport>
 </Primitive.Root>
