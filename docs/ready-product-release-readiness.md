@@ -185,6 +185,31 @@ out-of-the-box Next.js compatibility: fix and release the upstream
 date dependency through the normal Core/UI dependency workflow, then repeat
 the clean Next production test against actual published versions.
 
+The upstream source at `packages/shareds/date/src/internationalized-date.ts`
+(main blob `feb5de640d19792864cc0a1cb7b643ae51bff2c5`) still matches
+the failing static property access. A bounded source-level proof replaced
+only the optional fallback expression with:
+
+```ts
+const optionalDefault = Reflect.get(dateModule, 'default') as typeof dateModule | undefined
+```
+
+This retains named export precedence and the legacy fallback. Strict
+NodeNext TypeScript compilation and actual Node execution verified all
+19 bindings with both `@internationalized/date@3.0.0` (namespace default
+present) and `3.12.4` (no namespace default), including date arithmetic and
+end-of-month behavior. The same access change in the installed date
+artifact was the diagnostic Next test above. No Core source commit,
+Core/UI release or dependency version bump is implied.
+
+After the React entry boundary fix, the full local Designs suite again
+passed 353/353 (source pin `52f27b9`, no fails/skips). The refreshed unified
+private archive also passed all four independent pnpm seeded-lock
+installation, frozen reinstall, types and production builds. The installed
+published date module was restored in the Next fixture and the clean build
+again failed on the upstream missing default export.
+
+
 ## Remaining acceptance gates
 
 - Four-family native focus pilot: Checkbox/Switch inputRef and Select/Dialog triggerRef, separate from wrapper refs; expand only when a use case and native ownership justify it.
