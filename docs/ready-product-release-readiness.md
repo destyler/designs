@@ -81,10 +81,49 @@ The Vue experiment also passed the same independent install, NodeNext and
 Vue SFC type checking, production build, and direct Node ESM SSR with the
 compiled render functions. Both NodeNext tests reject a button callback
 passed to the native checkbox input ref. These are experimental results,
-not a published or selected distribution. Solid and Svelte require
-separate verification; a fresh registry resolution remains unverified.
+not a published or selected distribution. Solid and Svelte follow a different
+compiler-aware contract below; a fresh consumer registry resolution remains
+unverified.
 The build emitted the existing upstream @destyler/date interop and chunk-size
 warnings, not an application build failure.
+
+### Solid and Svelte compiler-compatible distribution experiments
+
+Solid must let the consuming framework choose DOM or server compilation.
+The published UI 0.0.6 peer's native Node import resolves its client JS
+and fails with a client-only API error. Therefore a browser-only precompiled
+Ready entry cannot be truthfully advertised as direct Node SSR. The private
+Solid experiment emits JSX and declarations with TypeScript, compiles
+ordinary shared TS to JS, and selects JSX via the `solid` condition.
+An independently installed package passed Vite client and bundled SSR builds
+using the Solid compiler, NodeNext positive and negative native-ref types,
+and an actual SSR-markup hydration browser fixture. The UI peer is not
+duplicated or bundled into the archive.
+
+Svelte follows the [official packaging contract](https://svelte.dev/docs/kit/packaging):
+retain Svelte components for the consumer compiler, transpile shared TS,
+and ship declarations. The isolated experiment used @sveltejs/package 2.5.8
+with TypeScript 5.9.3 and Svelte 5.57.2. Version 3.0.3 required TypeScript 6,
+so it was not forced into the existing dependency set. The actual generated
+declarations exposed import-name collisions in Checkbox, Select and Dialog;
+source aliases now avoid those conflicts. The experiment provides the
+standard Svelte declaration files as well as equivalent arbitrary-extension
+declarations for NodeNext; relative shared module specifiers are explicit.
+The independent Svelte project passed NodeNext positive and negative ref
+types, svelte-check, Vite production build, bundled SSR and browser hydration.
+There were no diagnostics attributed to the Ready declarations in an
+additional NodeNext check without skipLibCheck (unrelated dependency
+diagnostics remain). Browser quickstarts at 360px passed the same selection,
+slot style and dialog checks on both client-rendered and hydrated pages.
+
+Both experiments use seeded offline pnpm locks and frozen reinstallation;
+the Svelte packaging tool itself was installed into an isolated temporary
+workspace. This establishes viable compiler-compatible distribution paths,
+not a finalized package manifest or toolchain. The two generated archives
+and hydration fixtures are experimental; reproduce them from repository
+scripts before accepting a public package. Actual publication still needs
+an explicit package naming, license, version and CI/release choice.
+
 
 
 ## Remaining acceptance gates
