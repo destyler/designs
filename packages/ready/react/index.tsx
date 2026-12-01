@@ -1,3 +1,5 @@
+'use client'
+
 import { resolveFieldApi, resolveSingleSelection, toSingleSelection, resolveRootApi, attachRootRef, attachNativeRef, resolveSlotClass, resolveRecipeApi } from '../component-api';
 import { validateAccessibleText } from '../accessible-text';
 import { validateSelectOptions } from '../select-options';
