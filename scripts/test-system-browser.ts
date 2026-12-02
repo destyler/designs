@@ -330,6 +330,10 @@ try {
         document.querySelector('[data-scope="number-input"][data-part="input"]')
           ?.value === "3",
     )
+    // NumberInput schedules focus restoration in requestAnimationFrame after
+    // increment. Wait for that native behavior before moving to Combobox;
+    // otherwise the pending focus can close its popup on a slower runner.
+    await numberRoot.locator('[data-part="input"]:focus').waitFor()
     const comboRoot = page.locator('[data-rd-recipe="combobox"]')
     const combo = comboRoot.locator('[data-part="input"]')
     assert.equal(
@@ -337,6 +341,7 @@ try {
       "32px",
       name + " combobox size",
     )
+    await combo.click()
     await combo.fill("Stud")
     const comboItem = comboRoot
       .locator('[data-part="item"]')
