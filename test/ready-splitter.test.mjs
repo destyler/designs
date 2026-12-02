@@ -5,11 +5,11 @@ import { join } from 'node:path'
 import test from 'node:test'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { build } from 'vite'
-import { resolveSplitter } from '../packages/ready/Splitter.ts'
+import { resolveSplitter } from '../artifacts/ready-source/Splitter.ts'
 
 const filename = fileURLToPath(import.meta.url)
 const root = fileURLToPath(new URL('../', import.meta.url))
-const ready = join(root, 'packages/ready')
+const ready = join(root, 'artifacts/ready-source')
 const selector = id => `#${id} [role=separator]`
 const fixtures = {
   react: `import {createRoot} from 'react-dom/client';import {Splitter} from '${ready}/react/Splitter';

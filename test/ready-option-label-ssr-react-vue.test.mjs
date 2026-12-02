@@ -20,7 +20,7 @@ if(process.argv[2]==='--server'){
 }else for(const framework of ['react','vue'])test(`Ready ${framework} SSR rejects blank option labels and preserves valid text`,{timeout:120000},async()=>{
  const folder=await mkdtemp(join(root,'node_modules/.ready-option-label-ssr-'))
  try{
-  const source=`${root}packages/ready/${framework}`
+  const source=`${root}artifacts/ready-source/${framework}`
   const code=framework==='react'?`import {createElement as h} from 'react';import {renderToString} from 'react-dom/server';import {Select} from '${source}';export const render=options=>renderToString(h(Select,{label:'Choice',value:'a',options}))`:`import {createSSRApp,h} from 'vue';import {renderToString} from '@vue/server-renderer';import {Select} from '${source}';export const render=options=>renderToString(createSSRApp({render:()=>h(Select,{label:'Choice',value:'a',options})}))`
   const plugin=framework==='react'?(await import('@vitejs/plugin-react')).default():(await import('@vitejs/plugin-vue')).default()
   const entry=join(folder,'server.mjs');await writeFile(entry,code)

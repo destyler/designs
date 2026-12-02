@@ -28,7 +28,7 @@ if(process.argv[2]==='--worker'){
 }else for(const framework of ['react','vue'])for(const mode of ['ancestor','provider'])test(`Ready ${framework}: RTL ${mode} direction and keyboard contract`,{timeout:120000},async()=>{
  const folder=await mkdtemp(join(root,'node_modules/.checkbox-native-'));
  try{
-   const source=`${root}packages/ready/${framework}`;let plugin,code
+   const source=`${root}artifacts/ready-source/${framework}`;let plugin,code
    if(framework==='react'){
     plugin=(await import('@vitejs/plugin-react')).default()
     code=`import {createElement as h} from 'react';import {createRoot} from 'react-dom/client';import {LocaleProvider} from '@destyler-kit/react';import {Select,Checkbox,Dialog} from '${source}';export function run(target,change,provider){const root=createRoot(target);const children=h('div',null,h(Checkbox,{label:'Check'}),h(Select,{label:'Choice',name:'choice',options:[{value:'a',label:'A'},{value:'b',label:'B'},{value:'c',label:'C'}],onValueChange:change}),h(Dialog,{trigger:'Open',title:'Title'}));root.render(provider?h(LocaleProvider,{locale:'ar'},children):children);return()=>root.unmount()}`

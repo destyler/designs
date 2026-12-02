@@ -1,0 +1,30 @@
+import { resolveSlotClass, resolveRootApi, attachRootRef } from '../../shared/component-api'
+import { createMemo, createUniqueId, Show, type JSX, createEffect, onCleanup, untrack } from 'solid-js'
+import { Popover as Primitive } from '@destyler-kit/solid/popover'
+import { popoverPositioning, popoverText } from '../../shared/Popover'
+import type { PopoverProps } from '../../shared/Popover'
+
+export type { PopoverProps } from '../../shared/Popover'
+
+export function Popover(props: PopoverProps & { children?: JSX.Element }) {
+  const text = createMemo(() => popoverText(props.trigger, props.title, props.closeLabel, props.description))
+  const id = createUniqueId()
+  const ids = { title: `${id}-title`, description: `${id}-description` }
+  let wrapper: HTMLDivElement | undefined
+  const readyRoot = createMemo(() => resolveRootApi(props.rootProps,'rd-component rd-popover'))
+  createEffect(() => { const callback=props.rootRef;const cleanup=untrack(()=>attachRootRef(callback,wrapper));if(cleanup)onCleanup(cleanup) })
+  return <div class={readyRoot().className} {...readyRoot().attributes} ref={wrapper}>
+    <Primitive.Root open={props.open} defaultOpen={props.defaultOpen} modal={false} portalled={false}
+      positioning={popoverPositioning} ids={ids} onOpenChange={event => props.onOpenChange?.(event.open)}>
+      <Primitive.Trigger class={resolveSlotClass(props.slotProps, 'trigger', 'rd-button')}>{text().trigger}</Primitive.Trigger>
+      <Primitive.Positioner class={resolveSlotClass(props.slotProps, 'positioner')}>
+        <Primitive.Content class={resolveSlotClass(props.slotProps, 'content')} aria-labelledby={ids.title} aria-describedby={text().description ? ids.description : undefined}>
+          <Primitive.Title class={resolveSlotClass(props.slotProps, 'title')}>{text().title}</Primitive.Title>
+          <Show when={text().description}>{description => <Primitive.Description class={resolveSlotClass(props.slotProps, 'description')}>{description()}</Primitive.Description>}</Show>
+          <div class={resolveSlotClass(props.slotProps, 'body', 'rd-popover-body')}>{props.children}</div>
+          <Primitive.CloseTrigger class={resolveSlotClass(props.slotProps, 'closeTrigger', 'rd-button')} aria-label={text().closeLabel}>{text().closeLabel}</Primitive.CloseTrigger>
+        </Primitive.Content>
+      </Primitive.Positioner>
+    </Primitive.Root>
+  </div>
+}

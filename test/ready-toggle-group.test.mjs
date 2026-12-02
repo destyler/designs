@@ -118,7 +118,7 @@ if (process.argv[2] === '--worker') {
 if (process.argv[2] !== '--worker') for (const framework of ['react', 'solid', 'vue', 'svelte']) test(`Ready ${framework} ToggleGroup: independent press, native rover, disabled and controlled ownership`, { timeout: 120000 }, async () => {
   const folder = await mkdtemp(join(root, 'node_modules/.ready-toggle-group-'))
   try {
-    const source = `${root}packages/ready/${framework}/ToggleGroup.${{ react: 'tsx', solid: 'tsx', vue: 'vue', svelte: 'svelte' }[framework]}`
+    const source = `${root}artifacts/ready-source/${framework}/ToggleGroup.${{ react: 'tsx', solid: 'tsx', vue: 'vue', svelte: 'svelte' }[framework]}`
     let plugin, code
     if (framework === 'react') {
       plugin = (await import('@vitejs/plugin-react')).default()
@@ -136,7 +136,7 @@ if (process.argv[2] !== '--worker') for (const framework of ['react', 'solid', '
     }
     const entry = join(folder, 'entry.tsx')
     await writeFile(entry, code + `
-export { toggleGroupModel } from '${root}packages/ready/ToggleGroup.ts'`)
+export { toggleGroupModel } from '${root}artifacts/ready-source/ToggleGroup.ts'`)
     const { build } = await import('vite')
     await build({ root, configFile: false, logLevel: 'error', plugins: [plugin], build: { outDir: join(folder, 'out'), minify: false, lib: { entry, formats: ['es'], fileName: () => 'client.mjs' } } })
     assert.match(execFileSync(process.execPath, [fileURLToPath(import.meta.url), '--worker', join(folder, 'out/client.mjs')], { cwd: root, encoding: 'utf8', timeout: 30000 }), /PASS Ready ToggleGroup/)

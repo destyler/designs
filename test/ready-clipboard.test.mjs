@@ -8,7 +8,7 @@ import { build } from 'vite'
 
 const file = fileURLToPath(import.meta.url)
 const repo = fileURLToPath(new URL('../', import.meta.url))
-const ready = join(repo, 'packages/ready')
+const ready = join(repo, 'artifacts/ready-source')
 const initial = '  alpha  '
 const fixtures = {
   react: `import {useState} from 'react';import {Clipboard} from '${ready}/react/Clipboard';export default function App(){const [value,setValue]=useState('${initial}');return <form><Clipboard label="Access code" value={value}/><button type="button" id="change" onClick={()=>setValue('beta')}>Change</button><button type="button" id="restore" onClick={()=>setValue('${initial}')}>Restore</button><button type="button" id="blank" onClick={()=>setValue('')}>Blank</button></form>}`,

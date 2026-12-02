@@ -1,14 +1,14 @@
 import type {
   AspectRatioProps, AvatarProps, BreadcrumbsProps, CarouselProps, CheckboxProps,
   CollapseProps, CollapsibleProps, DialogProps, FieldProps, FieldsetProps,
-} from '../../packages/ready/types'
-import type { CalendarProps } from '../../packages/ready/Calendar'
-import type { ClipboardProps } from '../../packages/ready/Clipboard'
-import type { ColorPickerProps } from '../../packages/ready/ColorPicker'
-import type { ComboboxProps } from '../../packages/ready/Combobox'
-import type { DynamicProps } from '../../packages/ready/Dynamic'
+} from '../../artifacts/ready-source/types'
+import type { CalendarProps } from '../../packages/shared/Calendar'
+import type { ClipboardProps } from '../../packages/shared/Clipboard'
+import type { ColorPickerProps } from '../../packages/shared/ColorPicker'
+import type { ComboboxProps } from '../../packages/shared/Combobox'
+import type { DynamicProps } from '../../packages/shared/Dynamic'
 import type { Demo } from './demo-types'
-import type { EditProps } from '../../packages/ready/Edit'
+import type { EditProps } from '../../packages/shared/Edit'
 
 type Fixture<Props> = { args: Props; child?: Demo['child']; wide?: true }
 

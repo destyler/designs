@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
-const css=await readFile(new URL('../packages/ready/theme.css',import.meta.url),'utf8')
+const css=await readFile(new URL('../artifacts/ready-source/theme.css',import.meta.url),'utf8')
 const themes=[...css.matchAll(/\[data-rd-theme(?:="(midnight)")?\]\s*\{([^}]+)\}/g)].map(([,name,body])=>({name:name??'default',tokens:Object.fromEntries([...body.matchAll(/(--rd-[\w-]+):([^;]+);/g)].map(([,key,value])=>[key,value.trim()]))}))
 const rgb=hex=>{assert.match(hex,/^#(?:[\da-f]{3}|[\da-f]{6})$/i,'Measured tokens must be opaque hex colors');let value=hex.slice(1);if(value.length===3)value=[...value].map(c=>c+c).join('');return [0,2,4].map(i=>parseInt(value.slice(i,i+2),16)/255)}
 const luminance=rgb=>rgb.map(channel=>channel<=.04045?channel/12.92:((channel+.055)/1.055)**2.4).reduce((sum,value,i)=>sum+value*[.2126,.7152,.0722][i],0)

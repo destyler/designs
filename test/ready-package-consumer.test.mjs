@@ -9,7 +9,7 @@ const root = fileURLToPath(new URL('../', import.meta.url))
 test('Ready packed source package exposes intentional entries and optional framework peers', async () => {
   const folder = await mkdtemp(join(root, 'node_modules/.ready-package-'))
   try {
-    const [packed] = JSON.parse(execFileSync('npm', ['pack', './packages/ready', '--json', '--ignore-scripts', '--pack-destination', folder, '--cache', '/tmp/ready-pack-cache'], { cwd: root, encoding: 'utf8' }))
+    const [packed] = JSON.parse(execFileSync('npm', ['pack', './artifacts/ready-source', '--json', '--ignore-scripts', '--pack-destination', folder, '--cache', '/tmp/ready-pack-cache'], { cwd: root, encoding: 'utf8' }))
     assert.ok(packed.files.every(file => !/(?:^|\/)(?:test|examples|node_modules|artifacts)(?:\/|$)/.test(file.path)))
     assert.ok(packed.files.some(file => file.path === 'THEMING.md'), 'Packed README theme link resolves inside archive')
     const target = join(folder, 'node_modules/@destyler/ready-prototype')
@@ -17,7 +17,9 @@ test('Ready packed source package exposes intentional entries and optional frame
     execFileSync('tar', ['-xzf', join(folder, packed.filename), '--strip-components=1', '-C', target])
     // Inspect the actual archive, not only the working-tree README. Local links
     // must stay inside the package; repository links must name tracked docs.
-    const repositoryDocs = 'https://github.com/destyler/designs/blob/feat/ready-components-pilot/'
+    const archiveRevision = '9e24d77df753e0451617b046c2e489c29322c86a'
+    const repositoryDocs = 'https://github.com/destyler/designs/blob/' + archiveRevision + '/'
+    const currentDocs = 'https://github.com/destyler/designs/blob/main/'
     const files = new Set(packed.files.map(file => file.path))
     const tracked = new Set(execFileSync('git', ['ls-files'], { cwd: root, encoding: 'utf8' }).trim().split('\n'))
     for (const doc of ['README.md', 'THEMING.md']) {
@@ -27,7 +29,9 @@ test('Ready packed source package exposes intentional entries and optional frame
       for (const href of links) {
         if (href.startsWith('#')) continue
         if (href.startsWith(repositoryDocs)) {
-          assert.ok(tracked.has(href.slice(repositoryDocs.length).split(/[?#]/)[0]), `${doc}: missing repository document ${href}`)
+          assert.doesNotThrow(() => execFileSync('git', ['cat-file', '-e', archiveRevision+':'+href.slice(repositoryDocs.length).split(/[?#]/)[0]], {cwd:root}), `${doc}: missing archived report ${href}`)
+        } else if (href.startsWith(currentDocs)) {
+          assert.ok(tracked.has(href.slice(currentDocs.length).split(/[?#]/)[0]), `${doc}: missing repository document ${href}`)
         } else if (/^[a-z]+:/i.test(href)) {
           assert.equal(new URL(href).protocol, 'https:', `${doc}: external links must use HTTPS`)
         } else {

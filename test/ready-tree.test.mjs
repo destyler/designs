@@ -92,7 +92,7 @@ if (process.argv[2] === '--worker') {
   await win.happyDOM.close()
   console.log('PASS Ready Tree')
 } else test('Ready Tree validates globally unique node IDs, bounded depth and state values', async () => {
-  const { treeModel, treeState, treeLabel } = await import('../packages/ready/Tree.ts')
+  const { treeModel, treeState, treeLabel } = await import('../artifacts/ready-source/Tree.ts')
   const leaf = { value: 'a', label: 'A' }
   const known = treeModel([{ value: 'root', label: 'Root', children: [leaf] }])
   assert.deepEqual(treeState(['root'], known.branches, 'expanded'), ['root'])
@@ -112,7 +112,7 @@ if (process.argv[2] !== '--worker') for (const framework of ['react', 'solid', '
   const folder = await mkdtemp(join(root, 'node_modules/.ready-tree-'))
   try {
     const items = `[{value:'folder',label:'Folder',children:[{value:'first',label:'First'},{value:'disabled',label:'Disabled',disabled:true},{value:'nested',label:'Nested',children:[{value:'deep',label:'Deep'}]}]},{value:'readme',label:'Readme'}]`
-    const source = `${root}packages/ready/${framework}/Tree.${{ react: 'tsx', solid: 'tsx', vue: 'vue', svelte: 'svelte' }[framework]}`
+    const source = `${root}artifacts/ready-source/${framework}/Tree.${{ react: 'tsx', solid: 'tsx', vue: 'vue', svelte: 'svelte' }[framework]}`
     let plugin, code
     if (framework === 'react') {
       plugin = (await import('@vitejs/plugin-react')).default()

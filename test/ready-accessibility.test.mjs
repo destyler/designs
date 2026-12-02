@@ -52,7 +52,7 @@ if (process.argv[2] === '--worker') {
   const folder = await mkdtemp(join(root, 'node_modules/.ready-a11y-'))
   try {
     let code, plugin
-    const source = `${root}packages/ready/${framework}`
+    const source = `${root}artifacts/ready-source/${framework}`
     if (framework === 'react') {
       plugin = (await import('@vitejs/plugin-react')).default()
       code = `import {createElement as h,useState} from 'react';import {createRoot} from 'react-dom/client';import {Checkbox,Select,Dialog} from '${source}';export function run(target,frozen=false,events=[]){let describe;function App(){const [description,set]=useState('');describe=set;return h('div',null,h(Checkbox,{label:'Disabled checkbox',disabled:true}),h(Select,{label:'Disabled select',disabled:true,options:[]}),h(Dialog,{trigger:'Open',title:'Accessible title',description,open:frozen?false:undefined,onOpenChange:value=>events.push(value)}),h(Dialog,{trigger:'Second',title:'Second dialog',description:'Separate description'}));}const root=createRoot(target);root.render(h(App));return {describe:value=>describe(value),cleanup:()=>root.unmount()}}`

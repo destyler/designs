@@ -70,7 +70,7 @@ if (process.argv[2] === '--worker') {
   await win.happyDOM.close()
   console.log('PASS Ready Tabs')
 } else test('Ready Tabs validates names, ID-safe values and the initial selection', async () => {
-  const { validateTabs } = await import('../packages/ready/Tabs.model.ts')
+  const { validateTabs } = await import('../artifacts/ready-source/Tabs.model.ts')
   const off = { value: 'off', label: 'Off', disabled: true }
   const on = { value: 'on', label: 'On' }
   const alternate = { value: 'next', label: 'Next' }
@@ -89,7 +89,7 @@ if (process.argv[2] !== '--worker') for (const framework of ['react', 'solid', '
   const folder = await mkdtemp(join(root, 'node_modules/.ready-tabs-'))
   try {
     const items = `[{value:'off',label:'Off',disabled:true},{value:'first',label:'First'},{value:'last',label:'Last'}]`
-    const source = `${root}packages/ready/${framework}/Tabs.${{ react: 'tsx', solid: 'tsx', vue: 'vue', svelte: 'svelte' }[framework]}`
+    const source = `${root}artifacts/ready-source/${framework}/Tabs.${{ react: 'tsx', solid: 'tsx', vue: 'vue', svelte: 'svelte' }[framework]}`
     let plugin, code
     if (framework === 'react') {
       plugin = (await import('@vitejs/plugin-react')).default()

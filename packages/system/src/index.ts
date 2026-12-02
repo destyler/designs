@@ -1,0 +1,285 @@
+/** Build-time design system, independent of rendering frameworks. */
+export type TokenTree = { [key: string]: string | number | TokenTree }
+export type Style = { [property: string]: string | number | Style }
+export type SlotStyles<S extends string = string> = Partial<Record<S, Style>>
+export interface Utility {
+  property: string
+  tokens?: string
+  transform?: (value: string) => string
+}
+export interface Recipe<S extends string = string> {
+  slots: readonly S[]
+  base?: SlotStyles<S>
+  variants?: Record<string, Record<string, SlotStyles<S>>>
+  defaultVariants?: Record<string,string>
+  compoundVariants?: readonly { when: Record<string,string>; css: SlotStyles<S> }[]
+}
+export type RecipeVariantProps<R extends Recipe> = {
+  [K in keyof NonNullable<R['variants']>]?: keyof NonNullable<R['variants']>[K] & string
+}
+export function defineSlotRecipe<const S extends string, const R extends Recipe<S>>(recipe: R & Recipe<S>): R { return recipe }
+export interface Theme {
+  tokens?: TokenTree
+  semanticTokens?: TokenTree
+  /** Theme-specific overrides of semantic values, scoped to data-rd-theme. */
+  modes?: Record<string,TokenTree>
+  breakpoints?: Record<string,string>
+  keyframes?: Record<string,Record<string,Style>>
+  textStyles?: Record<string,Style>
+  layerStyles?: Record<string,Style>
+  animationStyles?: Record<string,Style>
+  slotRecipes?: Record<string,Recipe>
+}
+export interface SystemPlugin {
+  name: string
+  enforce?: 'pre' | 'post'
+  /** Extend resolved preset and user configuration before validation. */
+  config?: (config: Readonly<Omit<Config,'plugins'|'presets'>>) => Omit<Config,'plugins'|'presets'> | void
+  /** Transform generated visual CSS only; behavior guards are appended afterwards. */
+  transformCSS?: (css: string, options: Readonly<GenerateOptions>) => string
+}
+export const definePlugin = <const T extends SystemPlugin>(plugin: T): T => plugin
+export interface Config {
+  plugins?: readonly SystemPlugin[]
+  presets?: readonly Preset[]
+  theme?: Theme
+  conditions?: Record<string,string>
+  utilities?: Record<string,Utility>
+  globalCss?: Record<string,Style>
+  /** Reset is opt-in, never injected by default. */
+  preflight?: Record<string,Style>
+}
+export interface Preset extends Config { name: string }
+export const defineConfig = <const T extends Config>(config: T): T => config
+export const definePreset = <const T extends Preset>(preset: T): T => preset
+const unsafe = new Set(['__proto__','prototype','constructor'])
+const identifier = /^[a-zA-Z][a-zA-Z0-9_-]*$/
+function key(value: string) {
+  if (!identifier.test(value) || unsafe.has(value)) throw new Error('Invalid system key: '+value)
+  return value
+}
+type Dict = Record<string, unknown>
+const plain = (x: unknown): x is Dict => !!x && typeof x === 'object' && Object.getPrototypeOf(x) === Object.prototype
+function merge(a: Dict,b: Dict): Dict {
+  const result = {...a}
+  for (const [k,v] of Object.entries(b)) {
+    if (unsafe.has(k)) throw new Error('Invalid configuration key: '+k)
+    if (v === undefined) continue
+    if (Array.isArray(v)) result[k] = [...v]
+    else if (plain(v)) result[k] = merge(plain(result[k]) ? result[k] : {},v)
+    else result[k] = v
+  }
+  return result
+}
+function flatten(tree: TokenTree = {}, prefix = '', result: Record<string,string> = {}) {
+  for (const [name,value] of Object.entries(tree)) {
+    if (!/^[a-zA-Z0-9][a-zA-Z0-9_-]*$/.test(name)||unsafe.has(name)) throw new Error('Invalid token segment: '+name)
+    const path = prefix ? prefix+'.'+name : name
+    if (value !== null && typeof value === 'object' && !Array.isArray(value)) flatten(value,path,result)
+    else if (typeof value !== 'string' && typeof value !== 'number') throw new Error('Invalid token: '+path)
+    else result[path] = String(value)
+  }
+  return result
+}
+const ordered = (obj: object) => Object.keys(obj).sort()
+const varName = (path: string) => '--rd-system-'+path.replaceAll('.','--')
+const cssValue = (value: string) => {
+  if (/[;{}]/.test(value)|| !value.trim()) throw new Error('Invalid CSS value: '+value)
+  return value
+}
+const cssProperty = (value: string) => {
+  if (!/^(?:--[a-zA-Z0-9_-]+|[a-zA-Z][a-zA-Z0-9-]*)$/.test(value)) throw new Error('Invalid CSS property: '+value)
+  return value.startsWith('--') ? value : value.replace(/[A-Z]/g,m=>'-'+m.toLowerCase())
+}
+const reference = /\{([a-zA-Z][\w.-]*)\}/g
+const pilotSlots: Record<string,readonly string[]> = {
+  select:['root','control','trigger','valueText','indicator','label','positioner','content','item','itemText','itemIndicator','description','empty','error'],
+  checkbox:['root','control','indicator','label','description','error'],
+}
+const sizes = ['sm','md','lg'] as const
+export interface GenerateOptions { components?: readonly string[] }
+export function createSystem(config: Config) {
+  let resolved: Config = {}
+  const installed = new Set<string>()
+  const plugins: SystemPlugin[] = []
+  function install(preset: Preset, stack: Set<Preset>) {
+    if (stack.has(preset)) throw new Error('Preset cycle: '+preset.name)
+    key(preset.name)
+    if (installed.has(preset.name)) throw new Error('Duplicate preset: '+preset.name)
+    stack.add(preset)
+    for (const child of preset.presets ?? []) install(child,stack)
+    stack.delete(preset)
+    if (installed.has(preset.name)) throw new Error('Duplicate preset: '+preset.name)
+    installed.add(preset.name)
+    plugins.push(...preset.plugins??[])
+    const {name: _name,presets: _presets,plugins:_plugins,...rest} = preset
+    resolved = merge(resolved as Dict,rest as Dict) as Config
+  }
+  for (const preset of config.presets ?? []) install(preset,new Set())
+  plugins.push(...config.plugins??[])
+  const {presets: _presets,plugins:_plugins,...root} = config
+  resolved = merge(resolved as Dict,root as Dict) as Config
+  const pluginNames=new Set<string>()
+  for(const plugin of plugins){
+    key(plugin.name)
+    if(pluginNames.has(plugin.name)) throw new Error('Duplicate plugin: '+plugin.name)
+    pluginNames.add(plugin.name)
+    if(plugin.enforce!==undefined&&plugin.enforce!=='pre'&&plugin.enforce!=='post')throw new Error('Invalid plugin order: '+plugin.name)
+  }
+  const priority=(plugin:SystemPlugin)=>plugin.enforce==='pre'?-1:plugin.enforce==='post'?1:0
+  plugins.sort((a,b)=>priority(a)-priority(b))
+  for(const plugin of plugins) {
+    const extension=plugin.config?.(resolved)
+    if(extension) {
+      if('presets' in extension||'plugins' in extension)throw new Error('Plugin cannot register more presets or plugins: '+plugin.name)
+      resolved=merge(resolved as Dict,extension as Dict) as Config
+    }
+  }
+  // User configuration has final precedence over plugin defaults.
+  resolved=merge(resolved as Dict,root as Dict) as Config
+  const theme = resolved.theme ?? {}
+  const raw = flatten(theme.tokens)
+  const semantic = flatten(theme.semanticTokens)
+  for (const path of Object.keys(semantic)) if (path in raw) throw new Error('Duplicate token: '+path)
+  const tokens = {...raw,...semantic}
+  // Detect variable-name collisions before generating output.
+  const names = new Set<string>()
+  for (const path of Object.keys(tokens)) {
+    const name = varName(path)
+    if (names.has(name)) throw new Error('Token variable collision: '+path)
+    names.add(name)
+  }
+  const token = (path: string) => {
+    if (!Object.hasOwn(tokens,path)) throw new Error('Unknown token: '+path)
+    return 'var('+varName(path)+')'
+  }
+  const references = (value: string) => cssValue(value.replace(reference,(_,path:string)=>token(path)))
+  function validateTokens(values: Record<string,string>) {
+    const done = new Set<string>()
+    function visit(path: string, stack: Set<string>) {
+      if (done.has(path)) return
+      if (stack.has(path)) throw new Error('Token cycle: '+path)
+      if (!Object.hasOwn(values,path)) throw new Error('Unknown token: '+path)
+      stack.add(path)
+      for (const match of values[path].matchAll(reference)) visit(match[1],stack)
+      references(values[path])
+      stack.delete(path); done.add(path)
+    }
+    for (const path of ordered(values)) visit(path,new Set())
+  }
+  validateTokens(tokens)
+  const modes = Object.fromEntries(Object.entries(theme.modes ?? {}).map(([mode,tree])=>{
+    key(mode)
+    if (mode==='default') throw new Error('Reserved theme mode: default')
+    const overrides=flatten(tree)
+    for (const path of Object.keys(overrides)) if (!Object.hasOwn(semantic,path)) throw new Error('Mode may only override semantic token: '+path)
+    validateTokens({...tokens,...overrides})
+    return [mode,overrides]
+  }))
+  const conditions = {...resolved.conditions}
+  for (const [name,value] of Object.entries(theme.breakpoints??{})) {
+    key(name); if (Object.hasOwn(conditions,name)) throw new Error('Duplicate condition: '+name)
+    conditions[name]='@media (min-width: '+cssValue(value)+')'
+  }
+  for(const [name,selector] of Object.entries(conditions)) {
+    key(name)
+    if (/[{};]/.test(selector)||(!selector.startsWith('@media ')&&!selector.startsWith('@container ')&&!selector.startsWith('&'))) throw new Error('Invalid condition: '+name)
+  }
+  const utilities=resolved.utilities??{}
+  const compositions = {textStyle:theme.textStyles,layerStyle:theme.layerStyles,animationStyle:theme.animationStyles}
+  function declarations(selector:string,style:Style,stack:string[]=[]):string {
+    let out='',body=''
+    const nested: [string,Style][]=[]
+    for(const [property,value] of Object.entries(style)) {
+      if (property in compositions) {
+        if (typeof value!=='string') throw new Error('Invalid composition: '+property)
+        const id=property+'.'+value
+        if (stack.includes(id)) throw new Error('Composition cycle: '+id)
+        const composition=compositions[property as keyof typeof compositions]?.[value]
+        if (!composition) throw new Error('Unknown composition: '+id)
+        out+=declarations(selector,composition,[...stack,id])
+        continue
+      }
+      if(typeof value==='object') { nested.push([property,value]); continue }
+      const utility=Object.hasOwn(utilities,property)?utilities[property]:undefined
+      const path=utility?.tokens ? utility.tokens+'.'+value : undefined
+      let result=path&&Object.hasOwn(tokens,path)?token(path):references(String(value))
+      if (utility?.transform) result=cssValue(utility.transform(result))
+      body+=cssProperty(utility?.property??property)+':'+result+';'
+    }
+    if(body) out+=selector+'{'+body+'}\n'
+    for(const [name,sub] of nested) {
+      if(!name.startsWith('_')||!Object.hasOwn(conditions,name.slice(1))) throw new Error('Unknown condition: '+name)
+      const c=conditions[name.slice(1)]
+      out+=c.startsWith('@') ? c+'{\n'+declarations(selector,sub,stack)+'}\n' : declarations(c.replaceAll('&',selector),sub,stack)
+    }
+    return out
+  }
+  const recipes=theme.slotRecipes??{}
+  for(const [name,recipe] of Object.entries(recipes)) {
+    key(name)
+    const slots=new Set(recipe.slots)
+    if(slots.size!==recipe.slots.length||!slots.size) throw new Error('Invalid slots: '+name)
+    for(const slot of slots) key(slot)
+    const canonical=pilotSlots[name]
+    if(canonical && (canonical.some(slot=>!slots.has(slot)) || [...slots].some(slot=>!canonical.includes(slot)))) throw new Error('Recipe anatomy mismatch: '+name)
+    function validateStyles(styles?:SlotStyles) {
+      for(const [slot,style] of Object.entries(styles??{})) {
+        if (!slots.has(slot)) throw new Error('Unknown slot '+name+'.'+slot)
+        if(style) declarations('.validate',style)
+      }
+    }
+    validateStyles(recipe.base)
+    for(const [axis,values] of Object.entries(recipe.variants??{})) {
+      key(axis)
+      for(const [value,style] of Object.entries(values)) {key(value);validateStyles(style)}
+    }
+    const validateWhen=(when:Record<string,string>)=>{
+      for(const [axis,value] of Object.entries(when)) if(!Object.hasOwn(recipe.variants?.[axis]??{},value))throw new Error('Unknown variant '+name+'.'+axis+'.'+value)
+    }
+    validateWhen(recipe.defaultVariants??{})
+    for(const variant of recipe.compoundVariants??[]) {validateWhen(variant.when);validateStyles(variant.css)}
+    // Existing Ready adapters provide fixed size metadata; do not pretend arbitrary axes are live.
+    if(canonical&&(Object.keys(recipe.variants??{}).some(axis=>axis!=='size')||Object.keys(recipe.variants?.size??{}).some(size=>!sizes.includes(size as typeof sizes[number]))||recipe.defaultVariants?.size!=='md'||sizes.some(size=>!Object.hasOwn(recipe.variants?.size??{},size)))) throw new Error('Pilot recipe size contract requires sm/md/lg, default md: '+name)
+  }
+  function slotSelector(name:string,slot:string) {
+    if(['description','error','empty'].includes(slot)) return '.rd-'+slot
+    return '[data-scope="'+name+'"][data-part="'+slot.replace(/[A-Z]/g,c=>'-'+c.toLowerCase())+'"]'
+  }
+  const rootSelector=(name:string,when:Record<string,string>)=>':scope'+Object.entries(when).map(([axis,value])=>'[data-rd-'+axis+'="'+value+'"]').join('')
+  function generateCSS(options:GenerateOptions={}) {
+    const selected=new Set(options.components??ordered(recipes))
+    for(const name of selected) if(!Object.hasOwn(recipes,name))throw new Error('Unknown component: '+name)
+    const vars=(values:Record<string,string>)=>ordered(values).map(path=>varName(path)+':'+references(values[path])+';').join('')
+    let css='@layer theme, base, components, utilities;\n@layer theme{\n:where(:root,[data-rd-theme]){'+vars(tokens)+'}\n'
+    for(const mode of ordered(modes))css+=':where([data-rd-theme="'+mode+'"]){'+vars(modes[mode])+'}\n'
+    css+='}\n@layer base{\n'
+    for(const [selector,style] of Object.entries(resolved.preflight??{}))css+=declarations(selector,style)
+    for(const [selector,style] of Object.entries(resolved.globalCss??{}))css+=declarations(selector,style)
+    css+='}\n@layer components{\n'
+    for(const [name,frames] of Object.entries(theme.keyframes??{})) {
+      key(name); css+='@keyframes '+name+'{\n'
+      for(const [frame,style] of Object.entries(frames)){if(!/^(from|to|\d+(\.\d+)?%)$/.test(frame))throw new Error('Invalid keyframe: '+frame);css+=declarations(frame,style)}
+      css+='}\n'
+    }
+    for(const name of ordered(recipes)) if(selected.has(name)) {
+      const recipe=recipes[name]
+      css+='@scope (.rd-component[data-rd-recipe="'+name+'"]) to (.rd-component){\n'
+      const emit=(styles:SlotStyles={},when:Record<string,string>={})=>Object.entries(styles).map(([slot,style])=>style?declarations(rootSelector(name,when)+' '+slotSelector(name,slot),style):'').join('')
+      css+=emit(recipe.base)
+      for(const [axis,values] of Object.entries(recipe.variants??{})) for(const [value,style] of Object.entries(values))css+=emit(style,{[axis]:value})
+      for(const variant of recipe.compoundVariants??[])css+=emit(variant.css,variant.when)
+      css+='}\n'
+    }
+    css+='}\n'
+    for(const plugin of plugins) if(plugin.transformCSS) {css=plugin.transformCSS(css,options);if(typeof css!=='string')throw new Error('Invalid CSS plugin output: '+plugin.name)}
+    // Behavior guard is independent of the chosen preset and stays outside visual layers.
+    css+='.rd-component [hidden]{display:none!important;}\n'
+    return css
+  }
+  function generateTypes() {
+    const union=(values:string[])=>values.length?values.map(v=>JSON.stringify(v)).join(' | '):'never'
+    return 'export type TokenKey = '+union(ordered(tokens))+';\nexport type ConditionKey = '+union(ordered(conditions))+';\nexport type UtilityKey = '+union(ordered(utilities))+';\nexport type RecipeName = '+union(ordered(recipes))+';\nexport interface RecipeSlots {\n'+ordered(recipes).map(name=>'  '+JSON.stringify(name)+': '+union([...recipes[name].slots])+';').join('\n')+'\n}\nexport interface RecipeVariants {\n'+ordered(recipes).map(name=>'  '+JSON.stringify(name)+': { '+Object.entries(recipes[name].variants??{}).map(([axis,values])=>JSON.stringify(axis)+'?: '+union(ordered(values))).join('; ')+' };').join('\n')+'\n}\n'
+  }
+  return {token,generateCSS,generateTypes}
+}

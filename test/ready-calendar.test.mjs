@@ -7,7 +7,7 @@ const root = fileURLToPath(new URL('../', import.meta.url))
 const worker = fileURLToPath(import.meta.url)
 const common = "label='Travel dates' defaultValue='2026-06-16' min='2026-06-01' max='2026-07-31'"
 const dates = "['2026-06-17']"
-const jsx = framework => `import { Calendar } from '../../packages/ready/${framework}/Calendar';
+const jsx = framework => `import { Calendar } from '../../artifacts/ready-source/${framework}/Calendar';
 ${framework === 'react' ? "import React from 'react';import {createRoot} from 'react-dom/client'; const mount = (node) => createRoot(document.querySelector('#app')).render(node);" : "import {render} from 'solid-js/web'; const mount = (node) => render(node, document.querySelector('#app'));"}
 window.picks = []; window.fixedPicks = []; const record = value => window.picks.push(value);
 mount(${framework === 'solid' ? '() => ' : ''}<form><Calendar ${common} disabledDates={${dates}} onValueChange={record} /><Calendar label="Fixed dates" value="2026-06-16" disabledDates={[]} onValueChange={value => window.fixedPicks.push(value)} /></form>);`
@@ -15,10 +15,10 @@ const fixtures = {
   react: jsx('react'),
   solid: jsx('solid'),
   vue: `<script setup>
-    import Calendar from '../../packages/ready/vue/Calendar.vue'; window.picks = []; window.fixedPicks = []; const record = value => window.picks.push(value); const recordFixed = value => window.fixedPicks.push(value);
+    import Calendar from '../../artifacts/ready-source/vue/Calendar.vue'; window.picks = []; window.fixedPicks = []; const record = value => window.picks.push(value); const recordFixed = value => window.fixedPicks.push(value);
     </script><template><form><Calendar ${common.replace('defaultValue', 'default-value')} :disabled-dates="${dates}" @value-change="record" /><Calendar label="Fixed dates" value="2026-06-16" @value-change="recordFixed" /></form></template>`,
   svelte: `<script>
-    import Calendar from '../../packages/ready/svelte/Calendar.svelte'; window.picks = []; window.fixedPicks = []; const record = value => window.picks.push(value);
+    import Calendar from '../../artifacts/ready-source/svelte/Calendar.svelte'; window.picks = []; window.fixedPicks = []; const record = value => window.picks.push(value);
     </script><form><Calendar ${common} disabledDates={${dates}} onValueChange={record} /><Calendar label="Fixed dates" value="2026-06-16" onValueChange={value => window.fixedPicks.push(value)} /></form>`,
 }
 

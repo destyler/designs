@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { openReadyDom, readyEventually, runReadyFixture } from './helpers/ready-browser-fixture.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
-const ready = `${root}packages/ready`
+const ready = `${root}artifacts/ready-source`
 const markup = (attrs, action) => `<main>
   <button type="button" id="switch-axis" ${action}>Switch axis</button>
   <ScrollArea label="Activity" ${attrs}><a href="#details">Read details</a></ScrollArea>
@@ -52,7 +52,7 @@ if (process.argv[2] === '--ready-fixture') {
   } finally { await close() }
 } else {
   test('Ready ScrollArea validates its name, height and axis', async () => {
-    const { scrollAreaOptions } = await import('../packages/ready/ScrollArea.ts')
+    const { scrollAreaOptions } = await import('../artifacts/ready-source/ScrollArea.ts')
     assert.throws(() => scrollAreaOptions({ label: ' ' }), /label/)
     assert.throws(() => scrollAreaOptions({ label: 'Activity', maxHeight: 0 }), /maxHeight/)
     assert.throws(() => scrollAreaOptions({ label: 'Activity', maxHeight: Infinity }), /maxHeight/)

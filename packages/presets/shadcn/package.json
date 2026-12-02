@@ -1,0 +1,28 @@
+{
+  "name": "@destyler-ui/preset-shadcn",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./generated": {
+      "types": "./dist/generated.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "SHADCN-NOTICE.md"
+  ],
+  "peerDependencies": {
+    "@destyler-ui/system": "0.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/destyler/designs.git",
+    "directory": "packages/presets/shadcn"
+  }
+}

@@ -5,11 +5,11 @@ import { join } from 'node:path'
 import test from 'node:test'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { build } from 'vite'
-import { validateAspectRatio } from '../packages/ready/AspectRatio.ts'
+import { validateAspectRatio } from '../artifacts/ready-source/AspectRatio.ts'
 
 const filename = fileURLToPath(import.meta.url)
 const root = fileURLToPath(new URL('../', import.meta.url))
-const ready = join(root, 'packages/ready')
+const ready = join(root, 'artifacts/ready-source')
 const parts = Object.fromEntries(['root','content'].map(part => [part, `[data-scope=aspect-ratio][data-part=${part}]`]))
 const app = (ratio, click) => `
   <section><button id="resize" ${click}>Change ratio</button>

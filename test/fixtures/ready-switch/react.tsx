@@ -1,5 +1,5 @@
 import { createRoot } from 'react-dom/client'
-import { Switch } from '../../../packages/ready/react'
+import { Switch } from '../../../artifacts/ready-source/react'
 
 const update = (checked: boolean) => {
   document.querySelector('[data-proposed]')!.textContent = String(checked)

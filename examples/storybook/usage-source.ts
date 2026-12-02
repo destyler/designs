@@ -2,7 +2,7 @@ import type { Demo } from './demo-types'
 import type { Framework } from './host'
 
 const packageName = '@destyler-ui'
-const implementationRevision = 'b2dbaf24781295a66988ece81dd66ece54087fc0'
+const implementationRevision = '49410c2e5b6bf5750bbd44461a216c4daafda964'
 const barrelComponents = new Set(['Checkbox', 'Select', 'Dialog'])
 const indent = (code: string, spaces: number) => code.split('\n').map(line => line ? ' '.repeat(spaces) + line : line).join('\n')
 const literal = (value: unknown) => JSON.stringify(value, null, 2)
@@ -12,7 +12,7 @@ const text = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;
   .replace(/{/g, '&#123;').replace(/}/g, '&#125;')
 
 export function getInstallUrl(): string {
-  return `https://github.com/destyler/designs/blob/${implementationRevision}/docs/ui-quickstart.md`
+  return `https://github.com/destyler/designs/blob/main/packages/shared/UI-QUICKSTART.md`
 }
 
 export function getImplementationUrl(name: string, framework: Framework): string {
@@ -20,7 +20,7 @@ export function getImplementationUrl(name: string, framework: Framework): string
   const file = framework === 'Vue' ? `${name}.vue`
     : framework === 'Svelte' ? `${name}.svelte`
       : barrelComponents.has(name) ? 'index.tsx' : `${name}.tsx`
-  return `https://github.com/destyler/designs/blob/${implementationRevision}/packages/ready/${folder}/${file}`
+  return `https://github.com/destyler/designs/blob/${implementationRevision}/packages/${folder}/src/${file}`
 }
 
 export function getUsageSource(name: string, framework: Framework, demo: Demo): string {

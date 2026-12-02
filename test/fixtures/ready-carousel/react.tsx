@@ -1,5 +1,5 @@
 import { createRoot } from 'react-dom/client'
-import { Carousel } from '../../../packages/ready/react/Carousel'
+import { Carousel } from '../../../artifacts/ready-source/react/Carousel'
 import { items, record } from './state'
 
 createRoot(document.querySelector('#app')!).render(<main>

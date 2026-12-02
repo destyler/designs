@@ -16,7 +16,7 @@ export async function buildThemeContract(
         "npm",
         [
           "pack",
-          "./packages/ready",
+          "./artifacts/ready-source",
           "--json",
           "--ignore-scripts",
           "--pack-destination",

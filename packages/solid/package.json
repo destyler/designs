@@ -1,0 +1,40 @@
+{
+  "name": "@destyler-ui/solid",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Destyler UI styled solid components",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/destyler/designs.git",
+    "directory": "packages/solid"
+  },
+  "files": [
+    "dist"
+  ],
+  "types": "./dist/solid/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/solid/index.d.ts",
+      "solid": "./dist/solid/index.jsx",
+      "default": "./dist/solid/index.jsx"
+    },
+    "./types": {
+      "types": "./dist/types.d.ts",
+      "import": "./dist/types.js"
+    },
+    "./theme.css": "./dist/theme.css",
+    "./themes/shadcn.css": "./dist/themes/shadcn.css",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "peerDependencies": {
+    "@destyler-kit/solid": "0.0.9",
+    "solid-js": "^1.9.17"
+  },
+  "scripts": {
+    "build": "node ../../scripts/build-ui-packages.mjs solid"
+  }
+}

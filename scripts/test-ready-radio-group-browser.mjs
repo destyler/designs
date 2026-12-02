@@ -37,7 +37,7 @@ try {
       svelte: async () => (await import('@sveltejs/vite-plugin-svelte')).svelte({ configFile: false }),
     }
     await writeFile(join(folder, 'index.html'), `<!doctype html><html lang="en"><title>Ready RadioGroup</title><div id="app" data-rd-theme="default"></div><script type="module" src="./entry.js"></script></html>`)
-    await writeFile(join(folder, 'entry.js'), `import '../../packages/ready/theme.css'; import '../../test/fixtures/ready-radio-group/${entry}'`)
+    await writeFile(join(folder, 'entry.js'), `import '../../artifacts/ready-source/theme.css'; import '../../test/fixtures/ready-radio-group/${entry}'`)
     await build({ root: folder, configFile: false, plugins: await plugin[framework](), base: './', logLevel: 'error', build: { outDir: framework } })
     const page = await browser.newPage({ viewport: { width: 320, height: 600 } })
     const faults = []

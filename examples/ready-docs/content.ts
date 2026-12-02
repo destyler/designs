@@ -86,7 +86,7 @@ export const api: Record<ComponentName, [string, string, string][]> = {
   ],
 };
 export function install(framework: Framework) {
-  return `# 获取试点分支；已有本地 checkout 可跳过前两行\ngit clone --branch feat/ready-components-pilot https://github.com/destyler/designs.git\ncd designs\n# 这是本地私有源码包，不是 npm 上已发布的包\nframework=${framework.toLowerCase()}\nwork="$(mktemp -d /tmp/ready-guide-XXXXXX)"\nnpm pack ./packages/ready --pack-destination "$work"\nnode scripts/create-ready-consumer.mjs "$framework" "$work/app" \\\n  "$work/destyler-ready-prototype-0.0.0.tgz"\ncd "$work/app"\nnpm install\nnpm run check\nnpm run build\nnpm run dev`;
+  return `# 获取试点分支；已有本地 checkout 可跳过前两行\ngit clone https://github.com/destyler/designs.git\ncd designs\n# 这是本地私有源码包，不是 npm 上已发布的包\nframework=${framework.toLowerCase()}\nwork="$(mktemp -d /tmp/ready-guide-XXXXXX)"\nnpm run build:fixture\nnpm pack ./artifacts/ready-source --pack-destination "$work"\nnode scripts/create-ready-consumer.mjs "$framework" "$work/app" \\\n  "$work/destyler-ready-prototype-0.0.0.tgz"\ncd "$work/app"\nnpm install\nnpm run check\nnpm run build\nnpm run dev`;
 }
 // These versions are the repository's verified consumer baseline, not registry latest.
 export const consumerSetup = {
@@ -125,7 +125,7 @@ export const consumerSetup = {
 } as const;
 export function existingInstall(framework: Framework) {
   const setup = consumerSetup[framework];
-  return `# 先把两处绝对路径换成你的实际路径；在同一终端执行\ncd /absolute/path/to/designs\napp_dir="/absolute/path/to/your-vite-app"\n# 从已提交的源码打包；不同 revision 使用不同目录，勿覆盖已锁定的 archive\nrevision="$(git rev-parse HEAD)"\narchive_dir="$app_dir/vendor/destyler/$revision"\nmkdir -p "$archive_dir"\nnpm pack ./packages/ready --pack-destination "$archive_dir"\n\n# 以下命令在已有的 Vite 项目运行，保存 app 相对路径而非 /tmp 依赖\ncd "$app_dir"\nnpm install "./vendor/destyler/$revision/destyler-ready-prototype-0.0.0.tgz" ${setup.peers}\n# 仅在项目尚未配置该框架插件时安装，并合并下一段配置\nnpm install -D ${setup.plugin}`;
+  return `# 先把两处绝对路径换成你的实际路径；在同一终端执行\ncd /absolute/path/to/designs\napp_dir="/absolute/path/to/your-vite-app"\n# 从已提交的源码打包；不同 revision 使用不同目录，勿覆盖已锁定的 archive\nrevision="$(git rev-parse HEAD)"\narchive_dir="$app_dir/vendor/destyler/$revision"\nmkdir -p "$archive_dir"\nnpm run build:fixture\nnpm pack ./artifacts/ready-source --pack-destination "$archive_dir"\n\n# 以下命令在已有的 Vite 项目运行，保存 app 相对路径而非 /tmp 依赖\ncd "$app_dir"\nnpm install "./vendor/destyler/$revision/destyler-ready-prototype-0.0.0.tgz" ${setup.peers}\n# 仅在项目尚未配置该框架插件时安装，并合并下一段配置\nnpm install -D ${setup.plugin}`;
 }
 export function frameworkFromUrl(url: string): Framework {
   const value = new URL(url).searchParams.get("framework")?.toLowerCase();

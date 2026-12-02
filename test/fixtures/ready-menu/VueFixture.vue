@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import Menu from '../../../packages/ready/vue/Menu.vue'
+import Menu from '../../../artifacts/ready-source/vue/Menu.vue'
 import { items, record } from './state'
 </script>
 

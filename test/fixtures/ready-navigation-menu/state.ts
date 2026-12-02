@@ -1,4 +1,4 @@
-import type { NavigationMenuItem } from '../../../packages/ready/NavigationMenu'
+import type { NavigationMenuItem } from '../../../artifacts/ready-source/NavigationMenu'
 
 export const items: readonly NavigationMenuItem[] = [
   { id: 'home', label: 'Home', href: '#home', current: true },

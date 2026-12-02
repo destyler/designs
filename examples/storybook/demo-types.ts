@@ -1,4 +1,4 @@
-import type { ToastMessage } from '../../packages/ready/Toast'
+import type { ToastMessage } from '../../packages/shared/Toast'
 
 export type Demo = {
   args: object

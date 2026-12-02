@@ -8,7 +8,7 @@ import { build } from 'vite'
 
 const filename = fileURLToPath(import.meta.url)
 const root = fileURLToPath(new URL('../', import.meta.url))
-const ready = join(root, 'packages/ready')
+const ready = join(root, 'artifacts/ready-source')
 const body = `
   <div><button id="outside">Outside</button>
     <p id="main"><HoverCard label="Build notes" href="#notes" title="Build logs" description="Summary only." /></p>

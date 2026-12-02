@@ -16,6 +16,6 @@
   },
   "include": [
     "./**/*",
-    "../../../packages/ready/vue/**/*"
+    "../../../packages/vue/src/**/*"
   ]
 }

@@ -1,0 +1,23 @@
+<script lang="ts">
+  import { untrack } from 'svelte'
+  import { resolveSlotClass, resolveRootApi, attachRootRef } from '../../shared/component-api'
+  import { onMount } from 'svelte'
+  import { Tooltip as Primitive } from '@destyler-kit/svelte/tooltip'
+  import { attachTooltipPolicy, tooltipPositioning, tooltipText, type TooltipProps } from '../../shared/Tooltip'
+
+  let { trigger, text, slotProps, rootProps, rootRef }: TooltipProps = $props()
+  const copy = $derived(tooltipText({ trigger, text }))
+  let root: HTMLDivElement
+  let open = $state(false)
+  onMount(() => attachTooltipPolicy(root, value => { open = value }))
+  const readyRoot=$derived(resolveRootApi(rootProps,'rd-component rd-tooltip'))
+  $effect(()=>{const callback=rootRef,node=root;return untrack(()=>attachRootRef(callback,node))})
+</script>
+
+<div bind:this={root} class={readyRoot.className} {...readyRoot.attributes}>
+  <Primitive.Root {open} interactive closeOnEscape={false} closeOnClick={false} closeOnPointerDown={false} closeOnScroll={false}
+    lazyMount={false} unmountOnExit={false} positioning={tooltipPositioning}>
+    <Primitive.Trigger type="button" class={resolveSlotClass(slotProps, 'trigger', 'rd-button')}>{copy.trigger}</Primitive.Trigger>
+    <Primitive.Positioner class={resolveSlotClass(slotProps, 'positioner')}><Primitive.Content class={resolveSlotClass(slotProps, 'content')}>{copy.text}</Primitive.Content></Primitive.Positioner>
+  </Primitive.Root>
+</div>

@@ -8,7 +8,7 @@ import { build } from 'vite'
 
 const filename = fileURLToPath(import.meta.url)
 const root = fileURLToPath(new URL('../', import.meta.url))
-const ready = join(root, 'packages/ready')
+const ready = join(root, 'artifacts/ready-source')
 const textFixtures = {
   react: `import {createRoot} from 'react-dom/client';import {useState} from 'react';import {Progress} from '${ready}/react/Progress';import {Collapsible} from '${ready}/react/Collapsible';
     function App(){const [value,setValue]=useState(0),[open,setOpen]=useState(false),[count,setCount]=useState(0);

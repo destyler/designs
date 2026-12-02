@@ -65,7 +65,7 @@ if(process.argv[2]==='--server'){
   for(const framework of ['react','vue']){
     const folder=await mkdtemp(join(root,'node_modules/.ready-policy-'))
     try{
-      const source=`${root}packages/ready/${framework}`;let plugin,server,client
+      const source=`${root}artifacts/ready-source/${framework}`;let plugin,server,client
       if(framework==='react'){
         plugin=(await import('@vitejs/plugin-react')).default()
         await writeFile(join(folder,'App.tsx'),`import {useState,useEffect} from 'react';import {Checkbox,Select} from '${source}';export default function App({policy}){const [checked,setChecked]=useState(false),[value,setValue]=useState('a');useEffect(()=>{if(policy?.decision==='accept'){setChecked(policy.snapshot['prefs.updates'].value);setValue(policy.snapshot['prefs.plan'].value)}},[]);return <form data-rd-theme="default"><div data-restore-key="prefs.updates"><Checkbox label="Updates" name="shared" checked={checked} onCheckedChange={v=>{window.__events.push(['checkbox',v]);setChecked(v)}}/></div><div data-restore-key="prefs.plan"><Select label="Plan" name="shared" value={value} options={[{label:'A',value:'a'},{label:'B',value:'b'},{label:'C',value:'c'}]} onValueChange={v=>{window.__events.push(['select',v]);setValue(v)}}/></div></form>}`)

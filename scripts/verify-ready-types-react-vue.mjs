@@ -17,7 +17,7 @@ const dependencies=mode.directory
 console.log(mode.locked?'Mode: locked repository npm ci dependencies; packed Ready':'Mode: copied prior clean consumer dependencies; packed Ready')
 const evidence=await mkdtemp('/tmp/ready-consumer-types-rv-');console.log(evidence)
 const run=(command,args,cwd)=>execFileSync(command,args,{cwd,encoding:'utf8',env:{...process.env,NODE_PATH:''}})
-const [pack]=JSON.parse(run('npm',['pack','./packages/ready','--ignore-scripts','--json','--pack-destination',evidence,'--cache','/tmp/ready-clean-npm-cache'],root))
+const [pack]=JSON.parse(run('npm',['pack','./artifacts/ready-source','--ignore-scripts','--json','--pack-destination',evidence,'--cache','/tmp/ready-clean-npm-cache'],root))
 for(const framework of ['react','vue']){
  const cwd=join(evidence,framework);await mkdir(cwd)
  if(mode.locked)await linkTypeDependencies(join(root,'node_modules'),join(cwd,'node_modules'))

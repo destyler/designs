@@ -1,5 +1,5 @@
 import { render } from 'solid-js/web'
-import { Switch } from '../../../packages/ready/solid'
+import { Switch } from '../../../artifacts/ready-source/solid'
 
 const update = (checked: boolean) => {
   document.querySelector('[data-proposed]')!.textContent = String(checked)

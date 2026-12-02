@@ -1,6 +1,6 @@
 <script lang="ts">
   import { createRawSnippet, type Component } from 'svelte'
-  import * as components from '../../../packages/ready/svelte'
+  import * as components from '../../../packages/svelte/src'
   import { componentFor, type Demo } from '../demo-types'
 
   let { name, demo }: { name: string; demo: Demo } = $props()

@@ -8,7 +8,7 @@ import { build } from 'vite'
 
 const filename = fileURLToPath(import.meta.url)
 const root = fileURLToPath(new URL('../', import.meta.url))
-const ready = join(root, 'packages/ready')
+const ready = join(root, 'artifacts/ready-source')
 const fixtures = {
   react: `import {createRoot} from 'react-dom/client';import {Dynamic} from '${ready}/react/Dynamic';
     createRoot(document.getElementById('app')).render(<form onSubmit={e=>{e.preventDefault();window.submits++}}>

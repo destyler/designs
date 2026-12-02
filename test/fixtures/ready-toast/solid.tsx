@@ -1,5 +1,5 @@
 import { render } from 'solid-js/web'
-import { Toast } from '../../../packages/ready/solid/Toast'
+import { Toast } from '../../../artifacts/ready-source/solid/Toast'
 import { controller, expose } from './state'
 
 expose(render(() => <main><button id="outside" type="button">Outside</button>

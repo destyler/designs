@@ -8,7 +8,7 @@ import { build } from 'vite'
 
 const file = fileURLToPath(import.meta.url)
 const repo = fileURLToPath(new URL('../', import.meta.url))
-const ready = join(repo, 'packages/ready')
+const ready = join(repo, 'artifacts/ready-source')
 const data = `const items = [{id:'start',label:'Details',description:'Enter details'},{id:'review',label:'Review'}]`
 const fixtures = {
   react: `import {useState} from 'react';import {Steps} from '${ready}/react/Steps';${data};export default function App(){const [step,setStep]=useState(0),[request,requestStep]=useState(-1);return <form id="wizard"><Steps label="Wizard" items={items} completedLabel="Done"/><Steps label="Controlled" items={items} step={step} onStepChange={requestStep}/><Steps label="Starts later" items={items} defaultStep={1} finishLabel="Submit for review"/><button type="button" id="accept" onClick={()=>setStep(request)}>Accept requested step</button><output>{request}</output></form>}`,

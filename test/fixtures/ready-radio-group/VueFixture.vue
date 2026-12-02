@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import RadioGroup from '../../../packages/ready/vue/RadioGroup.vue'
+import RadioGroup from '../../../artifacts/ready-source/vue/RadioGroup.vue'
 import { items } from './items'
 
 const proposal = ref('')

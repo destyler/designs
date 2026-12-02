@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { openReadyDom, readyEventually, runReadyFixture } from './helpers/ready-browser-fixture.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
-const ready = `${root}packages/ready`
+const ready = `${root}artifacts/ready-source`
 const markup = (state, intent, change) => `<form>
   <Field label="Full name" name="name" defaultValue="Ada" description="Use your name" required />
   <Field label="Email" name="email" type="email" ${state} ${intent} />

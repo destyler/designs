@@ -1,5 +1,5 @@
 import { createRoot } from 'react-dom/client'
-import { Menu } from '../../../packages/ready/react/Menu'
+import { Menu } from '../../../artifacts/ready-source/react/Menu'
 import { items, record } from './state'
 
 createRoot(document.querySelector('#app')!).render(<main>

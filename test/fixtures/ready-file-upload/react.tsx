@@ -1,5 +1,5 @@
 import { createRoot } from 'react-dom/client'
-import { FileUpload } from '../../../packages/ready/react/FileUpload'
+import { FileUpload } from '../../../artifacts/ready-source/react/FileUpload'
 import { record } from './state'
 
 createRoot(document.querySelector('#app')!).render(<form>

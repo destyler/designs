@@ -27,7 +27,7 @@ const component = { clipboard: 'Clipboard', edit: 'Edit', 'qr-code': 'QRCode', '
 function fixture(framework, family) {
   const name = component[family]
   const jsx = framework === 'react' || framework === 'solid'
-  const source = `../../packages/ready/${framework}/${name}.${ext[framework]}`
+  const source = `../../artifacts/ready-source/${framework}/${name}.${ext[framework]}`
   const importComponent = `import ${jsx ? `{ ${name} }` : name} from '${source}';`
   const state = (framework === 'react' ? "import {useState} from 'react'; const App=()=>{const [event,setEvent]=useState([]);"
     : framework === 'solid' ? "import {createSignal} from 'solid-js'; const App=()=>{const [event,setEvent]=createSignal([]);"
@@ -181,7 +181,7 @@ try {
     const out = join(directory, 'out')
     await writeFile(join(directory, 'index.html'), '<!doctype html><html lang="en"><title>Ready test fixture</title><style>#narrow{width:180px}</style><div id="root"></div><script type="module" src="./entry.js"></script>')
     await writeFile(join(directory, `Fixture.${ext[framework]}`), text)
-    await writeFile(join(directory, 'entry.js'), `import '../../packages/ready/theme.css'; ${mount ?? `import './Fixture.${ext[framework]}';`}`)
+    await writeFile(join(directory, 'entry.js'), `import '../../artifacts/ready-source/theme.css'; ${mount ?? `import './Fixture.${ext[framework]}';`}`)
     let context
     try {
       await build({ root: directory, configFile: false, base: './', plugins: await plugins[framework](), logLevel: 'error', build: { outDir: out } })

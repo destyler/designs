@@ -19,7 +19,7 @@ test('Ready archive must travel with the app for a fresh-cache npm ci', { timeou
   try {
     const archiveDir = join(temp, 'ephemeral'), original = join(temp, 'original'), broken = join(temp, 'fresh-broken'), stable = join(temp, 'stable'), moved = join(temp, 'other-checkout')
     for (const dir of [archiveDir, original, broken, stable, moved]) await mkdir(dir)
-    ok(npm(['pack', './packages/ready', '--pack-destination', archiveDir], repo, join(temp, 'pack-cache')))
+    ok(npm(['pack', './artifacts/ready-source', '--pack-destination', archiveDir], repo, join(temp, 'pack-cache')))
     const archive = join(archiveDir, filename)
     await writeFile(join(original, 'package.json'), JSON.stringify({ name: 'archive-reinstall-fixture', version: '1.0.0', private: true }))
     ok(npm(['install', archive], original, join(temp, 'install-cache')))

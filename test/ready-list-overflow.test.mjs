@@ -2,7 +2,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
-const css=await readFile(new URL('../packages/ready/theme.css',import.meta.url),'utf8')
+const css=await readFile(new URL('../artifacts/ready-source/theme.css',import.meta.url),'utf8')
 test('Ready Select long lists are bounded and vertically scrollable in every theme',()=>{
  const match=css.match(/\.rd-component \[data-scope="select"\]\[data-part="content"\]\s*\{([^}]+)\}/)
  assert.ok(match,'Shared content selector exists')

@@ -1,0 +1,39 @@
+{
+  "name": "@destyler-ui/vue",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Destyler UI styled vue components",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/destyler/designs.git",
+    "directory": "packages/vue"
+  },
+  "files": [
+    "dist"
+  ],
+  "types": "./dist/vue/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/vue/index.d.ts",
+      "import": "./dist/vue/index.js"
+    },
+    "./types": {
+      "types": "./dist/types.d.ts",
+      "import": "./dist/types.js"
+    },
+    "./theme.css": "./dist/theme.css",
+    "./themes/shadcn.css": "./dist/themes/shadcn.css",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "peerDependencies": {
+    "@destyler-kit/vue": "0.0.9",
+    "vue": "^3.5.22"
+  },
+  "scripts": {
+    "build": "node ../../scripts/build-ui-packages.mjs vue"
+  }
+}

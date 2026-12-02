@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import NavigationMenu from '../../../packages/ready/vue/NavigationMenu.vue'
+import NavigationMenu from '../../../artifacts/ready-source/vue/NavigationMenu.vue'
 import { items, record } from './state'
 </script>
 

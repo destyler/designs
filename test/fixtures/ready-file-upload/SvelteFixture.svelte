@@ -1,5 +1,5 @@
 <script lang="ts">
-  import FileUpload from '../../../packages/ready/svelte/FileUpload.svelte'
+  import FileUpload from '../../../artifacts/ready-source/svelte/FileUpload.svelte'
   import { record } from './state'
 </script>
 

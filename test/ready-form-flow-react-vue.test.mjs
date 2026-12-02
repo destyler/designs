@@ -35,7 +35,7 @@ if(process.argv[2]==='--worker'){
 }else for(const framework of ['react','vue'])test(`Ready ${framework}: themed controlled dialog form flow`,{timeout:120000},async()=>{
  const folder=await mkdtemp(join(root,'node_modules/.checkbox-native-'));
  try{
-   const source=`${root}packages/ready/${framework}`;let plugin,code
+   const source=`${root}artifacts/ready-source/${framework}`;let plugin,code
    if(framework==='react'){
     plugin=(await import('@vitejs/plugin-react')).default()
     code=`import {createElement as h,useState} from 'react';import {createRoot} from 'react-dom/client';import {Select,Checkbox,Dialog} from '${source}';export function run(target){const submissions=[];let setError;function App(){const [checked,C]=useState(false),[value,V]=useState(''),[open,O]=useState(false),[error,E]=useState('');setError=E;return h(Dialog,{trigger:'Open',title:'Preferences',open,onOpenChange:O},h('form',{onSubmit:e=>{e.preventDefault();if(e.currentTarget.checkValidity()){submissions.push([...new window.FormData(e.currentTarget)]);O(false)}}},h(Checkbox,{label:'Consent',name:'consent',required:true,checked,onCheckedChange:C}),h(Select,{label:'Choice',name:'choice',required:true,value,onValueChange:V,error,options:[{value:'a',label:'A'},{value:'b',label:'B'}]}),h('button',{type:'submit'},'Save')))}const root=createRoot(target);root.render(h(App));return {submissions,error:v=>setError(v),cleanup:()=>root.unmount()}}`

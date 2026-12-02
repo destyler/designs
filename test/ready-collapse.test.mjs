@@ -97,7 +97,7 @@ if (process.argv[2] === '--worker') {
   await win.happyDOM.close()
   console.log('PASS Ready Collapse')
 } else test('Ready Collapse validates labels, IDs and expansion arrays', async () => {
-  const { collapseItems, collapseValue } = await import('../packages/ready/Collapse.ts')
+  const { collapseItems, collapseValue } = await import('../artifacts/ready-source/Collapse.ts')
   const first = { value: 'first', label: 'First' }
   const last = { value: 'last', label: 'Last' }
   const known = collapseItems([first, last])
@@ -114,7 +114,7 @@ if (process.argv[2] !== '--worker') for (const framework of ['react', 'solid', '
   const folder = await mkdtemp(join(root, 'node_modules/.ready-collapse-'))
   try {
     const items = `[{value:'first',label:'First'},{value:'off',label:'Off',disabled:true},{value:'last',label:'Last'}]`
-    const source = `${root}packages/ready/${framework}/Collapse.${{ react: 'tsx', solid: 'tsx', vue: 'vue', svelte: 'svelte' }[framework]}`
+    const source = `${root}artifacts/ready-source/${framework}/Collapse.${{ react: 'tsx', solid: 'tsx', vue: 'vue', svelte: 'svelte' }[framework]}`
     let plugin, code
     if (framework === 'react') {
       plugin = (await import('@vitejs/plugin-react')).default()

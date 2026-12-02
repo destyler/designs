@@ -31,10 +31,10 @@ if(process.argv[2]==='--server'){
   const {build}=await import('vite');let plugin,code
   if(framework==='solid'){
    plugin=(await import('vite-plugin-solid')).default({ssr:true})
-   code=`import {renderToString} from 'solid-js/web';import {createComponent} from 'solid-js';import {Select} from '${root}packages/ready/solid';export const html=options=>renderToString(()=>createComponent(Select,{label:'Choice',name:'choice',value:'a',options}));`
+   code=`import {renderToString} from 'solid-js/web';import {createComponent} from 'solid-js';import {Select} from '${root}artifacts/ready-source/solid';export const html=options=>renderToString(()=>createComponent(Select,{label:'Choice',name:'choice',value:'a',options}));`
   }else{
    plugin=(await import('@sveltejs/vite-plugin-svelte')).svelte({configFile:false})
-   await writeFile(join(folder,'Fixture.svelte'),`<script>import {Select} from '${root}packages/ready/svelte';let {options}=$props();</script><Select label="Choice" name="choice" value="a" {options}/>`)
+   await writeFile(join(folder,'Fixture.svelte'),`<script>import {Select} from '${root}artifacts/ready-source/svelte';let {options}=$props();</script><Select label="Choice" name="choice" value="a" {options}/>`)
    code=`import {render} from 'svelte/server';import Fixture from './Fixture.svelte';export const html=options=>render(Fixture,{props:{options}}).body;`
   }
   const entry=join(folder,'server.mjs');await writeFile(entry,code)

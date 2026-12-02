@@ -1,0 +1,7 @@
+{
+  "extends": "../../examples/ready/vue/tsconfig.json",
+  "include": [
+    "src/**/*",
+    "../shared/**/*.ts"
+  ]
+}

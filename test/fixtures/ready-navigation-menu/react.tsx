@@ -1,5 +1,5 @@
 import { createRoot } from 'react-dom/client'
-import { NavigationMenu } from '../../../packages/ready/react/NavigationMenu'
+import { NavigationMenu } from '../../../artifacts/ready-source/react/NavigationMenu'
 import { items, record } from './state'
 
 createRoot(document.querySelector('#app')!).render(<main>

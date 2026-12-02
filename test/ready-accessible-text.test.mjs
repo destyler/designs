@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import ts from 'typescript'
-const source=await readFile(new URL('../packages/ready/accessible-text.ts',import.meta.url),'utf8')
+const source=await readFile(new URL('../artifacts/ready-source/accessible-text.ts',import.meta.url),'utf8')
 const {outputText}=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}})
 const {validateAccessibleText}=await import('data:text/javascript;base64,'+Buffer.from(outputText).toString('base64'))
 test('Required naming text rejects blank input without rewriting valid text',()=>{
@@ -12,6 +12,6 @@ test('Required naming text rejects blank input without rewriting valid text',()=
  }
 })
 test('Required naming validation ships with the packed source package',async()=>{
- const pkg=JSON.parse(await readFile(new URL('../packages/ready/package.json',import.meta.url),'utf8'))
+ const pkg=JSON.parse(await readFile(new URL('../artifacts/ready-source/package.json',import.meta.url),'utf8'))
  assert.ok(pkg.files.includes('accessible-text.ts'))
 })

@@ -12,7 +12,7 @@ assert.equal(inputs.length,4,'Usage: node scripts/assemble-ready-distribution.mj
 const evidence=await mkdtemp('/tmp/ready-unified-distribution-')
 const stage=join(evidence,'package')
 await mkdir(join(stage,'dist'),{recursive:true})
-const original=JSON.parse(await readFile(join(root,'packages/ready/package.json'),'utf8'))
+const original=JSON.parse(await readFile(join(root,'artifacts/ready-source/package.json'),'utf8'))
 assert.equal(original.private,true)
 const exports={}
 for(const [index,framework] of frameworks.entries()){
@@ -30,7 +30,7 @@ for(const [index,framework] of frameworks.entries()){
 }
 exports['./types']={types:'./dist/react/types.d.ts',import:'./dist/react/types.js'}
 for(const path of ['./theme.css','./themes/shadcn.css','./package.json'])exports[path]=original.exports[path]
-for(const name of await readdir(join(root,'packages/ready')))if(name.endsWith('.css')||['README.md','THEMING.md','themes'].includes(name))await cp(join(root,'packages/ready',name),join(stage,name),{recursive:true})
+for(const name of await readdir(join(root,'artifacts/ready-source')))if(name.endsWith('.css')||['README.md','THEMING.md','themes'].includes(name))await cp(join(root,'artifacts/ready-source',name),join(stage,name),{recursive:true})
 const manifest={...original,description:'Private unified distribution experiment',files:['dist','*.css','themes','README.md','THEMING.md'],exports}
 await writeFile(join(stage,'package.json'),JSON.stringify(manifest,null,2))
 const [pack]=JSON.parse(execFileSync('npm',['pack',stage,'--json','--ignore-scripts','--pack-destination',evidence,'--cache','/tmp/ready-clean-npm-cache'],{cwd:root,encoding:'utf8',timeout:180000}))
