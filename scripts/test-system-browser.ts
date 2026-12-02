@@ -248,6 +248,8 @@ try {
       "32px",
       name + " nested recipe size",
     )
+    // Kit installs the focus trap asynchronously; wait for real initial focus.
+    await dialog.locator(":focus").waitFor()
     await page.keyboard.press("Escape")
     await dialog.waitFor({ state: "hidden" })
     await trigger.click()
