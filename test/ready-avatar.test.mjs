@@ -8,7 +8,7 @@ import { build } from 'vite'
 
 const filename = fileURLToPath(import.meta.url)
 const root = fileURLToPath(new URL('../', import.meta.url))
-const ready = join(root, 'packages/ready')
+const ready = join(root, 'artifacts/ready-source')
 const fixtures = {
   react: `import {useState} from 'react'; import {Avatar} from '${ready}/react/Avatar';
   export default function App(){const [source,setSource]=useState('/first.png');return <><Avatar alt="Ada Lovelace" src={source}/><Avatar alt="张三" src=" "/><Avatar alt="" fallback="•"/><button id="replace" onClick={()=>setSource('/second.png')}>Replace</button><button id="remove" onClick={()=>setSource('')}>Remove</button></>}`,

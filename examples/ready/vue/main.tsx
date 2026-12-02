@@ -1,6 +1,6 @@
 import { createApp } from 'vue'
 import Demo from './Demo.vue'
-import '../../../packages/ready/theme.css'
+import '../../../packages/shared/theme.css'
 import '../demo.css'
 for (const id of ['default', 'midnight']) {
   const app = createApp(Demo)

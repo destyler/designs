@@ -1,5 +1,5 @@
 import { render } from 'solid-js/web'
-import { Carousel } from '../../../packages/ready/solid/Carousel'
+import { Carousel } from '../../../artifacts/ready-source/solid/Carousel'
 import { items, record } from './state'
 
 render(() => <main>

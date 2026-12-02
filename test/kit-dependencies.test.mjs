@@ -6,7 +6,7 @@ const json = async path => JSON.parse(await readFile(new URL(path, import.meta.u
 
 test('Ready uses only the four released Kit adapters and locked Core 0.3.7', async () => {
   const root = await json('../package.json')
-  const ready = await json('../packages/ready/package.json')
+  const ready = await json('../artifacts/ready-source/package.json')
   const lock = await json('../package-lock.json')
   for (const framework of ['react', 'vue', 'solid', 'svelte']) {
     const name = `@destyler-kit/${framework}`
@@ -18,8 +18,11 @@ test('Ready uses only the four released Kit adapters and locked Core 0.3.7', asy
     assert.match(entry.resolved, /^https:\/\/registry\.npmjs\.org\/@destyler-kit\//)
     assert.match(entry.integrity, /^sha512-/)
   }
-  for (const map of [root.dependencies, ready.peerDependencies, ready.peerDependenciesMeta, lock.packages]) {
+  for (const map of [root.dependencies, ready.peerDependencies, ready.peerDependenciesMeta]) {
     assert.ok(Object.keys(map).every(key => !key.includes('@destyler-ui/')), 'Legacy UI primitives must not enter the current dependency graph')
+  }
+  for (const [path, entry] of Object.entries(lock.packages)) {
+    if (path.startsWith('node_modules/@destyler-ui/')) assert.equal(entry.link, true, 'Only local UI workspaces may use the new package names')
   }
   const core = Object.entries(lock.packages).filter(([key]) => key.includes('node_modules/@destyler/'))
   assert.ok(core.length >= 69)

@@ -1,0 +1,40 @@
+{
+  "name": "@destyler-ui/react",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Destyler UI styled react components",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/destyler/designs.git",
+    "directory": "packages/react"
+  },
+  "files": [
+    "dist"
+  ],
+  "types": "./dist/react/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js"
+    },
+    "./types": {
+      "types": "./dist/types.d.ts",
+      "import": "./dist/types.js"
+    },
+    "./theme.css": "./dist/theme.css",
+    "./themes/shadcn.css": "./dist/themes/shadcn.css",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "peerDependencies": {
+    "@destyler-kit/react": "0.0.9",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "scripts": {
+    "build": "node ../../scripts/build-ui-packages.mjs react"
+  }
+}

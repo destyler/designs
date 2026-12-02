@@ -8,7 +8,7 @@ import { build } from 'vite'
 
 const file = fileURLToPath(import.meta.url)
 const repo = fileURLToPath(new URL('../', import.meta.url))
-const ready = join(repo, 'packages/ready')
+const ready = join(repo, 'artifacts/ready-source')
 const data = `const options = [{value:'apple',label:'Apple'},{value:'disabled',label:'Berry withheld',disabled:true},{value:'berry',label:'Blueberry'},{value:'pear',label:'Pear'}]`
 const fixtures = {
   react: `import {useState} from 'react';import {Combobox} from '${ready}/react/Combobox';${data};export default function App(){const [request,setRequest]=useState('');return <><Combobox label="Fruit" options={options} description="Choose one" emptyMessage="Nothing fits"/><Combobox label="Controlled" options={options} value="apple" onValueChange={setRequest}/><Combobox label="Disabled" options={options} defaultValue="pear" disabled/><output>{request}</output></>}`,

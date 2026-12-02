@@ -8,7 +8,7 @@ import { build } from 'vite'
 
 const filename = fileURLToPath(import.meta.url)
 const root = fileURLToPath(new URL('../', import.meta.url))
-const ready = join(root, 'packages/ready')
+const ready = join(root, 'artifacts/ready-source')
 const fixtures = {
   react: `import {createRoot} from 'react-dom/client';import {useState} from 'react';import {Toggle} from '${ready}/react/Toggle';
     function App(){const [pressed,setPressed]=useState(false),[events,setEvents]=useState([]);const record=value=>setEvents(e=>[...e,value]);

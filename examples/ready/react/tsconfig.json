@@ -20,7 +20,7 @@
   "include": [
     "./**/*.ts",
     "./**/*.tsx",
-    "../../../packages/ready/react/**/*.tsx",
-    "../../../packages/ready/types.ts"
+    "../../../packages/react/src/**/*.tsx",
+    "../../../packages/shared/types.ts"
   ]
 }

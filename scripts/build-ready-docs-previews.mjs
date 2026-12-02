@@ -13,10 +13,10 @@ export async function buildDocsPreviews(root, outDir) {
    const input={}
    for(const component of ['Checkbox','Select','Dialog','ControlledSelect']){
     const id=component.toLowerCase();input[id]=join(dir,`${id}.html`)
-    const source=(component==='ControlledSelect'?controlledSelectSnippet(framework):snippet(framework,component)).replaceAll(`@destyler/ready-prototype/${name}`,resolve(root,`packages/ready/${name}/index.${name==='react'||name==='solid'?'tsx':'ts'}`))
+    const source=(component==='ControlledSelect'?controlledSelectSnippet(framework):snippet(framework,component)).replaceAll(`@destyler/ready-prototype/${name}`,resolve(root,`packages/${name}/src/index.${name==='react'||name==='solid'?'tsx':'ts'}`))
     await writeFile(join(dir,`${id}.${extension}`),source)
     const mount={React:`import {createRoot} from 'react-dom/client';createRoot(document.getElementById('app')).render(<Example/>);`,Vue:`import {createApp} from 'vue';const app=createApp(Example);app.config.idPrefix='docs-${id}';app.mount('#app');`,Solid:`import {render} from 'solid-js/web';render(()=> <Example/>,document.getElementById('app'));`,Svelte:`import {mount} from 'svelte';mount(Example,{target:document.getElementById('app')});`}[framework]
-    await writeFile(join(dir,`${id}-entry.tsx`),`import Example from './${id}.${extension}';import '${resolve(root,'packages/ready/theme.css')}';import '${resolve(root,'examples/ready-docs/frame.css')}';import {connectPreview} from '${resolve(root,'examples/ready-docs/preview-channel.ts')}';${mount}\nconnectPreview('${framework}','${id}');`)
+    await writeFile(join(dir,`${id}-entry.tsx`),`import Example from './${id}.${extension}';import '${resolve(root,'packages/shared/theme.css')}';import '${resolve(root,'examples/ready-docs/frame.css')}';import {connectPreview} from '${resolve(root,'examples/ready-docs/preview-channel.ts')}';${mount}\nconnectPreview('${framework}','${id}');`)
     await writeFile(input[id],`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${framework} ${component} preview</title></head><body data-rd-theme="default"><main id="app"></main><script type="module" src="./${id}-entry.tsx"></script></body></html>`)
    }
    const config=await readyConfig(name)

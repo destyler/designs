@@ -1,4 +1,4 @@
 {
   "extends": "../ready/react/tsconfig.json",
-  "include": ["./*.ts", "./*.tsx", "../../packages/ready/react/**/*.tsx", "../../packages/ready/types.ts"]
+  "include": ["./*.ts", "./*.tsx", "../../packages/react/src/**/*.tsx", "../../packages/shared/types.ts"]
 }

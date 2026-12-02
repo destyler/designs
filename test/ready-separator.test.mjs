@@ -8,7 +8,7 @@ import { build } from 'vite'
 
 const filename = fileURLToPath(import.meta.url)
 const root = fileURLToPath(new URL('../', import.meta.url))
-const ready = join(root, 'packages/ready')
+const ready = join(root, 'artifacts/ready-source')
 const markup = (orientation, change) => `
   <form><button type="button" id="before" ${change}>Change orientation</button>
     <Separator tabindex="0"/><Separator ${orientation}/>

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Menu from '../../../packages/ready/svelte/Menu.svelte'
+  import Menu from '../../../artifacts/ready-source/svelte/Menu.svelte'
   import { items, record } from './state'
 </script>
 

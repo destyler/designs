@@ -26,7 +26,7 @@ if(archiveIndex>=0){
   await cp(archive,join(folder,filename))
   const integrity='sha512-'+createHash('sha512').update(await readFile(archive)).digest('base64')
   packed={filename,integrity}
-}else [packed]=JSON.parse(run('npm', ['pack', './packages/ready', '--json', '--ignore-scripts', '--pack-destination', folder, '--cache', '/tmp/ready-clean-npm-cache'], root))
+}else [packed]=JSON.parse(run('npm', ['pack', './artifacts/ready-source', '--json', '--ignore-scripts', '--pack-destination', folder, '--cache', '/tmp/ready-clean-npm-cache'], root))
 await writeFile(join(folder,'pack.json'),JSON.stringify(packed,null,2))
 const versions = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'))
 const configurations = {
@@ -59,7 +59,7 @@ for (const [framework, config] of Object.entries(configurations)) {
     if (!documented) {
     for (const file of await readdir(join(root, 'examples/ready', framework))) {
       if (file === 'tsconfig.json') continue
-      const source = (await readFile(join(root, 'examples/ready', framework, file), 'utf8')).replaceAll('../../../packages/ready/', '@destyler/ready-prototype/').replaceAll('../demo.css', './demo.css')
+      const source = (await readFile(join(root, 'examples/ready', framework, file), 'utf8')).replaceAll(`../../../packages/${framework}/src`, `@destyler/ready-prototype/${framework}`).replaceAll('../../../packages/shared/', '@destyler/ready-prototype/').replaceAll('../demo.css', './demo.css')
       await writeFile(join(cwd, file), source)
     }
     await writeFile(join(cwd, 'demo.css'), await readFile(join(root, 'examples/ready/demo.css')))

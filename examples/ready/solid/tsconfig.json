@@ -21,8 +21,8 @@
   "include": [
     "./**/*.ts",
     "./**/*.tsx",
-    "../../../packages/ready/solid/**/*.tsx",
-    "../../../packages/ready/types.ts"
+    "../../../packages/solid/src/**/*.tsx",
+    "../../../packages/shared/types.ts"
   ],
   "exclude": [
     "vite.config.ts",

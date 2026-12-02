@@ -49,7 +49,7 @@ if(process.argv[2]==='--worker'){
 }else for(const framework of ['react','vue'])test(`Ready ${framework}: translated placeholder, empty description and close button contracts`,{timeout:120000},async()=>{
  const folder=await mkdtemp(join(root,'node_modules/.checkbox-native-'));
  try{
-   const source=`${root}packages/ready/${framework}`;let plugin,code
+   const source=`${root}artifacts/ready-source/${framework}`;let plugin,code
    if(framework==='react'){
     plugin=(await import('@vitejs/plugin-react')).default()
     code=`import {createElement as h,useState} from 'react';import {createRoot} from 'react-dom/client';import {Field} from '@destyler-kit/react';import {Select,Dialog} from '${source}';export function run(target,kind,change,error,initial={}){let update;function App(){const [props,set]=useState(initial);update=v=>set(p=>({...p,...v}));return kind==='select'?h(Field.Root,null,h(Field.HelperText,null,'Helper'),h(Select,{label:'方案',name:'plan',options:[],error:'Invalid',...props,onValueChange:change})):h(Dialog,{trigger:'打开',title:'详情',description:'',...props,onOpenChange:change})}const root=createRoot(target,{onUncaughtError:error});root.render(h(App));return{update:v=>update(v),cleanup:()=>root.unmount()}}`

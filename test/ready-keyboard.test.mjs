@@ -48,7 +48,7 @@ if (process.argv[2] === '--worker') {
 } else for(const framework of ['react','solid','vue','svelte']) test(`Ready ${framework}: simulated dialog focus and nested Select Escape`,{timeout:120000},async()=>{
  const folder=await mkdtemp(join(root,'node_modules/.ready-keyboard-'))
  try{
- let plugin,code;const source=`${root}packages/ready/${framework}`
+ let plugin,code;const source=`${root}artifacts/ready-source/${framework}`
  if(framework==='react'){
  plugin=(await import('@vitejs/plugin-react')).default()
  code=`import {createElement as h} from 'react';import {createRoot} from 'react-dom/client';import {Dialog,Select} from '${source}';export function run(target){const root=createRoot(target);root.render(h(Dialog,{trigger:'Open',title:'Preferences'},h(Select,{label:'Plan',options:[{label:'A',value:'a'},{label:'B',value:'b'}]})));return()=>root.unmount()}`

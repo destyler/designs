@@ -32,7 +32,7 @@ if(process.argv[2]==='--worker'){
 }else for(const framework of ['react','vue'])test(`Ready ${framework}: pending initial key remains reset baseline`,{timeout:120000},async()=>{
  const folder=await mkdtemp(join(root,'node_modules/.reset-audit-'));
  try{
-   const source=`${root}packages/ready/${framework}`;let plugin,code
+   const source=`${root}artifacts/ready-source/${framework}`;let plugin,code
    if(framework==='react'){
     plugin=(await import('@vitejs/plugin-react')).default()
     code=`import {createElement as h,useState} from 'react';import {createRoot} from 'react-dom/client';import {Select} from '${source}';export function run(target,mode,initial,change){let api={};function App(){const [options,setOptions]=useState([]),[value,setValue]=useState('b');api.options=setOptions;api.value=setValue;return h(Select,{name:'plan',label:'Plan',options,value:mode==='uncontrolled'?undefined:value,onValueChange:v=>{change(v);if(mode==='accept')setValue(v)}})}const root=createRoot(target);root.render(h(App));return{options:v=>api.options(v),value:v=>api.value(v),cleanup:()=>root.unmount()}}`

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { mergeDescriptionIds, resolveFieldApi, resolveSingleSelection, toSingleSelection, resolveRootApi, attachRootRef, resolveSlotClass, resolveRecipeApi } from '../packages/ready/component-api.ts'
+import { mergeDescriptionIds, resolveFieldApi, resolveSingleSelection, toSingleSelection, resolveRootApi, attachRootRef, resolveSlotClass, resolveRecipeApi } from '../artifacts/ready-source/component-api.ts'
 
 test('field API only routes owned behavioral attributes, including explicit false', () => {
   const model = resolveFieldApi(

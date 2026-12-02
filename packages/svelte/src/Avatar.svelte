@@ -1,0 +1,15 @@
+<script lang="ts">
+  import { resolveSlotClass } from '../../shared/component-api'
+  import { Avatar as Primitive } from '@destyler-kit/svelte/avatar';
+  import { resolveAvatar, type AvatarProps } from '../../shared/Avatar';
+
+  let { alt, src, fallback, slotProps }: AvatarProps = $props();
+  const resolved = $derived(resolveAvatar({ alt, src, fallback }));
+</script>
+
+{#key resolved.source}
+  <Primitive.Root class={resolveSlotClass(slotProps, 'root', 'rd-component rd-avatar')} role={resolved.label ? 'img' : undefined} aria-label={resolved.label} aria-hidden={resolved.label ? undefined : true}>
+    {#if resolved.source}<Primitive.Image class={resolveSlotClass(slotProps, 'image')} src={resolved.source} alt="" aria-hidden="true" />{/if}
+    <Primitive.Fallback class={resolveSlotClass(slotProps, 'fallback')} aria-hidden="true">{resolved.text}</Primitive.Fallback>
+  </Primitive.Root>
+{/key}

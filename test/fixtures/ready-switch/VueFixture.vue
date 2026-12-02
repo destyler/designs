@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Switch } from '../../../packages/ready/vue'
+import { Switch } from '../../../artifacts/ready-source/vue'
 const proposed = ref('')
 </script>
 

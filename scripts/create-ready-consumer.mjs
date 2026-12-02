@@ -28,7 +28,7 @@ await writeFile(join(cwd, 'package.json'), JSON.stringify({ name: `ready-${frame
 await writeFile(join(cwd, 'vite.config.mjs'), `${config.plugin}\nexport default { plugins: [plugin()] }\n`)
 await writeFile(join(cwd, 'tsconfig.json'), JSON.stringify({ compilerOptions: { target: 'ES2022', lib: ['ES2022','DOM','DOM.Iterable'], module: 'ESNext', moduleResolution: 'Bundler', strict: true, skipLibCheck: true, noEmit: true, esModuleInterop: true, isolatedModules: true, allowJs: framework === 'svelte', types: ['vite/client'], ...(config.jsx ? { jsx: config.jsx } : {}), ...(config.jsxImportSource ? { jsxImportSource: config.jsxImportSource } : {}) }, include: ['*.ts','*.tsx','*.vue','*.svelte'], exclude: ['node_modules','dist'] }, null, 2))
 if (framework === 'svelte') await writeFile(join(cwd, 'svelte.config.js'), 'export default {}\n')
-const markdown = await readFile(join(root, 'docs/ready-quickstart.md'), 'utf8')
+const markdown = await readFile(join(root, 'packages/shared/QUICKSTART.md'), 'utf8')
 let files = 0
 for (const match of markdown.matchAll(/```\w+ file=(common|react|vue|solid|svelte)\/([\w.-]+)\n([\s\S]*?)\n```/g)) {
   if (match[1] !== 'common' && match[1] !== framework) continue

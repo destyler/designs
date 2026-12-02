@@ -8,7 +8,7 @@ import { getImplementationUrl, getInstallUrl, getUsageSource } from '../examples
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const artifactDir = join(root, 'artifacts')
-const readyPackage = join(root, 'packages', 'ready')
+const readyPackage = join(root, 'packages', 'shared')
 const frameworks = [
   { name: 'React', extension: 'tsx', checker: 'typescript/bin/tsc' },
   { name: 'Vue', extension: 'vue', checker: 'vue-tsc/bin/vue-tsc.js' },
@@ -17,16 +17,17 @@ const frameworks = [
 ]
 const entries = Object.entries(catalog)
 const installLink = new URL(getInstallUrl())
-const revision = installLink.pathname.match(/^\/destyler\/designs\/blob\/([a-f0-9]{40})\/docs\/ui-quickstart\.md$/)?.[1]
+const revision = new URL(getImplementationUrl('Checkbox', 'React')).pathname.match(/^\/destyler\/designs\/blob\/([a-f0-9]{40})\/packages\//)?.[1]
 assert.equal(installLink.origin, 'https://github.com')
-assert.ok(revision, 'Install link must use an immutable Ready revision')
+assert.equal(installLink.pathname, '/destyler/designs/blob/main/packages/shared/UI-QUICKSTART.md')
+assert.ok(revision, 'Implementation links must use an immutable Ready revision')
 async function assertLinkedContents(path) {
   const linked = execFileSync('git', ['show', `${revision}:${path}`], { cwd: root })
   assert.deepEqual(linked, await readFile(join(root, path)), `Storybook link has stale contents: ${path}`)
 }
-await assertLinkedContents('docs/ui-quickstart.md')
+await access(join(readyPackage,'UI-QUICKSTART.md'))
 for (const name of await readdir(readyPackage)) {
-  if (name.endsWith('.css') || name === 'package.json') await assertLinkedContents(`packages/ready/${name}`)
+  if (name.endsWith('.css')) await assertLinkedContents(`packages/shared/${name}`)
 }
 assert.equal(entries.length, 45, 'Expected the complete Ready catalog')
 await mkdir(artifactDir, { recursive: true })
@@ -70,12 +71,12 @@ try {
       if (demo.action) assertAttributes(component, { controller: true })
       const link = getImplementationUrl(component, name)
       const target = new URL(link)
-      const path = target.pathname.match(/^\/destyler\/designs\/blob\/[a-f0-9]{40}\/packages\/ready\/([a-z]+\/[A-Za-z0-9]+\.[a-z]+)$/)?.[1]
+      const path = target.pathname.match(/^\/destyler\/designs\/blob\/[a-f0-9]{40}\/packages\/([a-z]+\/src\/[A-Za-z0-9]+\.[a-z]+)$/)?.[1]
       assert.equal(target.origin, 'https://github.com')
       assert.ok(path?.startsWith(`${framework}/`), `${name} ${component}: invalid implementation target`)
       assert.ok(target.pathname.startsWith(`/destyler/designs/blob/${revision}/`), `${name} ${component}: mixed implementation revision`)
-      await access(join(readyPackage, path))
-      await assertLinkedContents(`packages/ready/${path}`)
+      await access(join(root,'packages',path))
+      await assertLinkedContents(`packages/${path}`)
       await writeFile(join(dir, `${component}.${extension}`), source)
     }
 

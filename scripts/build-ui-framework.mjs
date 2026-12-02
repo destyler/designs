@@ -6,7 +6,7 @@ import { join, dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import ts from 'typescript'
 const root=fileURLToPath(new URL('../',import.meta.url))
-const packageRoot=join(root,'packages/ready')
+const packageRoot=join(root,'artifacts/ready-source')
 export async function buildFrameworkPackage({framework,evidence,staging,sveltePackager,publicName=false}) {
   assert.ok(['react','vue','solid','svelte'].includes(framework))
   await mkdir(staging,{recursive:true})
@@ -16,7 +16,7 @@ const original=JSON.parse(await readFile(join(packageRoot,'package.json'),'utf8'
 const runtime=framework==='solid'?'solid-js':framework
 const entry='dist/'+framework+'/index.'+(framework==='solid'?'jsx':'js')
 const entryConditions=framework==='solid'?{solid:'./'+entry,default:'./'+entry}:framework==='svelte'?{svelte:'./'+entry,default:'./'+entry}:{import:'./'+entry}
-const manifest={...original,...(publicName?{name:'@destyler-ui/'+framework,description:'Destyler UI styled '+framework+' components',repository:{type:'git',url:'git+https://github.com/destyler/designs.git'}}:{description:'Private '+framework+' distribution experiment'}),files:['dist','*.css','themes','README.md','THEMING.md'],
+const manifest=publicName ? JSON.parse(await readFile(join(root,'packages',framework,'package.json'),'utf8')) : {...original,description:'Private '+framework+' distribution experiment',files:['dist','*.css','themes','README.md','THEMING.md'],
   exports:{[publicName?'.':'./'+framework]:{types:'./dist/'+framework+'/index.d.ts',...entryConditions},'./types':{types:'./dist/types.d.ts',import:'./dist/types.js'},'./theme.css':'./theme.css','./themes/shadcn.css':'./themes/shadcn.css','./package.json':'./package.json'},
   peerDependencies:Object.fromEntries(Object.entries(original.peerDependencies).filter(([name])=>['@destyler-kit/'+framework,runtime,...(framework==='react'?['react-dom']:[])].includes(name)))}
 delete manifest.peerDependenciesMeta
@@ -94,18 +94,7 @@ async function rewrite(directory){
   }
 }
 await rewrite(join(staging,'dist'))
-for(const name of await readdir(packageRoot))if(name.endsWith('.css')||['README.md','THEMING.md','themes'].includes(name))await cp(join(packageRoot,name),join(staging,name),{recursive:true})
-
-if (publicName) await writeFile(join(staging,'README.md'), `# Destyler UI for ${framework}
-
-Styled components built on \`@destyler-kit/${framework}@0.0.9\`. This private archive is a local preview, **not** the historical headless package of the same name on npm.
-
-\`\`\`ts
-import { Select } from '@destyler-ui/${framework}'
-import '@destyler-ui/${framework}/theme.css'
-\`\`\`
-
-Use the native framework compiler and style the named visual slots with the typed component API. See [the source and local trial instructions](https://github.com/destyler/designs/blob/main/docs/ui-quickstart.md).
-`)
+const stylesRoot=publicName?join(staging,'dist'):staging
+for(const name of await readdir(packageRoot))if(name.endsWith('.css')||['README.md','THEMING.md','themes'].includes(name))await cp(join(packageRoot,name),join(stylesRoot,name),{recursive:true})
 return {manifest,entry}
 }

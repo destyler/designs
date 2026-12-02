@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url'
 import ts from 'typescript'
 
 const root=fileURLToPath(new URL('../',import.meta.url))
-const packageRoot=join(root,'packages/ready')
+const packageRoot=join(root,'artifacts/ready-source')
 const seed=process.argv[2], framework=process.argv[3]??'react'
 if(!seed||!['react','vue','solid','svelte'].includes(framework))throw Error('Usage: node scripts/verify-ready-compiled.mjs <consumer pnpm-lock.yaml> [react|vue|solid|svelte] [Svelte packager directory]')
 const evidence=await mkdtemp('/tmp/ready-compiled-'+framework+'-')

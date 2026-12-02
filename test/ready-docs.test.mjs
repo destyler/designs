@@ -211,7 +211,7 @@ if (process.argv[2] === '--worker') {
       assert.ok(controlled.includes(framework === 'Vue' || framework === 'Svelte' ? "value = ''" : "setValue('')"))
       assert.ok(controlled.includes(framework === 'Solid' ? 'value()' : 'value'))
       const commands = install(framework)
-      assert.match(commands, /npm pack \.\/packages\/ready/)
+      assert.match(commands, /npm pack \.\/artifacts\/ready-source/)
       assert.match(commands, /scripts\/create-ready-consumer\.mjs/)
       assert.match(commands, /npm install[\s\S]*npm run dev/)
       assert.ok(commands.split('\n').length > 5)
@@ -236,7 +236,7 @@ if (process.argv[2] === '--worker') {
     assert.match(source, /app.config.idPrefix/)
     assert.match(source, /水合前.*丢失或错配/)
     assert.match(source, /Escape[\s\S]*同时关闭两层/)
-    assert.match(source, /packages\/ready\/theme\.css/)
+    assert.match(source, /packages\/shared\/theme\.css/)
   })
 
   test('Ready docs URL framework contract preserves route, parameters and fallback', async () => {
@@ -248,7 +248,7 @@ if (process.argv[2] === '--worker') {
   test('Existing Vite instructions match actual pinned framework peers and compiler versions', async () => {
     const { consumerSetup, existingInstall, frameworks } = await import('../examples/ready-docs/content.ts')
     const manifest = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'))
-    const ready = JSON.parse(await readFile(join(root, 'packages/ready/package.json'), 'utf8'))
+    const ready = JSON.parse(await readFile(join(root, 'artifacts/ready-source/package.json'), 'utf8'))
     for (const framework of frameworks) {
       const setup = consumerSetup[framework], code = existingInstall(framework)
       const peers = setup.peers.split(' ')
@@ -258,7 +258,7 @@ if (process.argv[2] === '--worker') {
         assert.equal(manifest.dependencies?.[name] ?? manifest.devDependencies?.[name], version)
         if (peers.includes(dependency)) assert.ok(ready.peerDependencies[name], `${name} is a real runtime peer`)
       }
-      assert.match(code, /npm pack \.\/packages\/ready/)
+      assert.match(code, /npm pack \.\/artifacts\/ready-source/)
       assert.match(code, /npm install "\.\/vendor\/destyler\/\$revision\/destyler-ready-prototype-0\.0\.0\.tgz"/)
       assert.doesNotMatch(code, /mktemp|archive_dir=".*\/tmp/)
       assert.doesNotMatch(code, /npm install @destyler\/ready-prototype/)

@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { openReadyDom, readyEventually, runReadyFixture } from './helpers/ready-browser-fixture.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
-const ready = `${root}packages/ready`
+const ready = `${root}artifacts/ready-source`
 const presets = "['#123abc', '#bb7700', '#BB7700']"
 const log = "const record=(label,hex)=>document.querySelector('#events').textContent += label+':'+hex+';';"
 const markup = (bind, event, managed, disabled) => `<main>

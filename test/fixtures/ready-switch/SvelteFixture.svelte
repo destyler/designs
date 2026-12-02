@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Switch } from '../../../packages/ready/svelte'
+  import { Switch } from '../../../artifacts/ready-source/svelte'
   let proposed = $state('')
 </script>
 

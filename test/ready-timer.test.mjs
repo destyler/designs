@@ -8,7 +8,7 @@ import { build } from 'vite'
 
 const file = fileURLToPath(import.meta.url)
 const repo = fileURLToPath(new URL('../', import.meta.url))
-const ready = join(repo, 'packages/ready')
+const ready = join(repo, 'artifacts/ready-source')
 const markup = `<form><Timer label="Elapsed" resetLabel="Zero" /></form>`
 const fixtures = {
   react: `import {Timer} from '${ready}/react/Timer';export default function App(){return ${markup}}`,

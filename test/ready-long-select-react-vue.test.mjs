@@ -24,7 +24,7 @@ if(process.argv[2]==='--worker'){
 }else for(const framework of ['react','vue'])test(`Ready ${framework}: 80-option keyboard selection skips disabled boundaries`,{timeout:120000},async()=>{
  const folder=await mkdtemp(join(root,'node_modules/.checkbox-native-'));
  try{
-   const source=`${root}packages/ready/${framework}`;let plugin,code
+   const source=`${root}artifacts/ready-source/${framework}`;let plugin,code
    if(framework==='react'){
     plugin=(await import('@vitejs/plugin-react')).default()
     code=`import {createElement as h} from 'react';import {createRoot} from 'react-dom/client';import {Select} from '${source}';export function run(target,change){const options=Array.from({length:80},(_,i)=>({value:'item-'+i,label:'Option '+i,disabled:i===0||i===79}));const root=createRoot(target);root.render(h(Select,{label:'Choice',name:'choice',options,onValueChange:change}));return()=>root.unmount()}`

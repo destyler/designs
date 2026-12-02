@@ -38,7 +38,7 @@ if(process.argv[2]==='--server'){
   for(const framework of ['react','vue']){
     const folder=await mkdtemp(join(root,'node_modules/.ready-prehydrate-'))
     try{
-      const source=`${root}packages/ready/${framework}`;let plugin,server,client
+      const source=`${root}artifacts/ready-source/${framework}`;let plugin,server,client
       if(framework==='react'){
         plugin=(await import('@vitejs/plugin-react')).default()
         await writeFile(join(folder,'App.tsx'),`import {useState} from 'react';import {Checkbox,Select} from '${source}';function Scope({controlled}){const [checked,setChecked]=useState(false),[value,setValue]=useState('a');const mode=controlled?'controlled':'uncontrolled';return <form data-mode={mode} data-rd-theme="default"><Checkbox label="Updates" name="updates" checked={controlled?checked:undefined} onCheckedChange={v=>{window.__readyEvents.push([mode,'checkbox',v]);setChecked(v)}}/><Select label="Plan" name="plan" value={controlled?value:undefined} options={[{label:'A',value:'a'},{label:'B',value:'b'}]} onValueChange={v=>{window.__readyEvents.push([mode,'select',v]);setValue(v)}}/></form>}export default function App(){return <><Scope controlled={true}/><Scope controlled={false}/></>}`)

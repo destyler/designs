@@ -91,7 +91,7 @@ if (process.argv[2] === '--worker') {
     try {
       const { readyConfig } = await import('../scripts/ready.mjs')
       const { build } = await import('vite')
-      const path = join(root, `packages/ready/${framework}/Pagination.${{ vue: 'vue', svelte: 'svelte' }[framework] ?? 'tsx'}`)
+      const path = join(root, `artifacts/ready-source/${framework}/Pagination.${{ vue: 'vue', svelte: 'svelte' }[framework] ?? 'tsx'}`)
       const extension = { vue: 'vue', svelte: 'svelte' }[framework] ?? 'tsx'
       const fixture = join(dir, `Fixture.${extension}`)
       const entry = join(dir, 'entry.ts')

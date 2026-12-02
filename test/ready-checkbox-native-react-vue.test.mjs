@@ -37,7 +37,7 @@ if(process.argv[2]==='--worker'){
 }else for(const framework of ['react','vue'])test(`Ready ${framework}: Checkbox click, controlled refusal, native form and reset contracts`,{timeout:120000},async()=>{
  const folder=await mkdtemp(join(root,'node_modules/.checkbox-native-'));
  try{
-   const source=`${root}packages/ready/${framework}`;let plugin,code
+   const source=`${root}artifacts/ready-source/${framework}`;let plugin,code
    if(framework==='react'){
     plugin=(await import('@vitejs/plugin-react')).default()
     code=`import {createElement as h,useState} from 'react';import {createRoot} from 'react-dom/client';import {Checkbox} from '${source}';export function run(target,mode,initial,change){let api={};function App(){const [checked,set]=useState(initial),[disabled,disable]=useState(false);api.value=set;api.disabled=disable;return h(Checkbox,{label:'Consent',name:'consent',required:true,disabled,checked:mode==='uncontrolled'?undefined:checked,onCheckedChange:v=>{change(v);if(mode==='accept')set(v)}})}const root=createRoot(target);root.render(h(App));return{value:v=>api.value(v),disabled:v=>api.disabled(v),cleanup:()=>root.unmount()}}`

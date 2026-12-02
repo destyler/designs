@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Checkbox, Select, Dialog } from '../../../packages/ready/svelte'
+  import { Checkbox, Select, Dialog } from '../../../packages/svelte/src'
   let checked = $state(false), value = $state(''), open = $state(false)
   const options = [{ label: 'Starter', value: 'starter' }, { label: 'Studio', value: 'studio' }, { label: 'Enterprise', value: 'enterprise', disabled: true }]
 </script>

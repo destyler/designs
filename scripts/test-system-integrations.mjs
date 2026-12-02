@@ -21,7 +21,7 @@ for(const [name,bundler,plugin] of [['webpack',webpack,webpackPlugin],['rspack',
  await writeFile(join(dir,'destyler.config.ts'),fixtureConfig)
  // Compile only the Ready source TS/JSX to JS; each actual bundler resolves
  // React and Kit dependencies and processes the stylesheet through its CSS pipeline.
- await compileTypescript({stdin:{contents:"export { Select, Checkbox } from '../../../packages/ready/react/index.tsx'",resolveDir:dir,loader:'ts'},bundle:true,packages:'external',format:'esm',jsx:'automatic',outfile:join(dir,'ui.mjs')})
+ await compileTypescript({stdin:{contents:"export { Select, Checkbox } from '../../../packages/react/src/index.tsx'",resolveDir:dir,loader:'ts'},bundle:true,packages:'external',format:'esm',jsx:'automatic',outfile:join(dir,'ui.mjs')})
  await writeFile(join(dir,'entry.js'),`import 'destyler.css';import React from 'react';import {createRoot} from 'react-dom/client';import {Select,Checkbox} from './ui.mjs';const h=React.createElement;createRoot(document.getElementById('app')).render(h(React.Fragment,null,h(Select,{label:'Workspace',options:[{value:'personal',label:'Personal'},{value:'studio',label:'Studio'}],defaultValue:'studio'}),h(Checkbox,{label:'Enabled',defaultChecked:true})))`)
  const config=resolveIntegrationConfig(dir)
  assert.equal(config.sources[0],join(dir,'destyler.config.ts'))

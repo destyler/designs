@@ -8,7 +8,7 @@ import { build } from 'vite'
 
 const filename = fileURLToPath(import.meta.url)
 const root = fileURLToPath(new URL('../', import.meta.url))
-const ready = join(root, 'packages/ready')
+const ready = join(root, 'artifacts/ready-source')
 const body = (change, disabled) => `
   <form><button id="before" type="button">Before</button>
     <section id="main"><Signature label="Sketch" ${change} /></section>

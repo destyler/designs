@@ -34,7 +34,7 @@ if (process.argv[2] === '--server') {
 } else for(const framework of ['react','vue']) for(const descriptionMode of ['present','absent']) test(`Ready ${framework}: real SSR to simulated hydration (owned descriptions ${descriptionMode})`,{timeout:120000},async()=>{
   const folder=await mkdtemp(join(root,'node_modules/.ready-hydration-'))
   try{
-    const source=`${root}packages/ready/${framework}`
+    const source=`${root}artifacts/ready-source/${framework}`
     let plugin,server,client
     if(framework==='react'){
       plugin=(await import('@vitejs/plugin-react')).default()

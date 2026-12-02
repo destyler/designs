@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Carousel from '../../../packages/ready/svelte/Carousel.svelte'
+  import Carousel from '../../../artifacts/ready-source/svelte/Carousel.svelte'
   import { items, record } from './state'
 </script>
 

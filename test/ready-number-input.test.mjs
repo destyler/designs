@@ -8,7 +8,7 @@ import { build } from 'vite'
 
 const file = fileURLToPath(import.meta.url)
 const repo = fileURLToPath(new URL('../', import.meta.url))
-const ready = join(repo, 'packages/ready')
+const ready = join(repo, 'artifacts/ready-source')
 const shared = `<NumberInput label="Rejected" name="rejected" value="5"/><NumberInput label="Required" name="required" required/><NumberInput label="Read only" name="locked" defaultValue="1" readOnly/><NumberInput label="Disabled" name="disabled" defaultValue="9" disabled/>`
 const factories = {
   react: `import {useState} from 'react';import {NumberInput} from '${ready}/react/NumberInput';export default function App(){const [value,setValue]=useState('1000.125'),[error,setError]=useState('Not yet valid');return <form id="test"><NumberInput label="Amount" name="amount" defaultValue="-1.5" min={-3} max={0} step={0.5} description="Use a decimal"/><NumberInput label="Controlled" name="controlled" value={value} step={0.125} error={error} onValueChange={setValue}/>${shared}<button type="button" id="clear-error" onClick={()=>setError('')}>Clear error</button></form>}`,

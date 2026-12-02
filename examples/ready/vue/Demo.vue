@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Checkbox, Select, Dialog } from '../../../packages/ready/vue'
+import { Checkbox, Select, Dialog } from '../../../packages/vue/src'
 const checked = ref(false), value = ref(''), open = ref(false)
 const options = [{ label: 'Starter', value: 'starter' }, { label: 'Studio', value: 'studio' }, { label: 'Enterprise', value: 'enterprise', disabled: true }]
 </script>

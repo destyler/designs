@@ -14,38 +14,13 @@
     "esModuleInterop": true,
     "allowImportingTsExtensions": true,
     "noEmit": true,
-    "baseUrl": ".",
-    "paths": {
-      "cn": [
-        "examples/shadcn/lib/utils.ts"
-      ],
-      "@/lib/utils": [
-        "examples/shadcn/lib/utils.ts"
-      ],
-      "@/registry/new-york-v4/ui/*": [
-        "vendor/shadcn/new-york-v4/ui/*"
-      ],
-      "@destyler/designs-vanilla-extract-poc": [
-        "packages/vanilla-extract/dist/index.d.ts"
-      ]
-    },
     "types": [
       "vite/client"
     ]
   },
   "include": [
-    "examples/shadcn/**/*.ts",
-    "examples/shadcn/**/*.tsx",
-    "examples/shadcn/**/*.vue",
-    "vendor/shadcn/**/*.tsx",
-    "packages/vanilla-extract/src/**/*.ts",
-    "examples/vanilla-extract/**/*.ts",
-    "examples/vanilla-extract/**/*.tsx",
-    "examples/vanilla-extract/**/*.vue",
-    "examples/showcase/**/*.ts",
-    "examples/showcase/**/*.tsx"
-  ],
-  "exclude": [
-    "examples/vanilla-extract/solid"
+    "packages/shared/*.ts",
+    "examples/ready-docs/**/*.ts",
+    "examples/ready-docs/**/*.tsx"
   ]
 }

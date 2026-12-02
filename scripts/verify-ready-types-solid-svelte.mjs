@@ -19,7 +19,7 @@ const dependencies=mode.directory
 console.log(mode.locked?'Mode: locked repository npm ci dependencies; packed Ready':'Mode: linked prior clean consumer dependencies; packed Ready')
 const output=await mkdtemp('/tmp/ready-type-contract-ss-');console.log('Evidence:',output)
 const run=(cmd,args,cwd)=>execFileSync(cmd,args,{cwd,encoding:'utf8',env:{...process.env,NODE_PATH:''},timeout:120000})
-const [pack]=JSON.parse(run('npm',['pack','./packages/ready','--ignore-scripts','--json','--pack-destination',output,'--cache','/tmp/ready-type-cache'],root))
+const [pack]=JSON.parse(run('npm',['pack','./artifacts/ready-source','--ignore-scripts','--json','--pack-destination',output,'--cache','/tmp/ready-type-cache'],root))
 for(const framework of ['solid','svelte']){
  const folder=join(output,framework),modules=join(folder,'node_modules');await mkdir(modules,{recursive:true})
  const installed=mode.locked?join(root,'node_modules'):join(dependencies,framework,'node_modules')

@@ -92,7 +92,7 @@ if (process.argv[2] === '--worker') {
   console.log('PASS Ready OTPInput')
 } else {
   test('Ready OTPInput validates positional numeric values', async () => {
-    const { otpDigitCount, otpDigits, otpLabel } = await import('../packages/ready/OTPInput.ts')
+    const { otpDigitCount, otpDigits, otpLabel } = await import('../artifacts/ready-source/OTPInput.ts')
     assert.equal(otpDigitCount(), 6)
     assert.throws(() => otpDigitCount(0), /length/)
     assert.throws(() => otpLabel(' '), /label/)
@@ -104,7 +104,7 @@ if (process.argv[2] === '--worker') {
   for (const framework of ['react', 'solid', 'vue', 'svelte']) test(`Ready ${framework} OTPInput: numeric paste, form ownership and reset`, { timeout: 120000 }, async () => {
     const folder = await mkdtemp(join(root, 'node_modules/.ready-otpinput-'))
     try {
-      const source = `${root}packages/ready/${framework}/OTPInput.${{ react: 'tsx', solid: 'tsx', vue: 'vue', svelte: 'svelte' }[framework]}`
+      const source = `${root}artifacts/ready-source/${framework}/OTPInput.${{ react: 'tsx', solid: 'tsx', vue: 'vue', svelte: 'svelte' }[framework]}`
       let plugin, code
       if (framework === 'react') {
         plugin = (await import('@vitejs/plugin-react')).default()

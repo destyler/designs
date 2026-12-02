@@ -21,7 +21,7 @@ function fixture(framework, family) {
   const name = components[family]
   const jsx = framework === 'react' || framework === 'solid'
   const vue = framework === 'vue'
-  const source = `../../packages/ready/${framework}/${name}.${ext[framework]}`
+  const source = `../../artifacts/ready-source/${framework}/${name}.${ext[framework]}`
   const bind = (key, expression) => vue ? `:${key}="${expression}"` : `${key}={${expression}}`
   const record = vue ? (family === 'signature' ? '@paths-change="record"' : '@value-change="record"')
     : family === 'signature' ? 'onPathsChange={record}' : 'onValueChange={record}'
@@ -181,7 +181,7 @@ try {
     try {
       await writeFile(join(directory, 'index.html'), '<!doctype html><html lang="en"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ready controls fixture</title><div id="root" data-rd-theme="default"></div><script type="module" src="./entry.js"></script>')
       await writeFile(join(directory, `Fixture.${ext[framework]}`), text)
-      await writeFile(join(directory, 'entry.js'), `import '../../packages/ready/theme.css'; ${mount ?? `import './Fixture.${ext[framework]}';`}`)
+      await writeFile(join(directory, 'entry.js'), `import '../../artifacts/ready-source/theme.css'; ${mount ?? `import './Fixture.${ext[framework]}';`}`)
       await build({ root: directory, configFile: false, base: './', plugins: await plugins[framework](), logLevel: 'error', build: { outDir: out, emptyOutDir: true } })
       context = await browser.newContext({ viewport: { width: 360, height: 760 } })
       context.setDefaultTimeout(4000)

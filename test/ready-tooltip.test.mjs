@@ -8,7 +8,7 @@ import { build } from 'vite'
 
 const file = fileURLToPath(import.meta.url)
 const repo = fileURLToPath(new URL('../', import.meta.url))
-const ready = join(repo, 'packages/ready')
+const ready = join(repo, 'artifacts/ready-source')
 const markup = `<form id="test"><button id="outside" type="button">Outside</button><Tooltip trigger="Details" text="Additional context"/></form>`
 const fixtures = {
   react: `import {Tooltip} from '${ready}/react/Tooltip'; export default function App(){return ${markup}}`,

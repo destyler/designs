@@ -10,10 +10,10 @@ const root = fileURLToPath(new URL('../', import.meta.url))
 const worker = fileURLToPath(import.meta.url)
 const markup = `<><Calendar label="Outside dates" defaultValue="2026-06-15" /><Dialog trigger="Open dates" title="Choose dates" description="Select a travel date"><Calendar label="Travel dates" defaultValue="2026-06-30" /></Dialog></>`
 const fixtures = {
-  react: `import React from 'react'; import {createRoot} from 'react-dom/client'; import { Calendar, Dialog } from '../../packages/ready/react'; createRoot(document.getElementById('app')).render(${markup})`,
-  solid: `import {render} from 'solid-js/web'; import { Calendar, Dialog } from '../../packages/ready/solid'; render(() => ${markup}, document.getElementById('app'))`,
-  vue: `<script setup>import Calendar from '../../packages/ready/vue/Calendar.vue'; import Dialog from '../../packages/ready/vue/Dialog.vue';</script><template><Calendar label="Outside dates" default-value="2026-06-15" /><Dialog trigger="Open dates" title="Choose dates" description="Select a travel date"><Calendar label="Travel dates" default-value="2026-06-30" /></Dialog></template>`,
-  svelte: `<script>import Calendar from '../../packages/ready/svelte/Calendar.svelte'; import Dialog from '../../packages/ready/svelte/Dialog.svelte';</script><Calendar label="Outside dates" defaultValue="2026-06-15" /><Dialog trigger="Open dates" title="Choose dates" description="Select a travel date"><Calendar label="Travel dates" defaultValue="2026-06-30" /></Dialog>`,
+  react: `import React from 'react'; import {createRoot} from 'react-dom/client'; import { Calendar, Dialog } from '../../artifacts/ready-source/react'; createRoot(document.getElementById('app')).render(${markup})`,
+  solid: `import {render} from 'solid-js/web'; import { Calendar, Dialog } from '../../artifacts/ready-source/solid'; render(() => ${markup}, document.getElementById('app'))`,
+  vue: `<script setup>import Calendar from '../../artifacts/ready-source/vue/Calendar.vue'; import Dialog from '../../artifacts/ready-source/vue/Dialog.vue';</script><template><Calendar label="Outside dates" default-value="2026-06-15" /><Dialog trigger="Open dates" title="Choose dates" description="Select a travel date"><Calendar label="Travel dates" default-value="2026-06-30" /></Dialog></template>`,
+  svelte: `<script>import Calendar from '../../artifacts/ready-source/svelte/Calendar.svelte'; import Dialog from '../../artifacts/ready-source/svelte/Dialog.svelte';</script><Calendar label="Outside dates" defaultValue="2026-06-15" /><Dialog trigger="Open dates" title="Choose dates" description="Select a travel date"><Calendar label="Travel dates" defaultValue="2026-06-30" /></Dialog>`,
 }
 
 if (process.argv[2] === '--ready-fixture') {

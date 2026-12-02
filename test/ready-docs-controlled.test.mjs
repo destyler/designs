@@ -50,7 +50,7 @@ if (process.argv[2] === '--worker') {
     try {
       const lower = framework.toLowerCase()
       const file = framework === 'Vue' ? 'Example.vue' : framework === 'Svelte' ? 'Example.svelte' : 'Example.tsx'
-      await writeFile(join(folder, file), controlledSelectSnippet(framework).replace(`@destyler/ready-prototype/${lower}`, `${root}packages/ready/${lower}`))
+      await writeFile(join(folder, file), controlledSelectSnippet(framework).replace(`@destyler/ready-prototype/${lower}`, `${root}artifacts/ready-source/${lower}`))
       let plugin, runtime
       if (framework === 'React') { plugin = (await import('@vitejs/plugin-react')).default(); runtime = `import {createElement} from 'react';import {createRoot} from 'react-dom/client';export function run(target){const root=createRoot(target);root.render(createElement(Example));return()=>root.unmount()}` }
       if (framework === 'Vue') { plugin = (await import('@vitejs/plugin-vue')).default(); runtime = `import {createApp} from 'vue';export function run(target){const app=createApp(Example);app.mount(target);return()=>app.unmount()}` }

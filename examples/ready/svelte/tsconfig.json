@@ -16,6 +16,6 @@
   },
   "include": [
     "./**/*",
-    "../../../packages/ready/svelte/**/*"
+    "../../../packages/svelte/src/**/*"
   ]
 }

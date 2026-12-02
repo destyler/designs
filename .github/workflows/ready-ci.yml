@@ -23,6 +23,7 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: Set up Node.js
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
@@ -31,8 +32,6 @@ jobs:
           cache-dependency-path: package-lock.json
       - name: Install locked dependencies
         run: npm ci --no-audit --no-fund
-      - name: Build style artifacts required by legacy regression tests
-        run: npm run build:designs
       - name: Run regressions, including packed four-framework consumers
         run: npm run test:ci
       - name: Verify installable System and Presets

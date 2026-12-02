@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { openReadyDom, readyEventually, runReadyFixture } from './helpers/ready-browser-fixture.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
-const ready = `${root}packages/ready`
+const ready = `${root}artifacts/ready-source`
 const markup = (association, update) => `<form>
   <Label ${association}>Receive <strong>updates</strong></Label>
   <input type="checkbox" id="email" name="email" />

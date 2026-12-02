@@ -62,7 +62,7 @@ if (process.argv[2] === '--worker') {
   console.log('PASS Ready Breadcrumbs')
 } else {
   test('Ready Breadcrumbs requires ancestor links and rejects executable schemes without rewriting native hrefs', async () => {
-    const { prepareBreadcrumbs } = await import('../packages/ready/Breadcrumbs.ts')
+    const { prepareBreadcrumbs } = await import('../artifacts/ready-source/Breadcrumbs.ts')
     assert.deepEqual(prepareBreadcrumbs([]), [])
     assert.throws(() => prepareBreadcrumbs([{ label: 'Home' }, { label: 'Current' }]), /require an href/)
     assert.throws(() => prepareBreadcrumbs([{ label: ' ' }]), /item labels/)
@@ -72,7 +72,7 @@ if (process.argv[2] === '--worker') {
   for (const framework of ['react', 'solid', 'vue', 'svelte']) test(`Ready ${framework} Breadcrumbs: native navigation, current page and decorative separators`, { timeout: 120000 }, async () => {
     const folder = await mkdtemp(join(root, 'node_modules/.ready-breadcrumbs-'))
     try {
-      const source = `${root}packages/ready/${framework}/Breadcrumbs.${{ react: 'tsx', solid: 'tsx', vue: 'vue', svelte: 'svelte' }[framework]}`
+      const source = `${root}artifacts/ready-source/${framework}/Breadcrumbs.${{ react: 'tsx', solid: 'tsx', vue: 'vue', svelte: 'svelte' }[framework]}`
       let plugin, code
       if (framework === 'react') {
         plugin = (await import('@vitejs/plugin-react')).default()

@@ -1,6 +1,6 @@
 import { createSignal } from 'solid-js'
 import { render } from 'solid-js/web'
-import { RadioGroup } from '../../../packages/ready/solid/RadioGroup'
+import { RadioGroup } from '../../../artifacts/ready-source/solid/RadioGroup'
 import { items } from './items'
 
 function Fixture() {
