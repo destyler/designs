@@ -2,7 +2,7 @@ import type { Demo } from './demo-types'
 import type { Framework } from './host'
 
 const packageName = '@destyler-ui'
-const implementationRevision = 'e25475b9bfd0a1ca673b476e7e160696fbef8d8b'
+const implementationRevision = 'b2dbaf24781295a66988ece81dd66ece54087fc0'
 const barrelComponents = new Set(['Checkbox', 'Select', 'Dialog'])
 const indent = (code: string, spaces: number) => code.split('\n').map(line => line ? ' '.repeat(spaces) + line : line).join('\n')
 const literal = (value: unknown) => JSON.stringify(value, null, 2)

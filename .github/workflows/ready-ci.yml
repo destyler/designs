@@ -85,3 +85,36 @@ jobs:
       - name: Verify packed consumer product theme isolation
         if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
         run: node scripts/test-ready-product-theme-browser.mjs
+
+  ui-packages:
+    name: Four named UI package consumers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out the proposed code
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Build four private UI archives
+        run: npm run build:ui
+      - name: Verify isolated installs, frozen locks, types, builds and SSR
+        run: npm run test:ui:consumers
+      - name: Install Chromium for Playwright
+        run: npx --no-install playwright install --with-deps --only-shell chromium
+      - name: Verify independent consumers in Chromium
+        run: node scripts/test-ready-clean-consumer-browser.mjs "$(cat artifacts/ui-consumer-evidence.txt)"
+      - name: Save the four private preview packages for review
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: destyler-ui-private-previews
+          path: artifacts/ui-packages/*/*.tgz
+          if-no-files-found: error
+          retention-days: 7

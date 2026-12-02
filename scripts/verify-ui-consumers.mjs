@@ -8,6 +8,7 @@ const root=fileURLToPath(new URL('../',import.meta.url))
 const packages=JSON.parse(await readFile(join(root,'artifacts/ui-packages/results.json'),'utf8'))
 const target=await mkdtemp('/tmp/destyler-ui-consumers-')
 console.log('UI consumer evidence:',target)
+await writeFile(join(root,'artifacts/ui-consumer-evidence.txt'),target+'\n')
 const results=[]
 const run=(command,args,cwd)=>execFileSync(command,args,{cwd,encoding:'utf8',timeout:180000,maxBuffer:16*1024*1024,env:{...process.env,NODE_PATH:''}})
 for(const pack of packages) {
