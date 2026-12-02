@@ -27,8 +27,7 @@ div also accept `rootProps` and `rootRef` for that wrapper, not the native
 input or trigger. Checkbox and Switch additionally accept `inputRef` (native
 checkbox input); Select and Dialog accept `triggerRef` (native button), both
 with null on callback replacement/unmount. See the [API coverage](https://github.com/destyler/designs/blob/9e24d77df753e0451617b046c2e489c29322c86a/docs/ready-component-coverage.md)
-for the exact family matrix; the four pilot size recipes are Checkbox, Switch,
-Select and Dialog, not every component. Select also supports `variant="outline" | "filled"`, Checkbox `variant="solid" | "outline"`. QRCode's numeric size is separate.
+for the exact family matrix; the eight size recipes are Checkbox, Switch, Select, Dialog, RadioGroup, Slider, NumberInput and Combobox, not every component. Slider and RadioGroup support horizontal/vertical orientation with native keyboard behavior. Select also supports `variant="outline" | "filled"`, Checkbox `variant="solid" | "outline"`. QRCode's numeric size is separate.
 
 ```tsx
 <Select label="Workspace" options={[{ label: 'Studio', value: 'studio' }]}

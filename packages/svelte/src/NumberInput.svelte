@@ -1,12 +1,12 @@
 <script lang="ts">
   import { untrack } from 'svelte'
-import { resolveSlotClass, resolveRootApi, attachRootRef } from '../../shared/component-api'
+import { resolveRecipeApi, resolveSlotClass, resolveRootApi, attachRootRef } from '../../shared/component-api'
   import { NumberInput as Primitive } from '@destyler-kit/svelte/number-input'
   import { useFieldContext } from '@destyler-kit/svelte/field'
   import { numberInputOptions, type NumberInputProps } from '../../shared/NumberInput'
   import { describeField } from '../../shared/switch-description'
 
-  let { label, description, error, name, form, value, defaultValue, min, max, step, disabled, required, readOnly, onValueChange, slotProps, rootProps, rootRef }: NumberInputProps = $props()
+  let { label, description, error, name, form, value, defaultValue, min, max, step, disabled, required, readOnly, onValueChange, slotProps, size, rootProps, rootRef }: NumberInputProps = $props()
   const field = useFieldContext()
   const id = $props.id()
   let root: HTMLDivElement
@@ -17,7 +17,7 @@ import { resolveSlotClass, resolveRootApi, attachRootRef } from '../../shared/co
   $effect(()=>{const callback=rootRef,node=root;return untrack(()=>attachRootRef(callback,node))})
 </script>
 
-<div bind:this={root} class={readyRoot.className} {...readyRoot.attributes}>
+<div bind:this={root} class={readyRoot.className} {...readyRoot.attributes} {...resolveRecipeApi('number-input',{size})}>
   <Primitive.Root class={resolveSlotClass(slotProps,'root')} {...options} {name} {form} {value} {defaultValue} {disabled} {required} {readOnly}
     invalid={Boolean(error) || field?.()?.invalid} onValueChange={event => onValueChange?.(event.value)}>
     <Primitive.Label class={resolveSlotClass(slotProps,'label')}>{label}</Primitive.Label>

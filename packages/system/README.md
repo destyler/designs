@@ -1,8 +1,8 @@
 # System and installable Presets (experimental)
 
-This is a local, private 0.0.0 prototype covering Select, Checkbox, Switch and Dialog.
+This is a local, private 0.0.0 prototype covering Select, Checkbox, Switch, Dialog, RadioGroup, Slider, NumberInput and Combobox.
 The four-framework UI packages retain their legacy CSS. The generated CSS
-is an **alternative** stylesheet for these four components;
+is an **alternative** stylesheet for these eight components;
 do not import the legacy full theme in the same pilot app.
 
 ## Package boundaries
@@ -124,7 +124,7 @@ layers. Resets are opt-in. Do not use a deliberate important override of
 behavior-critical styles.
 
 Recipes have base, variants, defaultVariants and compoundVariants.
-The four migrated Ready recipes are Select, Checkbox, Switch and Dialog.
+The eight migrated Ready recipes are Select, Checkbox, Switch, Dialog, RadioGroup, Slider, NumberInput and Combobox.
 All support size `sm/md/lg` (default `md`). Select also supports
 `variant="outline" | "filled"` and Checkbox supports
 `variant="solid" | "outline"`. Their visual props are never forwarded to
@@ -134,7 +134,7 @@ at generation time. The authoritative schema is in
 `packages/shared/component-api.ts`; `npm run generate:recipes` emits the
 compiler contract, which the System build verifies against the source.
 This gives independent packages the same typed contract without private
-dependencies. Custom app-defined variant axes/module augmentation are
+dependencies. RadioGroup and Slider expose native orientation (vertical/horizontal) to Kit and the same finite visual axis; the defaults remain vertical for RadioGroup and horizontal for Slider. All eight use the same generated contract. Explicit slot targets support layout wrappers, helper nodes, and direct primitive roots. Custom app-defined variant axes/module augmentation are
 future work.
 
 The existing adapters use CSS `@scope` boundaries to avoid leaking sizing

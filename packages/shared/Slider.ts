@@ -1,7 +1,8 @@
-import type { ReadySlotProps, SliderSlot } from './component-api'
+import type { ReadyRecipeOptions, ReadySlotProps, SliderSlot } from './component-api'
 import { validateAccessibleText } from './accessible-text';
 
-export type SliderProps = {
+export type SliderProps = ReadyRecipeOptions & {
+  orientation?: 'horizontal' | 'vertical'
   slotProps?: ReadySlotProps<SliderSlot>
   label: string;
   min?: number;

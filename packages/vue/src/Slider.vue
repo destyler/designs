@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveSlotClass } from '../../shared/component-api'
+import { resolveRecipeApi, resolveOrientation, resolveSlotClass } from '../../shared/component-api'
 import { computed } from 'vue';
 import { Slider as Primitive } from '@destyler-kit/vue';
 import { resolveSlider, type SliderProps } from '../../shared/Slider';
@@ -16,7 +16,7 @@ function onChange(event: { value: number[] }) {
 </script>
 
 <template>
-  <Primitive.Root :class="resolveSlotClass(slotProps,'root','rd-component rd-slider')" :min="resolved.min" :max="resolved.max" :step="resolved.step"
+  <Primitive.Root :class="resolveSlotClass(slotProps,'root','rd-component rd-slider')" v-bind="resolveRecipeApi('slider',{size,orientation})" :orientation="resolveOrientation('slider',orientation)" :min="resolved.min" :max="resolved.max" :step="resolved.step"
     :model-value="resolved.value" :default-value="resolved.defaultValue" :name="name" :disabled="disabled"
     thumb-alignment="center" @value-change="onChange">
     <Primitive.Label :class="resolveSlotClass(slotProps,'label')">{{ resolved.label }}</Primitive.Label>

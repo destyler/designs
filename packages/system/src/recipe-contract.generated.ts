@@ -1,11 +1,17 @@
 // Generated from packages/shared/component-api.ts. Run npm run generate:recipes.
 export const readyRecipeContracts = {
   checkbox: {
+    targets: { description: ".rd-description", error: ".rd-error" },
     slots: ["root", "control", "indicator", "label", "description", "error"],
     variants: { size: ["sm", "md", "lg"], variant: ["solid", "outline"] },
     defaults: { size: "md", variant: "solid" },
   },
   select: {
+    targets: {
+      description: ".rd-description",
+      empty: ".rd-empty",
+      error: ".rd-error",
+    },
     slots: [
       "root",
       "control",
@@ -26,11 +32,13 @@ export const readyRecipeContracts = {
     defaults: { size: "md", variant: "outline" },
   },
   switch: {
+    targets: { description: ".rd-description", error: ".rd-error" },
     slots: ["root", "control", "thumb", "label", "description", "error"],
     variants: { size: ["sm", "md", "lg"] },
     defaults: { size: "md" },
   },
   dialog: {
+    targets: { body: ".rd-dialog-body" },
     slots: [
       "trigger",
       "backdrop",
@@ -40,6 +48,67 @@ export const readyRecipeContracts = {
       "description",
       "body",
       "closeTrigger",
+    ],
+    variants: { size: ["sm", "md", "lg"] },
+    defaults: { size: "md" },
+  },
+  "radio-group": {
+    targets: { root: ":scope", items: ".rd-radio-group-items" },
+    slots: ["root", "label", "items", "item", "itemControl", "itemText"],
+    variants: {
+      size: ["sm", "md", "lg"],
+      orientation: ["horizontal", "vertical"],
+    },
+    defaults: { size: "md", orientation: "vertical" },
+  },
+  slider: {
+    targets: { root: ":scope", controlWrap: ".rd-slider-control-wrap" },
+    slots: [
+      "root",
+      "label",
+      "controlWrap",
+      "control",
+      "track",
+      "range",
+      "thumb",
+    ],
+    variants: {
+      size: ["sm", "md", "lg"],
+      orientation: ["horizontal", "vertical"],
+    },
+    defaults: { size: "md", orientation: "horizontal" },
+  },
+  "number-input": {
+    targets: { description: ".rd-description", error: ".rd-error" },
+    slots: [
+      "root",
+      "label",
+      "control",
+      "decrementTrigger",
+      "input",
+      "incrementTrigger",
+      "description",
+      "error",
+    ],
+    variants: { size: ["sm", "md", "lg"] },
+    defaults: { size: "md" },
+  },
+  combobox: {
+    targets: { description: ".rd-description", empty: ".rd-combobox-empty" },
+    slots: [
+      "root",
+      "label",
+      "control",
+      "input",
+      "clearTrigger",
+      "trigger",
+      "positioner",
+      "content",
+      "item",
+      "itemText",
+      "itemIndicator",
+      "empty",
+      "description",
     ],
     variants: { size: ["sm", "md", "lg"] },
     defaults: { size: "md" },

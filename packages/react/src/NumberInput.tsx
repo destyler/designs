@@ -1,10 +1,10 @@
-import { resolveSlotClass, resolveRootApi, attachRootRef } from '../../shared/component-api'
+import { resolveRecipeApi, resolveSlotClass, resolveRootApi, attachRootRef } from '../../shared/component-api'
 import { useEffect, useId, useRef } from 'react'
 import { NumberInput as Primitive, useFieldContext } from '@destyler-kit/react'
 import { numberInputOptions, type NumberInputProps } from '../../shared/NumberInput'
 import { describeField } from '../../shared/switch-description'
 
-export function NumberInput({ label, min, max, step, description, error, onValueChange, rootProps, rootRef, slotProps, name, form, value, defaultValue, disabled, required, readOnly }: NumberInputProps) {
+export function NumberInput({ label, min, max, step, description, error, onValueChange, rootProps, rootRef, slotProps, size, name, form, value, defaultValue, disabled, required, readOnly }: NumberInputProps) {
   const input = useRef<HTMLInputElement>(null)
   const id = useId()
   const field = useFieldContext()
@@ -13,7 +13,7 @@ export function NumberInput({ label, min, max, step, description, error, onValue
   const wrapper=useRef<HTMLDivElement>(null)
   const readyRoot=resolveRootApi(rootProps)
   useEffect(()=>attachRootRef(rootRef,wrapper.current),[rootRef])
-  return <div ref={wrapper} className={readyRoot.className} {...readyRoot.attributes}>
+  return <div ref={wrapper} className={readyRoot.className} {...readyRoot.attributes} {...resolveRecipeApi('number-input',{size})}>
     <Primitive.Root className={resolveSlotClass(slotProps,'root')} {...numberInputOptions({ label, min, max, step })} name={name} form={form} value={value} defaultValue={defaultValue} disabled={disabled} required={required} readOnly={readOnly}
       invalid={Boolean(error) || field?.invalid} onValueChange={event => onValueChange?.(event.value)}>
       <Primitive.Label className={resolveSlotClass(slotProps,'label')}>{label}</Primitive.Label>

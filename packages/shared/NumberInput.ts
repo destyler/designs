@@ -1,7 +1,7 @@
-import type { ReadySlotProps, NumberInputSlot, ReadyRootOptions } from './component-api'
+import type { ReadyRecipeOptions, ReadySlotProps, NumberInputSlot, ReadyRootOptions } from './component-api'
 import { validateAccessibleText } from './accessible-text'
 
-export type NumberInputProps = ReadyRootOptions & {
+export type NumberInputProps = ReadyRootOptions & ReadyRecipeOptions & {
   slotProps?: ReadySlotProps<NumberInputSlot>
   label: string
   description?: string

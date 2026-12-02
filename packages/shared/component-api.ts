@@ -143,11 +143,20 @@ export function resolveSlotClass<Slot extends string>(slots: ReadySlotProps<Slot
 
 /** Shared recipe input, separate from field behavior and visual slot classes. */
 export const readyRecipeContracts = {
-  checkbox: { slots: ['root', 'control', 'indicator', 'label', 'description', 'error'], variants: { size: ['sm', 'md', 'lg'], variant: ['solid', 'outline'] }, defaults: { size: 'md', variant: 'solid' } },
-  select: { slots: ['root', 'control', 'trigger', 'valueText', 'indicator', 'label', 'positioner', 'content', 'item', 'itemText', 'itemIndicator', 'description', 'empty', 'error'], variants: { size: ['sm', 'md', 'lg'], variant: ['outline', 'filled'] }, defaults: { size: 'md', variant: 'outline' } },
-  switch: { slots: ['root', 'control', 'thumb', 'label', 'description', 'error'], variants: { size: ['sm', 'md', 'lg'] }, defaults: { size: 'md' } },
-  dialog: { slots: ['trigger', 'backdrop', 'positioner', 'content', 'title', 'description', 'body', 'closeTrigger'], variants: { size: ['sm', 'md', 'lg'] }, defaults: { size: 'md' } },
+  checkbox: { targets: { description: '.rd-description', error: '.rd-error' }, slots: ['root', 'control', 'indicator', 'label', 'description', 'error'], variants: { size: ['sm', 'md', 'lg'], variant: ['solid', 'outline'] }, defaults: { size: 'md', variant: 'solid' } },
+  select: { targets: { description: '.rd-description', empty: '.rd-empty', error: '.rd-error' }, slots: ['root', 'control', 'trigger', 'valueText', 'indicator', 'label', 'positioner', 'content', 'item', 'itemText', 'itemIndicator', 'description', 'empty', 'error'], variants: { size: ['sm', 'md', 'lg'], variant: ['outline', 'filled'] }, defaults: { size: 'md', variant: 'outline' } },
+  switch: { targets: { description: '.rd-description', error: '.rd-error' }, slots: ['root', 'control', 'thumb', 'label', 'description', 'error'], variants: { size: ['sm', 'md', 'lg'] }, defaults: { size: 'md' } },
+  dialog: { targets: { body: '.rd-dialog-body' }, slots: ['trigger', 'backdrop', 'positioner', 'content', 'title', 'description', 'body', 'closeTrigger'], variants: { size: ['sm', 'md', 'lg'] }, defaults: { size: 'md' } },
+  'radio-group': { targets: { root: ':scope', items: '.rd-radio-group-items' }, slots: ['root', 'label', 'items', 'item', 'itemControl', 'itemText'], variants: { size: ['sm', 'md', 'lg'], orientation: ['horizontal', 'vertical'] }, defaults: { size: 'md', orientation: 'vertical' } },
+  slider: { targets: { root: ':scope', controlWrap: '.rd-slider-control-wrap' }, slots: ['root', 'label', 'controlWrap', 'control', 'track', 'range', 'thumb'], variants: { size: ['sm', 'md', 'lg'], orientation: ['horizontal', 'vertical'] }, defaults: { size: 'md', orientation: 'horizontal' } },
+  'number-input': { targets: { description: '.rd-description', error: '.rd-error' }, slots: ['root', 'label', 'control', 'decrementTrigger', 'input', 'incrementTrigger', 'description', 'error'], variants: { size: ['sm', 'md', 'lg'] }, defaults: { size: 'md' } },
+  combobox: { targets: { description: '.rd-description', empty: '.rd-combobox-empty' }, slots: ['root', 'label', 'control', 'input', 'clearTrigger', 'trigger', 'positioner', 'content', 'item', 'itemText', 'itemIndicator', 'empty', 'description'], variants: { size: ['sm', 'md', 'lg'] }, defaults: { size: 'md' } },
 } as const
+
+/** Orientation is both native behavior and visual metadata, not just a style prop. */
+export function resolveOrientation(recipe: 'radio-group' | 'slider', value: unknown): 'horizontal' | 'vertical' {
+  return value === 'horizontal' || value === 'vertical' ? value : readyRecipeContracts[recipe].defaults.orientation
+}
 
 export type ReadyRecipe = keyof typeof readyRecipeContracts
 export type ReadySize = (typeof readyRecipeContracts.checkbox.variants.size)[number]
@@ -175,11 +184,11 @@ export function resolveRecipeApi<R extends ReadyRecipe>(recipe: R, options: Reci
   return attributes
 }
 
-export type NumberInputSlot = 'root' | 'label' | 'control' | 'decrementTrigger' | 'input' | 'incrementTrigger' | 'description' | 'error'
-export type ComboboxSlot = 'root' | 'label' | 'control' | 'input' | 'clearTrigger' | 'trigger' | 'positioner' | 'content' | 'item' | 'itemText' | 'itemIndicator' | 'empty' | 'description'
+export type NumberInputSlot = (typeof readyRecipeContracts)['number-input']['slots'][number]
+export type ComboboxSlot = (typeof readyRecipeContracts)['combobox']['slots'][number]
 export type OTPInputSlot = 'root' | 'label' | 'control' | 'input'
-export type RadioGroupSlot = 'root' | 'label' | 'items' | 'item' | 'itemControl' | 'itemText'
-export type SliderSlot = 'root' | 'label' | 'controlWrap' | 'control' | 'track' | 'range' | 'thumb'
+export type RadioGroupSlot = (typeof readyRecipeContracts)['radio-group']['slots'][number]
+export type SliderSlot = (typeof readyRecipeContracts)['slider']['slots'][number]
 
 export type FieldSlot = 'root' | 'label' | 'input' | 'description' | 'error'
 export type LabelSlot = 'root'

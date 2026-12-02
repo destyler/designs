@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveSlotClass, resolveRootApi, attachRootRef } from '../../shared/component-api'
+import { resolveRecipeApi, resolveSlotClass, resolveRootApi, attachRootRef } from '../../shared/component-api'
 import { computed, ref, useId, watch } from 'vue'
 import { Combobox as Primitive, createListCollection, useFieldContext } from '@destyler-kit/vue'
 import { comboboxOptions, comboboxPosition, comboboxText, comboboxTranslations, filterCombobox, selectedCombobox, type ComboboxProps } from '../../shared/Combobox'
@@ -44,7 +44,7 @@ watch([()=>props.rootRef,element],([callback,node],_,onCleanup)=>{const cleanup=
 </script>
 
 <template>
-  <div ref="element" :class="readyRoot.className" v-bind="readyRoot.attributes">
+  <div ref="element" :class="readyRoot.className" v-bind="{...readyRoot.attributes,...resolveRecipeApi('combobox',{size})}">
     <Primitive.Root :class="resolveSlotClass(slotProps,'root')" :collection="collection" :model-value="valueKeys" :input-value="query ?? selected?.label ?? ''"
       :highlighted-value="primitiveHighlight"
       @highlight-change="highlightChange" :disabled="disabled" :placeholder="placeholder" selection-behavior="preserve" :positioning="comboboxPosition" :translations="comboboxTranslations"

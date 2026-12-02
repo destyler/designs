@@ -1,4 +1,4 @@
-import { resolveSlotClass, resolveRootApi, attachRootRef } from '../../shared/component-api'
+import { resolveRecipeApi, resolveSlotClass, resolveRootApi, attachRootRef } from '../../shared/component-api'
 import { createEffect, createMemo, createUniqueId, Show, onCleanup, untrack } from 'solid-js'
 import { NumberInput as Primitive } from '@destyler-kit/solid/number-input'
 import { useFieldContext } from '@destyler-kit/solid/field'
@@ -15,7 +15,7 @@ export function NumberInput(props: NumberInputProps) {
   let wrapper:HTMLDivElement|undefined
   const readyRoot=createMemo(()=>resolveRootApi(props.rootProps))
   createEffect(()=>{const callback=props.rootRef;const cleanup=untrack(()=>attachRootRef(callback,wrapper));if(cleanup)onCleanup(cleanup)})
-  return <div ref={wrapper} class={readyRoot().className} {...readyRoot().attributes}>
+  return <div ref={wrapper} class={readyRoot().className} {...readyRoot().attributes} {...resolveRecipeApi('number-input',props)}>
     <Primitive.Root class={resolveSlotClass(props.slotProps,'root')} {...options()} name={props.name} form={props.form} value={props.value} defaultValue={props.defaultValue}
       disabled={props.disabled} required={props.required} readOnly={props.readOnly}
       invalid={Boolean(props.error) || field?.()?.invalid} onValueChange={event => props.onValueChange?.(event.value)}>

@@ -1,4 +1,4 @@
-import { resolveSlotClass, resolveRootApi, attachRootRef } from '../../shared/component-api'
+import { resolveRecipeApi, resolveSlotClass, resolveRootApi, attachRootRef } from '../../shared/component-api'
 import { useId, useMemo, useState, useEffect, useRef } from 'react'
 import { Combobox as Primitive, createListCollection, useFieldContext } from '@destyler-kit/react'
 import { comboboxOptions, comboboxPosition, comboboxText, comboboxTranslations, filterCombobox, selectedCombobox, type ComboboxProps } from '../../shared/Combobox'
@@ -27,7 +27,7 @@ export function Combobox(props: ComboboxProps) {
   const wrapper=useRef<HTMLDivElement>(null)
   const readyRoot=resolveRootApi(props.rootProps,'rd-component rd-combobox')
   useEffect(()=>attachRootRef(props.rootRef,wrapper.current),[props.rootRef])
-  return <div ref={wrapper} className={readyRoot.className} {...readyRoot.attributes}>
+  return <div ref={wrapper} className={readyRoot.className} {...readyRoot.attributes} {...resolveRecipeApi('combobox',props)}>
     <Primitive.Root className={resolveSlotClass(props.slotProps,'root')} collection={collection} value={value} inputValue={query ?? selected?.label ?? ''}
       highlightedValue={items.some(item => item.value === highlight) ? highlight : null}
       onHighlightChange={({ highlightedValue }) => setHighlight(highlightedValue)} disabled={props.disabled} placeholder={props.placeholder} selectionBehavior="preserve" positioning={comboboxPosition} translations={comboboxTranslations}

@@ -134,11 +134,11 @@ type XOTPInput=InstanceType<typeof ExpandedOTPInput>['$props'];
 type XSlider=InstanceType<typeof ExpandedSlider>['$props'];
 type XRadioGroup=InstanceType<typeof ExpandedRadioGroup>['$props'];`
 }
-const numberExpanded:XNumberInput={label:'Number',rootProps:{id:'number'},slotProps:{input:{className:'input'}},rootRef:node=>{const native:HTMLDivElement|null=node}};
-const comboExpanded:XCombobox={label:'Combo',options:[],rootProps:{data:{sample:1}},slotProps:{itemText:{className:'label'}}};
+const numberExpanded:XNumberInput={label:'Number',size:'lg',rootProps:{id:'number'},slotProps:{input:{className:'input'}},rootRef:node=>{const native:HTMLDivElement|null=node}};
+const comboExpanded:XCombobox={label:'Combo',size:'sm',options:[],rootProps:{data:{sample:1}},slotProps:{itemText:{className:'label'}}};
 const otpExpanded:XOTPInput={label:'OTP',slotProps:{input:{className:'digit'}},rootProps:{className:'otp'}};
-const sliderExpanded:XSlider={label:'Slider',slotProps:{thumb:{className:'thumb'}}};
-const radioExpanded:XRadioGroup={label:'Radio',items:[],slotProps:{itemControl:{className:'control'}}};
+const sliderExpanded:XSlider={label:'Slider',size:'lg',orientation:'vertical',slotProps:{thumb:{className:'thumb'}}};
+const radioExpanded:XRadioGroup={label:'Radio',size:'md',orientation:'horizontal',items:[],slotProps:{itemControl:{className:'control'}}};
 ${
   framework === "react"
     ? `type XField=ComponentProps<typeof BatchField>;
@@ -271,6 +271,16 @@ const invalidSelectVariant:S={label:'Appearance',options:[],variant:'solid'};
 const invalidCheckboxVariant:C={label:'Appearance',variant:'filled'};
 // @ts-expect-error dialog has no appearance axis
 const invalidDialogVariant:D={title:'Dialog',trigger:'Open',variant:'outline'};
+// @ts-expect-error slider orientation is native and finite
+const invalidSliderOrientation:XSlider={label:'Slider',orientation:'diagonal'};
+// @ts-expect-error slider size is finite
+const invalidSliderSize:XSlider={label:'Slider',size:'xl'};
+// @ts-expect-error number input has no variant axis
+const invalidNumberVariant:XNumberInput={label:'Number',variant:'solid'};
+// @ts-expect-error combobox size is not native numeric size
+const invalidComboSize:XCombobox={label:'Combo',options:[],size:4};
+// @ts-expect-error radio orientation is finite
+const invalidRadioOrientation:XRadioGroup={label:'Radio',items:[],orientation:'both'};
 // @ts-expect-error recipe size is not arbitrary text
 const badSize:C={label:'Size',size:'xl'};
 // @ts-expect-error recipe size is not the native numeric size attribute
@@ -347,7 +357,7 @@ const wrongOpenCallback:D={trigger:'Open',title:'Title',onOpenChange(value:strin
     .flatMap((line, index) =>
       line.includes("@ts-expect-error") ? [index + 2] : [],
     )
-  assert.equal(expectedLines.length, 73)
+  assert.equal(expectedLines.length, 78)
   await writeFile(
     join(cwd, "contract.ts"),
     contract.replaceAll("@ts-expect-error", "negative case"),
@@ -368,11 +378,11 @@ const wrongOpenCallback:D={trigger:'Open',title:'Title',onOpenChange(value:strin
     expectedLines,
     negative,
   )
-  assert.equal((negative.match(/error TS/g) || []).length, 73, negative)
+  assert.equal((negative.match(/error TS/g) || []).length, 78, negative)
   await writeFile(join(cwd, "contract.ts"), contract)
   console.log(
     framework,
-    "PASS exact 73 negative diagnostic locations and packed exports",
+    "PASS exact 78 negative diagnostic locations and packed exports",
   )
   if (framework === "vue") {
     await writeFile(

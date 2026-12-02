@@ -175,7 +175,7 @@ test("system itself installs no visual preset", () => {
   assert.doesNotMatch(css, /--rd-system-colors/)
 })
 
-test("compiler anatomy and finite variant contracts match all four Ready adapters", async () => {
+test("compiler anatomy and finite variant contracts match every migrated Ready family", async () => {
   const { readyRecipeContracts: adapterContracts, resolveRecipeApi } =
     await import("../artifacts/ready-source/component-api.ts")
   assert.deepEqual(readyRecipeContracts, adapterContracts)
@@ -196,6 +196,24 @@ test("compiler anatomy and finite variant contracts match all four Ready adapter
     /data-scope="dialog"\]\[data-part="description"/,
   )
   assert.match(system.generateCSS(), /\.rd-dialog-body/)
+  assert.match(system.generateCSS(), /data-rd-recipe="radio-group"/)
+  assert.match(system.generateCSS(), /data-rd-recipe="slider"/)
+  assert.match(system.generateCSS(), /data-rd-orientation="vertical"/)
+  assert.match(system.generateCSS(), /\.rd-combobox-empty/)
+  assert.match(system.generateCSS(), /\.rd-radio-group-items/)
+  const onlySlider = system.generateCSS({ components: ["slider"] })
+  assert.doesNotMatch(onlySlider, /data-rd-recipe="radio-group"/)
+  assert.match(onlySlider, /:scope\[data-rd-size="lg"\]\{--rd-slider-thumb:/)
+  assert.equal(
+    resolveRecipeApi("radio-group", {})["data-rd-orientation"],
+    "vertical",
+  )
+  assert.equal(
+    resolveRecipeApi("slider", { orientation: "diagonal" })[
+      "data-rd-orientation"
+    ],
+    "horizontal",
+  )
   assert.equal(
     resolveRecipeApi("select", { variant: "solid" })["data-rd-variant"],
     "outline",

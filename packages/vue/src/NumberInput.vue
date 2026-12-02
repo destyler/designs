@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveSlotClass, resolveRootApi, attachRootRef } from '../../shared/component-api'
+import { resolveRecipeApi, resolveSlotClass, resolveRootApi, attachRootRef } from '../../shared/component-api'
 import { computed, ref, useId, watchPostEffect, watch } from 'vue'
 import { NumberInput as Primitive, useFieldContext } from '@destyler-kit/vue'
 import { numberInputOptions, type NumberInputProps } from '../../shared/NumberInput'
@@ -24,7 +24,7 @@ watch([()=>props.rootRef,root],([callback,node],_,onCleanup)=>{const cleanup=att
 </script>
 
 <template>
-  <div ref="root" :class="readyRoot.className" v-bind="readyRoot.attributes">
+  <div ref="root" :class="readyRoot.className" v-bind="{...readyRoot.attributes,...resolveRecipeApi('number-input',{size})}">
     <Primitive.Root :class="resolveSlotClass(slotProps,'root')" v-bind="options" :name="name" :form="form" :model-value="value" :default-value="defaultValue"
       :disabled="disabled" :required="required" :read-only="readOnly"
       :invalid="Boolean(error) || field?.invalid" @value-change="change">

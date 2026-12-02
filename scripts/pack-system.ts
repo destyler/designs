@@ -79,6 +79,12 @@ try {
  const select:RecipeVariants['select']={size:'lg',variant:'filled'}
  const checkbox:RecipeVariants['checkbox']={variant:'outline'}
  const dialog:RecipeVariants['dialog']={size:'sm'}
+ const slider:RecipeVariants['slider']={size:'lg',orientation:'vertical'}
+ const radio:RecipeVariants['radio-group']={size:'sm',orientation:'horizontal'}
+ // @ts-expect-error invalid orientation
+ const badSlider:RecipeVariants['slider']={orientation:'diagonal'}
+ // @ts-expect-error number input has no variant axis
+ const badNumber:RecipeVariants['number-input']={variant:'outline'}
  // @ts-expect-error select variant must belong to select
  const badAppearance:RecipeVariants['select']={variant:'solid'}
  // @ts-expect-error dialog has only size

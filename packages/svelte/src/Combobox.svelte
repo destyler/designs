@@ -1,12 +1,12 @@
 <script lang="ts">
-import { resolveSlotClass, resolveRootApi, attachRootRef } from '../../shared/component-api'
+import { resolveRecipeApi, resolveSlotClass, resolveRootApi, attachRootRef } from '../../shared/component-api'
   import { untrack } from 'svelte'
   import { Combobox as Primitive, createListCollection } from '@destyler-kit/svelte/combobox'
   import { useFieldContext } from '@destyler-kit/svelte/field'
   import { comboboxOptions, comboboxPosition, comboboxText, comboboxTranslations, filterCombobox, selectedCombobox, type ComboboxProps } from '../../shared/Combobox'
   import { describeField } from '../../shared/switch-description'
 
-  let { label, options, value, defaultValue, disabled, description, placeholder, emptyMessage, onValueChange, slotProps, rootProps, rootRef }: ComboboxProps = $props()
+  let { label, options, value, defaultValue, disabled, description, placeholder, emptyMessage, onValueChange, slotProps, size, rootProps, rootRef }: ComboboxProps = $props()
   let local = $state(untrack(() => defaultValue ?? ''))
   let query = $state<string | null>(null)
   let open = $state(false)
@@ -31,7 +31,7 @@ import { resolveSlotClass, resolveRootApi, attachRootRef } from '../../shared/co
   $effect(()=>{const callback=rootRef,node=element;return untrack(()=>attachRootRef(callback,node))})
 </script>
 
-<div bind:this={element} class={readyRoot.className} {...readyRoot.attributes}>
+<div bind:this={element} class={readyRoot.className} {...readyRoot.attributes} {...resolveRecipeApi('combobox',{size})}>
   <Primitive.Root class={resolveSlotClass(slotProps,'root')} {collection} value={valueKeys} inputValue={query ?? selected?.label ?? ''}
     highlightedValue={items.some(item => item.value === highlight) ? highlight : null}
     onHighlightChange={({ highlightedValue }) => highlight = highlightedValue} {disabled} {placeholder} selectionBehavior="preserve" positioning={comboboxPosition} translations={comboboxTranslations}

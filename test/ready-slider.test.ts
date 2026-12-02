@@ -14,8 +14,8 @@ const app = (accept, acceptHandler, rejectHandler, set) => `
   <form id="settings">
     <Slider label="Brightness" name="brightness" min={10} max={30} step={5} defaultValue={15} />
     <Slider label="Blocked" name="blocked" disabled defaultValue={10} />
-    <Slider label="Fixed" name="fixed" value={40} ${rejectHandler} />
-    <Slider label="Managed" name="managed" ${accept} ${acceptHandler} />
+    <Slider label="Fixed" name="fixed" orientation="vertical" value={40} ${rejectHandler} />
+    <Slider label="Managed" name="managed" orientation="vertical" ${accept} ${acceptHandler} />
     <button id="set" type="button" ${set}>Set externally</button>
     <output id="proposed">{proposed}</output>
   </form>`
@@ -135,13 +135,17 @@ if (process.argv[2] === "--dom") {
   assert.equal(brightness.getAttribute("aria-valuenow"), "10")
   press(blocked, "ArrowRight")
   assert.equal(blocked.getAttribute("aria-valuenow"), "10")
+  assert.equal(fixed.getAttribute("aria-orientation"), "vertical")
+  assert.equal(managed.getAttribute("aria-orientation"), "vertical")
   press(fixed, "ArrowRight")
+  assert.equal(fixed.getAttribute("aria-valuenow"), "40")
+  press(fixed, "ArrowUp")
   await eventually(() =>
     assert.equal(document.querySelector("#proposed").textContent, "41"),
   )
   assert.equal(fixed.getAttribute("aria-valuenow"), "40")
   assert.equal(data().fixed, "40")
-  press(managed, "ArrowRight")
+  press(managed, "ArrowUp")
   await eventually(() =>
     assert.equal(managed.getAttribute("aria-valuenow"), "21"),
   )

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveSlotClass } from '../../shared/component-api'
+import { resolveRecipeApi, resolveOrientation, resolveSlotClass } from '../../shared/component-api'
 import { computed, useId } from 'vue'
 import { Radio as Primitive } from '@destyler-kit/vue'
 import { radioItemIds, validateRadioGroup, type RadioGroupProps } from '../../shared/RadioGroup'
@@ -21,8 +21,8 @@ function change({ value }: { value: string }) {
 </script>
 
 <template>
-  <Primitive.Root :class="resolveSlotClass(slotProps,'root','rd-component rd-radio-group')" :ids="ids" :model-value="modelValue" :default-value="defaultValue ?? undefined"
-    :disabled="disabled" :name="name" :orientation="orientation" :aria-required="required || undefined"
+  <Primitive.Root :class="resolveSlotClass(slotProps,'root','rd-component rd-radio-group')" v-bind="resolveRecipeApi('radio-group',{size,orientation})" :ids="ids" :model-value="modelValue" :default-value="defaultValue ?? undefined"
+    :disabled="disabled" :name="name" :orientation="resolveOrientation('radio-group',orientation)" :aria-required="required || undefined"
     :aria-disabled="disabled || undefined" @value-change="change">
     <Primitive.Label :class="resolveSlotClass(slotProps,'label')">{{ label }}</Primitive.Label>
     <div :class="resolveSlotClass(slotProps,'items','rd-radio-group-items')">

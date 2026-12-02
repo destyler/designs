@@ -122,11 +122,11 @@ type XCombobox=ComponentProps<typeof ExpandedCombobox>;
 type XOTPInput=ComponentProps<typeof ExpandedOTPInput>;
 type XSlider=ComponentProps<typeof ExpandedSlider>;
 type XRadioGroup=ComponentProps<typeof ExpandedRadioGroup>;
-const numberExpanded:XNumberInput={label:'Number',rootProps:{id:'number'},slotProps:{input:{className:'input'}},rootRef:node=>{const native:HTMLDivElement|null=node}};
-const comboExpanded:XCombobox={label:'Combo',options:[],rootProps:{data:{sample:1}},slotProps:{itemText:{className:'label'}}};
+const numberExpanded:XNumberInput={label:'Number',size:'lg',rootProps:{id:'number'},slotProps:{input:{className:'input'}},rootRef:node=>{const native:HTMLDivElement|null=node}};
+const comboExpanded:XCombobox={label:'Combo',size:'sm',options:[],rootProps:{data:{sample:1}},slotProps:{itemText:{className:'label'}}};
 const otpExpanded:XOTPInput={label:'OTP',slotProps:{input:{className:'digit'}},rootProps:{className:'otp'}};
-const sliderExpanded:XSlider={label:'Slider',slotProps:{thumb:{className:'thumb'}}};
-const radioExpanded:XRadioGroup={label:'Radio',items:[],slotProps:{itemControl:{className:'control'}}};
+const sliderExpanded:XSlider={label:'Slider',size:'lg',orientation:'vertical',slotProps:{thumb:{className:'thumb'}}};
+const radioExpanded:XRadioGroup={label:'Radio',size:'md',orientation:'horizontal',items:[],slotProps:{itemControl:{className:'control'}}};
 type XField=ComponentProps<typeof BatchField>;
 type XLabel=ComponentProps<typeof BatchLabel>;
 type XFieldset=ComponentProps<typeof BatchFieldset>;
@@ -249,6 +249,16 @@ const invalidSelectVariant:S={label:'Appearance',options:[],variant:'solid'};
 const invalidCheckboxVariant:C={label:'Appearance',variant:'filled'};
 // @ts-expect-error dialog has no appearance axis
 const invalidDialogVariant:D={title:'Dialog',trigger:'Open',variant:'outline'};
+// @ts-expect-error slider orientation is native and finite
+const invalidSliderOrientation:XSlider={label:'Slider',orientation:'diagonal'};
+// @ts-expect-error slider size is finite
+const invalidSliderSize:XSlider={label:'Slider',size:'xl'};
+// @ts-expect-error number input has no variant axis
+const invalidNumberVariant:XNumberInput={label:'Number',variant:'solid'};
+// @ts-expect-error combobox size is not native numeric size
+const invalidComboSize:XCombobox={label:'Combo',options:[],size:4};
+// @ts-expect-error radio orientation is finite
+const invalidRadioOrientation:XRadioGroup={label:'Radio',items:[],orientation:'both'};
 // @ts-expect-error recipe size is not arbitrary text
 const badSize:C={label:'Size',size:'xl'};
 // @ts-expect-error recipe size is not the native numeric size attribute
@@ -334,7 +344,7 @@ const extra:C={label:'C','aria-label':'Alternative'};
     await writeFile(join(folder, "types.log"), log)
     console.log(
       framework,
-      "PASS packed positive markup + 74 expected negative type cases",
+      "PASS packed positive markup + 79 expected negative type cases",
     )
   } catch (e) {
     await writeFile(
@@ -350,7 +360,7 @@ const extra:C={label:'C','aria-label':'Alternative'};
     .flatMap((line, index) =>
       line.includes("@ts-expect-error") ? [index + 2] : [],
     )
-  assert.equal(expectedLines.length, 74)
+  assert.equal(expectedLines.length, 79)
   await writeFile(
     join(folder, "contracts.ts"),
     contract.replaceAll("@ts-expect-error", "negative case"),
@@ -378,12 +388,12 @@ const extra:C={label:'C','aria-label':'Alternative'};
     "Exactly one diagnostic at each intended negative fixture line",
   )
   if (framework === "svelte")
-    assert.match(negative, /found 74 errors and 0 warnings/)
-  else assert.equal((negative.match(/error TS/g) || []).length, 74)
+    assert.match(negative, /found 79 errors and 0 warnings/)
+  else assert.equal((negative.match(/error TS/g) || []).length, 79)
   await writeFile(join(folder, "contracts.ts"), contract)
   console.log(
     framework,
-    "PASS exact 74 diagnostic locations and packed export resolution",
+    "PASS exact 79 diagnostic locations and packed export resolution",
   )
   const pkg = JSON.parse(await readFile(join(ready, "package.json"), "utf8"))
   assert.ok(pkg.exports["./" + framework])

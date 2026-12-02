@@ -1,4 +1,4 @@
-import type { ReadySlotProps, RadioGroupSlot } from './component-api'
+import type { ReadyRecipeOptions, ReadySlotProps, RadioGroupSlot } from './component-api'
 import { validateAccessibleText } from './accessible-text'
 
 export interface RadioGroupItem {
@@ -8,7 +8,7 @@ export interface RadioGroupItem {
   disabled?: boolean
 }
 
-export interface RadioGroupProps {
+export interface RadioGroupProps extends ReadyRecipeOptions {
   slotProps?: ReadySlotProps<RadioGroupSlot>
   label: string
   items: readonly RadioGroupItem[]

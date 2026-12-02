@@ -1,4 +1,4 @@
-import { resolveSlotClass, resolveRootApi, attachRootRef } from '../../shared/component-api'
+import { resolveRecipeApi, resolveSlotClass, resolveRootApi, attachRootRef } from '../../shared/component-api'
 import { createMemo, createSignal, createUniqueId, For, Show, createEffect, onCleanup, untrack } from 'solid-js'
 import { Combobox as Primitive, createListCollection } from '@destyler-kit/solid/combobox'
 import { useFieldContext } from '@destyler-kit/solid/field'
@@ -28,7 +28,7 @@ export function Combobox(props: ComboboxProps) {
   let wrapper:HTMLDivElement|undefined
   const readyRoot=createMemo(()=>resolveRootApi(props.rootProps,'rd-component rd-combobox'))
   createEffect(()=>{const callback=props.rootRef;const cleanup=untrack(()=>attachRootRef(callback,wrapper));if(cleanup)onCleanup(cleanup)})
-  return <div ref={wrapper} class={readyRoot().className} {...readyRoot().attributes}>
+  return <div ref={wrapper} class={readyRoot().className} {...readyRoot().attributes} {...resolveRecipeApi('combobox',props)}>
     <Primitive.Root class={resolveSlotClass(props.slotProps,'root')} collection={collection()} value={value()} inputValue={query() ?? selected()?.label ?? ''}
       highlightedValue={items().some(item => item.value === highlight()) ? highlight() : null}
       onHighlightChange={({ highlightedValue }) => setHighlight(highlightedValue)} disabled={props.disabled} placeholder={props.placeholder} selectionBehavior="preserve" positioning={comboboxPosition} translations={comboboxTranslations}

@@ -365,9 +365,10 @@ export function createSystem(config: Config) {
     }
   }
   function slotSelector(name: string, slot: string) {
-    if (name === "dialog" && slot === "body") return ".rd-dialog-body"
-    if (name !== "dialog" && ["description", "error", "empty"].includes(slot))
-      return ".rd-" + slot
+    const contract =
+      readyRecipeContracts[name as keyof typeof readyRecipeContracts]
+    const targets = contract?.targets as Record<string, string> | undefined
+    if (targets && Object.hasOwn(targets, slot)) return targets[slot]
     return (
       '[data-scope="' +
       name +
@@ -428,7 +429,10 @@ export function createSystem(config: Config) {
             .map(([slot, style]) =>
               style
                 ? declarations(
-                    rootSelector(name, when) + " " + slotSelector(name, slot),
+                    rootSelector(name, when) +
+                      (slotSelector(name, slot) === ":scope"
+                        ? ""
+                        : " " + slotSelector(name, slot)),
                     style,
                   )
                 : "",

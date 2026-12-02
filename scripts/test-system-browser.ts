@@ -24,23 +24,23 @@ const frameworks = {
   react: {
     ext: "tsx",
     plugin: async () => (await import("@vitejs/plugin-react")).default(),
-    source: `import {createRoot} from 'react-dom/client';import {useState} from 'react';import {Select,Checkbox,Switch,Dialog} from '../../../packages/react/src/index';import './tailwind.css';import 'destyler.css';const options=${JSON.stringify(options)};function App(){const [filled,setFilled]=useState(true);return <><Select label="Workspace" options={options} defaultValue="studio" size="md" slotProps={{trigger:{className:'rounded-none'}}}/><Checkbox label="Enabled" defaultChecked size="md"/><button onClick={()=>setFilled(v=>!v)}>Change appearance</button><Select label="Filled" options={options} defaultValue="studio" variant={filled?"filled":"outline"} size={filled?"sm":"lg"}/><Checkbox label="Outline" defaultChecked variant="outline"/><Switch label="Notifications" size="lg"/><Dialog trigger="Preferences" title="Preferences" description="Nested control" size="lg"><Select label="Inside" options={options} size="sm" variant="filled"/></Dialog><section data-rd-theme="dark"><Select label="Dark" options={options} size="sm"/><section data-rd-theme="default"><Checkbox label="Nested" defaultChecked size="lg"/></section></section></>}createRoot(document.getElementById("app")).render(<App/>);`,
+    source: `import {createRoot} from 'react-dom/client';import {useState} from 'react';import {Select,Checkbox,Switch,Dialog,RadioGroup,Slider,NumberInput,Combobox} from '../../../packages/react/src/index';import './tailwind.css';import 'destyler.css';const options=${JSON.stringify(options)};function App(){const [filled,setFilled]=useState(true);return <><Select label="Workspace" options={options} defaultValue="studio" size="md" slotProps={{trigger:{className:'rounded-none'}}}/><Checkbox label="Enabled" defaultChecked size="md"/><button onClick={()=>setFilled(v=>!v)}>Change appearance</button><Select label="Filled" options={options} defaultValue="studio" variant={filled?"filled":"outline"} size={filled?"sm":"lg"}/><Checkbox label="Outline" defaultChecked variant="outline"/><Switch label="Notifications" size="lg"/><Dialog trigger="Preferences" title="Preferences" description="Nested control" size="lg"><Select label="Inside" options={options} size="sm" variant="filled"/></Dialog><RadioGroup label="Frequency" items={options} defaultValue="studio" orientation="horizontal" size="lg"/><Slider label="Volume" defaultValue={30} step={10} orientation="vertical" size="lg"/><Slider label="Brightness" defaultValue={30} step={10} size="sm"/><NumberInput label="Quantity" defaultValue="2" min={0} max={10} size="lg"/><Combobox label="Search workspace" options={options} size="sm"/><section data-rd-theme="dark"><Select label="Dark" options={options} size="sm"/><section data-rd-theme="default"><Checkbox label="Nested" defaultChecked size="lg"/></section></section></>}createRoot(document.getElementById("app")).render(<App/>);`,
   },
   vue: {
     ext: "vue",
     plugin: async () => (await import("@vitejs/plugin-vue")).default(),
-    source: `<script setup>import {ref} from "vue";const filled=ref(true);import {Select,Checkbox,Switch,Dialog} from '../../../packages/vue/src/index';const options=${JSON.stringify(options)}</script><template><Select label="Workspace" :options="options" default-value="studio" size="md" :slot-props="{trigger:{className:'rounded-none'}}"/><Checkbox label="Enabled" :default-checked="true" size="md"/><button @click="filled=!filled">Change appearance</button><Select label="Filled" :options="options" default-value="studio" :variant="filled?'filled':'outline'" :size="filled?'sm':'lg'"/><Checkbox label="Outline" :default-checked="true" variant="outline"/><Switch label="Notifications" size="lg"/><Dialog trigger="Preferences" title="Preferences" description="Nested control" size="lg"><Select label="Inside" :options="options" size="sm" variant="filled"/></Dialog><section data-rd-theme="dark"><Select label="Dark" :options="options" size="sm"/><section data-rd-theme="default"><Checkbox label="Nested" :default-checked="true" size="lg"/></section></section></template>`,
+    source: `<script setup>import {ref} from "vue";const filled=ref(true);import {Select,Checkbox,Switch,Dialog,RadioGroup,Slider,NumberInput,Combobox} from '../../../packages/vue/src/index';const options=${JSON.stringify(options)}</script><template><Select label="Workspace" :options="options" default-value="studio" size="md" :slot-props="{trigger:{className:'rounded-none'}}"/><Checkbox label="Enabled" :default-checked="true" size="md"/><button @click="filled=!filled">Change appearance</button><Select label="Filled" :options="options" default-value="studio" :variant="filled?'filled':'outline'" :size="filled?'sm':'lg'"/><Checkbox label="Outline" :default-checked="true" variant="outline"/><Switch label="Notifications" size="lg"/><Dialog trigger="Preferences" title="Preferences" description="Nested control" size="lg"><Select label="Inside" :options="options" size="sm" variant="filled"/></Dialog><RadioGroup label="Frequency" :items="options" default-value="studio" orientation="horizontal" size="lg"/><Slider label="Volume" :default-value="30" :step="10" orientation="vertical" size="lg"/><Slider label="Brightness" :default-value="30" :step="10" size="sm"/><NumberInput label="Quantity" default-value="2" :min="0" :max="10" size="lg"/><Combobox label="Search workspace" :options="options" size="sm"/><section data-rd-theme="dark"><Select label="Dark" :options="options" size="sm"/><section data-rd-theme="default"><Checkbox label="Nested" :default-checked="true" size="lg"/></section></section></template>`,
     entry: `import {createApp} from 'vue';import App from './App.vue';import 'destyler.css';import './tailwind.css';createApp(App).mount('#app');`,
   },
   solid: {
     ext: "tsx",
     plugin: async () => (await import("vite-plugin-solid")).default(),
-    source: `import {render} from 'solid-js/web';import {createSignal} from 'solid-js';import {Select,Checkbox,Switch,Dialog} from '../../../packages/solid/src/index';import './tailwind.css';import 'destyler.css';const options=${JSON.stringify(options)};render(()=>{const [filled,setFilled]=createSignal(true);return <><Select label="Workspace" options={options} defaultValue="studio" size="md" slotProps={{trigger:{className:'rounded-none'}}}/><Checkbox label="Enabled" defaultChecked size="md"/><button onClick={()=>setFilled(v=>!v)}>Change appearance</button><Select label="Filled" options={options} defaultValue="studio" variant={filled()?"filled":"outline"} size={filled()?"sm":"lg"}/><Checkbox label="Outline" defaultChecked variant="outline"/><Switch label="Notifications" size="lg"/><Dialog trigger="Preferences" title="Preferences" description="Nested control" size="lg"><Select label="Inside" options={options} size="sm" variant="filled"/></Dialog><section data-rd-theme="dark"><Select label="Dark" options={options} size="sm"/><section data-rd-theme="default"><Checkbox label="Nested" defaultChecked size="lg"/></section></section></>},document.getElementById('app'));`,
+    source: `import {render} from 'solid-js/web';import {createSignal} from 'solid-js';import {Select,Checkbox,Switch,Dialog,RadioGroup,Slider,NumberInput,Combobox} from '../../../packages/solid/src/index';import './tailwind.css';import 'destyler.css';const options=${JSON.stringify(options)};render(()=>{const [filled,setFilled]=createSignal(true);return <><Select label="Workspace" options={options} defaultValue="studio" size="md" slotProps={{trigger:{className:'rounded-none'}}}/><Checkbox label="Enabled" defaultChecked size="md"/><button onClick={()=>setFilled(v=>!v)}>Change appearance</button><Select label="Filled" options={options} defaultValue="studio" variant={filled()?"filled":"outline"} size={filled()?"sm":"lg"}/><Checkbox label="Outline" defaultChecked variant="outline"/><Switch label="Notifications" size="lg"/><Dialog trigger="Preferences" title="Preferences" description="Nested control" size="lg"><Select label="Inside" options={options} size="sm" variant="filled"/></Dialog><RadioGroup label="Frequency" items={options} defaultValue="studio" orientation="horizontal" size="lg"/><Slider label="Volume" defaultValue={30} step={10} orientation="vertical" size="lg"/><Slider label="Brightness" defaultValue={30} step={10} size="sm"/><NumberInput label="Quantity" defaultValue="2" min={0} max={10} size="lg"/><Combobox label="Search workspace" options={options} size="sm"/><section data-rd-theme="dark"><Select label="Dark" options={options} size="sm"/><section data-rd-theme="default"><Checkbox label="Nested" defaultChecked size="lg"/></section></section></>},document.getElementById('app'));`,
   },
   svelte: {
     ext: "svelte",
     plugin: async () => (await import("@sveltejs/vite-plugin-svelte")).svelte(),
-    source: `<script>let filled=$state(true);import {Select,Checkbox,Switch,Dialog} from '../../../packages/svelte/src/index';const options=${JSON.stringify(options)}</script><Select label="Workspace" {options} defaultValue="studio" size="md" slotProps={{trigger:{className:'rounded-none'}}}/><Checkbox label="Enabled" defaultChecked size="md"/><button onclick={()=>filled=!filled}>Change appearance</button><Select label="Filled" {options} defaultValue="studio" variant={filled?"filled":"outline"} size={filled?"sm":"lg"}/><Checkbox label="Outline" defaultChecked={true} variant="outline"/><Switch label="Notifications" size="lg"/><Dialog trigger="Preferences" title="Preferences" description="Nested control" size="lg"><Select label="Inside" {options} size="sm" variant="filled"/></Dialog><section data-rd-theme="dark"><Select label="Dark" {options} size="sm"/><section data-rd-theme="default"><Checkbox label="Nested" defaultChecked size="lg"/></section></section>`,
+    source: `<script>let filled=$state(true);import {Select,Checkbox,Switch,Dialog,RadioGroup,Slider,NumberInput,Combobox} from '../../../packages/svelte/src/index';const options=${JSON.stringify(options)}</script><Select label="Workspace" {options} defaultValue="studio" size="md" slotProps={{trigger:{className:'rounded-none'}}}/><Checkbox label="Enabled" defaultChecked size="md"/><button onclick={()=>filled=!filled}>Change appearance</button><Select label="Filled" {options} defaultValue="studio" variant={filled?"filled":"outline"} size={filled?"sm":"lg"}/><Checkbox label="Outline" defaultChecked={true} variant="outline"/><Switch label="Notifications" size="lg"/><Dialog trigger="Preferences" title="Preferences" description="Nested control" size="lg"><Select label="Inside" {options} size="sm" variant="filled"/></Dialog><RadioGroup label="Frequency" items={options} defaultValue="studio" orientation="horizontal" size="lg"/><Slider label="Volume" defaultValue={30} step={10} orientation="vertical" size="lg"/><Slider label="Brightness" defaultValue={30} step={10} size="sm"/><NumberInput label="Quantity" defaultValue="2" min={0} max={10} size="lg"/><Combobox label="Search workspace" {options} size="sm"/><section data-rd-theme="dark"><Select label="Dark" {options} size="sm"/><section data-rd-theme="default"><Checkbox label="Nested" defaultChecked size="lg"/></section></section>`,
     entry: `import {mount} from 'svelte';import App from './App.svelte';import 'destyler.css';import './tailwind.css';mount(App,{target:document.getElementById('app')});`,
   },
 }
@@ -252,6 +252,102 @@ try {
     await dialog.locator(":focus").waitFor()
     await page.keyboard.press("Escape")
     await dialog.waitFor({ state: "hidden" })
+    const radio = page.getByRole("radiogroup", { name: "Frequency" })
+    assert.equal(
+      await radio.getAttribute("data-rd-orientation"),
+      "horizontal",
+      name + " native radio recipe",
+    )
+    assert.equal(
+      await style(radio, "display"),
+      "grid",
+      name + " direct root styled",
+    )
+    assert.equal(
+      await style(radio.locator(".rd-radio-group-items"), "flexDirection"),
+      "row",
+    )
+    assert.equal(
+      await style(radio.locator('[data-part="item-control"]').first(), "width"),
+      "20px",
+    )
+    await radio
+      .locator('[data-part="item"]')
+      .filter({ hasText: "Personal" })
+      .click()
+    assert.ok(await radio.getByRole("radio", { name: "Personal" }).isChecked())
+    const slider = page.getByRole("slider", { name: "Volume" })
+    assert.equal(await slider.getAttribute("aria-orientation"), "vertical")
+    assert.equal(await style(slider, "width"), "20px")
+    await slider.focus()
+    await slider.press("ArrowUp")
+    await page.waitForFunction(
+      () =>
+        document
+          .querySelector('[aria-orientation="vertical"][role="slider"]')
+          ?.getAttribute("aria-valuenow") === "40",
+    )
+    const sliderRoot = page.locator(
+      '[data-rd-recipe="slider"][data-rd-orientation="vertical"]',
+    )
+    const sliderTrack = sliderRoot.locator('[data-part="track"]')
+    const [thumbBox, trackBox] = await Promise.all([
+      slider.boundingBox(),
+      sliderTrack.boundingBox(),
+    ])
+    assert.ok(
+      thumbBox &&
+        trackBox &&
+        Math.abs(
+          thumbBox.x + thumbBox.width / 2 - trackBox.x - trackBox.width / 2,
+        ) < 2 &&
+        trackBox.height >= 150,
+      name + " vertical slider geometry",
+    )
+    const horizontal = page.getByRole("slider", { name: "Brightness" })
+    assert.equal(
+      await horizontal.getAttribute("aria-orientation"),
+      "horizontal",
+    )
+    await horizontal.focus()
+    await horizontal.press("ArrowRight")
+    await page.waitForFunction(
+      () =>
+        document
+          .querySelector('[aria-orientation="horizontal"][role="slider"]')
+          ?.getAttribute("aria-valuenow") === "40",
+    )
+    const number = page.getByRole("spinbutton", { name: "Quantity" })
+    assert.equal(
+      await style(number, "minHeight"),
+      "40px",
+      name + " number input size",
+    )
+    const numberRoot = page.locator('[data-rd-recipe="number-input"]')
+    await numberRoot.locator('[data-part="increment-trigger"]').click()
+    await page.waitForFunction(
+      () =>
+        document.querySelector('[data-scope="number-input"][data-part="input"]')
+          ?.value === "3",
+    )
+    const comboRoot = page.locator('[data-rd-recipe="combobox"]')
+    const combo = comboRoot.locator('[data-part="input"]')
+    assert.equal(
+      await style(combo, "minHeight"),
+      "32px",
+      name + " combobox size",
+    )
+    await combo.fill("Stud")
+    const comboItem = comboRoot
+      .locator('[data-part="item"]')
+      .filter({ hasText: "Studio" })
+    await comboItem.waitFor()
+    await comboItem.click()
+    await page.waitForFunction(
+      () =>
+        document.querySelector('[data-scope="combobox"][data-part="input"]')
+          ?.value === "Studio",
+    )
     await trigger.click()
     const item = page
       .locator('[data-scope="select"][data-part="item"]')
@@ -294,6 +390,26 @@ try {
       name + " root theme",
     )
     await page.evaluate(() => delete document.documentElement.dataset.rdTheme)
+    await page.emulateMedia({ forcedColors: "active" })
+    const checkedDot = radio.locator(
+      '[data-part="item-control"][data-state="checked"]',
+    )
+    assert.equal(
+      await checkedDot.evaluate(
+        (node) => getComputedStyle(node, "::before").forcedColorAdjust,
+      ),
+      "none",
+      name + " radio forced colors",
+    )
+    assert.equal(
+      await style(
+        sliderRoot.locator('[data-part="range"]'),
+        "forcedColorAdjust",
+      ),
+      "none",
+      name + " slider forced colors",
+    )
+    await page.emulateMedia({ forcedColors: "none" })
     assert.deepEqual(errors, [])
     await page.screenshot({ path: join(root, name + ".png") })
     await page.close()
@@ -301,7 +417,7 @@ try {
       name +
         " passed: " +
         (isStatic ? "static CSS without plugins" : "real Tailwind") +
-        ", size, theme nesting, Select, Checkbox, Switch and Dialog interaction",
+        ", size, theme nesting, eight component recipes and native interactions",
     )
   }
 } finally {

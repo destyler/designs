@@ -85,6 +85,35 @@ for (const pack of packages) {
   const lock = await verifyLock()
   await writeFile(join(cwd, "frozen.log"), run("npm", ["ci", ...flags], cwd))
   assert.deepEqual(await verifyLock(), lock)
+  const componentProps =
+    framework === "vue"
+      ? "type Props<T extends abstract new (...args: never[]) => unknown> = InstanceType<T> extends {$props: infer P} ? P : never"
+      : `import type {ComponentProps} from '${framework === "solid" ? "solid-js" : framework}'`
+  const typeOf = (component: string) =>
+    framework === "vue"
+      ? `Props<typeof ${component}>`
+      : `ComponentProps<typeof ${component}>`
+  await writeFile(
+    join(cwd, "recipe-contract.ts"),
+    `
+import {Select,Checkbox,Switch,Dialog,RadioGroup,Slider,NumberInput,Combobox} from '${name}'
+${componentProps}
+const select: ${typeOf("Select")} = {label:"Select",options:[],size:"sm",variant:"filled"}
+const checkbox: ${typeOf("Checkbox")} = {label:"Check",size:"lg",variant:"outline"}
+const toggle: ${typeOf("Switch")} = {label:"Switch",size:"sm"}
+const dialog: ${typeOf("Dialog")} = {title:"Dialog",trigger:"Open",size:"lg"}
+const radio: ${typeOf("RadioGroup")} = {label:"Radio",items:[],orientation:"horizontal",size:"lg"}
+const slider: ${typeOf("Slider")} = {label:"Volume",orientation:"vertical",size:"sm"}
+const number: ${typeOf("NumberInput")} = {label:"Quantity",size:"lg"}
+const combo: ${typeOf("Combobox")} = {label:"Search",options:[],size:"sm"}
+// @ts-expect-error unsupported appearance
+const invalidSelect: ${typeOf("Select")} = {label:"Select",options:[],variant:"solid"}
+// @ts-expect-error unsupported native orientation
+const invalidSlider: ${typeOf("Slider")} = {label:"Volume",orientation:"diagonal"}
+// @ts-expect-error native numeric size is not a recipe size
+const invalidCombo: ${typeOf("Combobox")} = {label:"Search",options:[],size:4}
+`,
+  )
   await writeFile(join(cwd, "types.log"), run("npm", ["run", "check"], cwd))
   await writeFile(join(cwd, "build.log"), run("npm", ["run", "build"], cwd))
   if (framework === "react" || framework === "vue") {
