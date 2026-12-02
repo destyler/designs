@@ -57,7 +57,7 @@ export default defineConfig({
 })
 ```
 
-This new CSS path currently covers Select and Checkbox. The existing component
+This new CSS path currently covers Select, Checkbox, Switch and Dialog. The existing component
 stylesheet remains available until all recipes have migrated and passed consumer
 tests. System and Preset are private local packages as well.
 

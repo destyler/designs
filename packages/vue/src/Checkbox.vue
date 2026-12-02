@@ -19,7 +19,7 @@ watch([()=>props.rootRef,element],([callback,node],_,onCleanup)=>{const cleanup=
 watch([()=>props.inputRef,element],([callback,node],_,onCleanup)=>{const cleanup=attachNativeRef('checkbox',callback,node);if(cleanup)onCleanup(cleanup)},{flush:'post'})
 </script>
 <template>
-  <div ref="element" :class="[validateText(),root.className]" v-bind="{...root.attributes,...resolveRecipeApi('checkbox',{size})}"><Checkbox.Root :class="resolveSlotClass(slotProps,'root')" :required="required" :invalid="api.behavior.invalid" :checked="current" :name="name" :disabled="disabled" @checked-change="current = $event.checked === true">
+  <div ref="element" :class="[validateText(),root.className]" v-bind="{...root.attributes,...resolveRecipeApi('checkbox',{size,variant})}"><Checkbox.Root :class="resolveSlotClass(slotProps,'root')" :required="required" :invalid="api.behavior.invalid" :checked="current" :name="name" :disabled="disabled" @checked-change="current = $event.checked === true">
     <Checkbox.Control :class="resolveSlotClass(slotProps,'control')" :aria-describedby="describedBy"><Checkbox.Indicator :class="resolveSlotClass(slotProps,'indicator')"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6" /></svg></Checkbox.Indicator></Checkbox.Control>
     <Checkbox.Label :class="resolveSlotClass(slotProps,'label')">{{ label }}</Checkbox.Label><Checkbox.HiddenInput :aria-describedby="describedBy" />
   </Checkbox.Root><p v-if="api.text.hasDescription" :id="descriptionId" :class="resolveSlotClass(slotProps,'description','rd-description')">{{ description }}</p><p v-if="error" :id="errorId" :class="resolveSlotClass(slotProps,'error','rd-error')">{{ error }}</p></div>

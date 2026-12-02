@@ -115,6 +115,8 @@ const dialogSlots:D={title:'Title',trigger:'Open',slotProps:{content:{className:
 const sizedCheckbox:C={label:'Size',size:'sm'};
 const sizedSelect:S={label:'Size',options:[],size:'md'};
 const sizedDialog:D={title:'Title',trigger:'Open',size:'lg'};
+const filledSelect:S={label:'Appearance',options:[],variant:'filled'};
+const outlinedCheckbox:C={label:'Appearance',variant:'outline'};
 type XNumberInput=ComponentProps<typeof ExpandedNumberInput>;
 type XCombobox=ComponentProps<typeof ExpandedCombobox>;
 type XOTPInput=ComponentProps<typeof ExpandedOTPInput>;
@@ -241,6 +243,12 @@ const comboHidden:XCombobox={label:'Combo',options:[],slotProps:{hiddenInput:{cl
 const sliderRoot:XSlider={label:'Slider',rootProps:{id:'unknown'}};
 // @ts-expect-error OTP wrapper ref is not a digit input
 const otpRef:XOTPInput={label:'OTP',rootRef:(node:HTMLInputElement|null)=>{}};
+// @ts-expect-error select cannot take checkbox-only variant
+const invalidSelectVariant:S={label:'Appearance',options:[],variant:'solid'};
+// @ts-expect-error checkbox cannot take select-only variant
+const invalidCheckboxVariant:C={label:'Appearance',variant:'filled'};
+// @ts-expect-error dialog has no appearance axis
+const invalidDialogVariant:D={title:'Dialog',trigger:'Open',variant:'outline'};
 // @ts-expect-error recipe size is not arbitrary text
 const badSize:C={label:'Size',size:'xl'};
 // @ts-expect-error recipe size is not the native numeric size attribute
@@ -326,7 +334,7 @@ const extra:C={label:'C','aria-label':'Alternative'};
     await writeFile(join(folder, "types.log"), log)
     console.log(
       framework,
-      "PASS packed positive markup + 71 expected negative type cases",
+      "PASS packed positive markup + 74 expected negative type cases",
     )
   } catch (e) {
     await writeFile(
@@ -342,7 +350,7 @@ const extra:C={label:'C','aria-label':'Alternative'};
     .flatMap((line, index) =>
       line.includes("@ts-expect-error") ? [index + 2] : [],
     )
-  assert.equal(expectedLines.length, 71)
+  assert.equal(expectedLines.length, 74)
   await writeFile(
     join(folder, "contracts.ts"),
     contract.replaceAll("@ts-expect-error", "negative case"),
@@ -370,12 +378,12 @@ const extra:C={label:'C','aria-label':'Alternative'};
     "Exactly one diagnostic at each intended negative fixture line",
   )
   if (framework === "svelte")
-    assert.match(negative, /found 71 errors and 0 warnings/)
-  else assert.equal((negative.match(/error TS/g) || []).length, 71)
+    assert.match(negative, /found 74 errors and 0 warnings/)
+  else assert.equal((negative.match(/error TS/g) || []).length, 74)
   await writeFile(join(folder, "contracts.ts"), contract)
   console.log(
     framework,
-    "PASS exact 71 diagnostic locations and packed export resolution",
+    "PASS exact 74 diagnostic locations and packed export resolution",
   )
   const pkg = JSON.parse(await readFile(join(ready, "package.json"), "utf8"))
   assert.ok(pkg.exports["./" + framework])

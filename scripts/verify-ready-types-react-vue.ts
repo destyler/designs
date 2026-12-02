@@ -119,6 +119,8 @@ const dialogSlots:D={title:'Title',trigger:'Open',slotProps:{content:{className:
 const sizedCheckbox:C={label:'Size',size:'sm'};
 const sizedSelect:S={label:'Size',options:[],size:'md'};
 const sizedDialog:D={title:'Title',trigger:'Open',size:'lg'};
+const filledSelect:S={label:'Appearance',options:[],variant:'filled'};
+const outlinedCheckbox:C={label:'Appearance',variant:'outline'};
 ${
   framework === "react"
     ? `type XNumberInput=ComponentProps<typeof ExpandedNumberInput>;
@@ -263,6 +265,12 @@ const comboHidden:XCombobox={label:'Combo',options:[],slotProps:{hiddenInput:{cl
 const sliderRoot:XSlider={label:'Slider',rootProps:{id:'unknown'}};
 // @ts-expect-error OTP wrapper ref is not a digit input
 const otpRef:XOTPInput={label:'OTP',rootRef:(node:HTMLInputElement|null)=>{}};
+// @ts-expect-error select cannot take checkbox-only variant
+const invalidSelectVariant:S={label:'Appearance',options:[],variant:'solid'};
+// @ts-expect-error checkbox cannot take select-only variant
+const invalidCheckboxVariant:C={label:'Appearance',variant:'filled'};
+// @ts-expect-error dialog has no appearance axis
+const invalidDialogVariant:D={title:'Dialog',trigger:'Open',variant:'outline'};
 // @ts-expect-error recipe size is not arbitrary text
 const badSize:C={label:'Size',size:'xl'};
 // @ts-expect-error recipe size is not the native numeric size attribute
@@ -339,7 +347,7 @@ const wrongOpenCallback:D={trigger:'Open',title:'Title',onOpenChange(value:strin
     .flatMap((line, index) =>
       line.includes("@ts-expect-error") ? [index + 2] : [],
     )
-  assert.equal(expectedLines.length, 70)
+  assert.equal(expectedLines.length, 73)
   await writeFile(
     join(cwd, "contract.ts"),
     contract.replaceAll("@ts-expect-error", "negative case"),
@@ -360,11 +368,11 @@ const wrongOpenCallback:D={trigger:'Open',title:'Title',onOpenChange(value:strin
     expectedLines,
     negative,
   )
-  assert.equal((negative.match(/error TS/g) || []).length, 70, negative)
+  assert.equal((negative.match(/error TS/g) || []).length, 73, negative)
   await writeFile(join(cwd, "contract.ts"), contract)
   console.log(
     framework,
-    "PASS exact 70 negative diagnostic locations and packed exports",
+    "PASS exact 73 negative diagnostic locations and packed exports",
   )
   if (framework === "vue") {
     await writeFile(

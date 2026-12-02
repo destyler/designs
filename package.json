@@ -37,7 +37,8 @@
     "lint": "eslint --flag unstable_native_nodejs_ts_config \"packages/**/*.{ts,tsx}\" \"scripts/**/*.ts\" \"test/**/*.ts\" \"examples/**/*.{ts,tsx}\" \".storybook/**/*.ts\" eslint.config.ts",
     "format:check": "prettier --check \"scripts/**/*.ts\" \"test/**/*.ts\" \"packages/system/src/**/*.ts\" \"packages/presets/*/src/**/*.ts\" eslint.config.ts",
     "format:write": "prettier --write \"scripts/**/*.ts\" \"test/**/*.ts\" \"packages/system/src/**/*.ts\" \"packages/presets/*/src/**/*.ts\" eslint.config.ts",
-    "check:tooling": "tsc -p tsconfig.tooling.json && node scripts/check.ts"
+    "check:tooling": "tsc -p tsconfig.tooling.json && node scripts/check.ts",
+    "generate:recipes": "node scripts/sync-recipe-contract.ts --write"
   },
   "dependencies": {
     "@destyler-kit/react": "0.0.9",

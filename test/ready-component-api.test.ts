@@ -152,10 +152,14 @@ test("visual slot classes preserve required CSS hooks without routing behavior a
   )
 })
 
-test("recipe routes only size with md as the default and ignores unsupported runtime values", () => {
+test("recipe routes finite visual props without leaking behavior and falls back for unsupported runtime values", () => {
   assert.deepEqual(
     resolveRecipeApi("checkbox", { size: "sm", checked: true, slotProps: {} }),
-    { "data-rd-recipe": "checkbox", "data-rd-size": "sm" },
+    {
+      "data-rd-recipe": "checkbox",
+      "data-rd-size": "sm",
+      "data-rd-variant": "solid",
+    },
   )
   assert.deepEqual(resolveRecipeApi("dialog", { size: "lg" }), {
     "data-rd-recipe": "dialog",
@@ -164,6 +168,7 @@ test("recipe routes only size with md as the default and ignores unsupported run
   assert.deepEqual(resolveRecipeApi("select", {}), {
     "data-rd-recipe": "select",
     "data-rd-size": "md",
+    "data-rd-variant": "outline",
   })
   assert.deepEqual(resolveRecipeApi("switch", { size: "xl" }), {
     "data-rd-recipe": "switch",

@@ -21,6 +21,7 @@
     "scripts/copy-notices.ts",
     "scripts/build-ui-framework.ts",
     "scripts/build-ui-packages.ts",
-    "scripts/ready-type-dependencies.ts"
+    "scripts/ready-type-dependencies.ts",
+    "scripts/sync-recipe-contract.ts"
   ]
 }

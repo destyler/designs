@@ -28,11 +28,11 @@ input or trigger. Checkbox and Switch additionally accept `inputRef` (native
 checkbox input); Select and Dialog accept `triggerRef` (native button), both
 with null on callback replacement/unmount. See the [API coverage](https://github.com/destyler/designs/blob/9e24d77df753e0451617b046c2e489c29322c86a/docs/ready-component-coverage.md)
 for the exact family matrix; the four pilot size recipes are Checkbox, Switch,
-Select and Dialog, not every component. QRCode's numeric size is separate.
+Select and Dialog, not every component. Select also supports `variant="outline" | "filled"`, Checkbox `variant="solid" | "outline"`. QRCode's numeric size is separate.
 
 ```tsx
 <Select label="Workspace" options={[{ label: 'Studio', value: 'studio' }]}
-  defaultValue="studio" size="sm"
+  defaultValue="studio" size="sm" variant="filled"
   slotProps={{ trigger: { className: 'workspace-trigger' } }}
   rootProps={{ id: 'workspace' }}
   triggerRef={button => { /* keep native button for focus */ }} />

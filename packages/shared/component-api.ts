@@ -130,10 +130,10 @@ export function attachNativeRef<F extends NativeControl>(
 
 /** Visual slot overrides are intentionally distinct from behavior and native refs. */
 export type ReadySlotProps<Slot extends string> = Partial<Record<Slot, { className?: string }>>
-export type CheckboxSlot = 'root' | 'control' | 'indicator' | 'label' | 'description' | 'error'
-export type SwitchSlot = 'root' | 'control' | 'thumb' | 'label' | 'description' | 'error'
-export type SelectSlot = 'root' | 'control' | 'trigger' | 'valueText' | 'indicator' | 'label' | 'positioner' | 'content' | 'item' | 'itemText' | 'itemIndicator' | 'description' | 'empty' | 'error'
-export type DialogSlot = 'trigger' | 'backdrop' | 'positioner' | 'content' | 'title' | 'description' | 'body' | 'closeTrigger'
+export type CheckboxSlot = (typeof readyRecipeContracts.checkbox.slots)[number]
+export type SwitchSlot = (typeof readyRecipeContracts.switch.slots)[number]
+export type SelectSlot = (typeof readyRecipeContracts.select.slots)[number]
+export type DialogSlot = (typeof readyRecipeContracts.dialog.slots)[number]
 
 /** Resolve just the requested visual slot, preserving Ready's mandatory CSS hooks. */
 export function resolveSlotClass<Slot extends string>(slots: ReadySlotProps<Slot> | undefined, slot: Slot, base?: string) {
@@ -142,14 +142,37 @@ export function resolveSlotClass<Slot extends string>(slots: ReadySlotProps<Slot
 }
 
 /** Shared recipe input, separate from field behavior and visual slot classes. */
-export type ReadySize = 'sm' | 'md' | 'lg'
-export type ReadyRecipe = 'checkbox' | 'switch' | 'select' | 'dialog'
-export interface ReadyRecipeOptions { size?: ReadySize }
+export const readyRecipeContracts = {
+  checkbox: { slots: ['root', 'control', 'indicator', 'label', 'description', 'error'], variants: { size: ['sm', 'md', 'lg'], variant: ['solid', 'outline'] }, defaults: { size: 'md', variant: 'solid' } },
+  select: { slots: ['root', 'control', 'trigger', 'valueText', 'indicator', 'label', 'positioner', 'content', 'item', 'itemText', 'itemIndicator', 'description', 'empty', 'error'], variants: { size: ['sm', 'md', 'lg'], variant: ['outline', 'filled'] }, defaults: { size: 'md', variant: 'outline' } },
+  switch: { slots: ['root', 'control', 'thumb', 'label', 'description', 'error'], variants: { size: ['sm', 'md', 'lg'] }, defaults: { size: 'md' } },
+  dialog: { slots: ['trigger', 'backdrop', 'positioner', 'content', 'title', 'description', 'body', 'closeTrigger'], variants: { size: ['sm', 'md', 'lg'] }, defaults: { size: 'md' } },
+} as const
 
-/** Only known variants are translated to private wrapper metadata. */
-export function resolveRecipeApi(recipe: ReadyRecipe, options: ReadyRecipeOptions) {
-  const size = options.size === 'sm' || options.size === 'lg' ? options.size : 'md'
-  return { 'data-rd-recipe': recipe, 'data-rd-size': size }
+export type ReadyRecipe = keyof typeof readyRecipeContracts
+export type ReadySize = (typeof readyRecipeContracts.checkbox.variants.size)[number]
+type VariantValues<R extends ReadyRecipe> = (typeof readyRecipeContracts)[R]['variants']
+export type RecipeOptions<R extends ReadyRecipe> = {
+  [Axis in keyof VariantValues<R>]?: VariantValues<R>[Axis] extends readonly (infer Value)[] ? Value : never
+}
+export interface ReadyRecipeOptions { size?: ReadySize }
+// Keep concrete interface keys so Vue's SFC compiler can extract runtime props.
+export interface CheckboxRecipeOptions extends ReadyRecipeOptions { variant?: RecipeOptions<'checkbox'>['variant'] }
+export interface SelectRecipeOptions extends ReadyRecipeOptions { variant?: RecipeOptions<'select'>['variant'] }
+
+/** Split visual metadata from behavior; invalid untyped values fall back to defaults.
+ * The compiler validates the same component contracts before emitting a recipe.
+ */
+export function resolveRecipeApi<R extends ReadyRecipe>(recipe: R, options: RecipeOptions<R>) {
+  const contract = readyRecipeContracts[recipe]
+  const values = options as Record<string, unknown>
+  const defaults = contract.defaults as Record<string, string>
+  const attributes: Record<string, string> = { 'data-rd-recipe': recipe }
+  for (const [axis, supported] of Object.entries(contract.variants)) {
+    const requested = values[axis]
+    attributes['data-rd-' + axis] = typeof requested === 'string' && (supported as readonly string[]).includes(requested) ? requested : defaults[axis]
+  }
+  return attributes
 }
 
 export type NumberInputSlot = 'root' | 'label' | 'control' | 'decrementTrigger' | 'input' | 'incrementTrigger' | 'description' | 'error'

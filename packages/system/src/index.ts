@@ -1,3 +1,6 @@
+import { readyRecipeContracts } from "./recipe-contract.generated.js"
+export { readyRecipeContracts } from "./recipe-contract.generated.js"
+
 /** Build-time design system, independent of rendering frameworks. */
 export type TokenTree = { [key: string]: string | number | TokenTree }
 export type Style = { [property: string]: string | number | Style }
@@ -121,26 +124,6 @@ const cssProperty = (value: string) => {
     : value.replace(/[A-Z]/g, (m) => "-" + m.toLowerCase())
 }
 const reference = /\{([a-zA-Z][\w.-]*)\}/g
-const pilotSlots: Record<string, readonly string[]> = {
-  select: [
-    "root",
-    "control",
-    "trigger",
-    "valueText",
-    "indicator",
-    "label",
-    "positioner",
-    "content",
-    "item",
-    "itemText",
-    "itemIndicator",
-    "description",
-    "empty",
-    "error",
-  ],
-  checkbox: ["root", "control", "indicator", "label", "description", "error"],
-}
-const sizes = ["sm", "md", "lg"] as const
 export interface GenerateOptions {
   components?: readonly string[]
 }
@@ -324,11 +307,14 @@ export function createSystem(config: Config) {
     if (slots.size !== recipe.slots.length || !slots.size)
       throw new Error("Invalid slots: " + name)
     for (const slot of slots) key(slot)
-    const canonical = pilotSlots[name]
+    const canonical =
+      readyRecipeContracts[name as keyof typeof readyRecipeContracts]
     if (
       canonical &&
-      (canonical.some((slot) => !slots.has(slot)) ||
-        [...slots].some((slot) => !canonical.includes(slot)))
+      (canonical.slots.some((slot) => !slots.has(slot)) ||
+        [...slots].some(
+          (slot) => !(canonical.slots as readonly string[]).includes(slot),
+        ))
     )
       throw new Error("Recipe anatomy mismatch: " + name)
     function validateStyles(styles?: SlotStyles) {
@@ -356,22 +342,32 @@ export function createSystem(config: Config) {
       validateWhen(variant.when)
       validateStyles(variant.css)
     }
-    // Existing Ready adapters provide fixed size metadata; do not pretend arbitrary axes are live.
-    if (
-      canonical &&
-      (Object.keys(recipe.variants ?? {}).some((axis) => axis !== "size") ||
-        Object.keys(recipe.variants?.size ?? {}).some(
-          (size) => !sizes.includes(size as (typeof sizes)[number]),
-        ) ||
-        recipe.defaultVariants?.size !== "md" ||
-        sizes.some((size) => !Object.hasOwn(recipe.variants?.size ?? {}, size)))
-    )
-      throw new Error(
-        "Pilot recipe size contract requires sm/md/lg, default md: " + name,
+    if (canonical) {
+      const variants = canonical.variants as Record<string, readonly string[]>
+      const defaults = canonical.defaults as Record<string, string>
+      if (
+        Object.keys(recipe.variants ?? {}).some(
+          (axis) => !Object.hasOwn(variants, axis),
+        )
       )
+        throw new Error("Unknown adapter variant axis: " + name)
+      for (const [axis, values] of Object.entries(variants)) {
+        const actual = Object.keys(recipe.variants?.[axis] ?? {})
+        if (
+          actual.length !== values.length ||
+          actual.some((value) => !values.includes(value)) ||
+          recipe.defaultVariants?.[axis] !== defaults[axis]
+        )
+          throw new Error(
+            "Adapter recipe variant contract mismatch: " + name + "." + axis,
+          )
+      }
+    }
   }
   function slotSelector(name: string, slot: string) {
-    if (["description", "error", "empty"].includes(slot)) return ".rd-" + slot
+    if (name === "dialog" && slot === "body") return ".rd-dialog-body"
+    if (name !== "dialog" && ["description", "error", "empty"].includes(slot))
+      return ".rd-" + slot
     return (
       '[data-scope="' +
       name +

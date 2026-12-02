@@ -76,7 +76,13 @@ try {
  const token:TokenKey='sizes.control.md'
  // @ts-expect-error unknown token
  const badToken:TokenKey='foo.bar'
- const select:RecipeVariants['select']={size:'lg'}
+ const select:RecipeVariants['select']={size:'lg',variant:'filled'}
+ const checkbox:RecipeVariants['checkbox']={variant:'outline'}
+ const dialog:RecipeVariants['dialog']={size:'sm'}
+ // @ts-expect-error select variant must belong to select
+ const badAppearance:RecipeVariants['select']={variant:'solid'}
+ // @ts-expect-error dialog has only size
+ const badDialog:RecipeVariants['dialog']={variant:'filled'}
  // @ts-expect-error unknown adapter variant
  const badSelect:RecipeVariants['select']={size:'xl'}
  `,

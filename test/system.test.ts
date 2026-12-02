@@ -2,6 +2,7 @@ import test from "node:test"
 import assert from "node:assert/strict"
 import {
   createSystem,
+  readyRecipeContracts,
   defineConfig,
   definePreset,
 } from "../packages/system/dist/index.js"
@@ -172,4 +173,31 @@ test("system itself installs no visual preset", () => {
   const css = createSystem({}).generateCSS()
   assert.doesNotMatch(css, /data-rd-recipe=/)
   assert.doesNotMatch(css, /--rd-system-colors/)
+})
+
+test("compiler anatomy and finite variant contracts match all four Ready adapters", async () => {
+  const { readyRecipeContracts: adapterContracts, resolveRecipeApi } =
+    await import("../artifacts/ready-source/component-api.ts")
+  assert.deepEqual(readyRecipeContracts, adapterContracts)
+  const preset = presetShadcn()
+  for (const [name, contract] of Object.entries(adapterContracts)) {
+    assert.deepEqual(preset.theme.slotRecipes[name].slots, contract.slots)
+    const attrs = resolveRecipeApi(name, {})
+    for (const [axis, value] of Object.entries(contract.defaults))
+      assert.equal(attrs["data-rd-" + axis], value)
+  }
+  const system = createSystem({ presets: [preset] })
+  assert.match(system.generateCSS(), /data-rd-recipe="switch"/)
+  assert.match(system.generateCSS(), /data-rd-recipe="dialog"/)
+  assert.match(system.generateCSS(), /data-rd-variant="filled"/)
+  assert.match(system.generateCSS(), /data-rd-variant="outline"/)
+  assert.match(
+    system.generateCSS(),
+    /data-scope="dialog"\]\[data-part="description"/,
+  )
+  assert.match(system.generateCSS(), /\.rd-dialog-body/)
+  assert.equal(
+    resolveRecipeApi("select", { variant: "solid" })["data-rd-variant"],
+    "outline",
+  )
 })

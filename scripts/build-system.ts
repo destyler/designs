@@ -5,6 +5,11 @@ import { presetPackages } from "./preset-packages.ts"
 const root = new URL("../", import.meta.url)
 const tsc = fileURLToPath(new URL("node_modules/typescript/bin/tsc", root))
 const presets = presetPackages()
+execFileSync(
+  process.execPath,
+  [fileURLToPath(new URL("scripts/sync-recipe-contract.ts", root))],
+  { stdio: "inherit" },
+)
 for (const pkg of ["system", ...presets]) {
   const dir = new URL("packages/" + pkg + "/", root)
   await rm(new URL("dist/", dir), { recursive: true, force: true })
