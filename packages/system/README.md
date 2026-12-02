@@ -145,3 +145,10 @@ validation and public npm release remain follow-up work.
 - `npm run test:system:integrations`: Webpack/Rspack production CSS output, computed styles, watch rebuild and Vite dev CSS HMR.
 - `npm run test:system:browser`: production Vite builds of all four real
   framework components, actual Tailwind CSS, nested theme scopes and pointer/keyboard interaction, plus a static CSS consumer without a styling plugin.
+
+## Preset workspaces
+
+Official presets live under `packages/presets/<name>`, with the separate npm
+package name `@destyler-ui/preset-<name>`. A preset exports its factory as the
+default export. The workspace glob and build/pack scripts discover those
+packages automatically; no built-in visual preset is installed by System.

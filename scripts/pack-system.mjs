@@ -2,9 +2,10 @@ import { execFileSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, writeFileSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
+import { presetPackages } from './preset-packages.mjs'
 const output=resolve('artifacts/system-packages')
 mkdirSync(output,{recursive:true})
-const packages=['system','preset-shadcn']
+const packages=['system',...presetPackages()]
 const archives=packages.map(name=>{
  const info=JSON.parse(execFileSync('npm',['pack','--offline','--json','--pack-destination',output],{cwd:resolve('packages',name),encoding:'utf8'}))[0]
  return join(output,info.filename)

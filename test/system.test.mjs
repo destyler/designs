@@ -1,14 +1,15 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {createSystem,defineConfig,definePreset} from '../packages/system/dist/index.js'
-import {presetShadcn} from '../packages/preset-shadcn/dist/index.js'
+import shadcn, {presetShadcn} from '../packages/presets/shadcn/dist/index.js'
 import {readFileSync} from 'node:fs'
 
 const base=()=>({presets:[presetShadcn()]})
 test('preset CSS is deterministic and identical to prebuilt artifact',()=>{
+ assert.equal(shadcn,presetShadcn)
  const system=createSystem(base())
  assert.equal(system.generateCSS(),createSystem(base()).generateCSS())
- assert.equal(system.generateCSS(),readFileSync(new URL('../packages/preset-shadcn/dist/styles.css',import.meta.url),'utf8'))
+ assert.equal(system.generateCSS(),readFileSync(new URL('../packages/presets/shadcn/dist/styles.css',import.meta.url),'utf8'))
  assert.match(system.generateCSS(),/@layer theme, base, components, utilities;/)
  assert.match(system.generateCSS(),/\[data-rd-size="sm"\].*min-height:var\(--rd-system-sizes--control--sm\)/)
 })

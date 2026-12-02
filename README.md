@@ -11,7 +11,7 @@ accessibility defaults and a pluggable design system.
 | `packages/react`, `packages/vue`, `packages/solid`, `packages/svelte` | Independent framework packages; each has 45 component families |
 | `packages/shared` | Framework-independent component contracts and temporary legacy CSS bridge |
 | `packages/system` | Framework-independent styling engine and build tool integrations |
-| `packages/preset-shadcn` | Shadcn-inspired design tokens and recipes |
+| `packages/presets/*` | Independent visual presets; currently `shadcn` |
 | `examples/ready` | Four native consumer examples |
 | `examples/storybook` | Interactive component catalog and explicit usage examples |
 | `examples/ready-docs` | Executable consumer documentation fixtures |

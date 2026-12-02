@@ -3,10 +3,11 @@ import assert from 'node:assert/strict'
 import { readFile, readdir } from 'node:fs/promises'
 import { execFileSync } from 'node:child_process'
 import { join } from 'node:path'
+import { presetPackages } from '../scripts/preset-packages.mjs'
 
 test('each framework owns an independent private npm workspace and all component sources', async () => {
   const files=execFileSync('git',['ls-files'],{encoding:'utf8'}).trim().split('\n')
-  for(const retired of ['docs/','src/','packages/ready/','packages/css-only/','packages/vanilla-extract/']) {
+  for(const retired of ['docs/','src/','packages/ready/','packages/css-only/','packages/vanilla-extract/','packages/preset-shadcn/']) {
     assert.ok(!files.some(file=>file.startsWith(retired)),retired+' must not reappear')
   }
   for(const framework of ['react','vue','solid','svelte']){
@@ -26,4 +27,15 @@ test('each framework owns an independent private npm workspace and all component
       assert.equal(fixture,source.replaceAll('../../shared/','../'),framework+'/'+name+' fixture matches real source')
     }
   }
+})
+
+test('presets are grouped as independently named nested workspaces', async () => {
+ const root=JSON.parse(await readFile('package.json','utf8'))
+ const lock=JSON.parse(await readFile('package-lock.json','utf8'))
+ const preset=JSON.parse(await readFile('packages/presets/shadcn/package.json','utf8'))
+ assert.ok(root.workspaces.includes('packages/presets/*'))
+ assert.ok(presetPackages().includes('presets/shadcn'))
+ assert.equal(preset.name,'@destyler-ui/preset-shadcn')
+ assert.equal(preset.private,true)
+ assert.equal(lock.packages['node_modules/@destyler-ui/preset-shadcn'].resolved,'packages/presets/shadcn')
 })

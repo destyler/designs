@@ -5,7 +5,7 @@ import { resolve, join, extname } from 'node:path'
 import { build } from 'vite'
 import { chromium } from 'playwright'
 import { destyler } from '../packages/system/dist/vite.js'
-import { presetShadcn } from '../packages/preset-shadcn/dist/index.js'
+import { presetShadcn } from '../packages/presets/shadcn/dist/index.js'
 import tailwind from '@tailwindcss/vite'
 const root=resolve('artifacts/system-browser')
 await mkdir(root,{recursive:true})
@@ -17,10 +17,10 @@ const frameworks={
  solid:{ext:'tsx',plugin:async()=> (await import('vite-plugin-solid')).default(),source:`import {render} from 'solid-js/web';import {Select,Checkbox} from '../../../packages/solid/src/index';import './tailwind.css';import 'destyler.css';const options=${JSON.stringify(options)};render(()=><><Select label="Workspace" options={options} defaultValue="studio" size="md" slotProps={{trigger:{className:'rounded-none'}}}/><Checkbox label="Enabled" defaultChecked size="md"/><section data-rd-theme="dark"><Select label="Dark" options={options} size="sm"/><section data-rd-theme="default"><Checkbox label="Nested" defaultChecked size="lg"/></section></section></>,document.getElementById('app'));`},
  svelte:{ext:'svelte',plugin:async()=> (await import('@sveltejs/vite-plugin-svelte')).svelte(),source:`<script>import {Select,Checkbox} from '../../../packages/svelte/src/index';const options=${JSON.stringify(options)}</script><Select label="Workspace" {options} defaultValue="studio" size="md" slotProps={{trigger:{className:'rounded-none'}}}/><Checkbox label="Enabled" defaultChecked size="md"/><section data-rd-theme="dark"><Select label="Dark" {options} size="sm"/><section data-rd-theme="default"><Checkbox label="Nested" defaultChecked size="lg"/></section></section>`,entry:`import {mount} from 'svelte';import App from './App.svelte';import 'destyler.css';import './tailwind.css';mount(App,{target:document.getElementById('app')});`},
 }
-frameworks.static={...frameworks.react,source:frameworks.react.source.replace("import './tailwind.css';import 'destyler.css';","import '../../../packages/preset-shadcn/dist/styles.css';")}
+frameworks.static={...frameworks.react,source:frameworks.react.source.replace("import './tailwind.css';import 'destyler.css';","import '../../../packages/presets/shadcn/dist/styles.css';")}
 for(const [name,f] of Object.entries(frameworks)){
  const dir=join(root,name);await mkdir(dir,{recursive:true})
- await writeFile(join(dir,'destyler.config.ts'),"import {defineConfig} from '../../../packages/system/dist/index.js';import {presetShadcn} from '../../../packages/preset-shadcn/dist/index.js';export default defineConfig({presets:[presetShadcn()],theme:"+JSON.stringify(config.theme)+"});")
+ await writeFile(join(dir,'destyler.config.ts'),"import {defineConfig} from '../../../packages/system/dist/index.js';import {presetShadcn} from '../../../packages/presets/shadcn/dist/index.js';export default defineConfig({presets:[presetShadcn()],theme:"+JSON.stringify(config.theme)+"});")
  await writeFile(join(dir,'tailwind.css'),'@import "tailwindcss";\n@source inline("rounded-none");\n')
  await writeFile(join(dir,'App.'+f.ext),f.source)
  if(f.entry)await writeFile(join(dir,'main.ts'),f.entry)

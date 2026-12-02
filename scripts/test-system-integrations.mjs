@@ -14,7 +14,7 @@ import { resolveIntegrationConfig } from '../packages/system/dist/integration.js
 import { createSystem } from '../packages/system/dist/index.js'
 const root=resolve('artifacts/system-integrations')
 await mkdir(root,{recursive:true})
-const fixtureConfig="import { defineConfig } from '../../../packages/system/dist/index.js';import { presetShadcn } from '../../../packages/preset-shadcn/dist/index.js';export default defineConfig({presets:[presetShadcn()],theme:{tokens:{sizes:{control:{md:'49px'}}},semanticTokens:{colors:{primary:'#7c3aed'}}}})"
+const fixtureConfig="import { defineConfig } from '../../../packages/system/dist/index.js';import { presetShadcn } from '../../../packages/presets/shadcn/dist/index.js';export default defineConfig({presets:[presetShadcn()],theme:{tokens:{sizes:{control:{md:'49px'}}},semanticTokens:{colors:{primary:'#7c3aed'}}}})"
 for(const [name,bundler,plugin] of [['webpack',webpack,webpackPlugin],['rspack',rspack,rspackPlugin]]){
  const dir=join(root,name)
  await mkdir(dir,{recursive:true})

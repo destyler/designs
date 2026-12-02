@@ -71,3 +71,5 @@ export function presetShadcn(): Preset {
     },
   }
 }
+
+export default presetShadcn
