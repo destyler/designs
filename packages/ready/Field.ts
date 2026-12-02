@@ -1,7 +1,9 @@
+import type { ReadySlotProps, FieldSlot } from './component-api'
 import { validateAccessibleText } from './accessible-text'
 
 /** A single native text input, not a wrapper around another Ready control. */
 export type FieldProps = {
+  slotProps?: ReadySlotProps<FieldSlot>
   label: string
   name?: string
   type?: 'text' | 'email' | 'password' | 'search' | 'tel' | 'url'

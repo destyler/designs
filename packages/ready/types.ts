@@ -1,10 +1,12 @@
+import type { ReadyRootOptions, ReadyInputRefOptions, ReadyTriggerRefOptions, ReadySlotProps, CheckboxSlot, SwitchSlot, SelectSlot, DialogSlot, ReadyRecipeOptions, ReadySize, ReadyRecipe } from './component-api'
+export type { ClipboardSlot, ColorPickerSlot, EditSlot, QRCodeSlot, SignatureSlot, TimerSlot, FloatingPanelSlot, MenuSlot, PopoverSlot, ToastSlot, TooltipSlot, HoverCardSlot, TourSlot, CalendarSlot, CarouselSlot, CollapseSlot, NavigationMenuSlot, ScrollAreaSlot, SplitterSlot, StepsSlot, TreeSlot, TabsSlot, PaginationSlot, CollapsibleSlot, ProgressSlot, BreadcrumbsSlot, AvatarSlot, SeparatorSlot, AspectRatioSlot, FieldSlot, LabelSlot, FieldsetSlot, FileUploadSlot, ToggleSlot, ToggleGroupSlot, DynamicSlot, NumberInputSlot, ComboboxSlot, OTPInputSlot, RadioGroupSlot, SliderSlot, ReadyRootOptions, ReadyInputRefOptions, ReadyTriggerRefOptions, ReadyRootProps, ReadySlotProps, CheckboxSlot, SwitchSlot, SelectSlot, DialogSlot, ReadyRecipeOptions, ReadySize, ReadyRecipe } from './component-api'
 /** Select option values must be unique and nonempty. Exact duplicates and "" are rejected; whitespace is preserved. Option labels must contain non-whitespace text. */
 export type Option = { value: string; label: string; disabled?: boolean };
-export type CheckboxProps = { label: string; description?: string; checked?: boolean; disabled?: boolean; required?: boolean; error?: string; name?: string; onCheckedChange?: (checked: boolean) => void };
-export type SelectProps = { label: string; description?: string; options: Option[]; value?: string; placeholder?: string; emptyMessage?: string; disabled?: boolean; required?: boolean; error?: string; name?: string; onValueChange?: (value: string) => void };
-export type DialogProps = { trigger: string; title: string; description?: string; closeLabel?: string; open?: boolean; onOpenChange?: (open: boolean) => void };
+export type CheckboxProps = ReadyRootOptions & ReadyInputRefOptions & ReadyRecipeOptions & { slotProps?: ReadySlotProps<CheckboxSlot>; label: string; description?: string; checked?: boolean; defaultChecked?: boolean; disabled?: boolean; required?: boolean; error?: string; name?: string; onCheckedChange?: (checked: boolean) => void };
+export type SelectProps = ReadyRootOptions & ReadyTriggerRefOptions & ReadyRecipeOptions & { slotProps?: ReadySlotProps<SelectSlot>; label: string; description?: string; options: Option[]; value?: string; defaultValue?: string; placeholder?: string; emptyMessage?: string; disabled?: boolean; required?: boolean; error?: string; name?: string; onValueChange?: (value: string) => void };
+export type DialogProps = ReadyRootOptions & ReadyTriggerRefOptions & ReadyRecipeOptions & { slotProps?: ReadySlotProps<DialogSlot>; trigger: string; title: string; description?: string; closeLabel?: string; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void };
 /** Use checked for controlled state, or defaultChecked for an initial form reset baseline. */
-export type SwitchProps = {
+export type SwitchProps = ReadyRootOptions & ReadyInputRefOptions & ReadyRecipeOptions & { slotProps?: ReadySlotProps<SwitchSlot>;
   label: string
   description?: string
   error?: string

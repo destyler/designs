@@ -1,23 +1,26 @@
+import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import { useEffect, useRef, useState } from 'react'
 import { Toast as Primitive, Toaster, createToaster } from '@destyler-ui/react'
 import { bindToastHost, readyToastGroup, toastMessageView, type ToastProps } from '../Toast'
 import { validateAccessibleText } from '../accessible-text'
 
-export function Toast({ controller, label = 'Notifications' }: ToastProps) {
+export function Toast({ controller, label = 'Notifications', slotProps, rootProps, rootRef }: ToastProps) {
   const [toaster] = useState(() => createToaster(readyToastGroup))
   const host = useRef<HTMLDivElement>(null)
   useEffect(() => bindToastHost(controller, toaster, host.current!), [controller, toaster])
-  return <div className="rd-component rd-toast" ref={host}>
-    <Toaster toaster={toaster} aria-label={validateAccessibleText(label, 'Toast', 'label')} aria-atomic={false}>
+  const readyRoot = resolveRootApi(rootProps,'rd-component rd-toast')
+  useEffect(() => attachRootRef(rootRef, host.current), [rootRef])
+  return <div className={readyRoot.className} {...readyRoot.attributes} ref={host}>
+    <Toaster className={resolveSlotClass(slotProps, 'region')} toaster={toaster} aria-label={validateAccessibleText(label, 'Toast', 'label')} aria-atomic={false}>
       {({ id, meta }) => {
         const message = toastMessageView(id, meta)
-        return <Primitive.Root role="group" aria-atomic={false} tabIndex={-1}
+        return <Primitive.Root className={resolveSlotClass(slotProps, 'root')} role="group" aria-atomic={false} tabIndex={-1}
           aria-labelledby={message.titleId} aria-describedby={message.descriptionId}>
-          <div>
-            <Primitive.Title>{message.title}</Primitive.Title>
-            {message.description && <Primitive.Description>{message.description}</Primitive.Description>}
+          <div className={resolveSlotClass(slotProps, 'body')}>
+            <Primitive.Title className={resolveSlotClass(slotProps, 'title')}>{message.title}</Primitive.Title>
+            {message.description && <Primitive.Description className={resolveSlotClass(slotProps, 'description')}>{message.description}</Primitive.Description>}
           </div>
-          <Primitive.CloseTrigger aria-label={message.closeLabel}><span aria-hidden="true">×</span></Primitive.CloseTrigger>
+          <Primitive.CloseTrigger className={resolveSlotClass(slotProps, 'closeTrigger')} aria-label={message.closeLabel}><span aria-hidden="true">×</span></Primitive.CloseTrigger>
         </Primitive.Root>
       }}
     </Toaster>

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { resolveSlotClass } from '../component-api'
   import { untrack } from 'svelte'
   import { ColorPicker as Primitive, parseColor } from '@destyler-ui/svelte/color-picker'
   import { colorPickerModel, commitColorInput, handleColorInputKey, initialColor, type ColorPickerProps } from '../ColorPicker'
@@ -16,20 +17,20 @@
   }
 </script>
 
-<Primitive.Root class="rd-component rd-color-picker" value={selected} disabled={props.disabled}
+<Primitive.Root class={resolveSlotClass(props.slotProps, 'root', 'rd-component rd-color-picker')} value={selected} disabled={props.disabled}
   onValueChange={({ value }) => change(value.toString('hex'))}>
-  <label for={id}>{model.label}</label>
-  <Primitive.Control>
-    <input {id} class="rd-color-hex" type="text" value={model.color} disabled={props.disabled}
+  <label class={resolveSlotClass(props.slotProps, 'label')} for={id}>{model.label}</label>
+  <Primitive.Control class={resolveSlotClass(props.slotProps, 'control')}>
+    <input {id} class={resolveSlotClass(props.slotProps, 'input', 'rd-color-hex')} type="text" value={model.color} disabled={props.disabled}
       autocomplete="off" spellcheck={false}
       onblur={event => commitColorInput(event.currentTarget, model.color, change)}
       onkeydown={event => handleColorInputKey(event, event.currentTarget, model.color, change)} />
-    <Primitive.ValueSwatch aria-hidden="true" />
+    <Primitive.ValueSwatch class={resolveSlotClass(props.slotProps, 'valueSwatch')} aria-hidden="true" />
   </Primitive.Control>
   {#if model.presets.length}
-    <Primitive.SwatchGroup aria-label="Preset colors">
+    <Primitive.SwatchGroup class={resolveSlotClass(props.slotProps, 'swatchGroup')} aria-label="Preset colors">
       {#each model.presets as preset (preset)}
-        <Primitive.SwatchTrigger value={preset} aria-label={`Select ${preset}`} aria-pressed={preset === model.color} />
+        <Primitive.SwatchTrigger class={resolveSlotClass(props.slotProps, 'swatchTrigger')} value={preset} aria-label={`Select ${preset}`} aria-pressed={preset === model.color} />
       {/each}
     </Primitive.SwatchGroup>
   {/if}

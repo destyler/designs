@@ -1,5 +1,7 @@
+import type { ReadySlotProps, ToggleSlot, ReadyRootOptions } from './component-api'
 /** A button with a stable visible label and an on/off pressed state. */
-export interface ToggleProps {
+export interface ToggleProps extends ReadyRootOptions {
+  slotProps?: ReadySlotProps<ToggleSlot>
   label: string
   /** Parent-owned pressed state; omit for an uncontrolled toggle. */
   pressed?: boolean

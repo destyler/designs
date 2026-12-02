@@ -12,6 +12,7 @@
     "types.ts",
     "select-options.ts",
     "accessible-text.ts",
+    "component-api.ts",
     "switch-description.ts",
     "Progress.ts",
     "Collapsible.ts",
@@ -79,7 +80,9 @@
     "Timer.css",
     "theme.css",
     "README.md",
-    "THEMING.md"
+    "THEMING.md",
+    "themes/shadcn.css",
+    "themes/SHADCN-NOTICE.md"
   ],
   "exports": {
     "./react": {
@@ -101,16 +104,17 @@
     },
     "./theme.css": "./theme.css",
     "./types": "./types.ts",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./themes/shadcn.css": "./themes/shadcn.css"
   },
   "sideEffects": [
     "**/*.css"
   ],
   "peerDependencies": {
-    "@destyler-ui/react": "0.0.5",
-    "@destyler-ui/vue": "0.0.5",
-    "@destyler-ui/solid": "0.0.5",
-    "@destyler-ui/svelte": "0.0.5",
+    "@destyler-ui/react": "0.0.7",
+    "@destyler-ui/vue": "0.0.7",
+    "@destyler-ui/solid": "0.0.7",
+    "@destyler-ui/svelte": "0.0.7",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "vue": "^3.5.22",

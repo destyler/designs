@@ -135,3 +135,57 @@ clipping or viewport fit. In particular, inline Select content inside Dialog's
 scrollable content can still be clipped; the nested Escape tests are not evidence
 that this layout is production-ready. A portal/theme bridge would require a
 separate design and remains outside this slice.
+
+## Consumer theme extension pilot
+
+The first independent design extension is exported as a regular CSS file:
+
+```ts
+import '@destyler/ready-prototype/theme.css'
+import '@destyler/ready-prototype/themes/shadcn.css'
+```
+
+Use an existing container with `data-rd-theme="shadcn"`. No Tailwind compiler,
+Storybook runtime, framework-specific theme provider, global reset or extra
+JavaScript is required. Switch the attribute to `default` or `midnight` to
+restore the corresponding styles without mounting components again. Nested
+explicit theme boundaries isolate component recipes via CSS @scope. This pilot
+requires a browser supporting @scope; older browsers receive inherited tokens
+but not the scoped geometry rules.
+
+The component-level pilot covers Checkbox, Switch, Select and Dialog. Other
+components currently inherit the palette and tokens only; this is not a full
+Shadcn implementation or a released package. Enabled controls use a stronger
+boundary color than the reference to make their state visible. No new claim of
+screen-reader or cross-browser acceptance is made. Keep overlays within the
+verified local component tree; body portals require a separate theme contract.
+See [upstream notice](themes/SHADCN-NOTICE.md).
+
+## Styling slots and cascade layers
+
+For a one-off override, pass a named visual slot class, for example
+`slotProps={{ trigger: { className: 'workspace-trigger' } }}` on Select. In the
+normal unlayered import mode, match the specificity of the library rules or
+override semantic variables. A later class selector alone may not win against
+an anatomy selector. The class does not forward behavior or arbitrary DOM props.
+
+For an application that uses layered utilities, put the **library imports** in
+a lower-priority CSS layer instead of importing the same CSS again from JS:
+
+```css
+@layer ready, utilities;
+@import '@destyler/ready-prototype/theme.css' layer(ready);
+@import '@destyler/ready-prototype/themes/shadcn.css' layer(ready);
+@layer utilities {
+  .workspace-trigger { border-radius: 2px; background-color: rgb(240 228 255); }
+}
+```
+
+Import this CSS entry once from the application. The shadcn import is optional.
+The example deliberately prioritizes the later utility layer over the library
+selectors; it does not require Tailwind itself. Preserve the ordering when
+combining it with a Tailwind or another utility compilation pipeline, and don't
+import unlayered copies of Ready CSS as well. The packed Vite browser fixture
+`scripts/test-ready-layered-theme-browser.mjs` verifies the computed override
+on all four framework adapters and a nested unmodified theme. This does not
+claim unrestricted third-party bundler compatibility.

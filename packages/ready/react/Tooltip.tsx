@@ -1,3 +1,4 @@
+import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import { useEffect, useRef, useState } from 'react'
 import { Tooltip as Primitive } from '@destyler-ui/react'
 import { attachTooltipPolicy, tooltipPositioning, tooltipText, type TooltipProps } from '../Tooltip'
@@ -7,11 +8,13 @@ export function Tooltip(props: TooltipProps) {
   const [open, setOpen] = useState(false)
   const { trigger, text } = tooltipText(props)
   useEffect(() => root.current ? attachTooltipPolicy(root.current, setOpen) : undefined, [])
-  return <div ref={root} className="rd-component rd-tooltip">
+  const readyRoot = resolveRootApi(props.rootProps,'rd-component rd-tooltip')
+  useEffect(() => attachRootRef(props.rootRef, root.current), [props.rootRef])
+  return <div ref={root} className={readyRoot.className} {...readyRoot.attributes}>
     <Primitive.Root open={open} interactive closeOnEscape={false} closeOnClick={false} closeOnPointerDown={false} closeOnScroll={false}
       lazyMount={false} unmountOnExit={false} positioning={tooltipPositioning}>
-      <Primitive.Trigger type="button" className="rd-button">{trigger}</Primitive.Trigger>
-      <Primitive.Positioner><Primitive.Content>{text}</Primitive.Content></Primitive.Positioner>
+      <Primitive.Trigger type="button" className={resolveSlotClass(props.slotProps, 'trigger', 'rd-button')}>{trigger}</Primitive.Trigger>
+      <Primitive.Positioner className={resolveSlotClass(props.slotProps, 'positioner')}><Primitive.Content className={resolveSlotClass(props.slotProps, 'content')}>{text}</Primitive.Content></Primitive.Positioner>
     </Primitive.Root>
   </div>
 }

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { resolveSlotClass } from '../component-api'
   import { onDestroy } from 'svelte';
   import { useHoverCard } from '@destyler-ui/svelte/hover-card';
   import { createHoverCardIntent, hoverCardPart, hoverCardPositioning, hoverCardTiming,
@@ -15,8 +16,8 @@
     onOpenChange: ({ open: next }) => { if (!next) intent.dismiss(); } }));
 </script>
 
-<span class="rd-component rd-hover-card">
-  <a {...hoverCardPart(api().getTriggerProps())} href={config.href} aria-describedby={descriptionId}
+<span class={resolveSlotClass(props.slotProps, 'root', 'rd-component rd-hover-card')}>
+  <a class={resolveSlotClass(props.slotProps, 'trigger')} {...hoverCardPart(api().getTriggerProps())} href={config.href} aria-describedby={descriptionId}
     onpointerenter={event => intent.enter('trigger', event.pointerType)}
     onpointerleave={event => intent.leave('trigger', event.pointerType)}
     onfocus={intent.focus} onblur={intent.blur}
@@ -24,12 +25,12 @@
     {config.label}
   </a>
   <span id={descriptionId} hidden>{config.title ? `${config.title}. ` : ''}{config.description}</span>
-  <span {...api().getPositionerProps()}>
-    <span {...hoverCardPart(api().getContentProps())} aria-hidden="true"
+  <span {...api().getPositionerProps()} class={resolveSlotClass(props.slotProps, 'positioner')}>
+    <span {...hoverCardPart(api().getContentProps())} class={resolveSlotClass(props.slotProps, 'content')} aria-hidden="true"
       onpointerenter={event => intent.enter('card', event.pointerType)}
       onpointerleave={event => intent.leave('card', event.pointerType)}>
-      {#if config.title}<strong>{config.title}</strong>{/if}
-      <span>{config.description}</span>
+      {#if config.title}<strong class={resolveSlotClass(props.slotProps, 'title')}>{config.title}</strong>{/if}
+      <span class={resolveSlotClass(props.slotProps, 'description')}>{config.description}</span>
     </span>
   </span>
 </span>

@@ -1,3 +1,4 @@
+import { resolveSlotClass } from '../component-api'
 import { Pagination as UI } from '@destyler-ui/solid'
 import { For, createEffect, createMemo, createSignal } from 'solid-js'
 import { paginationState, type PaginationProps } from '../Pagination'
@@ -11,7 +12,7 @@ export function Pagination(props: PaginationProps) {
 
   return (
     <UI.Root
-      class="rd-component rd-pagination"
+      class={resolveSlotClass(props.slotProps, 'root', 'rd-component rd-pagination')}
       count={state().count}
       pageSize={state().pageSize}
       page={state().page}
@@ -22,17 +23,17 @@ export function Pagination(props: PaginationProps) {
         props.onPageChange?.(page)
       }}
     >
-      <UI.PrevTrigger>{state().translations.prevTriggerLabel}</UI.PrevTrigger>
+      <UI.PrevTrigger class={resolveSlotClass(props.slotProps, 'prevTrigger')}>{state().translations.prevTriggerLabel}</UI.PrevTrigger>
       <UI.Context>
         {(api) => <For each={api().pages.map((entry, index) =>
           entry.type === 'page' ? entry.value : `gap-${index}`
         )}>{(entry, index) =>
           typeof entry === 'number'
-            ? <UI.Item type="page" value={entry}>{entry}</UI.Item>
-            : <UI.Ellipsis index={index()} aria-hidden="true">…</UI.Ellipsis>
+            ? <UI.Item class={resolveSlotClass(props.slotProps, 'item')} type="page" value={entry}>{entry}</UI.Item>
+            : <UI.Ellipsis class={resolveSlotClass(props.slotProps, 'ellipsis')} index={index()} aria-hidden="true">…</UI.Ellipsis>
         }</For>}
       </UI.Context>
-      <UI.NextTrigger>{state().translations.nextTriggerLabel}</UI.NextTrigger>
+      <UI.NextTrigger class={resolveSlotClass(props.slotProps, 'nextTrigger')}>{state().translations.nextTriggerLabel}</UI.NextTrigger>
     </UI.Root>
   )
 }

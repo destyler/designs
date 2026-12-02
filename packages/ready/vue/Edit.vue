@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { resolveSlotClass } from '../component-api'
 import { computed } from 'vue';
 import { useEdit } from '@destyler-ui/vue';
 import { createEditInput, editNativeHandlers, editOptions, editPresentation, isComposingEditInput, type EditProps } from '../Edit';
@@ -29,17 +30,17 @@ function onKey(event: KeyboardEvent) {
 </script>
 
 <template>
-  <div v-bind="api.getRootProps()" class="rd-component rd-edit">
-    <label v-bind="api.getLabelProps()">{{ label }}</label>
-    <div v-bind="api.getAreaProps()">
-      <span v-bind="editPresentation(api.getPreviewProps())">{{ api.valueText }}</span>
-      <input v-bind="editNativeHandlers(api.getInputProps())" type="text"
+  <div v-bind="api.getRootProps()" :class="resolveSlotClass(props.slotProps, 'root', 'rd-component rd-edit')">
+    <label :class="resolveSlotClass(props.slotProps, 'label')" v-bind="api.getLabelProps()">{{ label }}</label>
+    <div :class="resolveSlotClass(props.slotProps, 'area')" v-bind="api.getAreaProps()">
+      <span :class="resolveSlotClass(props.slotProps, 'preview')" v-bind="editPresentation(api.getPreviewProps())">{{ api.valueText }}</span>
+      <input :class="resolveSlotClass(props.slotProps, 'input')" v-bind="editNativeHandlers(api.getInputProps())" type="text"
         @input="onInput" @compositionstart="input.startComposition" @compositionend="onCompositionEnd" @keydown="onKey" />
     </div>
-    <div v-bind="api.getControlProps()">
-      <button v-bind="api.getEditTriggerProps()">Edit</button>
-      <button v-bind="editNativeHandlers(api.getSubmitTriggerProps())" @click="input.save(api)">Save</button>
-      <button v-bind="api.getCancelTriggerProps()">Cancel</button>
+    <div :class="resolveSlotClass(props.slotProps, 'control')" v-bind="api.getControlProps()">
+      <button :class="resolveSlotClass(props.slotProps, 'editTrigger')" v-bind="api.getEditTriggerProps()">Edit</button>
+      <button :class="resolveSlotClass(props.slotProps, 'submitTrigger')" v-bind="editNativeHandlers(api.getSubmitTriggerProps())" @click="input.save(api)">Save</button>
+      <button :class="resolveSlotClass(props.slotProps, 'cancelTrigger')" v-bind="api.getCancelTriggerProps()">Cancel</button>
     </div>
   </div>
 </template>

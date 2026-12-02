@@ -1,3 +1,4 @@
+import { resolveSlotClass } from '../component-api'
 import { useEffect, useId, useState } from 'react';
 import { useHoverCard } from '@destyler-ui/react';
 import { createHoverCardIntent, hoverCardPart, hoverCardPositioning, hoverCardTiming,
@@ -13,8 +14,8 @@ export function HoverCard(props: HoverCardProps) {
     onOpenChange: ({ open: next }) => { if (!next) intent.dismiss(); } });
 
   return (
-    <span className="rd-component rd-hover-card">
-      <a {...hoverCardPart(api.getTriggerProps())} href={config.href} aria-describedby={descriptionId}
+    <span className={resolveSlotClass(props.slotProps, 'root', 'rd-component rd-hover-card')}>
+      <a className={resolveSlotClass(props.slotProps, 'trigger')} {...hoverCardPart(api.getTriggerProps())} href={config.href} aria-describedby={descriptionId}
         onPointerEnter={event => intent.enter('trigger', event.pointerType)}
         onPointerLeave={event => intent.leave('trigger', event.pointerType)}
         onFocus={intent.focus} onBlur={intent.blur}
@@ -22,12 +23,12 @@ export function HoverCard(props: HoverCardProps) {
         {config.label}
       </a>
       <span id={descriptionId} hidden>{config.title ? `${config.title}. ` : ''}{config.description}</span>
-      <span {...api.getPositionerProps()}>
-        <span {...hoverCardPart(api.getContentProps())} aria-hidden="true"
+      <span {...api.getPositionerProps()} className={resolveSlotClass(props.slotProps, 'positioner')}>
+        <span {...hoverCardPart(api.getContentProps())} className={resolveSlotClass(props.slotProps, 'content')} aria-hidden="true"
           onPointerEnter={event => intent.enter('card', event.pointerType)}
           onPointerLeave={event => intent.leave('card', event.pointerType)}>
-          {config.title && <strong>{config.title}</strong>}
-          <span>{config.description}</span>
+          {config.title && <strong className={resolveSlotClass(props.slotProps, 'title')}>{config.title}</strong>}
+          <span className={resolveSlotClass(props.slotProps, 'description')}>{config.description}</span>
         </span>
       </span>
     </span>

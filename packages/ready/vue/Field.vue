@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { resolveSlotClass } from '../component-api'
 import { computed, nextTick, useId } from 'vue'
 import { Field as UI } from '@destyler-ui/vue'
 import { fieldText, type FieldProps } from '../Field'
@@ -21,12 +22,12 @@ async function onInput(event: Event) {
 </script>
 
 <template>
-  <UI.Root class="rd-component rd-field" :ids="text.ids" :disabled="disabled" :required="required"
+  <UI.Root :class="resolveSlotClass(props.slotProps,'root','rd-component rd-field')" :ids="text.ids" :disabled="disabled" :required="required"
     :read-only="readOnly" :invalid="Boolean(text.error)">
-    <UI.Label>{{ text.label }}</UI.Label>
-    <UI.Input :model-value="value ?? initial" :name="name" :type="type" :placeholder="placeholder" :autocomplete="autoComplete"
+    <UI.Label :class="resolveSlotClass(props.slotProps,'label')">{{ text.label }}</UI.Label>
+    <UI.Input :class="resolveSlotClass(props.slotProps,'input')" :model-value="value ?? initial" :name="name" :type="type" :placeholder="placeholder" :autocomplete="autoComplete"
       :aria-describedby="text.describedBy" @input="onInput" />
-    <UI.HelperText v-if="text.description" class="rd-description">{{ text.description }}</UI.HelperText>
-    <UI.ErrorText v-if="text.error" class="rd-error">{{ text.error }}</UI.ErrorText>
+    <UI.HelperText v-if="text.description" :class="resolveSlotClass(props.slotProps,'description','rd-description')">{{ text.description }}</UI.HelperText>
+    <UI.ErrorText v-if="text.error" :class="resolveSlotClass(props.slotProps,'error','rd-error')">{{ text.error }}</UI.ErrorText>
   </UI.Root>
 </template>

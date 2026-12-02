@@ -1,3 +1,4 @@
+import { resolveSlotClass } from '../component-api'
 import { Pagination as UI } from '@destyler-ui/react'
 import { useEffect, useState } from 'react'
 import { paginationState, type PaginationProps } from '../Pagination'
@@ -11,7 +12,7 @@ export function Pagination(props: PaginationProps) {
 
   return (
     <UI.Root
-      className="rd-component rd-pagination"
+      className={resolveSlotClass(props.slotProps, 'root', 'rd-component rd-pagination')}
       count={state.count}
       pageSize={state.pageSize}
       page={state.page}
@@ -22,15 +23,15 @@ export function Pagination(props: PaginationProps) {
         props.onPageChange?.(page)
       }}
     >
-      <UI.PrevTrigger>{state.translations.prevTriggerLabel}</UI.PrevTrigger>
+      <UI.PrevTrigger className={resolveSlotClass(props.slotProps, 'prevTrigger')}>{state.translations.prevTriggerLabel}</UI.PrevTrigger>
       <UI.Context>
         {(api) => api.pages.map((entry, index) =>
           entry.type === 'page'
-            ? <UI.Item key={entry.value} {...entry}>{entry.value}</UI.Item>
-            : <UI.Ellipsis key={`gap-${index}`} index={index} aria-hidden="true">…</UI.Ellipsis>
+            ? <UI.Item className={resolveSlotClass(props.slotProps, 'item')} key={entry.value} {...entry}>{entry.value}</UI.Item>
+            : <UI.Ellipsis className={resolveSlotClass(props.slotProps, 'ellipsis')} key={`gap-${index}`} index={index} aria-hidden="true">…</UI.Ellipsis>
         )}
       </UI.Context>
-      <UI.NextTrigger>{state.translations.nextTriggerLabel}</UI.NextTrigger>
+      <UI.NextTrigger className={resolveSlotClass(props.slotProps, 'nextTrigger')}>{state.translations.nextTriggerLabel}</UI.NextTrigger>
     </UI.Root>
   )
 }

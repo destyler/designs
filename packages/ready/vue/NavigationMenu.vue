@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { resolveSlotClass } from '../component-api'
 import { computed } from 'vue'
 import { NavigationMenu as Primitive } from '@destyler-ui/vue'
 import { navigationEscape, navigationFocusOut, navigationLinkClick, navigationLinkKeys, navigationTriggerDirection, prepareNavigationMenu, type NavigationMenuProps } from '../NavigationMenu'
@@ -9,21 +10,21 @@ const entries = computed(() => prepareNavigationMenu(props.label, props.items))
 </script>
 
 <template>
-  <Primitive.Root class="rd-component rd-navigation-menu" :aria-label="label" disable-hover-trigger disable-pointer-leave-close
+  <Primitive.Root :class="resolveSlotClass(props.slotProps, 'root', 'rd-component rd-navigation-menu')" :aria-label="label" disable-hover-trigger disable-pointer-leave-close
     @value-change="emit('valueChange', $event.value)">
     <Primitive.Context v-slot="api">
-      <Primitive.List role="list" @keydown.capture="navigationTriggerDirection($event, api)" @keydown="navigationEscape($event, api)" @focusout="navigationFocusOut($event, api)">
-        <Primitive.Item v-for="item in entries" :key="item.id" :value="item.id" role="listitem">
-          <a v-if="'href' in item" :href="item.href" :aria-current="item.current ? 'page' : undefined"
+      <Primitive.List :class="resolveSlotClass(props.slotProps, 'list')" role="list" @keydown.capture="navigationTriggerDirection($event, api)" @keydown="navigationEscape($event, api)" @focusout="navigationFocusOut($event, api)">
+        <Primitive.Item :class="resolveSlotClass(props.slotProps, 'item')" v-for="item in entries" :key="item.id" :value="item.id" role="listitem">
+          <a :class="resolveSlotClass(props.slotProps, 'link')" v-if="'href' in item" :href="item.href" :aria-current="item.current ? 'page' : undefined"
             @click="navigationLinkClick($event, api)" @keydown="navigationLinkKeys">{{ item.label }}</a>
           <template v-else>
-            <Primitive.Trigger :value="item.id" :disabled="item.disabled">
+            <Primitive.Trigger :class="resolveSlotClass(props.slotProps, 'trigger')" :value="item.id" :disabled="item.disabled">
               {{ item.label }}<span aria-hidden="true">⌄</span>
             </Primitive.Trigger>
-            <Primitive.Content :value="item.id">
-              <ul class="rd-navigation-menu-panel-links" role="list">
+            <Primitive.Content :class="resolveSlotClass(props.slotProps, 'content')" :value="item.id">
+              <ul :class="resolveSlotClass(props.slotProps, 'panelLinks', 'rd-navigation-menu-panel-links')" role="list">
                 <li v-for="link in item.links" :key="link.id">
-                  <a :href="link.href" :aria-current="link.current ? 'page' : undefined"
+                  <a :class="resolveSlotClass(props.slotProps, 'link')" :href="link.href" :aria-current="link.current ? 'page' : undefined"
                     @click="navigationLinkClick($event, api)" @keydown="navigationLinkKeys">{{ link.label }}</a>
                 </li>
               </ul>

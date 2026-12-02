@@ -1,6 +1,8 @@
+import type { ReadySlotProps, SignatureSlot } from './component-api'
 import { validateAccessibleText } from './accessible-text';
 
 export type SignatureProps = {
+  slotProps?: ReadySlotProps<SignatureSlot>;
   label: string;
   disabled?: boolean;
   /** The completed SVG path data in local drawing-surface pixels. No raster or form export. */

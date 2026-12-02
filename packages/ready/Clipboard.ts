@@ -1,6 +1,8 @@
+import type { ReadySlotProps, ClipboardSlot, ReadyRootOptions } from './component-api'
 import { validateAccessibleText } from './accessible-text'
 
-export interface ClipboardProps {
+export interface ClipboardProps extends ReadyRootOptions {
+  slotProps?: ReadySlotProps<ClipboardSlot>
   label: string
   /** Exact single-line text. An empty string cannot be copied with the button. */
   value: string

@@ -1,3 +1,4 @@
+import { resolveSlotClass } from '../component-api'
 import { createMemo, createUniqueId } from 'solid-js';
 import { Progress as Primitive } from '@destyler-ui/solid';
 import { resolveProgress, type ProgressProps } from '../Progress';
@@ -5,10 +6,10 @@ import { resolveProgress, type ProgressProps } from '../Progress';
 export function Progress(props: ProgressProps) {
   const labelId = createUniqueId();
   const resolved = createMemo(() => resolveProgress(props));
-  return <Primitive.Root class="rd-component" value={resolved().value} min={resolved().min} max={resolved().max}>
-    <span class="rd-progress-label" id={labelId}>{resolved().label}</span>
-    <Primitive.Track aria-labelledby={labelId}>
-      <Primitive.Range />
+  return <Primitive.Root class={resolveSlotClass(props.slotProps, 'root', 'rd-component')} value={resolved().value} min={resolved().min} max={resolved().max}>
+    <span class={resolveSlotClass(props.slotProps, 'label', 'rd-progress-label')} id={labelId}>{resolved().label}</span>
+    <Primitive.Track class={resolveSlotClass(props.slotProps, 'track')} aria-labelledby={labelId}>
+      <Primitive.Range class={resolveSlotClass(props.slotProps, 'range')} />
     </Primitive.Track>
   </Primitive.Root>;
 }

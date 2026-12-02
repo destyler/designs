@@ -1,3 +1,4 @@
+import { resolveSlotClass } from '../component-api'
 import { createEffect, createMemo, createSignal, createUniqueId, For, Show } from 'solid-js';
 import { useSignature } from '@destyler-ui/solid/signature';
 import { createSignatureSession, signatureClearButton, signatureDrawing, signatureHint, signatureLabels,
@@ -15,24 +16,24 @@ export function Signature(props: SignatureProps) {
   const labelId = () => api().getLabelProps().id;
 
   return (
-    <div {...api().getRootProps()} class="rd-component rd-signature" role="group" aria-labelledby={labelId()} aria-describedby={hint}>
-      <span id={labelId()} data-scope="signature" data-part="label">{props.label}</span>
-      <p id={hint} class="rd-signature-hint">{signatureHint}</p>
-      <div {...signatureSurface(api().getControlProps())} aria-hidden="true"
+    <div {...api().getRootProps()} class={resolveSlotClass(props.slotProps, 'root', 'rd-component rd-signature')} role="group" aria-labelledby={labelId()} aria-describedby={hint}>
+      <span class={resolveSlotClass(props.slotProps, 'label')} id={labelId()} data-scope="signature" data-part="label">{props.label}</span>
+      <p id={hint} class={resolveSlotClass(props.slotProps, 'hint', 'rd-signature-hint')}>{signatureHint}</p>
+      <div class={resolveSlotClass(props.slotProps, 'control')} {...signatureSurface(api().getControlProps())} aria-hidden="true"
         on:pointerdown={{ capture: true, handleEvent(event) { session.down(event, props.disabled); } }}
         on:pointerup={{ capture: true, handleEvent(event) { session.up(event.pointerId); } }}
         on:pointercancel={{ capture: true, handleEvent(event) { session.abort(api().clear, event.pointerId); } }}
         on:lostpointercapture={event => session.abort(api().clear, event.pointerId)}
         on:contextmenu={{ capture: true, handleEvent() { session.abort(api().clear); } }}>
-        <span {...api().getGuideProps()} />
-        <svg {...api().getSegmentProps()}>
-          <For each={paths()}>{path => <path {...api().getSegmentPathProps({ path })} />}</For>
-          <Show when={api().currentPath}>{path => <path {...api().getSegmentPathProps({ path: path() })} data-draft="" />}</Show>
+        <span class={resolveSlotClass(props.slotProps, 'guide')} {...api().getGuideProps()} />
+        <svg class={resolveSlotClass(props.slotProps, 'segment')} {...api().getSegmentProps()}>
+          <For each={paths()}>{path => <path class={resolveSlotClass(props.slotProps, 'segmentPath')} {...api().getSegmentPathProps({ path })} />}</For>
+          <Show when={api().currentPath}>{path => <path class={resolveSlotClass(props.slotProps, 'segmentPath')} {...api().getSegmentPathProps({ path: path() })} data-draft="" />}</Show>
         </svg>
       </div>
-      <div class="rd-signature-actions">
-        <p role="status">{signatureStatus(paths().length)}</p>
-        <button {...signatureClearButton(api().getClearTriggerProps())} onClick={event => session.clear(api().clear, event.currentTarget)}>Clear</button>
+      <div class={resolveSlotClass(props.slotProps, 'actions', 'rd-signature-actions')}>
+        <p class={resolveSlotClass(props.slotProps, 'status')} role="status">{signatureStatus(paths().length)}</p>
+        <button class={resolveSlotClass(props.slotProps, 'clearTrigger')} {...signatureClearButton(api().getClearTriggerProps())} onClick={event => session.clear(api().clear, event.currentTarget)}>Clear</button>
       </div>
     </div>
   );

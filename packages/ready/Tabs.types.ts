@@ -1,3 +1,4 @@
+import type { ReadySlotProps, TabsSlot, ReadyRootOptions } from './component-api'
 export interface TabsItem {
   /** Stable, unique, nonempty value without whitespace. */
   value: string
@@ -7,7 +8,8 @@ export interface TabsItem {
   content?: string
 }
 
-export interface TabsProps {
+export interface TabsProps extends ReadyRootOptions {
+  slotProps?: ReadySlotProps<TabsSlot>
   /** Accessible name of the tab list. */
   label: string
   items: readonly TabsItem[]

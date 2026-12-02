@@ -1,3 +1,4 @@
+import { resolveSlotClass } from '../component-api'
 import { useState } from 'react';
 import { useEdit } from '@destyler-ui/react';
 import { createEditInput, editNativeHandlers, editOptions, editPresentation, isComposingEditInput, type EditProps } from '../Edit';
@@ -9,20 +10,20 @@ export function Edit(props: EditProps) {
   const inputProps = api.getInputProps();
 
   return (
-    <div {...api.getRootProps()} className="rd-component rd-edit">
-      <label {...api.getLabelProps()}>{props.label}</label>
-      <div {...api.getAreaProps()}>
-        <span {...editPresentation(api.getPreviewProps())}>{api.valueText}</span>
-        <input {...editNativeHandlers(inputProps)} type="text"
+    <div {...api.getRootProps()} className={resolveSlotClass(props.slotProps, 'root', 'rd-component rd-edit')}>
+      <label className={resolveSlotClass(props.slotProps, 'label')} {...api.getLabelProps()}>{props.label}</label>
+      <div className={resolveSlotClass(props.slotProps, 'area')} {...api.getAreaProps()}>
+        <span className={resolveSlotClass(props.slotProps, 'preview')} {...editPresentation(api.getPreviewProps())}>{api.valueText}</span>
+        <input className={resolveSlotClass(props.slotProps, 'input')} {...editNativeHandlers(inputProps)} type="text"
           onInput={event => input.input(api, event.currentTarget, isComposingEditInput(event.nativeEvent))}
           onCompositionStart={input.startComposition}
           onCompositionEnd={event => input.endComposition(api, event.currentTarget)}
           onKeyDown={event => input.key(api, event.currentTarget, event, event.nativeEvent.isComposing)} />
       </div>
-      <div {...api.getControlProps()}>
-        <button {...api.getEditTriggerProps()}>Edit</button>
-        <button {...editNativeHandlers(api.getSubmitTriggerProps())} onClick={() => input.save(api)}>Save</button>
-        <button {...api.getCancelTriggerProps()}>Cancel</button>
+      <div className={resolveSlotClass(props.slotProps, 'control')} {...api.getControlProps()}>
+        <button className={resolveSlotClass(props.slotProps, 'editTrigger')} {...api.getEditTriggerProps()}>Edit</button>
+        <button className={resolveSlotClass(props.slotProps, 'submitTrigger')} {...editNativeHandlers(api.getSubmitTriggerProps())} onClick={() => input.save(api)}>Save</button>
+        <button className={resolveSlotClass(props.slotProps, 'cancelTrigger')} {...api.getCancelTriggerProps()}>Cancel</button>
       </div>
     </div>
   );

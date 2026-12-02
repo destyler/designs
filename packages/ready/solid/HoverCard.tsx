@@ -1,3 +1,4 @@
+import { resolveSlotClass } from '../component-api'
 import { createMemo, createSignal, createUniqueId, onCleanup, Show } from 'solid-js';
 import { useHoverCard } from '@destyler-ui/solid/hover-card';
 import { createHoverCardIntent, hoverCardPart, hoverCardPositioning, hoverCardTiming,
@@ -13,8 +14,8 @@ export function HoverCard(props: HoverCardProps) {
     onOpenChange: ({ open: next }) => { if (!next) intent.dismiss(); } });
 
   return (
-    <span class="rd-component rd-hover-card">
-      <a {...hoverCardPart(api().getTriggerProps())} href={config().href} aria-describedby={descriptionId}
+    <span class={resolveSlotClass(props.slotProps, 'root', 'rd-component rd-hover-card')}>
+      <a class={resolveSlotClass(props.slotProps, 'trigger')} {...hoverCardPart(api().getTriggerProps())} href={config().href} aria-describedby={descriptionId}
         on:pointerenter={event => intent.enter('trigger', event.pointerType)}
         on:pointerleave={event => intent.leave('trigger', event.pointerType)}
         onFocus={intent.focus} onBlur={intent.blur}
@@ -22,12 +23,12 @@ export function HoverCard(props: HoverCardProps) {
         {config().label}
       </a>
       <span id={descriptionId} hidden>{config().title ? `${config().title}. ` : ''}{config().description}</span>
-      <span {...api().getPositionerProps()}>
-        <span {...hoverCardPart(api().getContentProps())} aria-hidden="true"
+      <span {...api().getPositionerProps()} class={resolveSlotClass(props.slotProps, 'positioner')}>
+        <span {...hoverCardPart(api().getContentProps())} class={resolveSlotClass(props.slotProps, 'content')} aria-hidden="true"
           on:pointerenter={event => intent.enter('card', event.pointerType)}
           on:pointerleave={event => intent.leave('card', event.pointerType)}>
-          <Show when={config().title}>{title => <strong>{title()}</strong>}</Show>
-          <span>{config().description}</span>
+          <Show when={config().title}>{title => <strong class={resolveSlotClass(props.slotProps, 'title')}>{title()}</strong>}</Show>
+          <span class={resolveSlotClass(props.slotProps, 'description')}>{config().description}</span>
         </span>
       </span>
     </span>

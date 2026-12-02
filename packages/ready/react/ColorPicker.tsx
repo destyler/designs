@@ -1,3 +1,4 @@
+import { resolveSlotClass } from '../component-api'
 import { useId, useLayoutEffect, useRef, useState } from 'react'
 import { ColorPicker as Primitive, parseColor } from '@destyler-ui/react'
 import { colorPickerModel, commitColorInput, handleColorInputKey, initialColor, type ColorPickerProps } from '../ColorPicker'
@@ -15,18 +16,18 @@ export function ColorPicker(props: ColorPickerProps) {
     props.onValueChange?.(next)
   }
 
-  return <Primitive.Root className="rd-component rd-color-picker" value={parseColor(color)} disabled={props.disabled}
+  return <Primitive.Root className={resolveSlotClass(props.slotProps, 'root', 'rd-component rd-color-picker')} value={parseColor(color)} disabled={props.disabled}
     onValueChange={({ value }) => change(value.toString('hex'))}>
-    <label htmlFor={id}>{label}</label>
-    <Primitive.Control>
-      <input ref={input} id={id} className="rd-color-hex" type="text" defaultValue={color} disabled={props.disabled}
+    <label className={resolveSlotClass(props.slotProps, 'label')} htmlFor={id}>{label}</label>
+    <Primitive.Control className={resolveSlotClass(props.slotProps, 'control')}>
+      <input ref={input} id={id} className={resolveSlotClass(props.slotProps, 'input', 'rd-color-hex')} type="text" defaultValue={color} disabled={props.disabled}
         autoComplete="off" spellCheck={false}
         onBlur={event => commitColorInput(event.currentTarget, color, change)}
         onKeyDown={event => handleColorInputKey(event.nativeEvent, event.currentTarget, color, change)} />
-      <Primitive.ValueSwatch aria-hidden="true" />
+      <Primitive.ValueSwatch className={resolveSlotClass(props.slotProps, 'valueSwatch')} aria-hidden="true" />
     </Primitive.Control>
-    {presets.length > 0 && <Primitive.SwatchGroup aria-label="Preset colors">
-      {presets.map(preset => <Primitive.SwatchTrigger key={preset} value={preset} aria-label={`Select ${preset}`} aria-pressed={preset === color} />)}
+    {presets.length > 0 && <Primitive.SwatchGroup className={resolveSlotClass(props.slotProps, 'swatchGroup')} aria-label="Preset colors">
+      {presets.map(preset => <Primitive.SwatchTrigger className={resolveSlotClass(props.slotProps, 'swatchTrigger')} key={preset} value={preset} aria-label={`Select ${preset}`} aria-pressed={preset === color} />)}
     </Primitive.SwatchGroup>}
   </Primitive.Root>
 }

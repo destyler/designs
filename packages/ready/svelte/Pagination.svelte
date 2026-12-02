@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { resolveSlotClass } from '../component-api'
   import { Pagination as UI } from '@destyler-ui/svelte'
   import { paginationState, type PaginationProps } from '../Pagination'
 
@@ -17,24 +18,24 @@
 </script>
 
 <UI.Root
-  class="rd-component rd-pagination"
+  class={resolveSlotClass(props.slotProps, 'root', 'rd-component rd-pagination')}
   count={view.count}
   pageSize={view.pageSize}
   page={view.page}
   translations={view.translations}
   onPageChange={change}
 >
-  <UI.PrevTrigger>{view.translations.prevTriggerLabel}</UI.PrevTrigger>
+  <UI.PrevTrigger class={resolveSlotClass(props.slotProps, 'prevTrigger')}>{view.translations.prevTriggerLabel}</UI.PrevTrigger>
   <UI.Context>
     {#snippet render(api)}
       {#each api().pages as entry, index (entry.type === 'page' ? entry.value : `gap-${index}`)}
         {#if entry.type === 'page'}
-          <UI.Item {...entry}>{entry.value}</UI.Item>
+          <UI.Item class={resolveSlotClass(props.slotProps, 'item')} {...entry}>{entry.value}</UI.Item>
         {:else}
-          <UI.Ellipsis {index} aria-hidden="true">…</UI.Ellipsis>
+          <UI.Ellipsis class={resolveSlotClass(props.slotProps, 'ellipsis')} {index} aria-hidden="true">…</UI.Ellipsis>
         {/if}
       {/each}
     {/snippet}
   </UI.Context>
-  <UI.NextTrigger>{view.translations.nextTriggerLabel}</UI.NextTrigger>
+  <UI.NextTrigger class={resolveSlotClass(props.slotProps, 'nextTrigger')}>{view.translations.nextTriggerLabel}</UI.NextTrigger>
 </UI.Root>

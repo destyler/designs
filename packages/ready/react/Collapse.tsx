@@ -1,3 +1,5 @@
+import { useEffect, useRef } from 'react'
+import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import type { ReactNode } from 'react'
 import { Collapse as Primitive } from '@destyler-ui/react'
 import { collapseItems, collapseValue } from '../Collapse'
@@ -7,22 +9,25 @@ export type { CollapseItem, CollapseProps } from '../Collapse'
 
 export function Collapse({
   items, value, defaultValue, multiple, collapsible, disabled,
-  orientation = 'vertical', headingLevel = 3, onValueChange, renderPanel,
+  orientation = 'vertical', headingLevel = 3, onValueChange, renderPanel, slotProps, rootProps, rootRef,
 }: CollapseProps & { renderPanel?: (item: CollapseItem) => ReactNode }) {
   const known = collapseItems(items)
-  return <div className="rd-component">
-    <Primitive.Root value={collapseValue(known, multiple, value)}
+  const wrapper = useRef<HTMLDivElement>(null)
+  const readyRoot = resolveRootApi(rootProps)
+  useEffect(() => attachRootRef(rootRef, wrapper.current), [rootRef])
+  return <div ref={wrapper} className={readyRoot.className} {...readyRoot.attributes}>
+    <Primitive.Root className={resolveSlotClass(slotProps, 'root')} value={collapseValue(known, multiple, value)}
       defaultValue={value === undefined ? collapseValue(known, multiple, defaultValue) : undefined}
       multiple={multiple} collapsible={collapsible} disabled={disabled} orientation={orientation}
       onValueChange={event => onValueChange?.([...event.value])}>
-      {items.map(item => <Primitive.Item key={item.value} value={item.value} disabled={Boolean(disabled || item.disabled)}>
-        <div className="rd-collapse-heading" role="heading" aria-level={headingLevel}>
-          <Primitive.ItemTrigger>
+      {items.map(item => <Primitive.Item className={resolveSlotClass(slotProps, 'item')} key={item.value} value={item.value} disabled={Boolean(disabled || item.disabled)}>
+        <div className={resolveSlotClass(slotProps, 'heading', 'rd-collapse-heading')} role="heading" aria-level={headingLevel}>
+          <Primitive.ItemTrigger className={resolveSlotClass(slotProps, 'itemTrigger')}>
             <span>{item.label}</span>
-            <Primitive.ItemIndicator>⌄</Primitive.ItemIndicator>
+            <Primitive.ItemIndicator className={resolveSlotClass(slotProps, 'itemIndicator')}>⌄</Primitive.ItemIndicator>
           </Primitive.ItemTrigger>
         </div>
-        <Primitive.ItemContent>{renderPanel ? renderPanel(item) : item.content}</Primitive.ItemContent>
+        <Primitive.ItemContent className={resolveSlotClass(slotProps, 'itemContent')}>{renderPanel ? renderPanel(item) : item.content}</Primitive.ItemContent>
       </Primitive.Item>)}
     </Primitive.Root>
   </div>

@@ -1,25 +1,29 @@
 <script lang="ts">
+  import { untrack } from 'svelte'
+  import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
   import { Toast as Primitive, Toaster, createToaster } from '@destyler-ui/svelte/toast'
   import { bindToastHost, readyToastGroup, toastMessageView, type ToastProps } from '../Toast'
   import { validateAccessibleText } from '../accessible-text'
 
-  let { controller, label = 'Notifications' }: ToastProps = $props()
+  let { controller, label = 'Notifications', slotProps, rootProps, rootRef }: ToastProps = $props()
   const toaster = createToaster(readyToastGroup)
   let host = $state<HTMLDivElement>()
   $effect(() => { if (host) return bindToastHost(controller, toaster, host) })
+  const readyRoot=$derived(resolveRootApi(rootProps,'rd-component rd-toast'))
+  $effect(()=>{const callback=rootRef,node=host;return untrack(()=>attachRootRef(callback,node))})
 </script>
 
-<div class="rd-component rd-toast" bind:this={host}>
-  <Toaster {toaster} aria-label={validateAccessibleText(label, 'Toast', 'label')} aria-atomic={false}>
+<div class={readyRoot.className} {...readyRoot.attributes} bind:this={host}>
+  <Toaster class={resolveSlotClass(slotProps, 'region')} {toaster} aria-label={validateAccessibleText(label, 'Toast', 'label')} aria-atomic={false}>
     {#snippet children(options)}
       {@const message = toastMessageView(options().id, options().meta)}
-      <Primitive.Root role="group" aria-atomic={false} tabindex={-1}
+      <Primitive.Root class={resolveSlotClass(slotProps, 'root')} role="group" aria-atomic={false} tabindex={-1}
         aria-labelledby={message.titleId} aria-describedby={message.descriptionId}>
-        <div>
-          <Primitive.Title>{message.title}</Primitive.Title>
-          {#if message.description}<Primitive.Description>{message.description}</Primitive.Description>{/if}
+        <div class={resolveSlotClass(slotProps, 'body')}>
+          <Primitive.Title class={resolveSlotClass(slotProps, 'title')}>{message.title}</Primitive.Title>
+          {#if message.description}<Primitive.Description class={resolveSlotClass(slotProps, 'description')}>{message.description}</Primitive.Description>{/if}
         </div>
-        <Primitive.CloseTrigger aria-label={message.closeLabel}><span aria-hidden="true">×</span></Primitive.CloseTrigger>
+        <Primitive.CloseTrigger class={resolveSlotClass(slotProps, 'closeTrigger')} aria-label={message.closeLabel}><span aria-hidden="true">×</span></Primitive.CloseTrigger>
       </Primitive.Root>
     {/snippet}
   </Toaster>

@@ -37,12 +37,15 @@ test('Measured semantic colors remain wired to errors and focus indicators',()=>
 // engine and cannot prove that these states are rendered, focused or unclipped.
 for(const [state,selector] of [
  ['accent button','.rd-component .rd-button'],
+ ['standalone accent button','.rd-component.rd-button'],
  ['checked Checkbox','.rd-component [data-scope="checkbox"][data-part="control"][data-state="checked"]'],
  ['highlighted Select item','.rd-component [data-scope="select"][data-part="item"][data-highlighted]'],
 ])test(`Ready ${state}: declares the measured on-accent/accent pair`,()=>{
- const blocks=[...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(([,selectors])=>selectors.trim()===selector)
- assert.equal(blocks.length,1,`Expected one explicit rule for ${selector}`)
- const declarations=Object.fromEntries(blocks[0][2].split(';').filter(part=>part.trim()).map(part=>{const colon=part.indexOf(':');return [part.slice(0,colon).trim(),part.slice(colon+1).trim()]}))
+ // The same explicit selector may appear in a shared geometry rule and a later color rule.
+ // Accumulate its declarations in source order, including comma-separated selector lists.
+ const blocks=[...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(([,selectors])=>selectors.split(',').some(part=>part.trim()===selector))
+ assert.ok(blocks.length,`Expected an explicit rule for ${selector}`)
+ const declarations=Object.fromEntries(blocks.flatMap(([, ,body])=>body.split(';').filter(part=>part.trim()).map(part=>{const colon=part.indexOf(':');return [part.slice(0,colon).trim(),part.slice(colon+1).trim()]})))
  assert.equal(declarations.background,'var(--rd-accent,#3155d9)',`${state} background must use the measured accent`)
  assert.equal(declarations.color,'var(--rd-on-accent,#fff)',`${state} foreground must use the measured on-accent`)
 })

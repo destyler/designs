@@ -1,4 +1,5 @@
-import { useId, useMemo, useState } from 'react'
+import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
+import { useId, useMemo, useState, useEffect, useRef } from 'react'
 import { Combobox as Primitive, createListCollection, useFieldContext } from '@destyler-ui/react'
 import { comboboxOptions, comboboxPosition, comboboxText, comboboxTranslations, filterCombobox, selectedCombobox, type ComboboxProps } from '../Combobox'
 import { describeField } from '../switch-description'
@@ -23,26 +24,29 @@ export function Combobox(props: ComboboxProps) {
     setQuery(null)
     props.onValueChange?.(next)
   }
-  return <div className="rd-component rd-combobox">
-    <Primitive.Root collection={collection} value={value} inputValue={query ?? selected?.label ?? ''}
+  const wrapper=useRef<HTMLDivElement>(null)
+  const readyRoot=resolveRootApi(props.rootProps,'rd-component rd-combobox')
+  useEffect(()=>attachRootRef(props.rootRef,wrapper.current),[props.rootRef])
+  return <div ref={wrapper} className={readyRoot.className} {...readyRoot.attributes}>
+    <Primitive.Root className={resolveSlotClass(props.slotProps,'root')} collection={collection} value={value} inputValue={query ?? selected?.label ?? ''}
       highlightedValue={items.some(item => item.value === highlight) ? highlight : null}
       onHighlightChange={({ highlightedValue }) => setHighlight(highlightedValue)} disabled={props.disabled} placeholder={props.placeholder} selectionBehavior="preserve" positioning={comboboxPosition} translations={comboboxTranslations}
       onInputValueChange={details => setQuery(details.inputValue)} onValueChange={details => change(details.value)}
       onOpenChange={({ open: next }) => { setOpen(next); if (!next) setQuery(null) }}>
-      <Primitive.Label>{label}</Primitive.Label>
-      <Primitive.Control>
-        <Primitive.Input aria-describedby={description.describedBy} />
-        <Primitive.ClearTrigger tabIndex={0}><span aria-hidden="true">×</span></Primitive.ClearTrigger>
-        <Primitive.Trigger><span aria-hidden="true">⌄</span></Primitive.Trigger>
+      <Primitive.Label className={resolveSlotClass(props.slotProps,'label')}>{label}</Primitive.Label>
+      <Primitive.Control className={resolveSlotClass(props.slotProps,'control')}>
+        <Primitive.Input className={resolveSlotClass(props.slotProps,'input')} aria-describedby={description.describedBy} />
+        <Primitive.ClearTrigger className={resolveSlotClass(props.slotProps,'clearTrigger')} tabIndex={0}><span aria-hidden="true">×</span></Primitive.ClearTrigger>
+        <Primitive.Trigger className={resolveSlotClass(props.slotProps,'trigger')}><span aria-hidden="true">⌄</span></Primitive.Trigger>
       </Primitive.Control>
-      <Primitive.Positioner>
-        <Primitive.Content aria-label={label}>{items.map(item => <Primitive.Item key={item.value} item={item}>
-          <Primitive.ItemText>{item.label}</Primitive.ItemText>
-          <Primitive.ItemIndicator aria-hidden="true">✓</Primitive.ItemIndicator>
+      <Primitive.Positioner className={resolveSlotClass(props.slotProps,'positioner')}>
+        <Primitive.Content className={resolveSlotClass(props.slotProps,'content')} aria-label={label}>{items.map(item => <Primitive.Item className={resolveSlotClass(props.slotProps,'item')} key={item.value} item={item}>
+          <Primitive.ItemText className={resolveSlotClass(props.slotProps,'itemText')}>{item.label}</Primitive.ItemText>
+          <Primitive.ItemIndicator className={resolveSlotClass(props.slotProps,'itemIndicator')} aria-hidden="true">✓</Primitive.ItemIndicator>
         </Primitive.Item>)}</Primitive.Content>
-        {open && !items.length && <p role="status" aria-live="polite" className="rd-combobox-empty">{emptyMessage}</p>}
+        {open && !items.length && <p role="status" aria-live="polite" className={resolveSlotClass(props.slotProps,'empty','rd-combobox-empty')}>{emptyMessage}</p>}
       </Primitive.Positioner>
     </Primitive.Root>
-    {description.hasDescription && <p id={description.descriptionId} className="rd-description">{props.description}</p>}
+    {description.hasDescription && <p id={description.descriptionId} className={resolveSlotClass(props.slotProps,'description','rd-description')}>{props.description}</p>}
   </div>
 }

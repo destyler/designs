@@ -1,15 +1,20 @@
+import { useEffect, useRef } from 'react'
+import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import { Timer as Primitive } from '@destyler-ui/react'
 import { readyTimerInterval, resetReadyTimer, timerAction, timerActionLabel, timerDisplay, timerText, type TimerProps } from '../Timer'
 
 export function Timer(props: TimerProps) {
   const text = timerText(props)
-  return <div className="rd-component rd-timer">
-    <Primitive.Root role="group" aria-label={text.label} interval={readyTimerInterval}>
+  const wrapper = useRef<HTMLDivElement>(null)
+  const readyRoot=resolveRootApi(props.rootProps,'rd-component rd-timer')
+  useEffect(()=>attachRootRef(props.rootRef,wrapper.current),[props.rootRef])
+  return <div className={readyRoot.className} {...readyRoot.attributes} ref={wrapper}>
+    <Primitive.Root className={resolveSlotClass(props.slotProps, 'root')} role="group" aria-label={text.label} interval={readyTimerInterval}>
       <Primitive.Context>{timer => <>
-        <Primitive.Area aria-live="off">{timerDisplay(timer.formattedTime)}</Primitive.Area>
-        <Primitive.Control>
-          <Primitive.ActionTrigger action={timerAction(timer)} className="rd-button">{timerActionLabel(timer, text)}</Primitive.ActionTrigger>
-          <button type="button" className="rd-button" onClick={() => resetReadyTimer(timer)}>{text.resetLabel}</button>
+        <Primitive.Area className={resolveSlotClass(props.slotProps, 'area')} aria-live="off">{timerDisplay(timer.formattedTime)}</Primitive.Area>
+        <Primitive.Control className={resolveSlotClass(props.slotProps, 'control')}>
+          <Primitive.ActionTrigger action={timerAction(timer)} className={resolveSlotClass(props.slotProps, 'actionTrigger', 'rd-button')}>{timerActionLabel(timer, text)}</Primitive.ActionTrigger>
+          <button type="button" className={resolveSlotClass(props.slotProps, 'resetTrigger', 'rd-button')} onClick={() => resetReadyTimer(timer)}>{text.resetLabel}</button>
         </Primitive.Control>
       </>}</Primitive.Context>
     </Primitive.Root>

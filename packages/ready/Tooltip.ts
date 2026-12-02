@@ -1,6 +1,8 @@
+import type { ReadySlotProps, TooltipSlot, ReadyRootOptions } from './component-api'
 import { validateAccessibleText } from './accessible-text'
 
-export interface TooltipProps {
+export interface TooltipProps extends ReadyRootOptions {
+  slotProps?: ReadySlotProps<TooltipSlot>
   /** Visible, accessible button name, distinct from the supplementary text. */
   trigger: string
   /** Supplementary plain text; interactive content belongs in Popover. */

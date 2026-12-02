@@ -1,4 +1,4 @@
-.rd-component.rd-calendar { width:min(100%,22rem); padding:var(--rd-space,12px); border:1px solid var(--rd-border,#7b8799); border-radius:var(--rd-radius,10px); background:var(--rd-surface,#fff); }
+.rd-component.rd-calendar { box-sizing:border-box; width:min(100%,22rem); padding:var(--rd-space,12px); border:1px solid var(--rd-border,#7b8799); border-radius:var(--rd-radius,10px); background:var(--rd-surface,#fff); }
 .rd-calendar .rd-calendar-header { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:4px; align-items:center; text-align:center; }
 .rd-calendar .rd-calendar-month { font-weight:600; overflow-wrap:anywhere; }
 .rd-calendar [data-scope="calendar"][data-part="table"] { table-layout:fixed; width:100%; border-spacing:2px; margin-top:4px; }

@@ -1,6 +1,8 @@
+import type { ReadySlotProps, PopoverSlot, ReadyRootOptions } from './component-api'
 import { validateAccessibleText } from './accessible-text'
 
-export interface PopoverProps {
+export interface PopoverProps extends ReadyRootOptions {
+  slotProps?: ReadySlotProps<PopoverSlot>
   trigger: string
   title: string
   description?: string

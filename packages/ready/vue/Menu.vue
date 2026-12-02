@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { resolveSlotClass } from '../component-api'
 import { computed, useId } from 'vue'
 import { Menu as Primitive } from '@destyler-ui/vue'
 import { allowMenuTab, emitMenuSelection, matchMenuClick, menuPosition, prepareMenu, preserveMenuOutsideFocus, type MenuProps } from '../Menu'
@@ -14,13 +15,13 @@ const entries = computed(() => prepareMenu(props.trigger, props.items, id))
     @select="emitMenuSelection(entries, $event.value, value => emit('select', value))"
     @open-change="emit('openChange', $event.open)" @focus-outside="preserveMenuOutsideFocus">
     <Primitive.Context v-slot="api">
-      <div class="rd-component rd-menu" @click.capture="matchMenuClick($event, api)" @keydown.capture="allowMenuTab">
-        <Primitive.Trigger :disabled="entries.every(item => item.disabled)">
+      <div :class="resolveSlotClass(props.slotProps, 'root', 'rd-component rd-menu')" @click.capture="matchMenuClick($event, api)" @keydown.capture="allowMenuTab">
+        <Primitive.Trigger :class="resolveSlotClass(props.slotProps, 'trigger')" :disabled="entries.every(item => item.disabled)">
           {{ trigger }}<span aria-hidden="true">⌄</span>
         </Primitive.Trigger>
-        <Primitive.Positioner>
-          <Primitive.Content>
-            <Primitive.Item v-for="item in entries" :key="item.id" :value="item.id" :value-text="item.label" :disabled="item.disabled">
+        <Primitive.Positioner :class="resolveSlotClass(props.slotProps, 'positioner')">
+          <Primitive.Content :class="resolveSlotClass(props.slotProps, 'content')">
+            <Primitive.Item :class="resolveSlotClass(props.slotProps, 'item')" v-for="item in entries" :key="item.id" :value="item.id" :value-text="item.label" :disabled="item.disabled">
               {{ item.label }}
             </Primitive.Item>
           </Primitive.Content>

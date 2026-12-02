@@ -1,24 +1,28 @@
-import { useId, type ReactNode } from 'react'
+import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
+import { useId, type ReactNode, useEffect, useRef } from 'react'
 import { Popover as Primitive } from '@destyler-ui/react'
 import { popoverPositioning, popoverText } from '../Popover'
 import type { PopoverProps } from '../Popover'
 
 export type { PopoverProps } from '../Popover'
 
-export function Popover({ trigger, title, description, closeLabel, open, defaultOpen, onOpenChange, children }: PopoverProps & { children?: ReactNode }) {
+export function Popover({ trigger, title, description, closeLabel, open, defaultOpen, onOpenChange, children, slotProps, rootProps, rootRef }: PopoverProps & { children?: ReactNode }) {
   const text = popoverText(trigger, title, closeLabel, description)
   const id = useId()
   const ids = { title: `${id}-title`, description: `${id}-description` }
-  return <div className="rd-component rd-popover">
+  const wrapper = useRef<HTMLDivElement>(null)
+  const readyRoot = resolveRootApi(rootProps,'rd-component rd-popover')
+  useEffect(() => attachRootRef(rootRef, wrapper.current), [rootRef])
+  return <div className={readyRoot.className} {...readyRoot.attributes} ref={wrapper}>
     <Primitive.Root open={open} defaultOpen={defaultOpen} modal={false} portalled={false}
       positioning={popoverPositioning} ids={ids} onOpenChange={event => onOpenChange?.(event.open)}>
-      <Primitive.Trigger className="rd-button">{text.trigger}</Primitive.Trigger>
-      <Primitive.Positioner>
-        <Primitive.Content aria-labelledby={ids.title} aria-describedby={text.description ? ids.description : undefined}>
-          <Primitive.Title>{text.title}</Primitive.Title>
-          {text.description && <Primitive.Description>{text.description}</Primitive.Description>}
-          <div className="rd-popover-body">{children}</div>
-          <Primitive.CloseTrigger className="rd-button" aria-label={text.closeLabel}>{text.closeLabel}</Primitive.CloseTrigger>
+      <Primitive.Trigger className={resolveSlotClass(slotProps, 'trigger', 'rd-button')}>{text.trigger}</Primitive.Trigger>
+      <Primitive.Positioner className={resolveSlotClass(slotProps, 'positioner')}>
+        <Primitive.Content className={resolveSlotClass(slotProps, 'content')} aria-labelledby={ids.title} aria-describedby={text.description ? ids.description : undefined}>
+          <Primitive.Title className={resolveSlotClass(slotProps, 'title')}>{text.title}</Primitive.Title>
+          {text.description && <Primitive.Description className={resolveSlotClass(slotProps, 'description')}>{text.description}</Primitive.Description>}
+          <div className={resolveSlotClass(slotProps, 'body', 'rd-popover-body')}>{children}</div>
+          <Primitive.CloseTrigger className={resolveSlotClass(slotProps, 'closeTrigger', 'rd-button')} aria-label={text.closeLabel}>{text.closeLabel}</Primitive.CloseTrigger>
         </Primitive.Content>
       </Primitive.Positioner>
     </Primitive.Root>

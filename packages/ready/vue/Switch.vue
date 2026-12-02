@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, useId, ref, watchPostEffect } from 'vue'
+import { resolveRootApi, attachRootRef, attachNativeRef, resolveSlotClass, resolveRecipeApi } from '../component-api'
+import { computed, useId, ref, watchPostEffect, watch } from 'vue'
 import { Switch as Primitive, useFieldContext } from '@destyler-ui/vue'
 import { validateAccessibleText } from '../accessible-text'
 import { describeField } from '../switch-description'
@@ -18,17 +19,20 @@ function change({ checked }: { checked: boolean }) {
   emit('update:checked', checked)
   emit('checkedChange', checked)
 }
+const root = computed(()=>resolveRootApi(props.rootProps))
+watch([()=>props.rootRef,element],([callback,node],_,onCleanup)=>{const cleanup=attachRootRef(callback,node);if(cleanup)onCleanup(cleanup)},{flush:'post'})
+watch([()=>props.inputRef,element],([callback,node],_,onCleanup)=>{const cleanup=attachNativeRef('switch',callback,node);if(cleanup)onCleanup(cleanup)},{flush:'post'})
 </script>
 
 <template>
-  <div ref="element" class="rd-component">
-    <Primitive.Root :checked="checked" :default-checked="defaultChecked" :disabled="disabled" :required="required" :name="name" :value="value"
+  <div ref="element" :class="root.className" v-bind="{...root.attributes,...resolveRecipeApi('switch',{size})}">
+    <Primitive.Root :class="resolveSlotClass(slotProps,'root')" :checked="checked" :default-checked="defaultChecked" :disabled="disabled" :required="required" :name="name" :value="value"
       :invalid="Boolean(error) || field?.invalid" @checked-change="change">
-      <Primitive.Control><Primitive.Thumb /></Primitive.Control>
-      <Primitive.Label>{{ validateAccessibleText(label, 'Switch', 'label') }}</Primitive.Label>
+      <Primitive.Control :class="resolveSlotClass(slotProps,'control')"><Primitive.Thumb :class="resolveSlotClass(slotProps,'thumb')" /></Primitive.Control>
+      <Primitive.Label :class="resolveSlotClass(slotProps,'label')">{{ validateAccessibleText(label, 'Switch', 'label') }}</Primitive.Label>
       <Primitive.HiddenInput role="switch" :aria-describedby="text.describedBy" />
     </Primitive.Root>
-    <p v-if="text.hasDescription" :id="text.descriptionId" class="rd-description">{{ description }}</p>
-    <p v-if="error" :id="text.errorId" class="rd-error">{{ error }}</p>
+    <p v-if="text.hasDescription" :id="text.descriptionId" :class="resolveSlotClass(slotProps,'description','rd-description')">{{ description }}</p>
+    <p v-if="error" :id="text.errorId" :class="resolveSlotClass(slotProps,'error','rd-error')">{{ error }}</p>
   </div>
 </template>

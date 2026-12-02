@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
   import { onDestroy, untrack } from 'svelte';
   import { useTour } from '@destyler-ui/svelte/tour';
   import { createTourSession, prepareTour, tourDialogProps, tourLabel, tourOptions, type TourProps } from '../Tour';
@@ -14,22 +15,25 @@
   const action = $derived(api().lastStep
     ? api().getActionTriggerProps({ action: { label: 'Finish', action: ({ dismiss }) => session.finish(dismiss) } })
     : api().getActionTriggerProps({ action: { label: 'Next', action: 'next' } }));
+  let wrapper: HTMLDivElement
+  const readyRoot=$derived(resolveRootApi(props.rootProps,'rd-component rd-tour'))
+  $effect(()=>{const callback=props.rootRef,node=wrapper;return untrack(()=>attachRootRef(callback,node))})
 </script>
 
-<div class="rd-component rd-tour">
-  <button type="button" aria-haspopup="dialog" class="rd-tour-start" onclick={event => session.start(dialog, event.currentTarget, api().start)}>
+<div class={readyRoot.className} {...readyRoot.attributes} bind:this={wrapper}>
+  <button type="button" aria-haspopup="dialog" class={resolveSlotClass(props.slotProps, 'trigger', 'rd-tour-start')} onclick={event => session.start(dialog, event.currentTarget, api().start)}>
     {tourLabel(props.label)}
   </button>
-  <dialog {...tourDialogProps(api().getContentProps())} bind:this={dialog} oncancel={session.cancel} onclose={session.close}>
-    <header class="rd-tour-head">
-      <span {...api().getProgressTextProps()} role="status">{Math.max(1, api().stepIndex + 1)} of {api().totalSteps}</span>
-      <button {...api().getCloseTriggerProps()}>Close</button>
+  <dialog class={resolveSlotClass(props.slotProps, 'content')} {...tourDialogProps(api().getContentProps())} bind:this={dialog} oncancel={session.cancel} onclose={session.close}>
+    <header class={resolveSlotClass(props.slotProps, 'header', 'rd-tour-head')}>
+      <span class={resolveSlotClass(props.slotProps, 'progress')} {...api().getProgressTextProps()} role="status">{Math.max(1, api().stepIndex + 1)} of {api().totalSteps}</span>
+      <button class={resolveSlotClass(props.slotProps, 'closeTrigger')} {...api().getCloseTriggerProps()}>Close</button>
     </header>
-    <h2 {...api().getTitleProps()}>{step.title}</h2>
-    <p {...api().getDescriptionProps()}>{step.description}</p>
-    <div class="rd-tour-actions">
-      <button {...api().getActionTriggerProps({ action: { label: 'Back', action: 'prev' } })}>Back</button>
-      <button {...action}>{api().lastStep ? 'Finish' : 'Next'}</button>
+    <h2 class={resolveSlotClass(props.slotProps, 'title')} {...api().getTitleProps()}>{step.title}</h2>
+    <p class={resolveSlotClass(props.slotProps, 'description')} {...api().getDescriptionProps()}>{step.description}</p>
+    <div class={resolveSlotClass(props.slotProps, 'actions', 'rd-tour-actions')}>
+      <button class={resolveSlotClass(props.slotProps, 'backTrigger')} {...api().getActionTriggerProps({ action: { label: 'Back', action: 'prev' } })}>Back</button>
+      <button class={resolveSlotClass(props.slotProps, 'nextTrigger')} {...action}>{api().lastStep ? 'Finish' : 'Next'}</button>
     </div>
   </dialog>
 </div>

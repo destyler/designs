@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { resolveSlotClass } from '../component-api'
 import { computed, ref, useId, watch } from 'vue';
 import { useSignature } from '@destyler-ui/vue';
 import { createSignatureSession, signatureClearButton, signatureDrawing, signatureHint, signatureLabels,
@@ -24,22 +25,22 @@ function onDown(event: PointerEvent) {
 </script>
 
 <template>
-  <div v-bind="api.getRootProps()" class="rd-component rd-signature" role="group" :aria-labelledby="labelId" :aria-describedby="hint">
-    <span :id="labelId" data-scope="signature" data-part="label">{{ label }}</span>
-    <p :id="hint" class="rd-signature-hint">{{ signatureHint }}</p>
-    <div v-bind="signatureSurface(api.getControlProps())" aria-hidden="true"
+  <div v-bind="api.getRootProps()" :class="resolveSlotClass(props.slotProps, 'root', 'rd-component rd-signature')" role="group" :aria-labelledby="labelId" :aria-describedby="hint">
+    <span :class="resolveSlotClass(props.slotProps, 'label')" :id="labelId" data-scope="signature" data-part="label">{{ label }}</span>
+    <p :id="hint" :class="resolveSlotClass(props.slotProps, 'hint', 'rd-signature-hint')">{{ signatureHint }}</p>
+    <div :class="resolveSlotClass(props.slotProps, 'control')" v-bind="signatureSurface(api.getControlProps())" aria-hidden="true"
       @pointerdown.capture="onDown" @pointerup.capture="session.up($event.pointerId)"
       @pointercancel.capture="session.abort(api.clear, $event.pointerId)"
       @lostpointercapture="session.abort(api.clear, $event.pointerId)" @contextmenu.capture="session.abort(api.clear)">
-      <span v-bind="api.getGuideProps()" />
-      <svg v-bind="api.getSegmentProps()">
-        <path v-for="(path, index) in paths" :key="index" v-bind="api.getSegmentPathProps({ path })" />
-        <path v-if="api.currentPath" v-bind="api.getSegmentPathProps({ path: api.currentPath })" data-draft="" />
+      <span :class="resolveSlotClass(props.slotProps, 'guide')" v-bind="api.getGuideProps()" />
+      <svg :class="resolveSlotClass(props.slotProps, 'segment')" v-bind="api.getSegmentProps()">
+        <path :class="resolveSlotClass(props.slotProps, 'segmentPath')" v-for="(path, index) in paths" :key="index" v-bind="api.getSegmentPathProps({ path })" />
+        <path :class="resolveSlotClass(props.slotProps, 'segmentPath')" v-if="api.currentPath" v-bind="api.getSegmentPathProps({ path: api.currentPath })" data-draft="" />
       </svg>
     </div>
-    <div class="rd-signature-actions">
-      <p role="status">{{ signatureStatus(paths.length) }}</p>
-      <button v-bind="signatureClearButton(api.getClearTriggerProps())" @click="session.clear(api.clear, $event.currentTarget as HTMLButtonElement)">Clear</button>
+    <div :class="resolveSlotClass(props.slotProps, 'actions', 'rd-signature-actions')">
+      <p :class="resolveSlotClass(props.slotProps, 'status')" role="status">{{ signatureStatus(paths.length) }}</p>
+      <button :class="resolveSlotClass(props.slotProps, 'clearTrigger')" v-bind="signatureClearButton(api.getClearTriggerProps())" @click="session.clear(api.clear, $event.currentTarget as HTMLButtonElement)">Clear</button>
     </div>
   </div>
 </template>

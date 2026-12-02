@@ -1,5 +1,6 @@
+import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import { Splitter as Primitive } from '@destyler-ui/solid/splitter';
-import { createMemo, type JSX } from 'solid-js';
+import { createMemo, type JSX, createEffect, onCleanup, untrack } from 'solid-js';
 import { preventSplitterHover, resolveSplitter, splitterFirstSize, splitterPanels, type SplitterProps } from '../Splitter';
 
 type Props = SplitterProps & {
@@ -10,16 +11,19 @@ type Props = SplitterProps & {
 export function Splitter(props: Props) {
   const layout = createMemo(() => resolveSplitter(props));
 
+  let wrapper: HTMLDivElement | undefined
+  const readyRoot = createMemo(() => resolveRootApi(props.rootProps,'rd-splitter'))
+  createEffect(() => { const callback = props.rootRef; const cleanup = untrack(() => attachRootRef(callback, wrapper)); if (cleanup) onCleanup(cleanup) })
   return (
-    <div class="rd-splitter" on:pointerover={{ capture: true, handleEvent: preventSplitterHover }} data-orientation={layout().orientation}>
-      <Primitive.Root defaultSize={layout().defaultSize} orientation={layout().orientation} onSizeChange={({ size }) => {
+    <div ref={wrapper} class={readyRoot().className} {...readyRoot().attributes} on:pointerover={{ capture: true, handleEvent: preventSplitterHover }} data-orientation={layout().orientation}>
+      <Primitive.Root class={resolveSlotClass(props.slotProps, 'root')} defaultSize={layout().defaultSize} orientation={layout().orientation} onSizeChange={({ size }) => {
         const first = splitterFirstSize(size);
         if (first !== undefined) props.onSizeChange?.(first);
       }}>
-        <Primitive.Panel id={splitterPanels.first}>{props.first}</Primitive.Panel>
-        <Primitive.ResizeTrigger id={splitterPanels.handle} step={layout().step} disabled={layout().disabled}
+        <Primitive.Panel class={resolveSlotClass(props.slotProps, 'panel')} id={splitterPanels.first}>{props.first}</Primitive.Panel>
+        <Primitive.ResizeTrigger class={resolveSlotClass(props.slotProps, 'resizeTrigger')} id={splitterPanels.handle} step={layout().step} disabled={layout().disabled}
           type="button" tabindex={layout().disabled ? -1 : 0} aria-disabled={layout().disabled || undefined} aria-label={layout().label} />
-        <Primitive.Panel id={splitterPanels.second}>{props.second}</Primitive.Panel>
+        <Primitive.Panel class={resolveSlotClass(props.slotProps, 'panel')} id={splitterPanels.second}>{props.second}</Primitive.Panel>
       </Primitive.Root>
     </div>
   );

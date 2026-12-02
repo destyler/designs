@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref, useId } from 'vue'
+import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
+import { computed, onMounted, onUnmounted, ref, useId, watch } from 'vue'
 import { OtpInput as Primitive } from '@destyler-ui/vue'
 import { otpComplete, otpDigitCount, otpDigits, otpLabel, otpPaste, otpProposedDigits, syncOtpDigits, watchOtpReset } from '../OTPInput'
 import type { OTPInputProps } from '../OTPInput'
@@ -38,16 +39,18 @@ function paste(event: ClipboardEvent, index: number) {
   const next = otpPaste(event, digits.value, index)
   if (next) change(next)
 }
+const readyRoot=computed(()=>resolveRootApi(props.rootProps))
+watch([()=>props.rootRef,element],([callback,node],_,onCleanup)=>{const cleanup=attachRootRef(callback,node);if(cleanup)onCleanup(cleanup)},{flush:'post'})
 </script>
 
 <template>
-  <div ref="element" class="rd-component">
-    <Primitive.Root :model-value="digits" type="numeric" :disabled="Boolean(disabled)" :mask="mask"
+  <div ref="element" :class="readyRoot.className" v-bind="readyRoot.attributes">
+    <Primitive.Root :class="resolveSlotClass(slotProps,'root')" :model-value="digits" type="numeric" :disabled="Boolean(disabled)" :mask="mask"
       role="group" :aria-labelledby="id" :translations="{ inputLabel: (index, n) => `${text} (${index + 1}/${n})` }"
       @value-change="nativeChange">
-      <span :id="id" class="rd-otp-label">{{ text }}</span>
-      <Primitive.Control>
-        <Primitive.Input v-for="(_, index) in digits" :key="index" :index="index" :required="required"
+      <span :id="id" :class="resolveSlotClass(slotProps,'label','rd-otp-label')">{{ text }}</span>
+      <Primitive.Control :class="resolveSlotClass(slotProps,'control')">
+        <Primitive.Input :class="resolveSlotClass(slotProps,'input')" v-for="(_, index) in digits" :key="index" :index="index" :required="required"
           pattern="[0-9]" :autocomplete="index === 0 ? 'one-time-code' : 'off'" @paste="paste($event, index)" />
       </Primitive.Control>
       <input v-if="name" type="hidden" :name="name" :value="!disabled && complete ? digits.join('') : ''" :disabled="disabled || !complete" />

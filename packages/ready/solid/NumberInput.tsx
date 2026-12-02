@@ -1,4 +1,5 @@
-import { createEffect, createMemo, createUniqueId, Show } from 'solid-js'
+import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
+import { createEffect, createMemo, createUniqueId, Show, onCleanup, untrack } from 'solid-js'
 import { NumberInput as Primitive } from '@destyler-ui/solid/number-input'
 import { useFieldContext } from '@destyler-ui/solid/field'
 import { numberInputOptions, type NumberInputProps } from '../NumberInput'
@@ -11,18 +12,21 @@ export function NumberInput(props: NumberInputProps) {
   const options = createMemo(() => numberInputOptions(props))
   const text = createMemo(() => describeField(id, props.description, props.error, field?.()?.ariaDescribedby))
   createEffect(() => input?.setCustomValidity(props.error ?? ''))
-  return <div class="rd-component">
-    <Primitive.Root {...options()} name={props.name} form={props.form} value={props.value} defaultValue={props.defaultValue}
+  let wrapper:HTMLDivElement|undefined
+  const readyRoot=createMemo(()=>resolveRootApi(props.rootProps))
+  createEffect(()=>{const callback=props.rootRef;const cleanup=untrack(()=>attachRootRef(callback,wrapper));if(cleanup)onCleanup(cleanup)})
+  return <div ref={wrapper} class={readyRoot().className} {...readyRoot().attributes}>
+    <Primitive.Root class={resolveSlotClass(props.slotProps,'root')} {...options()} name={props.name} form={props.form} value={props.value} defaultValue={props.defaultValue}
       disabled={props.disabled} required={props.required} readOnly={props.readOnly}
       invalid={Boolean(props.error) || field?.()?.invalid} onValueChange={event => props.onValueChange?.(event.value)}>
-      <Primitive.Label>{props.label}</Primitive.Label>
-      <Primitive.Control>
-        <Primitive.DecrementTrigger><span aria-hidden="true">−</span></Primitive.DecrementTrigger>
-        <Primitive.Input ref={input} aria-describedby={text().describedBy} />
-        <Primitive.IncrementTrigger><span aria-hidden="true">+</span></Primitive.IncrementTrigger>
+      <Primitive.Label class={resolveSlotClass(props.slotProps,'label')}>{props.label}</Primitive.Label>
+      <Primitive.Control class={resolveSlotClass(props.slotProps,'control')}>
+        <Primitive.DecrementTrigger class={resolveSlotClass(props.slotProps,'decrementTrigger')}><span aria-hidden="true">−</span></Primitive.DecrementTrigger>
+        <Primitive.Input class={resolveSlotClass(props.slotProps,'input')} ref={input} aria-describedby={text().describedBy} />
+        <Primitive.IncrementTrigger class={resolveSlotClass(props.slotProps,'incrementTrigger')}><span aria-hidden="true">+</span></Primitive.IncrementTrigger>
       </Primitive.Control>
     </Primitive.Root>
-    <Show when={text().hasDescription}><p id={text().descriptionId} class="rd-description">{props.description}</p></Show>
-    <Show when={props.error}><p id={text().errorId} class="rd-error">{props.error}</p></Show>
+    <Show when={text().hasDescription}><p id={text().descriptionId} class={resolveSlotClass(props.slotProps,'description','rd-description')}>{props.description}</p></Show>
+    <Show when={props.error}><p id={text().errorId} class={resolveSlotClass(props.slotProps,'error','rd-error')}>{props.error}</p></Show>
   </div>
 }

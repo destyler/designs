@@ -1,4 +1,5 @@
-import { createMemo, For, Show } from 'solid-js'
+import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
+import { createEffect, onCleanup, untrack, createMemo, For, Show } from 'solid-js'
 import { Breadcrumbs as Primitive } from '@destyler-ui/solid/breadcrumbs'
 import { prepareBreadcrumbs } from '../Breadcrumbs'
 import type { BreadcrumbsItem, BreadcrumbsProps } from '../Breadcrumbs'
@@ -7,12 +8,15 @@ export type { BreadcrumbsItem, BreadcrumbsProps } from '../Breadcrumbs'
 
 export function Breadcrumbs(props: BreadcrumbsProps & { onNavigate?: (event: MouseEvent, item: BreadcrumbsItem) => void }) {
   const trail = createMemo(() => prepareBreadcrumbs(props.items))
-  return <div class="rd-component">
-    <Primitive.Root items={trail()} aria-label={props.label ?? 'Breadcrumb'}>
-      <Primitive.List>
-        <For each={trail()}>{(item, index) => <Primitive.Item item={item} aria-label={undefined}>
-          <Show when={index() > 0}><Primitive.Separator>{props.separator ?? '/'}</Primitive.Separator></Show>
-          <Primitive.Link item={item} onClick={(event: MouseEvent) => { if (item.href) props.onNavigate?.(event, item.source) }}>
+  let wrapper: HTMLDivElement | undefined
+  const readyRoot = createMemo(() => resolveRootApi(props.rootProps))
+  createEffect(() => { const callback = props.rootRef; const cleanup = untrack(() => attachRootRef(callback, wrapper)); if (cleanup) onCleanup(cleanup) })
+  return <div ref={wrapper} class={readyRoot().className} {...readyRoot().attributes}>
+    <Primitive.Root class={resolveSlotClass(props.slotProps, 'root')} items={trail()} aria-label={props.label ?? 'Breadcrumb'}>
+      <Primitive.List class={resolveSlotClass(props.slotProps, 'list')}>
+        <For each={trail()}>{(item, index) => <Primitive.Item class={resolveSlotClass(props.slotProps, 'item')} item={item} aria-label={undefined}>
+          <Show when={index() > 0}><Primitive.Separator class={resolveSlotClass(props.slotProps, 'separator')}>{props.separator ?? '/'}</Primitive.Separator></Show>
+          <Primitive.Link class={resolveSlotClass(props.slotProps, 'link')} item={item} onClick={(event: MouseEvent) => { if (item.href) props.onNavigate?.(event, item.source) }}>
             {item.label}
           </Primitive.Link>
         </Primitive.Item>}</For>

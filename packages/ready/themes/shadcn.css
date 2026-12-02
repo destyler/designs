@@ -1,0 +1,70 @@
+/* New York-inspired Ready consumer theme, adapted from the pinned shadcn
+   reference (MIT); no Tailwind runtime, host reset, or Storybook dependency.
+   Import after Ready's base theme.css. An explicit theme boundary isolates
+   geometry as well as inherited tokens from nested Default/Midnight scopes. */
+[data-rd-theme="shadcn"] {
+  --rd-bg: #fff;
+  --rd-surface: #fff;
+  --rd-text: #18181b;
+  --rd-muted: #52525b;
+  --rd-border: #71717a;
+  --rd-accent: #18181b;
+  --rd-on-accent: #fafafa;
+  --rd-radius: .5rem;
+  --rd-control-height: 36px;
+  --rd-space: 12px;
+  --rd-shadow: 0 4px 12px rgb(0 0 0 / 12%);
+  --rd-font: ui-sans-serif, system-ui, sans-serif;
+  --rd-backdrop: rgb(0 0 0 / 48%);
+  --rd-overlay-z: 40;
+}
+@scope ([data-rd-theme="shadcn"]) to ([data-rd-theme]) {
+  .rd-component { font-size: .875rem; line-height: 1.5; }
+  .rd-component .rd-button, .rd-component.rd-button {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: .5rem; min-height: 36px; padding: .5rem 1rem;
+    border-radius: .375rem; font-size: .875rem; font-weight: 500;
+  }
+  .rd-component [data-scope="checkbox"][data-part="root"] { gap: .5rem; }
+  .rd-component [data-scope="checkbox"][data-part="control"] {
+    width: 1rem; height: 1rem; flex: none; border-radius: 4px;
+    font-size: .75rem; border-color: var(--rd-border);
+  }
+  .rd-component [data-scope="switch"][data-part="root"] { gap: .5rem; min-height: 36px; }
+  .rd-component [data-scope="switch"][data-part="control"] {
+    width: 2rem; height: 1.1875rem; padding: 1px;
+    background: var(--rd-border); border: 1px solid var(--rd-border);
+  }
+  .rd-component [data-scope="switch"][data-part="thumb"] {
+    width: .875rem; height: .875rem; background: var(--rd-surface);
+  }
+  .rd-component [data-scope="switch"][data-part="control"][data-state="checked"] {
+    background: var(--rd-accent); border-color: var(--rd-accent);
+  }
+  .rd-component [data-scope="select"][data-part="trigger"] {
+    min-height: 36px; align-items: center; padding: .375rem .75rem; line-height: 1.25rem;
+    border-radius: .375rem; font-size: .875rem;
+  }
+  .rd-component [data-scope="select"][data-part="content"] {
+    padding: .25rem; border-radius: .375rem; font-size: .875rem;
+  }
+  .rd-component [data-scope="select"][data-part="item"] {
+    padding: .375rem .5rem; border-radius: .25rem;
+  }
+  .rd-component [data-scope="dialog"][data-part="content"] {
+    width: min(32rem, 100%); padding: 1.5rem;
+    border-radius: .5rem; font-size: .875rem;
+  }
+  .rd-component [data-scope="dialog"][data-part="title"] {
+    margin: 0 0 .5rem; font-size: 1.125rem; font-weight: 600; line-height: 1.25;
+  }
+  .rd-component [data-scope="dialog"][data-part="description"] { line-height: 1.5; }
+  .rd-component [data-scope="dialog"][data-part="close-trigger"] {
+    min-height: 36px; border-radius: .375rem;
+  }
+  @media (forced-colors: active) {
+    .rd-component [data-scope="switch"][data-part="control"] { background: Canvas; border-color: CanvasText; }
+    .rd-component [data-scope="switch"][data-part="thumb"] { forced-color-adjust: none; background: CanvasText; }
+    .rd-component [data-scope="switch"][data-part="thumb"][data-state="checked"] { background: Highlight; }
+  }
+}

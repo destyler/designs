@@ -1,3 +1,4 @@
+import type { ReadySlotProps, MenuSlot } from './component-api'
 import { validateAccessibleText } from './accessible-text'
 
 export interface MenuItem {
@@ -8,6 +9,7 @@ export interface MenuItem {
 }
 
 export interface MenuProps {
+  slotProps?: ReadySlotProps<MenuSlot>
   /** Visible name of the menu trigger and menu. */
   trigger: string
   items: readonly MenuItem[]

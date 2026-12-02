@@ -1,4 +1,4 @@
-# Ready component slice (private experiment)
+# Ready components (private release candidate)
 
 Composed controls for React, Vue, Solid and Svelte over one semantic CSS contract.
 Use the explicit framework package subpath and import theme.css once. Components
@@ -17,6 +17,30 @@ Field help, errors and empty-list descriptions remain additive.
 Controlled values are optional; absent values use local state. Vue uses update:checked, update:value and update:open events, consumed as
 v-model:checked, v-model:value and v-model:open. Hidden form inputs, native disabled handling and primitive ARIA are
 retained. No library defaults or published packages change.
+
+## Composed API and customization
+
+All 45 consumer families expose typed `slotProps` for the visible parts of their
+actual anatomy. These are classes only; they do not replace native roles,
+event handlers, IDs or internal state. The supported families with an existing
+div also accept `rootProps` and `rootRef` for that wrapper, not the native
+input or trigger. Checkbox and Switch additionally accept `inputRef` (native
+checkbox input); Select and Dialog accept `triggerRef` (native button), both
+with null on callback replacement/unmount. See the [API coverage](https://github.com/destyler/designs/blob/main/docs/ready-component-coverage.md)
+for the exact family matrix; the four pilot size recipes are Checkbox, Switch,
+Select and Dialog, not every component. QRCode's numeric size is separate.
+
+```tsx
+<Select label="Workspace" options={[{ label: 'Studio', value: 'studio' }]}
+  defaultValue="studio" size="sm"
+  slotProps={{ trigger: { className: 'workspace-trigger' } }}
+  rootProps={{ id: 'workspace' }}
+  triggerRef={button => { /* keep native button for focus */ }} />
+```
+
+Use `defaultChecked`, `defaultValue` and `defaultOpen` as initial values
+on supported controls. A supplied controlled value takes precedence. The
+framework adapters preserve their native event conventions.
 
 ## Additional components
 
@@ -125,7 +149,7 @@ Serve artifacts/ready with any static server to use the cross-framework links.
 ## Consuming the private source package
 
 For the complete checkout → tarball → clean Vite application commands and minimal
-React/Vue/Solid/Svelte source, follow the [executable quickstart](https://github.com/destyler/designs/blob/feat/ready-components-pilot/docs/ready-quickstart.md).
+React/Vue/Solid/Svelte source, follow the [executable quickstart](https://github.com/destyler/designs/blob/cd6b8fb858dbcacea48e7d889178844cdfb1baa3/docs/ready-quickstart.md).
 The quickstart generator lives in the repository, not inside this tarball.
 For built-in and custom theme usage, read [THEMING.md](./THEMING.md).
 
@@ -150,10 +174,10 @@ trial: a fresh-cache `npm ci` fails with ENOENT after its archive disappears.
 This reinstall flow is tested with npm, not pnpm.
 
 Install only the matching runtime and UI peer:
-- React: `react`, `react-dom`, `@destyler-ui/react@0.0.5`, with `@vitejs/plugin-react`.
-- Vue: `vue`, `@destyler-ui/vue@0.0.5`, with `@vitejs/plugin-vue`.
-- Solid: `solid-js`, `@destyler-ui/solid@0.0.5`, with `vite-plugin-solid`.
-- Svelte: `svelte`, `@destyler-ui/svelte@0.0.5`, with `@sveltejs/vite-plugin-svelte`.
+- React: `react`, `react-dom`, `@destyler-ui/react@0.0.7`, with `@vitejs/plugin-react`.
+- Vue: `vue`, `@destyler-ui/vue@0.0.7`, with `@vitejs/plugin-vue`.
+- Solid: `solid-js`, `@destyler-ui/solid@0.0.7`, with `vite-plugin-solid`.
+- Svelte: `svelte`, `@destyler-ui/svelte@0.0.7`, with `@sveltejs/vite-plugin-svelte`.
 
 All framework peers are optional at package level so choosing React does not
 install Vue, Solid and Svelte. The selected subpath still requires its own listed

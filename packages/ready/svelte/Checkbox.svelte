@@ -1,15 +1,22 @@
 <script lang="ts">
+  import { untrack } from 'svelte'
+  import { resolveFieldApi, resolveRootApi, attachRootRef, attachNativeRef, resolveSlotClass, resolveRecipeApi } from '../component-api'
+  import type { CheckboxProps } from '../types'
   import { validateAccessibleText } from '../accessible-text'
   import { useFieldContext } from '@destyler-ui/svelte/field'
-  import { Checkbox } from '@destyler-ui/svelte/checkbox'
-  let { label, checked, name, required, error, description, disabled, onCheckedChange }: { label: string; checked?: boolean; name?: string; required?: boolean; error?: string; description?: string; disabled?: boolean; onCheckedChange?: (value: boolean) => void } = $props()
-  let local = $state(false)
+  import { Checkbox as Primitive } from '@destyler-ui/svelte/checkbox'
+  let { label, checked, defaultChecked, name, required, error, description, disabled, onCheckedChange, rootProps, rootRef, inputRef, slotProps, size }: CheckboxProps = $props()
+  let local = $state(untrack(() => defaultChecked ?? false))
   let element:HTMLDivElement
-  const errorId=$props.id();const descriptionId=`${errorId}-description`;const hasDescription=$derived(!!description?.trim());const field=useFieldContext()
-  const describedBy=$derived([...new Set([field?.()?.ariaDescribedby,hasDescription?descriptionId:undefined,error?errorId:undefined].filter(Boolean).join(' ').split(/\s+/).filter(Boolean))].join(' ')||undefined)
+  const errorId=$props.id();const descriptionId=`${errorId}-description`;const field=useFieldContext()
+  const api=$derived(resolveFieldApi({description,error,required,disabled,name},{description:descriptionId,error:errorId},field?.()))
+  const describedBy=$derived(api.accessibility.describedBy)
   $effect(()=>{element?.querySelector('input')?.setCustomValidity(error??'')})
   const accessibleLabel=$derived(validateAccessibleText(label,'Checkbox','label'))
+  const root=$derived(resolveRootApi(rootProps))
+  $effect(()=>{const callback=rootRef,node=element;return untrack(()=>attachRootRef(callback,node))})
+  $effect(()=>{const callback=inputRef,node=element;return untrack(()=>attachNativeRef('checkbox',callback,node))})
 </script>
-<div bind:this={element} class="rd-component"><Checkbox.Root {required} invalid={error?true:(field?.()?.invalid??false)} checked={checked ?? local} {name} {disabled} onCheckedChange={details => { local = details.checked === true; onCheckedChange?.(local) }}>
-  <Checkbox.Control aria-describedby={describedBy}><Checkbox.Indicator><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6" /></svg></Checkbox.Indicator></Checkbox.Control><Checkbox.Label>{accessibleLabel}</Checkbox.Label><Checkbox.HiddenInput aria-describedby={describedBy} />
-</Checkbox.Root>{#if hasDescription}<p id={descriptionId} class="rd-description">{description}</p>{/if}{#if error}<span id={errorId} class="rd-error">{error}</span>{/if}</div>
+<div bind:this={element} class={root.className} {...root.attributes} {...resolveRecipeApi('checkbox',{size})}><Primitive.Root class={resolveSlotClass(slotProps,'root')} {required} invalid={api.behavior.invalid} checked={checked ?? local} {name} {disabled} onCheckedChange={details => { local = details.checked === true; onCheckedChange?.(local) }}>
+  <Primitive.Control class={resolveSlotClass(slotProps,'control')} aria-describedby={describedBy}><Primitive.Indicator class={resolveSlotClass(slotProps,'indicator')}><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6" /></svg></Primitive.Indicator></Primitive.Control><Primitive.Label class={resolveSlotClass(slotProps,'label')}>{accessibleLabel}</Primitive.Label><Primitive.HiddenInput aria-describedby={describedBy} />
+</Primitive.Root>{#if api.text.hasDescription}<p id={descriptionId} class={resolveSlotClass(slotProps,'description','rd-description')}>{description}</p>{/if}{#if error}<span id={errorId} class={resolveSlotClass(slotProps,'error','rd-error')}>{error}</span>{/if}</div>

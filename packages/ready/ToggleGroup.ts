@@ -1,3 +1,4 @@
+import type { ReadySlotProps, ToggleGroupSlot, ReadyRootOptions } from './component-api'
 import { validateAccessibleText } from './accessible-text'
 
 export interface ToggleGroupItem {
@@ -7,7 +8,8 @@ export interface ToggleGroupItem {
   disabled?: boolean
 }
 
-export interface ToggleGroupProps {
+export interface ToggleGroupProps extends ReadyRootOptions {
+  slotProps?: ReadySlotProps<ToggleGroupSlot>
   label: string
   items: readonly ToggleGroupItem[]
   /** Independently pressed items, owned by the parent when provided. */

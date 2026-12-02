@@ -1,20 +1,24 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
+import { computed, ref, watch } from 'vue'
 import { Timer as Primitive } from '@destyler-ui/vue'
 import { readyTimerInterval, resetReadyTimer, timerAction, timerActionLabel, timerDisplay, timerText, type TimerProps } from '../Timer'
 
 const props = defineProps<TimerProps>()
 const text = computed(() => timerText(props))
+const wrapper=ref<HTMLDivElement>()
+const readyRoot=computed(()=>resolveRootApi(props.rootProps,'rd-component rd-timer'))
+watch([()=>props.rootRef,wrapper],([callback,node],_,onCleanup)=>{const cleanup=attachRootRef(callback,node);if(cleanup)onCleanup(cleanup)},{flush:'post'})
 </script>
 
 <template>
-  <div class="rd-component rd-timer">
-    <Primitive.Root role="group" :aria-label="text.label" :interval="readyTimerInterval">
+  <div :class="readyRoot.className" v-bind="readyRoot.attributes" ref="wrapper">
+    <Primitive.Root :class="resolveSlotClass(props.slotProps, 'root')" role="group" :aria-label="text.label" :interval="readyTimerInterval">
       <Primitive.Context v-slot="timer">
-        <Primitive.Area aria-live="off">{{ timerDisplay(timer.formattedTime) }}</Primitive.Area>
-        <Primitive.Control>
-          <Primitive.ActionTrigger :action="timerAction(timer)" class="rd-button">{{ timerActionLabel(timer, text) }}</Primitive.ActionTrigger>
-          <button type="button" class="rd-button" @click="resetReadyTimer(timer)">{{ text.resetLabel }}</button>
+        <Primitive.Area :class="resolveSlotClass(props.slotProps, 'area')" aria-live="off">{{ timerDisplay(timer.formattedTime) }}</Primitive.Area>
+        <Primitive.Control :class="resolveSlotClass(props.slotProps, 'control')">
+          <Primitive.ActionTrigger :action="timerAction(timer)" :class="resolveSlotClass(props.slotProps, 'actionTrigger', 'rd-button')">{{ timerActionLabel(timer, text) }}</Primitive.ActionTrigger>
+          <button type="button" :class="resolveSlotClass(props.slotProps, 'resetTrigger', 'rd-button')" @click="resetReadyTimer(timer)">{{ text.resetLabel }}</button>
         </Primitive.Control>
       </Primitive.Context>
     </Primitive.Root>

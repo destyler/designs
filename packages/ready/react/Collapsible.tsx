@@ -1,12 +1,13 @@
+import { resolveSlotClass } from '../component-api'
 import type { ReactNode } from 'react';
 import { Collapsible as Primitive } from '@destyler-ui/react';
 import type { CollapsibleProps } from '../Collapsible';
 import { validateAccessibleText } from '../accessible-text';
 
-export function Collapsible({ trigger, open, defaultOpen, disabled, onOpenChange, children }: CollapsibleProps & { children?: ReactNode }) {
+export function Collapsible({ trigger, open, defaultOpen, disabled, onOpenChange, children, slotProps }: CollapsibleProps & { children?: ReactNode }) {
   const text = validateAccessibleText(trigger, 'Collapsible', 'trigger');
-  return <Primitive.Root className="rd-component" open={open} defaultOpen={defaultOpen} disabled={disabled} onOpenChange={({ open: next }) => onOpenChange?.(next)}>
-    <Primitive.Trigger className="rd-button" disabled={disabled}>{text}</Primitive.Trigger>
-    <Primitive.Content>{children}</Primitive.Content>
+  return <Primitive.Root className={resolveSlotClass(slotProps, 'root', 'rd-component')} open={open} defaultOpen={defaultOpen} disabled={disabled} onOpenChange={({ open: next }) => onOpenChange?.(next)}>
+    <Primitive.Trigger className={resolveSlotClass(slotProps, 'trigger', 'rd-button')} disabled={disabled}>{text}</Primitive.Trigger>
+    <Primitive.Content className={resolveSlotClass(slotProps, 'content')}>{children}</Primitive.Content>
   </Primitive.Root>;
 }

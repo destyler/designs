@@ -1,6 +1,8 @@
+import type { ReadySlotProps, EditSlot } from './component-api'
 import { validateAccessibleText } from './accessible-text';
 
 export type EditProps = {
+  slotProps?: ReadySlotProps<EditSlot>;
   /** Visible label and the accessible name of the text input. */
   label: string;
   /** Initial single-line text, when not yet edited. */

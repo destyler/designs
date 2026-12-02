@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
+import { computed, ref, watch } from 'vue'
 import { Calendar as Primitive, parseDate } from '@destyler-ui/vue'
 import { calendarConstraints, calendarDate, handleCalendarGridKey } from '../Calendar'
 import type { CalendarProps } from '../Calendar'
@@ -18,29 +19,32 @@ function change({ value }: { value: { toString(): string }[] }) {
     emit('valueChange', next)
   }
 }
+const element = ref<HTMLDivElement>()
+const readyRoot = computed(() => resolveRootApi(props.rootProps,'rd-component rd-calendar'))
+watch([()=>props.rootRef,element],([callback,node],_,onCleanup)=>{const cleanup=attachRootRef(callback,node);if(cleanup)onCleanup(cleanup)},{flush:'post'})
 </script>
 
 <template>
-  <div class="rd-component rd-calendar">
-    <Primitive.Root open selection-mode="single" :close-on-select="false" :allow-outside-days="false"
+  <div ref="element" :class="readyRoot.className" v-bind="readyRoot.attributes">
+    <Primitive.Root :class="resolveSlotClass(props.slotProps, 'root')" inline selection-mode="single" :allow-outside-days="false"
       :locale="locale ?? 'en-US'" time-zone="UTC" :min="config.min" :max="config.max"
       :model-value="valueModel" :default-value="initial" @value-change="change">
       <Primitive.Context v-slot="calendar">
-        <Primitive.View view="day">
-          <div class="rd-calendar-header">
-            <Primitive.PrevTrigger type="button">‹</Primitive.PrevTrigger>
-            <span class="rd-calendar-month" aria-live="polite">{{ calendar.visibleRangeText.start }}</span>
-            <Primitive.NextTrigger type="button">›</Primitive.NextTrigger>
+        <Primitive.View :class="resolveSlotClass(props.slotProps, 'view')" view="day">
+          <div :class="resolveSlotClass(props.slotProps, 'header', 'rd-calendar-header')">
+            <Primitive.PrevTrigger :class="resolveSlotClass(props.slotProps, 'prevTrigger')" type="button">‹</Primitive.PrevTrigger>
+            <span :class="resolveSlotClass(props.slotProps, 'month', 'rd-calendar-month')" aria-live="polite">{{ calendar.visibleRangeText.start }}</span>
+            <Primitive.NextTrigger :class="resolveSlotClass(props.slotProps, 'nextTrigger')" type="button">›</Primitive.NextTrigger>
           </div>
           <div @keydown.capture="event => handleCalendarGridKey(event, config.blocks(calendar.focusedValue.toString()))">
-            <Primitive.Table :aria-label="config.label">
-              <Primitive.TableHead><Primitive.TableRow>
-                <Primitive.TableHeader v-for="(day, i) in calendar.weekDays" :key="i" :title="day.long">{{ day.short }}</Primitive.TableHeader>
+            <Primitive.Table :class="resolveSlotClass(props.slotProps, 'table')" :aria-label="config.label">
+              <Primitive.TableHead :class="resolveSlotClass(props.slotProps, 'tableHead')"><Primitive.TableRow :class="resolveSlotClass(props.slotProps, 'tableRow')">
+                <Primitive.TableHeader :class="resolveSlotClass(props.slotProps, 'tableHeader')" v-for="(day, i) in calendar.weekDays" :key="i" :title="day.long">{{ day.short }}</Primitive.TableHeader>
               </Primitive.TableRow></Primitive.TableHead>
-              <Primitive.TableBody>
-                <Primitive.TableRow v-for="(week, i) in calendar.weeks" :key="i">
-                  <Primitive.TableCell v-for="day in week" :key="day.toString()" :value="day" :disabled="config.disabledDates.has(day.toString())">
-                    <Primitive.TableCellTrigger as-child><button type="button">{{ day.compare(calendar.visibleRange.start) < 0 || day.compare(calendar.visibleRange.end) > 0 ? '' : day.day }}</button></Primitive.TableCellTrigger>
+              <Primitive.TableBody :class="resolveSlotClass(props.slotProps, 'tableBody')">
+                <Primitive.TableRow :class="resolveSlotClass(props.slotProps, 'tableRow')" v-for="(week, i) in calendar.weeks" :key="i">
+                  <Primitive.TableCell :class="resolveSlotClass(props.slotProps, 'tableCell')" v-for="day in week" :key="day.toString()" :value="day" :disabled="config.disabledDates.has(day.toString())">
+                    <Primitive.TableCellTrigger :class="resolveSlotClass(props.slotProps, 'tableCellTrigger')" as-child><button type="button">{{ day.compare(calendar.visibleRange.start) < 0 || day.compare(calendar.visibleRange.end) > 0 ? '' : day.day }}</button></Primitive.TableCellTrigger>
                   </Primitive.TableCell>
                 </Primitive.TableRow>
               </Primitive.TableBody>

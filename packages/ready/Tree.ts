@@ -1,3 +1,4 @@
+import type { ReadySlotProps, TreeSlot, ReadyRootOptions } from './component-api'
 export interface TreeNode {
   /** Stable, globally unique identifier without whitespace. */
   value: string
@@ -6,7 +7,8 @@ export interface TreeNode {
   children?: readonly TreeNode[]
 }
 
-export interface TreeProps {
+export interface TreeProps extends ReadyRootOptions {
+  slotProps?: ReadySlotProps<TreeSlot>
   label: string
   /** Static-shaped tree of at most 250 nodes and eight levels. */
   items: readonly TreeNode[]

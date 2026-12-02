@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { resolveSlotClass } from '../component-api'
 import { computed, useId } from 'vue'
 import { Radio as Primitive } from '@destyler-ui/vue'
 import { radioItemIds, validateRadioGroup, type RadioGroupProps } from '../RadioGroup'
@@ -20,14 +21,14 @@ function change({ value }: { value: string }) {
 </script>
 
 <template>
-  <Primitive.Root class="rd-component rd-radio-group" :ids="ids" :model-value="modelValue" :default-value="defaultValue ?? undefined"
+  <Primitive.Root :class="resolveSlotClass(slotProps,'root','rd-component rd-radio-group')" :ids="ids" :model-value="modelValue" :default-value="defaultValue ?? undefined"
     :disabled="disabled" :name="name" :orientation="orientation" :aria-required="required || undefined"
     :aria-disabled="disabled || undefined" @value-change="change">
-    <Primitive.Label>{{ label }}</Primitive.Label>
-    <div class="rd-radio-group-items">
-      <Primitive.Item v-for="item in options" :key="item.value" :value="item.value" :disabled="item.disabled">
-        <Primitive.ItemControl />
-        <Primitive.ItemText>{{ item.label }}</Primitive.ItemText>
+    <Primitive.Label :class="resolveSlotClass(slotProps,'label')">{{ label }}</Primitive.Label>
+    <div :class="resolveSlotClass(slotProps,'items','rd-radio-group-items')">
+      <Primitive.Item :class="resolveSlotClass(slotProps,'item')" v-for="item in options" :key="item.value" :value="item.value" :disabled="item.disabled">
+        <Primitive.ItemControl :class="resolveSlotClass(slotProps,'itemControl')" />
+        <Primitive.ItemText :class="resolveSlotClass(slotProps,'itemText')">{{ item.label }}</Primitive.ItemText>
         <Primitive.ItemHiddenInput :required="required" />
       </Primitive.Item>
     </div>

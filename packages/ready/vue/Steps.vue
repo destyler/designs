@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { resolveSlotClass } from '../component-api'
 import { computed, ref } from 'vue'
 import { Steps as Primitive } from '@destyler-ui/vue'
 import { prepareSteps, validateStepsIndex, type StepsProps } from '../Steps'
@@ -17,20 +18,20 @@ function change({ step: next }: { step: number }) {
 </script>
 
 <template>
-  <nav class="rd-component" :aria-label="model.label">
-    <Primitive.Root :model-value="step" :count="count" @step-change="change">
-      <ol class="rd-steps-list" :aria-label="model.label">
-        <li v-for="(item, index) in model.items" :key="item.id" :aria-current="index === step ? 'step' : undefined"
+  <nav :class="resolveSlotClass(props.slotProps, 'root', 'rd-component')" :aria-label="model.label">
+    <Primitive.Root :class="resolveSlotClass(props.slotProps, 'primitiveRoot')" :model-value="step" :count="count" @step-change="change">
+      <ol :class="resolveSlotClass(props.slotProps, 'list', 'rd-steps-list')" :aria-label="model.label">
+        <li :class="resolveSlotClass(props.slotProps, 'item')" v-for="(item, index) in model.items" :key="item.id" :aria-current="index === step ? 'step' : undefined"
           :data-current="index === step ? '' : undefined" :data-complete="index < step ? '' : undefined">
           {{ item.label }}
-          <p v-if="item.description?.trim()" class="rd-description">{{ item.description }}</p>
+          <p v-if="item.description?.trim()" :class="resolveSlotClass(props.slotProps, 'description', 'rd-description')">{{ item.description }}</p>
         </li>
       </ol>
-      <div class="rd-steps-actions">
-        <Primitive.PrevTrigger class="rd-button">{{ model.previousLabel }}</Primitive.PrevTrigger>
-        <Primitive.NextTrigger class="rd-button">{{ step >= count - 1 ? model.finishLabel : model.nextLabel }}</Primitive.NextTrigger>
+      <div :class="resolveSlotClass(props.slotProps, 'actions', 'rd-steps-actions')">
+        <Primitive.PrevTrigger :class="resolveSlotClass(props.slotProps, 'prevTrigger', 'rd-button')">{{ model.previousLabel }}</Primitive.PrevTrigger>
+        <Primitive.NextTrigger :class="resolveSlotClass(props.slotProps, 'nextTrigger', 'rd-button')">{{ step >= count - 1 ? model.finishLabel : model.nextLabel }}</Primitive.NextTrigger>
       </div>
-      <div role="status">{{ step === count ? model.completedLabel : '' }}</div>
+      <div :class="resolveSlotClass(props.slotProps, 'status')" role="status">{{ step === count ? model.completedLabel : '' }}</div>
     </Primitive.Root>
   </nav>
 </template>

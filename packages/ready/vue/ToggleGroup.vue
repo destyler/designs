@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
+import { computed, ref, watch } from 'vue'
 import { ToggleGroup as Primitive } from '@destyler-ui/vue'
 import { toggleGroupModel, type ToggleGroupProps } from '../ToggleGroup'
 
@@ -12,15 +13,18 @@ function change({ value }: { value: string[] }) {
   emit('update:value', value)
   emit('valueChange', value)
 }
+const element=ref<HTMLDivElement>()
+const readyRoot=computed(()=>resolveRootApi(props.rootProps,'rd-component rd-toggle-group'))
+watch([()=>props.rootRef,element],([callback,node],_,onCleanup)=>{const cleanup=attachRootRef(callback,node);if(cleanup)onCleanup(cleanup)},{flush:'post'})
 </script>
 
 <template>
-  <div class="rd-component rd-toggle-group">
-    <Primitive.Root :aria-label="model.label" :aria-disabled="model.disabled || undefined"
+  <div ref="element" :class="readyRoot.className" v-bind="readyRoot.attributes">
+    <Primitive.Root :class="resolveSlotClass(props.slotProps,'root')" :aria-label="model.label" :aria-disabled="model.disabled || undefined"
       v-bind="model.disabled ? { tabindex: -1 } : {}"
       multiple roving-focus :model-value="model.value" :default-value="model.defaultValue"
       :disabled="model.disabled" :orientation="orientation" :loop-focus="loopFocus" @value-change="change">
-      <Primitive.Item v-for="item in items" :key="item.value" :value="item.value" :disabled="item.disabled">
+      <Primitive.Item :class="resolveSlotClass(props.slotProps,'item')" v-for="item in items" :key="item.value" :value="item.value" :disabled="item.disabled">
         {{ item.label }}
       </Primitive.Item>
     </Primitive.Root>

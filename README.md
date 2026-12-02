@@ -1,4 +1,46 @@
-# Destyler designs · component comparison
+# Destyler Designs
+
+A library of ready-to-use styled components for **React, Vue, Solid and Svelte**, built on the unstyled Destyler UI primitives. Designs owns composition, defaults, accessibility conventions and styling; UI/Core own reusable low-level behavior.
+
+## Use the component library
+
+The current candidate contains 45 consumer component families. It is still a private Vite-source package, not a published npm release. To try the exact candidate in a new application, follow the [consumer quickstart](docs/ready-quickstart.md).
+
+```tsx
+import { Select } from '@destyler/ready-prototype/react'
+import '@destyler/ready-prototype/theme.css'
+
+<Select label="Workspace" options={[
+  { label: 'Personal', value: 'personal' },
+  { label: 'Studio', value: 'studio' },
+]} defaultValue="studio" size="sm"
+  slotProps={{ trigger: { className: 'workspace-trigger' } }} />
+```
+
+Use the corresponding framework entry for Vue, Solid or Svelte. The shared internal API separates behavior/defaults, named visual slots and theme recipe variants; framework adapters manage their own native rendering and reactive lifecycle.
+
+- [Component API and scope](docs/ready-component-api-architecture.md)
+- [Component inventory and acceptance gates](docs/ready-component-coverage.md)
+- [Package usage and supported component contracts](packages/ready/README.md)
+- [Theme customization and limitations](packages/ready/THEMING.md)
+- [Current release-readiness gates](docs/ready-product-release-readiness.md)
+
+## Development and acceptance
+
+```sh
+npm ci
+npm run check:ready
+npm run test:ci
+node scripts/verify-ready-clean-consumers.mjs --pnpm --documented
+```
+
+Storybook and the Astro comparison are development and verification surfaces, not the library's consumer API. A green preview alone does not qualify a release; check the independent consuming projects, real browser behavior, types and SSR, accessibility and the package distribution policy.
+
+## Historical experiments and comparison gallery
+
+The sections below document the prior CSS-only and comparison proof of concept. They are retained for reproducibility and describe that historical surface, not the current Ready product contract.
+
+### Historical component comparison
 
 A separate design layer for **real, unstyled Destyler UI components**. This repository does not add styles to `destyler/ui` or the underlying state machines.
 
@@ -97,3 +139,59 @@ No repository-wide license is assigned here. The owner must select a license for
 A separate Switch/Dialog-only package and standalone React/Vue/Solid/Svelte + UnoCSS consumers now live under [`packages/vanilla-extract`](packages/vanilla-extract/README.md) and [`examples/vanilla-extract`](examples/vanilla-extract/README.md). Run `npm run build` to build the Astro comparison site plus `/vanilla-extract/react/`, `/vanilla-extract/vue/`, `/vanilla-extract/solid/`, and `/vanilla-extract/svelte/`. The consumers compare the existing Tailwind recipes against precompiled vanilla-extract CSS, without either compiler plugin in their Vite config. They expose independent themes, explicit token overrides, UnoCSS overrides, and body portals.
 
 This is an opt-in proof, not a migration or a published package. [`docs/vanilla-extract-verification.md`](docs/vanilla-extract-verification.md) distinguishes package/SSR/hydration results from actual-browser coverage.
+
+## Storybook for Ready components
+
+Run these commands from the repository root with Node.js 24:
+
+```sh
+npm ci
+npm run storybook
+```
+
+Open [Storybook at localhost:6006](http://127.0.0.1:6006). The **Ready** group
+contains 45 components, each with a React, Vue, Solid and Svelte story. Each
+story mounts the corresponding public Ready implementation with that
+framework's runtime. The canvas defaults to a Shadcn Zinc-inspired theme,
+compiled with Tailwind CSS v4 without Preflight. Use the **Ready theme** toolbar
+to switch to Default or Midnight, including on overlays. These Storybook styles
+do not change the Ready package or require Tailwind in consumer projects.
+Open the native Storybook **Code** panel below the canvas to view and copy
+the selected framework's example, with explicit component props (no spread or
+blanket binding). The built-in **Docs** page provides the implementation,
+installation and compiled theme stylesheet links. The examples target the
+[private Ready prototype tarball](packages/ready/README.md), not a public npm
+release. To reproduce the Shadcn look, download the compiled stylesheet at `/styles/shadcn-ready.css`
+from the running Storybook.
+Import that exact build’s compiled `shadcn-ready.css` after the Ready base stylesheet
+and apply `data-rd-theme="shadcn"` to the document element. No consumer Tailwind
+installation is needed for this asset; it contains both tokens and actual component
+recipes, but not the Storybook chrome. To modify the styles, see the [Tailwind entry](examples/storybook/shadcn-ready.css).
+These styles are not bundled in Ready.
+
+```sh
+npm run build:storybook      # produces artifacts/storybook/
+npm run check:storybook      # checks the Storybook fixtures and adapters
+npm run check:storybook:source # type-checks the 180 generated usage examples
+npx playwright install --only-shell chromium
+npm run test:storybook:source # checks usage code, copy, and framework switching
+npm run test:storybook        # strict browser check for the already-built catalog
+```
+
+The separate **Storybook build and Chromium checks** CI job checks the catalog
+and attaches the static `ready-storybook` build for seven days before running
+the strict browser check. To open a downloaded artifact locally, extract it
+and serve the directory containing
+`index.html` over HTTP (for example, `python3 -m http.server 6006 --bind 127.0.0.1`
+from that directory). Nothing in this workflow deploys the catalog.
+
+Sample inputs live in [the Storybook catalog](examples/storybook/catalog.ts) and
+its fixture files. The npm dev and build scripts generate one CSF file per
+component; restart the dev command after adding or removing a component.
+
+The Ready Calendar uses the mount-time inline mode of UI 0.0.7 (Core 0.3.7).
+The strict Chromium check renders all 180 stories and separately exercises
+a real inline Calendar inside Dialog in all four native runtimes, including
+Escape and focus restoration. Geometry checks cover usable Calendar
+navigation, unbroken Tabs labels, Tree indentation and the Toast demo button.
+The Shadcn canvas shows each component directly, without a decorative card.

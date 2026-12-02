@@ -1,10 +1,12 @@
+import type { ReadySlotProps, BreadcrumbsSlot, ReadyRootOptions } from './component-api'
 export interface BreadcrumbsItem {
   label: string
   /** Required for ancestors; optional for the final/current page. */
   href?: string
 }
 
-export interface BreadcrumbsProps {
+export interface BreadcrumbsProps extends ReadyRootOptions {
+  slotProps?: ReadySlotProps<BreadcrumbsSlot>
   /** Ordered from the outermost ancestor to the current page. */
   items: readonly BreadcrumbsItem[]
   label?: string

@@ -1,4 +1,5 @@
-import { createMemo, createSignal, createUniqueId, For, Show } from 'solid-js'
+import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
+import { createMemo, createSignal, createUniqueId, For, Show, createEffect, onCleanup, untrack } from 'solid-js'
 import { Combobox as Primitive, createListCollection } from '@destyler-ui/solid/combobox'
 import { useFieldContext } from '@destyler-ui/solid/field'
 import { comboboxOptions, comboboxPosition, comboboxText, comboboxTranslations, filterCombobox, selectedCombobox, type ComboboxProps } from '../Combobox'
@@ -24,26 +25,29 @@ export function Combobox(props: ComboboxProps) {
     setQuery(null)
     props.onValueChange?.(next)
   }
-  return <div class="rd-component rd-combobox">
-    <Primitive.Root collection={collection()} value={value()} inputValue={query() ?? selected()?.label ?? ''}
+  let wrapper:HTMLDivElement|undefined
+  const readyRoot=createMemo(()=>resolveRootApi(props.rootProps,'rd-component rd-combobox'))
+  createEffect(()=>{const callback=props.rootRef;const cleanup=untrack(()=>attachRootRef(callback,wrapper));if(cleanup)onCleanup(cleanup)})
+  return <div ref={wrapper} class={readyRoot().className} {...readyRoot().attributes}>
+    <Primitive.Root class={resolveSlotClass(props.slotProps,'root')} collection={collection()} value={value()} inputValue={query() ?? selected()?.label ?? ''}
       highlightedValue={items().some(item => item.value === highlight()) ? highlight() : null}
       onHighlightChange={({ highlightedValue }) => setHighlight(highlightedValue)} disabled={props.disabled} placeholder={props.placeholder} selectionBehavior="preserve" positioning={comboboxPosition} translations={comboboxTranslations}
       onInputValueChange={details => setQuery(details.inputValue)} onValueChange={details => change(details.value)}
       onOpenChange={({ open: next }) => { setOpen(next); if (!next) setQuery(null) }}>
-      <Primitive.Label>{text().label}</Primitive.Label>
-      <Primitive.Control>
-        <Primitive.Input aria-describedby={description().describedBy} />
-        <Primitive.ClearTrigger tabIndex={0}><span aria-hidden="true">×</span></Primitive.ClearTrigger>
-        <Primitive.Trigger><span aria-hidden="true">⌄</span></Primitive.Trigger>
+      <Primitive.Label class={resolveSlotClass(props.slotProps,'label')}>{text().label}</Primitive.Label>
+      <Primitive.Control class={resolveSlotClass(props.slotProps,'control')}>
+        <Primitive.Input class={resolveSlotClass(props.slotProps,'input')} aria-describedby={description().describedBy} />
+        <Primitive.ClearTrigger class={resolveSlotClass(props.slotProps,'clearTrigger')} tabIndex={0}><span aria-hidden="true">×</span></Primitive.ClearTrigger>
+        <Primitive.Trigger class={resolveSlotClass(props.slotProps,'trigger')}><span aria-hidden="true">⌄</span></Primitive.Trigger>
       </Primitive.Control>
-      <Primitive.Positioner>
-        <Primitive.Content aria-label={text().label}><For each={items()}>{item => <Primitive.Item item={item}>
-          <Primitive.ItemText>{item.label}</Primitive.ItemText>
-          <Primitive.ItemIndicator aria-hidden="true">✓</Primitive.ItemIndicator>
+      <Primitive.Positioner class={resolveSlotClass(props.slotProps,'positioner')}>
+        <Primitive.Content class={resolveSlotClass(props.slotProps,'content')} aria-label={text().label}><For each={items()}>{item => <Primitive.Item class={resolveSlotClass(props.slotProps,'item')} item={item}>
+          <Primitive.ItemText class={resolveSlotClass(props.slotProps,'itemText')}>{item.label}</Primitive.ItemText>
+          <Primitive.ItemIndicator class={resolveSlotClass(props.slotProps,'itemIndicator')} aria-hidden="true">✓</Primitive.ItemIndicator>
         </Primitive.Item>}</For></Primitive.Content>
-        <Show when={open() && !items().length}><p role="status" aria-live="polite" class="rd-combobox-empty">{text().emptyMessage}</p></Show>
+        <Show when={open() && !items().length}><p role="status" aria-live="polite" class={resolveSlotClass(props.slotProps,'empty','rd-combobox-empty')}>{text().emptyMessage}</p></Show>
       </Primitive.Positioner>
     </Primitive.Root>
-    <Show when={description().hasDescription}><p id={description().descriptionId} class="rd-description">{props.description}</p></Show>
+    <Show when={description().hasDescription}><p id={description().descriptionId} class={resolveSlotClass(props.slotProps,'description','rd-description')}>{props.description}</p></Show>
   </div>
 }
