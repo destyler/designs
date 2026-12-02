@@ -6,7 +6,7 @@
   "description": "Fixed shadcn reference and real Destyler React, Vue, Solid and Svelte style adapters",
   "scripts": {
     "start": "npm run dev",
-    "test": "node --test test/*.test.mjs",
+    "test": "npm run build:system && node --test test/*.test.mjs",
     "test:http": "node scripts/smoke-http.mjs",
     "check": "node scripts/check.mjs",
     "dev": "npm run build:designs && npm run build:consumers && npm run build:css-consumers && astro dev --host 127.0.0.1",
@@ -30,7 +30,7 @@
     "check:css-types": "vue-tsc --noEmit -p examples/css-only/tsconfig.json && tsc --noEmit -p examples/css-only/solid/tsconfig.json && svelte-check --tsconfig ./examples/css-only/svelte/tsconfig.json",
     "test:css": "node scripts/verify-css-only.mjs && node scripts/verify-css-only-ssr.mjs && node scripts/verify-css-only-unocss.mjs",
     "test:reference:browser": "node scripts/test-reference-browser.mjs",
-    "test:ci": "node --test --test-concurrency=2 test/*.test.mjs",
+    "test:ci": "npm run build:system && node --test --test-concurrency=2 test/*.test.mjs",
     "check:ready": "tsc --noEmit -p examples/ready/react/tsconfig.json && vue-tsc --noEmit -p examples/ready/vue/tsconfig.json && tsc --noEmit -p examples/ready/solid/tsconfig.json && svelte-check --tsconfig ./examples/ready/svelte/tsconfig.json",
     "build:ready": "node scripts/ready.mjs build",
     "check:ready:contracts": "node scripts/verify-ready-types-react-vue.mjs --locked && node scripts/verify-ready-types-solid-svelte.mjs --locked",
@@ -44,7 +44,11 @@
     "check:storybook:source": "node scripts/check-ready-storybook-source.mjs",
     "test:storybook:source": "node scripts/test-ready-storybook-source-browser.mjs",
     "build:ui": "node scripts/build-ui-packages.mjs",
-    "test:ui:consumers": "node scripts/verify-ui-consumers.mjs"
+    "test:ui:consumers": "node scripts/verify-ui-consumers.mjs",
+    "build:system": "tsc -p packages/system/tsconfig.json && tsc -p packages/preset-default/tsconfig.json && tsc -p packages/preset-compact/tsconfig.json && node scripts/build-system.mjs",
+    "test:system": "npm run build:system && node --test test/system.test.mjs",
+    "test:system:browser": "npm run build:system && node scripts/test-system-browser.mjs",
+    "pack:system": "npm run build:system && node scripts/pack-system.mjs"
   },
   "dependencies": {
     "@destyler-kit/react": "0.0.9",

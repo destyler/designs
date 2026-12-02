@@ -195,3 +195,7 @@ a real inline Calendar inside Dialog in all four native runtimes, including
 Escape and focus restoration. Geometry checks cover usable Calendar
 navigation, unbroken Tabs labels, Tree indentation and the Toast demo button.
 The Shadcn canvas shows each component directly, without a decorative card.
+
+## Experimental styling system
+
+See [System and installable Presets](docs/system-presets.md) for the Select and Checkbox pilot, local package builds and browser verification.

@@ -35,6 +35,8 @@ jobs:
         run: npm run build:designs
       - name: Run regressions, including packed four-framework consumers
         run: npm run test:ci
+      - name: Verify installable System and Presets
+        run: npm run pack:system
       - name: Check Ready types in all four frameworks
         run: npm run check:ready
       - name: Verify packed consumer type contracts and negative cases
@@ -74,6 +76,8 @@ jobs:
       - name: Install Chromium for Playwright
         id: browser
         run: npx --no-install playwright install --with-deps --only-shell chromium
+      - name: Verify System presets with real Tailwind and four frameworks
+        run: npm run test:system:browser
       - name: Verify usage code and actual component styles
         run: npm run test:storybook:source
       - name: Verify all four Storybook renderers
