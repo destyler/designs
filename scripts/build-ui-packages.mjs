@@ -32,4 +32,4 @@ for(const framework of requested.length?requested:frameworks) {
   results.push({framework,name:manifest.name,version:manifest.version,archive:join(evidence,pack.filename),integrity:pack.integrity})
   console.log(JSON.stringify(results.at(-1)))
 }
-await writeFile(join(destination,'results.json'),JSON.stringify(results,null,2))
+await writeFile(join(destination,requested.length===1?requested[0]+'-result.json':'results.json'),JSON.stringify(results,null,2))

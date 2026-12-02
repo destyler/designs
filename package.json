@@ -33,8 +33,7 @@
     "pack:system": "npm run build:system && node scripts/pack-system.mjs",
     "test:system:integrations": "npm run build:system && node scripts/test-system-integrations.mjs",
     "build:fixture": "node scripts/prepare-ready-source.mjs",
-    "precheck:ready:contracts": "npm run build:fixture",
-    "prebuild:ready:docs": "npm run build:fixture"
+    "precheck:ready:contracts": "npm run build:fixture"
   },
   "dependencies": {
     "@destyler-kit/react": "0.0.9",
