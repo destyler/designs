@@ -1,6 +1,6 @@
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import { For, createMemo, createEffect, onCleanup, untrack } from 'solid-js'
-import { ToggleGroup as Primitive } from '@destyler-ui/solid/toggle-group'
+import { ToggleGroup as Primitive } from '@destyler-kit/solid/toggle-group'
 import { toggleGroupModel, type ToggleGroupProps } from '../ToggleGroup'
 
 export type { ToggleGroupItem, ToggleGroupProps } from '../ToggleGroup'

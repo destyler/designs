@@ -3,7 +3,7 @@
 A runnable example of the **existing native-HTML theme contract**, built entirely
 in the cloud. The example imports `../../styles/themes.css` and
 `../../src/portal-theme.js`; it does not duplicate those implementations or import
-React, Vue, Solid, Svelte, or `@destyler-ui` components.
+React, Vue, Solid, Svelte, or `@destyler-kit` components.
 
 ## Run it
 
@@ -87,7 +87,7 @@ cross-browser testing.
   **not verified**. The cloud browser received `ERR_CONNECTION_REFUSED` when
   opening the execution context's loopback URL; observing that error page then
   hit the browser URL policy. No alternate browser/security bypass was used.
-- Four-framework integration, SSR/hydration, and real `@destyler-ui`
+- Four-framework integration, SSR/hydration, and real `@destyler-kit`
   interoperability: **not implemented or tested by this example**.
 
 This native fixture itself has no external assets or package dependencies. It is retained as a legacy experiment in the deployed repository, not the new framework integration. The example inherits the prototype's token contract and documented

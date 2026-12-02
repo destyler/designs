@@ -111,10 +111,10 @@
     "**/*.css"
   ],
   "peerDependencies": {
-    "@destyler-ui/react": "0.0.7",
-    "@destyler-ui/vue": "0.0.7",
-    "@destyler-ui/solid": "0.0.7",
-    "@destyler-ui/svelte": "0.0.7",
+    "@destyler-kit/react": "0.0.9",
+    "@destyler-kit/vue": "0.0.9",
+    "@destyler-kit/solid": "0.0.9",
+    "@destyler-kit/svelte": "0.0.9",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "vue": "^3.5.22",
@@ -122,16 +122,16 @@
     "svelte": "^5.57.2"
   },
   "peerDependenciesMeta": {
-    "@destyler-ui/react": {
+    "@destyler-kit/react": {
       "optional": true
     },
-    "@destyler-ui/vue": {
+    "@destyler-kit/vue": {
       "optional": true
     },
-    "@destyler-ui/solid": {
+    "@destyler-kit/solid": {
       "optional": true
     },
-    "@destyler-ui/svelte": {
+    "@destyler-kit/svelte": {
       "optional": true
     },
     "react": {

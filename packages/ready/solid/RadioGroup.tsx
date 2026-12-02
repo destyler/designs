@@ -1,6 +1,6 @@
 import { resolveSlotClass } from '../component-api'
 import { createMemo, createUniqueId, For } from 'solid-js'
-import { Radio as Primitive } from '@destyler-ui/solid/radio'
+import { Radio as Primitive } from '@destyler-kit/solid/radio'
 import { radioItemIds, validateRadioGroup, type RadioGroupProps } from '../RadioGroup'
 
 export function RadioGroup(props: RadioGroupProps) {

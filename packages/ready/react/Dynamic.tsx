@@ -1,6 +1,6 @@
 import { resolveSlotClass } from '../component-api'
 import { useId, useState } from 'react';
-import { Dynamic as Primitive } from '@destyler-ui/react';
+import { Dynamic as Primitive } from '@destyler-kit/react';
 import { addDynamicTag, dynamicHint, dynamicTranslations, resolveDynamic, type DynamicProps } from '../Dynamic';
 
 export function Dynamic(props: DynamicProps) {

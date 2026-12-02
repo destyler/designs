@@ -1,6 +1,6 @@
 <script lang="ts">
 import { resolveSlotClass } from '../component-api'
-  import { Slider as Primitive } from '@destyler-ui/svelte/slider';
+  import { Slider as Primitive } from '@destyler-kit/svelte/slider';
   import { resolveSlider, type SliderProps } from '../Slider';
 
   let props: SliderProps = $props();

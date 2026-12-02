@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import { computed, ref, watch } from 'vue'
-import { Calendar as Primitive, parseDate } from '@destyler-ui/vue'
+import { Calendar as Primitive, parseDate } from '@destyler-kit/vue'
 import { calendarConstraints, calendarDate, handleCalendarGridKey } from '../Calendar'
 import type { CalendarProps } from '../Calendar'
 

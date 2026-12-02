@@ -1,6 +1,6 @@
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import { useId, type ReactNode, useEffect, useRef } from 'react'
-import { Popover as Primitive } from '@destyler-ui/react'
+import { Popover as Primitive } from '@destyler-kit/react'
 import { popoverPositioning, popoverText } from '../Popover'
 import type { PopoverProps } from '../Popover'
 

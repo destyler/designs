@@ -7,7 +7,7 @@ import {
   type DemoExample,
 } from '../components/examples'
 import { createPortal } from 'react-dom'
-import { Checkbox, Dialog, Switch, Tabs } from '@destyler-ui/react'
+import { Checkbox, Dialog, Switch, Tabs } from '@destyler-kit/react'
 import { CheckIcon } from 'lucide-react'
 import { recipes as r } from '../styles/recipes'
 // @source-end: shared

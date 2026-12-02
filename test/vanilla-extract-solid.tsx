@@ -1,4 +1,4 @@
-import { Switch, Dialog } from '@destyler-ui/solid'
+import { Switch, Dialog } from '@destyler-kit/solid'
 export default function Probe(props: { styles: { classes: Record<string, string>; themes: Record<string, string> } }) {
   const c = props.styles.classes
   return <section class={props.styles.themes.light}>

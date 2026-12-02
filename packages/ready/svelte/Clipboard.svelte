@@ -2,7 +2,7 @@
   import { untrack } from 'svelte'
   import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
   import { onMount } from 'svelte'
-  import { Clipboard as Primitive } from '@destyler-ui/svelte/clipboard'
+  import { Clipboard as Primitive } from '@destyler-kit/svelte/clipboard'
   import { attachClipboard, clipboardStatus, clipboardText, type ClipboardPhase, type ClipboardProps } from '../Clipboard'
 
   let { label, value, copyLabel, pendingMessage, copiedMessage, errorMessage, slotProps, rootProps, rootRef }: ClipboardProps = $props()

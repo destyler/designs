@@ -1,6 +1,6 @@
 import { createSignal, onMount, Show } from 'solid-js'
 import { Portal } from 'solid-js/web'
-import { Dialog } from '@destyler-ui/solid/dialog'
+import { Dialog } from '@destyler-kit/solid/dialog'
 import { classes as c, themes } from '@destyler/designs-vanilla-extract-poc'
 
 export function DialogExample(props: { colorMode: 'light' | 'dark' }) {

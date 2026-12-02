@@ -1,6 +1,6 @@
 import { resolveSlotClass } from '../component-api'
 import { useEffect, useId, useState } from 'react';
-import { useHoverCard } from '@destyler-ui/react';
+import { useHoverCard } from '@destyler-kit/react';
 import { createHoverCardIntent, hoverCardPart, hoverCardPositioning, hoverCardTiming,
   resolveHoverCard, type HoverCardProps } from '../HoverCard';
 

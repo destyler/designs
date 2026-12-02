@@ -1,6 +1,6 @@
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import { createMemo, createSignal, createUniqueId, Index, onCleanup, onMount, Show, createEffect, untrack } from 'solid-js'
-import { OtpInput as Primitive } from '@destyler-ui/solid/otp-input'
+import { OtpInput as Primitive } from '@destyler-kit/solid/otp-input'
 import { otpComplete, otpDigitCount, otpDigits, otpLabel, otpPaste, otpProposedDigits, syncOtpDigits, watchOtpReset } from '../OTPInput'
 import type { OTPInputProps } from '../OTPInput'
 

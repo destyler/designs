@@ -1,6 +1,6 @@
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import { useLayoutEffect, useId, useRef, useState, useEffect } from 'react'
-import { Clipboard as Primitive } from '@destyler-ui/react'
+import { Clipboard as Primitive } from '@destyler-kit/react'
 import { attachClipboard, clipboardStatus, clipboardText, type ClipboardPhase, type ClipboardProps } from '../Clipboard'
 
 export function Clipboard(props: ClipboardProps) {

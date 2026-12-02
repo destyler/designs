@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { resolveSlotClass } from '../component-api'
-import { AspectRatio as Primitive } from '@destyler-ui/vue';
+import { AspectRatio as Primitive } from '@destyler-kit/vue';
 import { type AspectRatioProps, validateAspectRatio } from '../AspectRatio';
 
 defineOptions({ inheritAttrs: false });

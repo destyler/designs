@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Switch } from '@destyler-ui/react'
+import { Switch } from '@destyler-kit/react'
 import { classes as c } from '@destyler/designs-vanilla-extract-poc'
 
 export function SwitchExample() {

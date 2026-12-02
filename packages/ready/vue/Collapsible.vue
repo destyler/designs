@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { resolveSlotClass } from '../component-api'
 import { computed } from 'vue';
-import { Collapsible as Primitive } from '@destyler-ui/vue';
+import { Collapsible as Primitive } from '@destyler-kit/vue';
 import type { CollapsibleProps } from '../Collapsible';
 import { validateAccessibleText } from '../accessible-text';
 

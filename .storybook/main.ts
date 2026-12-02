@@ -7,7 +7,7 @@ import { mergeConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
 
 const reactSources = /(?:\/packages\/ready\/react\/|\/examples\/storybook\/frameworks\/react\.)/
-const solidSources = /(?:\/packages\/ready\/solid\/|\/examples\/storybook\/frameworks\/solid\.|\/node_modules\/@destyler-ui\/solid\/)/
+const solidSources = /(?:\/packages\/ready\/solid\/|\/examples\/storybook\/frameworks\/solid\.|\/node_modules\/@destyler-kit\/solid\/)/
 
 const config: StorybookConfig = {
   framework: { name: '@storybook/html-vite', options: { builder: { viteConfigPath: '.storybook/vite.config.ts' } } },

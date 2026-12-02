@@ -1,6 +1,6 @@
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import { useEffect, useRef, useState } from 'react'
-import { Tooltip as Primitive } from '@destyler-ui/react'
+import { Tooltip as Primitive } from '@destyler-kit/react'
 import { attachTooltipPolicy, tooltipPositioning, tooltipText, type TooltipProps } from '../Tooltip'
 
 export function Tooltip(props: TooltipProps) {

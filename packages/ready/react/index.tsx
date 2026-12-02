@@ -4,7 +4,7 @@ import { resolveFieldApi, resolveSingleSelection, toSingleSelection, resolveRoot
 import { validateAccessibleText } from '../accessible-text';
 import { validateSelectOptions } from '../select-options';
 import { useState, useId, useRef, useEffect, type ReactNode } from 'react';
-import { Checkbox as C, Select as S, Dialog as D, createListCollection, useFieldContext, useSelectContext } from '@destyler-ui/react';
+import { Checkbox as C, Select as S, Dialog as D, createListCollection, useFieldContext, useSelectContext } from '@destyler-kit/react';
 import type { CheckboxProps, SelectProps, DialogProps, Option } from '../types';
 export function Checkbox(props: CheckboxProps) {
  validateAccessibleText(props.label, 'Checkbox', 'label');

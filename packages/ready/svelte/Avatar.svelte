@@ -1,6 +1,6 @@
 <script lang="ts">
   import { resolveSlotClass } from '../component-api'
-  import { Avatar as Primitive } from '@destyler-ui/svelte/avatar';
+  import { Avatar as Primitive } from '@destyler-kit/svelte/avatar';
   import { resolveAvatar, type AvatarProps } from '../Avatar';
 
   let { alt, src, fallback, slotProps }: AvatarProps = $props();

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { resolveSlotClass } from '../component-api'
 import { computed, useId } from 'vue'
-import { Radio as Primitive } from '@destyler-ui/vue'
+import { Radio as Primitive } from '@destyler-kit/vue'
 import { radioItemIds, validateRadioGroup, type RadioGroupProps } from '../RadioGroup'
 
 const props = withDefaults(defineProps<Omit<RadioGroupProps, 'onValueChange'>>(), {

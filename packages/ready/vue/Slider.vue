@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { resolveSlotClass } from '../component-api'
 import { computed } from 'vue';
-import { Slider as Primitive } from '@destyler-ui/vue';
+import { Slider as Primitive } from '@destyler-kit/vue';
 import { resolveSlider, type SliderProps } from '../Slider';
 
 defineOptions({ inheritAttrs: false });

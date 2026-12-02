@@ -1,7 +1,7 @@
 <script lang="ts">
   import { resolveSlotClass } from '../component-api'
   import type { Snippet } from 'svelte';
-  import { Collapsible as Primitive } from '@destyler-ui/svelte/collapsible';
+  import { Collapsible as Primitive } from '@destyler-kit/svelte/collapsible';
   import type { CollapsibleProps } from '../Collapsible';
   import { validateAccessibleText } from '../accessible-text';
 

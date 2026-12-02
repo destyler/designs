@@ -1,6 +1,6 @@
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import { useEffect, useRef, useState } from 'react';
-import { useTour } from '@destyler-ui/react';
+import { useTour } from '@destyler-kit/react';
 import { createTourSession, prepareTour, tourDialogProps, tourLabel, tourOptions, type TourProps } from '../Tour';
 
 export function Tour(props: TourProps) {

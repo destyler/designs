@@ -1,6 +1,6 @@
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import { useEffect, useRef, useState } from 'react'
-import { Toast as Primitive, Toaster, createToaster } from '@destyler-ui/react'
+import { Toast as Primitive, Toaster, createToaster } from '@destyler-kit/react'
 import { bindToastHost, readyToastGroup, toastMessageView, type ToastProps } from '../Toast'
 import { validateAccessibleText } from '../accessible-text'
 

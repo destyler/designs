@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import { computed, onMounted, onUnmounted, ref, useId, watch } from 'vue'
-import { Clipboard as Primitive } from '@destyler-ui/vue'
+import { Clipboard as Primitive } from '@destyler-kit/vue'
 import { attachClipboard, clipboardStatus, clipboardText, type ClipboardPhase, type ClipboardProps } from '../Clipboard'
 
 const props = defineProps<ClipboardProps>()

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { untrack } from 'svelte'
   import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
-  import { Toggle as Primitive } from '@destyler-ui/svelte/toggle'
+  import { Toggle as Primitive } from '@destyler-kit/svelte/toggle'
   import { validateAccessibleText } from '../accessible-text'
   import type { ToggleProps } from '../Toggle'
 

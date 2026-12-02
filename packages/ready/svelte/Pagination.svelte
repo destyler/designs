@@ -1,6 +1,6 @@
 <script lang="ts">
   import { resolveSlotClass } from '../component-api'
-  import { Pagination as UI } from '@destyler-ui/svelte'
+  import { Pagination as UI } from '@destyler-kit/svelte'
   import { paginationState, type PaginationProps } from '../Pagination'
 
   const props: PaginationProps = $props()

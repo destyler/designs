@@ -1,6 +1,6 @@
 import { resolveSlotClass } from '../component-api'
 import type { ReactNode } from 'react';
-import { Collapsible as Primitive } from '@destyler-ui/react';
+import { Collapsible as Primitive } from '@destyler-kit/react';
 import type { CollapsibleProps } from '../Collapsible';
 import { validateAccessibleText } from '../accessible-text';
 

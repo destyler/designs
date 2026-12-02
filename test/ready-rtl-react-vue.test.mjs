@@ -31,12 +31,12 @@ if(process.argv[2]==='--worker'){
    const source=`${root}packages/ready/${framework}`;let plugin,code
    if(framework==='react'){
     plugin=(await import('@vitejs/plugin-react')).default()
-    code=`import {createElement as h} from 'react';import {createRoot} from 'react-dom/client';import {LocaleProvider} from '@destyler-ui/react';import {Select,Checkbox,Dialog} from '${source}';export function run(target,change,provider){const root=createRoot(target);const children=h('div',null,h(Checkbox,{label:'Check'}),h(Select,{label:'Choice',name:'choice',options:[{value:'a',label:'A'},{value:'b',label:'B'},{value:'c',label:'C'}],onValueChange:change}),h(Dialog,{trigger:'Open',title:'Title'}));root.render(provider?h(LocaleProvider,{locale:'ar'},children):children);return()=>root.unmount()}`
+    code=`import {createElement as h} from 'react';import {createRoot} from 'react-dom/client';import {LocaleProvider} from '@destyler-kit/react';import {Select,Checkbox,Dialog} from '${source}';export function run(target,change,provider){const root=createRoot(target);const children=h('div',null,h(Checkbox,{label:'Check'}),h(Select,{label:'Choice',name:'choice',options:[{value:'a',label:'A'},{value:'b',label:'B'},{value:'c',label:'C'}],onValueChange:change}),h(Dialog,{trigger:'Open',title:'Title'}));root.render(provider?h(LocaleProvider,{locale:'ar'},children):children);return()=>root.unmount()}`
 
 
    }else{
     plugin=(await import('@vitejs/plugin-vue')).default()
-    code=`import {createApp,h} from 'vue';import {LocaleProvider} from '@destyler-ui/vue';import {Select,Checkbox,Dialog} from '${source}';export function run(target,change,provider){const app=createApp({render:()=>{const children=()=>h('div',null,[h(Checkbox,{label:'Check'}),h(Select,{label:'Choice',name:'choice',options:[{value:'a',label:'A'},{value:'b',label:'B'},{value:'c',label:'C'}],onValueChange:change}),h(Dialog,{trigger:'Open',title:'Title'})]);return provider?h(LocaleProvider,{locale:'ar'},children):children()}});app.mount(target);return()=>app.unmount()}`
+    code=`import {createApp,h} from 'vue';import {LocaleProvider} from '@destyler-kit/vue';import {Select,Checkbox,Dialog} from '${source}';export function run(target,change,provider){const app=createApp({render:()=>{const children=()=>h('div',null,[h(Checkbox,{label:'Check'}),h(Select,{label:'Choice',name:'choice',options:[{value:'a',label:'A'},{value:'b',label:'B'},{value:'c',label:'C'}],onValueChange:change}),h(Dialog,{trigger:'Open',title:'Title'})]);return provider?h(LocaleProvider,{locale:'ar'},children):children()}});app.mount(target);return()=>app.unmount()}`
 
 
    }

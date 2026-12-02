@@ -532,7 +532,7 @@ export function App() {
               <p className="api-note">
                 Ready 的 peerDependencies 在包级别标为
                 optional，只是为了避免一次安装全部框架。当前子路径仍必须具备上面列出的运行时与对应
-                @destyler-ui 包；UI 的 @destyler/* 依赖由 npm
+                @destyler-kit 包；Kit 的 @destyler/* 依赖由 npm
                 自动解析。压缩包文件名含版本号，若版本变化请使用 npm pack
                 实际输出的文件名。
               </p>

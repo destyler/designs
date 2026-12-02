@@ -132,7 +132,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 
 ========================================
-@destyler-ui/react@0.0.7 (MIT)
+@destyler-kit/react@0.0.9 (MIT)
 
 MIT License
 
@@ -158,7 +158,7 @@ SOFTWARE.
 
 
 ========================================
-@destyler-ui/solid@0.0.7 (MIT)
+@destyler-kit/solid@0.0.9 (MIT)
 
 MIT License
 
@@ -184,7 +184,7 @@ SOFTWARE.
 
 
 ========================================
-@destyler-ui/svelte@0.0.7 (MIT)
+@destyler-kit/svelte@0.0.9 (MIT)
 
 MIT License
 
@@ -210,7 +210,7 @@ SOFTWARE.
 
 
 ========================================
-@destyler-ui/vue@0.0.7 (MIT)
+@destyler-kit/vue@0.0.9 (MIT)
 
 MIT License
 

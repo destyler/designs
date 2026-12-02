@@ -1,7 +1,7 @@
 <script lang="ts">
   import { resolveSlotClass } from '../component-api'
   import type { Snippet } from 'svelte'
-  import { ScrollArea as Primitive } from '@destyler-ui/svelte/scroll-area'
+  import { ScrollArea as Primitive } from '@destyler-kit/svelte/scroll-area'
   import { scrollAreaOptions, type ScrollAreaProps } from '../ScrollArea'
 
   const props: ScrollAreaProps & { children?: Snippet } = $props()

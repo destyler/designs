@@ -14,11 +14,11 @@ primitives agrees with the provider. The provider selects direction from locale;
 it does not translate Ready's default English messages. Supply translated text
 props yourself. These are composition examples, not a claim of complete RTL QA.
 
-React (Solid uses the same JSX shape, with imports from `@destyler-ui/solid`
+React (Solid uses the same JSX shape, with imports from `@destyler-kit/solid`
 and `@destyler/ready-prototype/solid`):
 
 ```tsx
-import { LocaleProvider } from '@destyler-ui/react'
+import { LocaleProvider } from '@destyler-kit/react'
 import { Checkbox } from '@destyler/ready-prototype/react'
 
 <div lang="ar" dir="rtl">
@@ -32,7 +32,7 @@ Vue:
 
 ```vue
 <script setup>
-import { LocaleProvider } from '@destyler-ui/vue'
+import { LocaleProvider } from '@destyler-kit/vue'
 import { Checkbox } from '@destyler/ready-prototype/vue'
 </script>
 <template>
@@ -46,7 +46,7 @@ Svelte:
 
 ```svelte
 <script>
-  import { LocaleProvider } from '@destyler-ui/svelte/locale'
+  import { LocaleProvider } from '@destyler-kit/svelte/locale'
   import { Checkbox } from '@destyler/ready-prototype/svelte'
 </script>
 <div lang="ar" dir="rtl">

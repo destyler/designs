@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
-import { Dialog, Switch } from '@destyler-ui/react'
+import { Dialog, Switch } from '@destyler-kit/react'
 import { overrides, scopeClass, styles, type Engine } from '../shared/styles'
 export function Panel({ initialEngine, id, allowBaseline = true }: { initialEngine: Engine; id: string; allowBaseline?: boolean }) {
   const [engine, setEngine] = useState<Engine>(initialEngine)

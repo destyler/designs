@@ -1,6 +1,6 @@
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import { createEffect, onCleanup, untrack, createMemo, For, Show } from 'solid-js'
-import { Breadcrumbs as Primitive } from '@destyler-ui/solid/breadcrumbs'
+import { Breadcrumbs as Primitive } from '@destyler-kit/solid/breadcrumbs'
 import { prepareBreadcrumbs } from '../Breadcrumbs'
 import type { BreadcrumbsItem, BreadcrumbsProps } from '../Breadcrumbs'
 

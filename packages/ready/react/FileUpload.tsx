@@ -1,6 +1,6 @@
 import { resolveSlotClass } from '../component-api'
 import { useId } from 'react'
-import { FileUpload as Primitive } from '@destyler-ui/react'
+import { FileUpload as Primitive } from '@destyler-kit/react'
 import { fileUploadOptions, fileUploadStatus, fileUploadTranslations, returnFileUploadFocus, type FileUploadProps } from '../FileUpload'
 
 export function FileUpload(props: FileUploadProps) {

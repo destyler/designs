@@ -1,8 +1,8 @@
 <script lang="ts">
   import { untrack } from 'svelte'
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
-  import { NumberInput as Primitive } from '@destyler-ui/svelte/number-input'
-  import { useFieldContext } from '@destyler-ui/svelte/field'
+  import { NumberInput as Primitive } from '@destyler-kit/svelte/number-input'
+  import { useFieldContext } from '@destyler-kit/svelte/field'
   import { numberInputOptions, type NumberInputProps } from '../NumberInput'
   import { describeField } from '../switch-description'
 

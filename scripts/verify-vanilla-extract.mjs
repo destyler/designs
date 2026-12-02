@@ -16,8 +16,8 @@ const size = data => ({ rawBytes: Buffer.byteLength(data), gzipBytes: gzipSync(d
 const report = { generatedAt: new Date().toISOString(), environment: { node: process.version, platform: process.platform }, distribution: {}, ssr: [], sizes: {}, limitations: [] }
 report.frameworks = {}
 for (const framework of ['react', 'vue', 'solid', 'svelte']) {
-  const manifest = JSON.parse(await readFile(join(root, `node_modules/@destyler-ui/${framework}/package.json`), 'utf8'))
-  report.frameworks[framework] = { package: manifest.name, version: manifest.version, source: `https://github.com/destyler/ui/tree/main/packages/${framework}` }
+  const manifest = JSON.parse(await readFile(join(root, `node_modules/@destyler-kit/${framework}/package.json`), 'utf8'))
+  report.frameworks[framework] = { package: manifest.name, version: manifest.version, source: `https://github.com/destyler/kit/tree/v0.0.9/packages/${framework}` }
 }
 const packageRoot = join(root, 'packages/vanilla-extract')
 const packed = JSON.parse(run('npm', ['pack', '--ignore-scripts', '--json', '--pack-destination', artifacts], packageRoot))[0]

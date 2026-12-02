@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Option } from '../types'
 import { ref, watchPostEffect } from 'vue'
-import { useFieldContext, useSelectContext } from '@destyler-ui/vue'
+import { useFieldContext, useSelectContext } from '@destyler-kit/vue'
 const props=defineProps<{ value: string; options: Option[]; describedBy?: string }>()
 const api = useSelectContext()
 const field = useFieldContext()

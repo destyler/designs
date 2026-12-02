@@ -1,6 +1,6 @@
 import { resolveSlotClass } from '../component-api'
 import type { ReactNode } from 'react'
-import { ScrollArea as Primitive } from '@destyler-ui/react'
+import { ScrollArea as Primitive } from '@destyler-kit/react'
 import { scrollAreaOptions, type ScrollAreaProps } from '../ScrollArea'
 
 export function ScrollArea(props: ScrollAreaProps & { children?: ReactNode }) {

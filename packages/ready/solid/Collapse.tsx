@@ -1,6 +1,6 @@
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import { createMemo, For, type JSX, createEffect, onCleanup, untrack } from 'solid-js'
-import { Collapse as Primitive } from '@destyler-ui/solid/collapse'
+import { Collapse as Primitive } from '@destyler-kit/solid/collapse'
 import { collapseItems, collapseValue } from '../Collapse'
 import type { CollapseItem, CollapseProps } from '../Collapse'
 

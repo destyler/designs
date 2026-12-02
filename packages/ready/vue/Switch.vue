@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { resolveRootApi, attachRootRef, attachNativeRef, resolveSlotClass, resolveRecipeApi } from '../component-api'
 import { computed, useId, ref, watchPostEffect, watch } from 'vue'
-import { Switch as Primitive, useFieldContext } from '@destyler-ui/vue'
+import { Switch as Primitive, useFieldContext } from '@destyler-kit/vue'
 import { validateAccessibleText } from '../accessible-text'
 import { describeField } from '../switch-description'
 import type { SwitchProps } from '../types'

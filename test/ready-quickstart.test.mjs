@@ -18,7 +18,7 @@ test('Ready documented consumer generator is offline, scoped and refuses overwri
       const destination = join(folder, framework)
       assert.equal(generate(framework, destination).status, 0)
       const manifest = JSON.parse(await readFile(join(destination, 'package.json'), 'utf8'))
-      assert.deepEqual(Object.keys(manifest.dependencies).filter(name => name.startsWith('@destyler-ui/')), [`@destyler-ui/${framework}`])
+      assert.deepEqual(Object.keys(manifest.dependencies).filter(name => name.startsWith('@destyler-kit/')), [`@destyler-kit/${framework}`])
       assert.equal(manifest.dependencies['@destyler/ready-prototype'], `file:${archive}`)
       assert.equal((await readdir(destination)).includes('node_modules'), false, 'Generation performs no install')
       const entry = await readFile(join(destination, framework === 'vue' ? 'App.vue' : framework === 'svelte' ? 'App.svelte' : 'main.tsx'), 'utf8')

@@ -1,5 +1,5 @@
 import { resolveSlotClass } from '../component-api'
-import { AspectRatio as Primitive } from '@destyler-ui/react';
+import { AspectRatio as Primitive } from '@destyler-kit/react';
 import type { ReactNode } from 'react';
 import { type AspectRatioProps, validateAspectRatio } from '../AspectRatio';
 

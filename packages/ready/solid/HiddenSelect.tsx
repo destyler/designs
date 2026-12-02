@@ -1,6 +1,6 @@
 import { mergeDescriptionIds } from '../component-api'
 import { For, Show } from 'solid-js';
-import { useSelectContext, useFieldContext } from '@destyler-ui/solid';
+import { useSelectContext, useFieldContext } from '@destyler-kit/solid';
 // Native select defaultValue does not serialize selected options in Solid SSR.
 // Keep the primitive's single native control, attributes and focus/reset wiring.
 export function HiddenSelect(props:{descriptionId?:string;errorId?:string;emptyId?:string;invalid?:boolean}) {

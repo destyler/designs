@@ -1,6 +1,6 @@
 <script lang="ts">
   import { resolveSlotClass } from '../component-api'
-  import { Menu as Primitive } from '@destyler-ui/svelte/menu'
+  import { Menu as Primitive } from '@destyler-kit/svelte/menu'
   import { allowMenuTab, emitMenuSelection, matchMenuClick, menuPosition, prepareMenu, preserveMenuOutsideFocus, type MenuProps } from '../Menu'
 
   let { trigger, items, onSelect, onOpenChange, slotProps }: MenuProps = $props()

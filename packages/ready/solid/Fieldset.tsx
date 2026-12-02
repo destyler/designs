@@ -1,6 +1,6 @@
 import { resolveSlotClass } from '../component-api'
 import { createUniqueId, Show, type JSX } from 'solid-js'
-import { Fieldset as Primitive } from '@destyler-ui/solid/fieldset'
+import { Fieldset as Primitive } from '@destyler-kit/solid/fieldset'
 import { validateAccessibleText } from '../accessible-text'
 import type { FieldsetProps } from '../Fieldset'
 

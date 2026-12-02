@@ -99,7 +99,7 @@ test('reference imports real vendored source; adapters import pinned published D
   const reference = await read('examples/shadcn/components/ReferenceDemo.tsx')
   for (const component of components) assert.ok(reference.includes(`../../../vendor/shadcn/new-york-v4/ui/${component}'`), component)
   for (const [framework, file] of [['react', 'ReactDemo.tsx'], ['vue', 'VueDemo.vue']]) {
-    const name = `@destyler-ui/${framework}`
+    const name = `@destyler-kit/${framework}`
     assert.match(pkg.dependencies[name], /^\d+\.\d+\.\d+(?:-[\w.]+)?$/)
     const adapter = await read(`examples/shadcn/adapters/${file}`)
     assert.ok(adapter.includes(`from '${name}'`))

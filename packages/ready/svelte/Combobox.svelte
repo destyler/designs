@@ -1,8 +1,8 @@
 <script lang="ts">
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
   import { untrack } from 'svelte'
-  import { Combobox as Primitive, createListCollection } from '@destyler-ui/svelte/combobox'
-  import { useFieldContext } from '@destyler-ui/svelte/field'
+  import { Combobox as Primitive, createListCollection } from '@destyler-kit/svelte/combobox'
+  import { useFieldContext } from '@destyler-kit/svelte/field'
   import { comboboxOptions, comboboxPosition, comboboxText, comboboxTranslations, filterCombobox, selectedCombobox, type ComboboxProps } from '../Combobox'
   import { describeField } from '../switch-description'
 

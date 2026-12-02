@@ -3,8 +3,8 @@
   import { resolveFieldApi, resolveRootApi, attachRootRef, attachNativeRef, resolveSlotClass, resolveRecipeApi } from '../component-api'
   import type { CheckboxProps } from '../types'
   import { validateAccessibleText } from '../accessible-text'
-  import { useFieldContext } from '@destyler-ui/svelte/field'
-  import { Checkbox as Primitive } from '@destyler-ui/svelte/checkbox'
+  import { useFieldContext } from '@destyler-kit/svelte/field'
+  import { Checkbox as Primitive } from '@destyler-kit/svelte/checkbox'
   let { label, checked, defaultChecked, name, required, error, description, disabled, onCheckedChange, rootProps, rootRef, inputRef, slotProps, size }: CheckboxProps = $props()
   let local = $state(untrack(() => defaultChecked ?? false))
   let element:HTMLDivElement

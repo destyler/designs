@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { resolveSlotClass } from '../component-api'
 import { computed, ref, useId, watch } from 'vue';
-import { useSignature } from '@destyler-ui/vue';
+import { useSignature } from '@destyler-kit/vue';
 import { createSignatureSession, signatureClearButton, signatureDrawing, signatureHint, signatureLabels,
   signatureStatus, signatureSurface, type SignatureProps } from '../Signature';
 

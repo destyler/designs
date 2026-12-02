@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { resolveSlotClass } from '../component-api'
 import { computed, useId } from 'vue'
-import { Carousel as Primitive } from '@destyler-ui/vue'
+import { Carousel as Primitive } from '@destyler-kit/vue'
 import { carouselPage, notifyCarouselPage, slideLabel, validateCarousel, type CarouselItem, type CarouselProps } from '../Carousel'
 
 const props = defineProps<Omit<CarouselProps, 'onPageChange'>>()

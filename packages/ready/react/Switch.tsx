@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef } from 'react'
-import { Switch as Primitive, useFieldContext } from '@destyler-ui/react'
+import { Switch as Primitive, useFieldContext } from '@destyler-kit/react'
 import { validateAccessibleText } from '../accessible-text'
 import { describeField } from '../switch-description'
 import { resolveRootApi, attachRootRef, attachNativeRef, resolveSlotClass, resolveRecipeApi } from '../component-api'

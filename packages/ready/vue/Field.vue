@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { resolveSlotClass } from '../component-api'
 import { computed, nextTick, useId } from 'vue'
-import { Field as UI } from '@destyler-ui/vue'
+import { Field as UI } from '@destyler-kit/vue'
 import { fieldText, type FieldProps } from '../Field'
 
 const props = withDefaults(defineProps<Omit<FieldProps, 'onValueChange'>>(), {

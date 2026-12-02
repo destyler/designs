@@ -71,7 +71,7 @@ test('Ready packed source package exposes intentional entries and optional frame
       }
       assert.match(js, /Checkbox/)
       assert.ok(modules.some(id => id.includes(target)), 'Uses unpacked package, not repository source aliases')
-      for (const other of ['react', 'vue', 'solid', 'svelte'].filter(name => name !== framework)) assert.ok(!modules.some(id => id.includes(`/@destyler-ui/${other}/`)), `Does not bundle unused ${other} UI adapter`)
+      for (const other of ['react', 'vue', 'solid', 'svelte'].filter(name => name !== framework)) assert.ok(!modules.some(id => id.includes(`/@destyler-kit/${other}/`)), `Does not bundle unused ${other} UI adapter`)
       assert.ok(!js.includes('React.createElement'), `${framework}: JSX must use its own framework transform`)
     }
   } finally { await rm(folder, { recursive: true, force: true }) }

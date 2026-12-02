@@ -1,6 +1,6 @@
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import { useEffect, useId, useRef } from 'react'
-import { NumberInput as Primitive, useFieldContext } from '@destyler-ui/react'
+import { NumberInput as Primitive, useFieldContext } from '@destyler-kit/react'
 import { numberInputOptions, type NumberInputProps } from '../NumberInput'
 import { describeField } from '../switch-description'
 

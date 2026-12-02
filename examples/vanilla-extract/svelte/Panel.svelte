@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount, untrack } from 'svelte'
-  import { Dialog } from '@destyler-ui/svelte/dialog'
-  import { Switch } from '@destyler-ui/svelte/switch'
+  import { Dialog } from '@destyler-kit/svelte/dialog'
+  import { Switch } from '@destyler-kit/svelte/switch'
   import { overrides, scopeClass, styles, type Engine } from '../shared/styles'
   let { initialEngine, id, allowBaseline = true }: { initialEngine: Engine; id: string; allowBaseline?: boolean } = $props()
   let engine = $state<Engine>(untrack(() => initialEngine))

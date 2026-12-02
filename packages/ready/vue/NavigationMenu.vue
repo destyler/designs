@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { resolveSlotClass } from '../component-api'
 import { computed } from 'vue'
-import { NavigationMenu as Primitive } from '@destyler-ui/vue'
+import { NavigationMenu as Primitive } from '@destyler-kit/vue'
 import { navigationEscape, navigationFocusOut, navigationLinkClick, navigationLinkKeys, navigationTriggerDirection, prepareNavigationMenu, type NavigationMenuProps } from '../NavigationMenu'
 
 const props = defineProps<Omit<NavigationMenuProps, 'onValueChange'>>()

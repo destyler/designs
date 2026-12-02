@@ -1,6 +1,6 @@
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import { createEffect, onCleanup, untrack, createMemo, For, type JSX } from 'solid-js'
-import { Tabs as Primitive } from '@destyler-ui/solid/tabs'
+import { Tabs as Primitive } from '@destyler-kit/solid/tabs'
 import { validateTabs } from '../Tabs.model'
 import type { TabsItem, TabsProps } from '../Tabs.types'
 

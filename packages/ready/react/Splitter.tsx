@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
-import { Splitter as Primitive } from '@destyler-ui/react';
+import { Splitter as Primitive } from '@destyler-kit/react';
 import type { ReactNode } from 'react';
 import { preventSplitterHover, resolveSplitter, splitterFirstSize, splitterPanels, type SplitterProps } from '../Splitter';
 

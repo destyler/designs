@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { resolveSlotClass } from '../component-api'
 import { computed, ref } from 'vue'
-import { Steps as Primitive } from '@destyler-ui/vue'
+import { Steps as Primitive } from '@destyler-kit/vue'
 import { prepareSteps, validateStepsIndex, type StepsProps } from '../Steps'
 
 const props = defineProps<Omit<StepsProps, 'onStepChange'>>()

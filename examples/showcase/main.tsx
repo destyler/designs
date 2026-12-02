@@ -57,7 +57,7 @@ function ImplementationPanel({ framework, example, dark, onToggleTheme }: { fram
     <div className="destyler-toolbar"><div className="preview-controls" role="tablist" aria-label={`${label} view`}>
       <button id={`${framework}-preview-tab`} role="tab" aria-selected={!showCode} aria-controls={`${framework}-preview-panel`} tabIndex={!showCode ? 0 : -1} onClick={() => selectView(false)} onKeyDown={event => navigateView(event, false)}><PanelsTopLeft size={14}/>Preview</button>
       <button id={`${framework}-code-tab`} role="tab" aria-selected={showCode} aria-controls={`${framework}-code-panel`} tabIndex={showCode ? 0 : -1} onClick={() => selectView(true)} onKeyDown={event => navigateView(event, true)}><Code2 size={15}/>Code</button>
-    </div><span className="framework-package">@destyler-ui/{framework}</span></div>
+    </div><span className="framework-package">@destyler-kit/{framework}</span></div>
     <div id={`${framework}-preview-panel`} role="tabpanel" aria-labelledby={`${framework}-preview-tab`} hidden={showCode}><FrameworkPreview framework={framework} example={example} dark={dark}/></div>
     <div id={`${framework}-code-panel`} role="tabpanel" aria-labelledby={`${framework}-code-tab`} hidden={!showCode}><SourceInspector framework={framework} example={example}/></div>
     <div className="panel-caption"><span>Same design. Native primitives.</span><a href={`/css-only/${framework}/`}>Playground <ArrowUpRight size={12}/></a></div>

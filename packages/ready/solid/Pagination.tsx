@@ -1,5 +1,5 @@
 import { resolveSlotClass } from '../component-api'
-import { Pagination as UI } from '@destyler-ui/solid'
+import { Pagination as UI } from '@destyler-kit/solid'
 import { For, createEffect, createMemo, createSignal } from 'solid-js'
 import { paginationState, type PaginationProps } from '../Pagination'
 

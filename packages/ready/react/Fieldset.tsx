@@ -1,6 +1,6 @@
 import { resolveSlotClass } from '../component-api'
 import { useId, type ReactNode } from 'react'
-import { Fieldset as Primitive } from '@destyler-ui/react'
+import { Fieldset as Primitive } from '@destyler-kit/react'
 import { validateAccessibleText } from '../accessible-text'
 import type { FieldsetProps } from '../Fieldset'
 

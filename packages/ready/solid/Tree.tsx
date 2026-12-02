@@ -1,6 +1,6 @@
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import { createMemo, For, Show, createEffect, onCleanup, untrack } from 'solid-js'
-import { Tree as Primitive, createTreeCollection } from '@destyler-ui/solid/tree'
+import { Tree as Primitive, createTreeCollection } from '@destyler-kit/solid/tree'
 import { treeLabel, treeModel, treeState } from '../Tree'
 import type { TreeNode, TreeProps } from '../Tree'
 

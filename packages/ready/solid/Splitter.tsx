@@ -1,5 +1,5 @@
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
-import { Splitter as Primitive } from '@destyler-ui/solid/splitter';
+import { Splitter as Primitive } from '@destyler-kit/solid/splitter';
 import { createMemo, type JSX, createEffect, onCleanup, untrack } from 'solid-js';
 import { preventSplitterHover, resolveSplitter, splitterFirstSize, splitterPanels, type SplitterProps } from '../Splitter';
 

@@ -4,7 +4,10 @@ import assert from 'node:assert/strict'
 import {execFileSync} from 'node:child_process'
 import {cp,mkdir,readFile,writeFile} from 'node:fs/promises'
 import {join,resolve} from 'node:path'
-const [directory,framework,output]=process.argv.slice(2)
+const [directory,framework,output,mode]=process.argv.slice(2)
+const ui=mode==='--ui'
+const name=ui?`@destyler-ui/${framework}`:`@destyler/ready-prototype/${framework}`
+const theme=ui?`${name}/theme.css`:'@destyler/ready-prototype/theme.css'
 assert.ok(directory&&output&&['solid','svelte'].includes(framework))
 const consumer=resolve(directory), evidence=resolve(output), solid=framework==='solid'
 const hydration=join(consumer,'hydration')
@@ -17,18 +20,18 @@ const invoke=solid?'solid({ssr:true})':'svelte({configFile:false})'
 const ssr=solid?'ssr.tsx':'ssr.mjs'
 if(solid){
  await write(ssr,`import assert from 'node:assert/strict'
-import * as Ready from '@destyler/ready-prototype/solid'
+import * as Ready from '${name}'
 import {renderToString} from 'solid-js/web'
 const ref=()=>{throw Error('SSR called native ref')}
 assert.equal(Object.keys(Ready).filter(x=>x!=='createToastController').length,45)
 const html=renderToString(()=><main><Ready.Checkbox label="Agree" defaultChecked inputRef={ref}/><Ready.Switch label="Switch" inputRef={ref}/><Ready.Select label="Workspace" options={[{label:'Studio',value:'studio'}]} defaultValue="studio" triggerRef={ref}/><Ready.Dialog title="Welcome" trigger="Open" triggerRef={ref}/></main>)
 assert.match(html,/checked/);assert.match(html,/Studio/);assert.match(html,/Open/);console.log('PASS Solid installed package compiler SSR')`)
- const app=(await readFile(join(consumer,'main.tsx'),'utf8')).replace("import { render } from 'solid-js/web'\n",'').replace("import '@destyler/ready-prototype/theme.css'\nimport './app.css'\n",'').replace('render(() => <>','export default function App(){return <>').replace("</>, document.getElementById('app')!)","</>}")
+ const app=(await readFile(join(consumer,'main.tsx'),'utf8')).replace("import { render } from 'solid-js/web'\n",'').replace(`import '${theme}'\nimport './app.css'\n`,'').replace('render(() => <>','export default function App(){return <>').replace("</>, document.getElementById('app')!)","</>}")
  assert.ok(app.includes('export default function App()'))
  await write('hydration/App.tsx',app)
  await write('hydration/client.tsx',`import {hydrate} from 'solid-js/web'
 import App from './App'
-import '@destyler/ready-prototype/theme.css'
+import '${theme}'
 import '../app.css'
 hydrate(()=> <App/>,document.getElementById('app')!)`)
  await write('hydration/server.tsx',`import App from './App'
@@ -36,12 +39,12 @@ import {renderToString,generateHydrationScript} from 'solid-js/web'
 console.log(JSON.stringify({body:renderToString(()=> <App/>),head:generateHydrationScript()}))`)
 }else{
  await write('SSR.svelte',`<script lang="ts">
-import {Checkbox,Switch,Select,Dialog} from '@destyler/ready-prototype/svelte'
+import {Checkbox,Switch,Select,Dialog} from '${name}'
 function ref(){throw Error('SSR invoked ref')}
 </script>
 <main><Checkbox label="Agree" defaultChecked inputRef={ref}/><Switch label="Switch" inputRef={ref}/><Select label="Workspace" options={[{label:'Studio',value:'studio'}]} defaultValue="studio" triggerRef={ref}/><Dialog title="Welcome" trigger="Open" triggerRef={ref}/></main>`)
  await write(ssr,`import assert from 'node:assert/strict'
-import * as Ready from '@destyler/ready-prototype/svelte'
+import * as Ready from '${name}'
 import {render} from 'svelte/server'
 import SSR from './SSR.svelte'
 assert.equal(Object.keys(Ready).filter(x=>x!=='createToastController').length,45)
@@ -50,7 +53,7 @@ assert.match(body,/checked/);assert.match(body,/Studio/);assert.match(body,/Open
  await cp(join(consumer,'App.svelte'),join(hydration,'App.svelte'))
  await write('hydration/client.ts',`import {hydrate} from 'svelte'
 import App from './App.svelte'
-import '@destyler/ready-prototype/theme.css'
+import '${theme}'
 import '../app.css'
 hydrate(App,{target:document.getElementById('app')!})`)
  await write('hydration/server.ts',`import {render} from 'svelte/server'

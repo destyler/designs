@@ -4,7 +4,7 @@
   import type { DialogProps } from '../types'
   import { validateAccessibleText } from '../accessible-text'
   import type { Snippet } from 'svelte'
-  import { Dialog as Primitive } from '@destyler-ui/svelte/dialog'
+  import { Dialog as Primitive } from '@destyler-kit/svelte/dialog'
   let { trigger, title, closeLabel = 'Close', description, open, defaultOpen, onOpenChange, children, rootProps, rootRef, triggerRef, slotProps, size }: DialogProps & { children?: Snippet } = $props()
   let element:HTMLDivElement
   let local = $state(untrack(() => defaultOpen ?? false))

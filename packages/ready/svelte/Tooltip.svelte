@@ -2,7 +2,7 @@
   import { untrack } from 'svelte'
   import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
   import { onMount } from 'svelte'
-  import { Tooltip as Primitive } from '@destyler-ui/svelte/tooltip'
+  import { Tooltip as Primitive } from '@destyler-kit/svelte/tooltip'
   import { attachTooltipPolicy, tooltipPositioning, tooltipText, type TooltipProps } from '../Tooltip'
 
   let { trigger, text, slotProps, rootProps, rootRef }: TooltipProps = $props()

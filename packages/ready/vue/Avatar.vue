@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { resolveSlotClass } from '../component-api'
 import { computed } from 'vue';
-import { Avatar as Primitive } from '@destyler-ui/vue';
+import { Avatar as Primitive } from '@destyler-kit/vue';
 import { resolveAvatar, type AvatarProps } from '../Avatar';
 
 const props = defineProps<AvatarProps>();

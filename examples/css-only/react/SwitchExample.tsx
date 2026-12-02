@@ -1,6 +1,6 @@
 import '@destyler/designs-css-only-poc/styles.css'
 import { useState } from 'react'
-import { Switch } from '@destyler-ui/react'
+import { Switch } from '@destyler-kit/react'
 
 export function SwitchExample() {
   const [checked, setChecked] = useState(false)

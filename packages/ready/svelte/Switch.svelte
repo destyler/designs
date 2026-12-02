@@ -1,8 +1,8 @@
 <script lang="ts">
   import { untrack } from 'svelte'
   import { resolveRootApi, attachRootRef, attachNativeRef, resolveSlotClass, resolveRecipeApi } from '../component-api'
-  import { Switch as Primitive } from '@destyler-ui/svelte/switch'
-  import { useFieldContext } from '@destyler-ui/svelte/field'
+  import { Switch as Primitive } from '@destyler-kit/svelte/switch'
+  import { useFieldContext } from '@destyler-kit/svelte/field'
   import { validateAccessibleText } from '../accessible-text'
   import { describeField } from '../switch-description'
   import type { SwitchProps } from '../types'

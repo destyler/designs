@@ -1,6 +1,6 @@
 # Four framework + UnoCSS consumers
 
-React, Vue, Solid and Svelte each have an independent Vite app. These are all four UI frameworks listed in the [current public destyler/ui README](https://github.com/destyler/ui/blob/main/README.md), verified on 2026-11-04 (README blob `b15cbe4bd2246c04efc2f7e61bbe46f93bec3ef7`). This does not imply support for other core adapters. The consumer configs use only the framework plugin and UnoCSS. They resolve `@destyler/designs-vanilla-extract-poc` to **precompiled dist**, never the package's TypeScript CSS source. The independent packed-package verification script additionally tests installation without repository aliases.
+React, Vue, Solid and Svelte each have an independent Vite app. These are all four frameworks listed in the [Kit 0.0.9 README](https://github.com/destyler/kit/blob/v0.0.9/README.md). This does not imply support for other core adapters. The consumer configs use only the framework plugin and UnoCSS. They resolve `@destyler/designs-vanilla-extract-poc` to **precompiled dist**, never the package's TypeScript CSS source. The independent packed-package verification script additionally tests installation without repository aliases.
 
 ## Run
 
@@ -36,7 +36,7 @@ Stable test hooks: `data-panel="<framework>-vanilla|<framework>-tailwind"` for r
 
 Tailwind preflight is deliberately excluded from the generated stylesheet. Minimal baseline reset rules apply only under `data-engine="tailwind"` in the lowest `fixture-reset` layer. They cannot restyle vanilla-extract. Unlayered fixture CSS supplies page/panel layout and typography, not Switch/Dialog appearance. It does not impose reduced-motion rules on primitives; the package must handle its own motion preference.
 
-No consumer contains vanilla-extract imports or a vanilla-extract plugin. Their aliases target package dist only. React and Vue import published package roots; Solid and Svelte import the public `/switch` and `/dialog` subpaths. All four use `@destyler-ui/*@0.0.4`, with core `0.3.4` resolved in the repository lockfile. The UI uses mounted guards before React body portals, Vue Teleport, Solid Portal, and Svelte bodyPortal action. That is an SSR-safe implementation pattern, **not a claim that this fixture itself has passed SSR**; see the separate SSR/hydration verification report.
+No consumer contains vanilla-extract imports or a vanilla-extract plugin. Their aliases target package dist only. React and Vue import published package roots; Solid and Svelte import the public `/switch` and `/dialog` subpaths. All four use `@destyler-kit/*@0.0.9`, with core `0.3.7` resolved in the repository lockfile. The UI uses mounted guards before React body portals, Vue Teleport, Solid Portal, and Svelte bodyPortal action. That is an SSR-safe implementation pattern, **not a claim that this fixture itself has passed SSR**; see the separate SSR/hydration verification report.
 
 Build warnings from `@destyler/date`'s optional default import and the React barrel bundle size are reported unchanged. Full consumer bundle sizes include the published primitives/framework and comparison UI, and must not be called the styling package's runtime cost.
 

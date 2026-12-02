@@ -1,6 +1,6 @@
 import { resolveSlotClass } from '../component-api'
 import { createMemo, createUniqueId, For, Show, type JSX } from 'solid-js'
-import { Carousel as Primitive } from '@destyler-ui/solid/carousel'
+import { Carousel as Primitive } from '@destyler-kit/solid/carousel'
 import { carouselPage, notifyCarouselPage, slideLabel, validateCarousel, type CarouselItem, type CarouselProps } from '../Carousel'
 
 export function Carousel(props: CarouselProps & { renderSlide?: (item: CarouselItem, index: number) => JSX.Element }) {

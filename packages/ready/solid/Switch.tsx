@@ -1,6 +1,6 @@
 import { createEffect, createMemo, createUniqueId, Show, onCleanup, untrack } from 'solid-js'
-import { Switch as Primitive } from '@destyler-ui/solid/switch'
-import { useFieldContext } from '@destyler-ui/solid/field'
+import { Switch as Primitive } from '@destyler-kit/solid/switch'
+import { useFieldContext } from '@destyler-kit/solid/field'
 import { validateAccessibleText } from '../accessible-text'
 import { describeField } from '../switch-description'
 import { resolveRootApi, attachRootRef, attachNativeRef, resolveSlotClass, resolveRecipeApi } from '../component-api'

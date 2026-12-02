@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import type { MouseEvent } from 'react'
-import { Breadcrumbs as Primitive } from '@destyler-ui/react'
+import { Breadcrumbs as Primitive } from '@destyler-kit/react'
 import { prepareBreadcrumbs } from '../Breadcrumbs'
 import type { BreadcrumbsItem, BreadcrumbsProps } from '../Breadcrumbs'
 

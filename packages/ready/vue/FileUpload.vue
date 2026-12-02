@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { resolveSlotClass } from '../component-api'
 import { computed, useId } from 'vue'
-import { FileUpload as Primitive } from '@destyler-ui/vue'
+import { FileUpload as Primitive } from '@destyler-kit/vue'
 import { fileUploadOptions, fileUploadStatus, fileUploadTranslations, returnFileUploadFocus, type FileUploadProps } from '../FileUpload'
 
 const props = withDefaults(defineProps<Omit<FileUploadProps, 'onFilesChange'>>(), { disabled: undefined })

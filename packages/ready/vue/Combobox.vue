@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import { computed, ref, useId, watch } from 'vue'
-import { Combobox as Primitive, createListCollection, useFieldContext } from '@destyler-ui/vue'
+import { Combobox as Primitive, createListCollection, useFieldContext } from '@destyler-kit/vue'
 import { comboboxOptions, comboboxPosition, comboboxText, comboboxTranslations, filterCombobox, selectedCombobox, type ComboboxProps } from '../Combobox'
 import { describeField } from '../switch-description'
 

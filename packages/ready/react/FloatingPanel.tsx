@@ -1,6 +1,6 @@
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
-import { FloatingPanel as Primitive } from '@destyler-ui/react'
+import { FloatingPanel as Primitive } from '@destyler-kit/react'
 import { connectFloatingPanelFocus, floatingPanelGeometry, floatingPanelText, type FloatingPanelProps } from '../FloatingPanel'
 
 export type { FloatingPanelProps } from '../FloatingPanel'

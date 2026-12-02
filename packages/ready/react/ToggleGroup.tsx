@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
-import { ToggleGroup as Primitive } from '@destyler-ui/react'
+import { ToggleGroup as Primitive } from '@destyler-kit/react'
 import { toggleGroupModel, type ToggleGroupProps } from '../ToggleGroup'
 
 export type { ToggleGroupItem, ToggleGroupProps } from '../ToggleGroup'

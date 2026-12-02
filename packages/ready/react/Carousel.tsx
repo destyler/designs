@@ -1,6 +1,6 @@
 import { resolveSlotClass } from '../component-api'
 import { useId, type ReactNode } from 'react'
-import { Carousel as Primitive } from '@destyler-ui/react'
+import { Carousel as Primitive } from '@destyler-kit/react'
 import { carouselPage, notifyCarouselPage, slideLabel, validateCarousel, type CarouselItem, type CarouselProps } from '../Carousel'
 
 export function Carousel({ label, items, onPageChange, renderSlide, slotProps }: CarouselProps & {

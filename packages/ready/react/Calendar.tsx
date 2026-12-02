@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
-import { Calendar as Primitive, parseDate } from '@destyler-ui/react'
+import { Calendar as Primitive, parseDate } from '@destyler-kit/react'
 import { calendarConstraints, calendarDate, handleCalendarGridKey } from '../Calendar'
 import type { CalendarProps } from '../Calendar'
 

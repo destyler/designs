@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { resolveSlotClass } from '../component-api'
 import { computed, useId } from 'vue'
-import { Menu as Primitive } from '@destyler-ui/vue'
+import { Menu as Primitive } from '@destyler-kit/vue'
 import { allowMenuTab, emitMenuSelection, matchMenuClick, menuPosition, prepareMenu, preserveMenuOutsideFocus, type MenuProps } from '../Menu'
 
 const props = defineProps<Omit<MenuProps, 'onSelect' | 'onOpenChange'>>()

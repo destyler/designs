@@ -1,7 +1,7 @@
 <script lang="ts">
   import { resolveSlotClass } from '../component-api'
   import type { Snippet } from 'svelte'
-  import { Label as Primitive } from '@destyler-ui/svelte/label'
+  import { Label as Primitive } from '@destyler-kit/svelte/label'
   import type { LabelProps } from '../Label'
 
   const props: LabelProps & { children?: Snippet } = $props()

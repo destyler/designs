@@ -38,7 +38,7 @@ test('all four consumers use native primitives with no styling maps, classes, ru
   for (const framework of ['react', 'vue', 'solid', 'svelte']) {
     const ext = ['vue', 'svelte'].includes(framework) ? framework : 'tsx'
     const fixture = await read(`examples/css-only/${framework}/Example.${ext}`)
-    assert.match(fixture, new RegExp(`@destyler-ui/${framework}`))
+    assert.match(fixture, new RegExp(`@destyler-kit/${framework}`))
     const cssImport = "import '@destyler/designs-css-only-poc/styles.css'"
     const primitiveSource = fixture.replace(cssImport, '')
     assert.doesNotMatch(primitiveSource, /\bclass(?:Name)?\s*=|:class=|\bstyle\s*=|designs-|vanilla-extract|tailwind|unocss/)

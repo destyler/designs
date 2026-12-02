@@ -1,6 +1,6 @@
 <script lang="ts">
   import { resolveSlotClass } from '../component-api'
-  import { FileUpload as Primitive } from '@destyler-ui/svelte/file-upload'
+  import { FileUpload as Primitive } from '@destyler-kit/svelte/file-upload'
   import { fileUploadOptions, fileUploadStatus, fileUploadTranslations, returnFileUploadFocus, type FileUploadProps } from '../FileUpload'
 
   const props: FileUploadProps = $props()

@@ -1,5 +1,5 @@
 import { resolveSlotClass } from '../component-api'
-import { QrCode as Primitive } from '@destyler-ui/react'
+import { QrCode as Primitive } from '@destyler-kit/react'
 import { prepareQRCode, qrEncoding, type QRCodeProps } from '../QRCode'
 
 export function QRCode(props: QRCodeProps) {

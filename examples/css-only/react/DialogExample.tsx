@@ -1,7 +1,7 @@
 import '@destyler/designs-css-only-poc/styles.css'
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Dialog } from '@destyler-ui/react'
+import { Dialog } from '@destyler-kit/react'
 
 export function DialogExample() {
   const [mounted, setMounted] = useState(false)

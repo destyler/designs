@@ -1,6 +1,6 @@
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import { createMemo, onCleanup, createEffect, untrack } from 'solid-js';
-import { useTour } from '@destyler-ui/solid/tour';
+import { useTour } from '@destyler-kit/solid/tour';
 import { createTourSession, prepareTour, tourDialogProps, tourLabel, tourOptions, type TourProps } from '../Tour';
 
 export function Tour(props: TourProps) {

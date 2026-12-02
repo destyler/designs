@@ -2,7 +2,7 @@
   import { resolveSlotClass } from '../component-api'
   import { tick, untrack } from 'svelte'
   import type { HTMLInputAttributes } from 'svelte/elements'
-  import { Field as UI } from '@destyler-ui/svelte/field'
+  import { Field as UI } from '@destyler-kit/svelte/field'
   import { fieldText, type FieldProps } from '../Field'
 
   const props: FieldProps = $props()

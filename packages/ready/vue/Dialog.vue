@@ -3,7 +3,7 @@ import { resolveRootApi, attachRootRef, attachNativeRef, resolveSlotClass, resol
 import type { DialogProps } from '../types'
 import { validateAccessibleText } from '../accessible-text'
 import { ref, computed, useId, watch } from 'vue'
-import { Dialog } from '@destyler-ui/vue'
+import { Dialog } from '@destyler-kit/vue'
 const props = withDefaults(defineProps<Omit<DialogProps, 'onOpenChange'>>(), { open: undefined })
 const emit = defineEmits<{ 'update:open': [value: boolean]; openChange: [value: boolean] }>()
 const element=ref<HTMLDivElement>()

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { untrack } from 'svelte'
   import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
-  import { Breadcrumbs as Primitive } from '@destyler-ui/svelte/breadcrumbs'
+  import { Breadcrumbs as Primitive } from '@destyler-kit/svelte/breadcrumbs'
   import { prepareBreadcrumbs } from '../Breadcrumbs'
   import type { BreadcrumbsItem, BreadcrumbsProps } from '../Breadcrumbs'
 

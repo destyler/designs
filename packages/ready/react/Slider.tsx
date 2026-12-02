@@ -1,5 +1,5 @@
 import { resolveSlotClass } from '../component-api'
-import { Slider as Primitive } from '@destyler-ui/react';
+import { Slider as Primitive } from '@destyler-kit/react';
 import { resolveSlider, type SliderProps } from '../Slider';
 
 export function Slider(props: SliderProps) {

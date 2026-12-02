@@ -1,6 +1,6 @@
 import { resolveSlotClass } from '../component-api'
 import { createMemo, type JSX } from 'solid-js'
-import { ScrollArea as Primitive } from '@destyler-ui/solid/scroll-area'
+import { ScrollArea as Primitive } from '@destyler-kit/solid/scroll-area'
 import { scrollAreaOptions, type ScrollAreaProps } from '../ScrollArea'
 
 export function ScrollArea(props: ScrollAreaProps & { children?: JSX.Element }) {

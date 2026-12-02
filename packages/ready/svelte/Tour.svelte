@@ -1,7 +1,7 @@
 <script lang="ts">
   import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
   import { onDestroy, untrack } from 'svelte';
-  import { useTour } from '@destyler-ui/svelte/tour';
+  import { useTour } from '@destyler-kit/svelte/tour';
   import { createTourSession, prepareTour, tourDialogProps, tourLabel, tourOptions, type TourProps } from '../Tour';
 
   const props: TourProps = $props();

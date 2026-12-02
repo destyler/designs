@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import { computed, ref, watch } from 'vue'
-import { ToggleGroup as Primitive } from '@destyler-ui/vue'
+import { ToggleGroup as Primitive } from '@destyler-kit/vue'
 import { toggleGroupModel, type ToggleGroupProps } from '../ToggleGroup'
 
 const props = withDefaults(defineProps<Omit<ToggleGroupProps, 'onValueChange'>>(), {

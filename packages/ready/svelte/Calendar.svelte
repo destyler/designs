@@ -1,7 +1,7 @@
 <script lang="ts">
   import { untrack } from 'svelte'
   import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
-  import { Calendar as Primitive, parseDate } from '@destyler-ui/svelte/calendar'
+  import { Calendar as Primitive, parseDate } from '@destyler-kit/svelte/calendar'
   import { calendarConstraints, calendarDate, handleCalendarGridKey } from '../Calendar'
   import type { CalendarProps } from '../Calendar'
 

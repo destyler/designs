@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Switch } from '@destyler-ui/vue'
+import { Switch } from '@destyler-kit/vue'
 import { classes as c } from '@destyler/designs-vanilla-extract-poc'
 
 const checked = ref(false)

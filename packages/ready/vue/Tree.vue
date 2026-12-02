@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import { computed, defineComponent, h, ref, watch } from 'vue'
-import { Tree as Primitive, createTreeCollection } from '@destyler-ui/vue'
+import { Tree as Primitive, createTreeCollection } from '@destyler-kit/vue'
 import { treeLabel, treeModel, treeState } from '../Tree'
 import type { PropType } from 'vue'
 import type { TreeNode, TreeProps } from '../Tree'

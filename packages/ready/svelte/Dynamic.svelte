@@ -1,6 +1,6 @@
 <script lang="ts">
   import { resolveSlotClass } from '../component-api'
-  import { Dynamic as Primitive } from '@destyler-ui/svelte/dynamic';
+  import { Dynamic as Primitive } from '@destyler-kit/svelte/dynamic';
   import { addDynamicTag, dynamicHint, dynamicTranslations, resolveDynamic, type DynamicProps } from '../Dynamic';
 
   const props: DynamicProps = $props();

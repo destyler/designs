@@ -1,6 +1,6 @@
 <script lang="ts">
   import { resolveSlotClass } from '../component-api'
-  import { Progress as Primitive } from '@destyler-ui/svelte/progress';
+  import { Progress as Primitive } from '@destyler-kit/svelte/progress';
   import { resolveProgress, type ProgressProps } from '../Progress';
 
   let { label, value, min, max, slotProps }: ProgressProps = $props();

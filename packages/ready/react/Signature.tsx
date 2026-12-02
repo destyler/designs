@@ -1,6 +1,6 @@
 import { resolveSlotClass } from '../component-api'
 import { useEffect, useId, useState } from 'react';
-import { useSignature } from '@destyler-ui/react';
+import { useSignature } from '@destyler-kit/react';
 import { createSignatureSession, signatureClearButton, signatureDrawing, signatureHint, signatureLabels,
   signatureStatus, signatureSurface, type SignatureProps } from '../Signature';
 

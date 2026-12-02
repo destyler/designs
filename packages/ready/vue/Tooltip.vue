@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
-import { Tooltip as Primitive } from '@destyler-ui/vue'
+import { Tooltip as Primitive } from '@destyler-kit/vue'
 import { attachTooltipPolicy, tooltipPositioning, tooltipText, type TooltipProps } from '../Tooltip'
 
 const props = defineProps<TooltipProps>()

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import { computed, ref, watch } from 'vue'
-import { Tabs as Primitive } from '@destyler-ui/vue'
+import { Tabs as Primitive } from '@destyler-kit/vue'
 import { validateTabs } from '../Tabs.model'
 import type { TabsItem, TabsProps } from '../Tabs.types'
 
