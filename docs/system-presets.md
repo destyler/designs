@@ -17,9 +17,13 @@ do not import the legacy full theme in the same pilot app.
 These packages are not published. `npm run pack:system` creates two local
 archives, then verifies they install in an independent consumer.
 
-## Vite
+## Configuration and integration
+
+Following UnoCSS, all integrations auto-discover `destyler.config.ts` in the
+bundler root. There is no implicit preset.
 
 ```ts
+// destyler.config.ts
 import { defineConfig } from '@destyler-ui/system'
 import { presetShadcn } from '@destyler-ui/preset-shadcn'
 
@@ -32,28 +36,71 @@ export default defineConfig({
 })
 ```
 
+### Vite
+
 ```ts
 // vite.config.ts (alongside the selected framework plugin)
 import { defineConfig } from 'vite'
-import { destyler } from '@destyler-ui/system/vite'
-import design from './destyler.config'
+import Destyler from '@destyler-ui/system/vite'
 
 export default defineConfig({
-  plugins: [destyler(design, { components: ['select', 'checkbox'] })],
+  plugins: [Destyler()],
 })
 ```
 
+### Webpack
+
+```ts
+// webpack.config.mjs
+import Destyler from '@destyler-ui/system/webpack'
+
+export default {
+  plugins: [Destyler()],
+  // Use the project's existing CSS loader pipeline, or native CSS:
+  experiments: { css: true },
+  module: { rules: [{ test: /\.css$/, type: 'css/auto' }] },
+}
+```
+
+### Rspack
+
+```ts
+// rspack.config.mjs
+import Destyler from '@destyler-ui/system/rspack'
+
+export default {
+  plugins: [Destyler()],
+  experiments: { css: true },
+  module: { rules: [{ test: /\.css$/, type: 'css/auto' }] },
+}
+```
+
+All three support the same entry import:
+
 ```tsx
-import 'virtual:destyler.css'
+import 'destyler.css'
 import { Select, Checkbox } from '@destyler-ui/react'
 
 <Select label="Workspace" options={options} size="md" />
 <Checkbox label="Enabled" defaultChecked size="lg" />
 ```
 
-The Vite adapter is explicit: no source scanner, no runtime injection.
-Alternatively import `@destyler-ui/preset-shadcn/styles.css` for shadcn
-static CSS, without a Vite plugin or a Provider. The generator can be called
+Add `@destyler-ui/system/client` to TypeScript's `types` or use a
+triple-slash reference for strict side-effect import checking.
+For an alternative config file use `Destyler(undefined, { configFile: './my-design.ts' })`;
+for inline config use `Destyler(config)`. The optional second argument
+supports explicit component selection, e.g. `{ components: ['select', 'checkbox'] }`.
+
+Vite serves a virtual stylesheet and supports CSS hot updates on config
+changes. Webpack and Rspack build a generated CSS file under the project's
+`node_modules/.cache/destyler` and use their native CSS pipeline; config
+changes trigger a rebuild in watch mode. The integration uses unconfig
+(the same config-loading library UnoCSS uses), no runtime style-engine
+injection. All three have been tested with the versions pinned in the
+repository. Source scanning/auto-extraction are future work.
+
+Alternatively import `@destyler-ui/preset-shadcn/styles.css` for prebuilt
+shadcn CSS, without a build plugin or a Provider. The generator can be called
 directly as `createSystem(config).generateCSS()` in any build tool and writes
 custom CSS that can be loaded in SSR without executing a style engine.
 
@@ -95,5 +142,6 @@ validation and public npm release remain follow-up work.
 
 - `npm run test:system`: deterministic CSS, preset/plugin ordering, validation and type manifest.
 - `npm run pack:system`: independent local npm installation with static/virtual CSS equivalence.
+- `npm run test:system:integrations`: Webpack/Rspack production CSS output, computed styles, watch rebuild and Vite dev CSS HMR.
 - `npm run test:system:browser`: production Vite builds of all four real
   framework components, actual Tailwind CSS, nested theme scopes and pointer/keyboard interaction, plus a static CSS consumer without a styling plugin.

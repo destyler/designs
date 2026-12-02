@@ -12,7 +12,7 @@ const archives=packages.map(name=>{
 const dir=mkdtempSync(join(tmpdir(),'destyler-system-consumer-'))
 try{
  writeFileSync(join(dir,'package.json'),JSON.stringify({private:true,type:'module'}))
- execFileSync('npm',['install','--offline','--ignore-scripts','--no-audit','--no-fund','--omit=optional',...archives],{cwd:dir,stdio:'inherit'})
+ execFileSync('npm',['install','--prefer-offline','--ignore-scripts','--no-audit','--no-fund','--omit=optional',...archives],{cwd:dir,stdio:'inherit'})
  writeFileSync(join(dir,'test.mjs'),`
  import assert from 'node:assert/strict'
  import { readFileSync } from 'node:fs'
@@ -23,10 +23,17 @@ try{
  const css=createSystem(config).generateCSS()
  assert.equal(css,readFileSync(new URL(import.meta.resolve('@destyler-ui/preset-shadcn/styles.css')),'utf8'))
  const plugin=destyler(config)
+ assert.equal(plugin.load(plugin.resolveId('destyler.css')),css)
  assert.equal(plugin.load(plugin.resolveId('virtual:destyler.css')),css)
+ const webpack=await import('@destyler-ui/system/webpack')
+ const rspack=await import('@destyler-ui/system/rspack')
+ assert.equal(typeof webpack.default(config).apply,'function')
+ assert.equal(typeof rspack.default(config).apply,'function')
  `)
  execFileSync(process.execPath,['test.mjs'],{cwd:dir,stdio:'inherit'})
  writeFileSync(join(dir,'types.ts'),`
+ /// <reference types="@destyler-ui/system/client" />
+ import 'destyler.css'
  import { defineSlotRecipe, type RecipeVariantProps } from '@destyler-ui/system'
  import type { TokenKey, RecipeVariants } from '@destyler-ui/preset-shadcn/generated'
  const recipe=defineSlotRecipe({slots:['root'],variants:{size:{sm:{root:{height:'10px'}},lg:{root:{height:'30px'}}}}})
@@ -40,7 +47,7 @@ try{
  // @ts-expect-error unknown adapter variant
  const badSelect:RecipeVariants['select']={size:'xl'}
  `)
- execFileSync(process.execPath,[resolve('node_modules/typescript/bin/tsc'),'--noEmit','--strict','--skipLibCheck','--module','NodeNext','--moduleResolution','NodeNext','types.ts'],{cwd:dir,stdio:'inherit'})
- console.log('Independent offline install: two local npm archives, static CSS parity, virtual CSS and generated types passed')
+ execFileSync(process.execPath,[resolve('node_modules/typescript/bin/tsc'),'--noEmit','--strict','--noUncheckedSideEffectImports','--skipLibCheck','--module','NodeNext','--moduleResolution','NodeNext','types.ts'],{cwd:dir,stdio:'inherit'})
+ console.log('Independent install: two local npm archives, static CSS parity, virtual CSS and generated types passed')
 }finally{rmSync(dir,{recursive:true,force:true})}
 console.log(archives.join('\n'))

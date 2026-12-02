@@ -78,6 +78,8 @@ jobs:
         run: npx --no-install playwright install --with-deps --only-shell chromium
       - name: Verify System presets with real Tailwind and four frameworks
         run: npm run test:system:browser
+      - name: Verify Vite, Webpack and Rspack integration builds and watch mode
+        run: npm run test:system:integrations
       - name: Verify usage code and actual component styles
         run: npm run test:storybook:source
       - name: Verify all four Storybook renderers

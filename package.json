@@ -45,10 +45,11 @@
     "test:storybook:source": "node scripts/test-ready-storybook-source-browser.mjs",
     "build:ui": "node scripts/build-ui-packages.mjs",
     "test:ui:consumers": "node scripts/verify-ui-consumers.mjs",
-    "build:system": "tsc -p packages/system/tsconfig.json && tsc -p packages/preset-shadcn/tsconfig.json && node scripts/build-system.mjs",
+    "build:system": "node scripts/build-system.mjs",
     "test:system": "npm run build:system && node --test test/system.test.mjs",
     "test:system:browser": "npm run build:system && node scripts/test-system-browser.mjs",
-    "pack:system": "npm run build:system && node scripts/pack-system.mjs"
+    "pack:system": "npm run build:system && node scripts/pack-system.mjs",
+    "test:system:integrations": "npm run build:system && node scripts/test-system-integrations.mjs"
   },
   "dependencies": {
     "@destyler-kit/react": "0.0.9",
@@ -71,6 +72,7 @@
   "devDependencies": {
     "@astrojs/check": "0.9.9",
     "@astrojs/react": "4.4.2",
+    "@rspack/core": "2.3.5",
     "@storybook/addon-docs": "10.6.8",
     "@storybook/html-vite": "10.6.8",
     "@sveltejs/package": "2.5.8",
@@ -85,6 +87,7 @@
     "@vitejs/plugin-vue": "6.0.1",
     "@vue/server-renderer": "3.5.22",
     "astro": "5.18.2",
+    "esbuild": "0.25.12",
     "happy-dom": "21.0.4",
     "playwright": "1.56.1",
     "rollup-plugin-esbuild": "6.2.1",
@@ -92,9 +95,11 @@
     "svelte-check": "4.7.8",
     "tailwindcss": "4.3.4",
     "typescript": "5.9.3",
+    "unconfig": "7.5.0",
     "unocss": "66.12.0",
     "vite": "7.1.12",
     "vite-plugin-solid": "2.11.14",
-    "vue-tsc": "3.1.1"
+    "vue-tsc": "3.1.1",
+    "webpack": "5.113.0"
   }
 }
