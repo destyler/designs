@@ -11,9 +11,9 @@ import { chromium } from 'playwright'
 
 const args=process.argv.slice(2)
 const ui=args.includes('--ui')
-const name=ui?'@destyler-ui/react':'@destyler/ready-prototype'
-const entry=ui?name:name+'/react'
-const theme=name+'/theme.css'
+const packageName=ui?'@destyler-ui/react':'@destyler/ready-prototype'
+const entry=ui?packageName:packageName+'/react'
+const theme=packageName+'/theme.css'
 const ready=args[0]&&resolve(args[0])
 const dateIndex=args.indexOf('--date-archive')
 const date=dateIndex>=0&&args[dateIndex+1]?resolve(args[dateIndex+1]):undefined
@@ -21,7 +21,7 @@ assert.ok(ready,'Usage: node scripts/verify-ready-next-consumer.mjs <Ready tarba
 if(dateIndex>=0)assert.ok(date,'--date-archive requires a local tarball')
 const directory=await mkdtemp('/tmp/ready-next-verified-')
 console.log('Next consumer evidence:',directory)
-const manifest={private:true,type:'module',scripts:{build:'next build',start:'next start'},dependencies:{next:'16.4.6',react:'19.2.0','react-dom':'19.2.0','@destyler-kit/react':'0.0.9',[name]:'file:'+ready,...(date?{'@destyler/date':'file:'+date}:{})}}
+const manifest={private:true,type:'module',scripts:{build:'next build',start:'next start'},dependencies:{next:'16.4.6',react:'19.2.0','react-dom':'19.2.0','@destyler-kit/react':'0.0.9',[packageName]:'file:'+ready,...(date?{'@destyler/date':'file:'+date}:{})}}
 await mkdir(join(directory,'app'))
 await writeFile(join(directory,'package.json'),JSON.stringify(manifest,null,2))
 await writeFile(join(directory,'app/layout.jsx'),`import '${theme}'
@@ -42,7 +42,7 @@ const run=async(command,argv,log)=>{
 }
 await run('npm',['install','--ignore-scripts','--no-audit','--no-fund','--fetch-retries=0','--fetch-timeout=30000',...(args.includes('--offline')?['--offline']:[])],'install.log')
 const lock=JSON.parse(await readFile(join(directory,'package-lock.json'),'utf8'))
-for(const [name,archive] of [[name,ready],['@destyler/date',date]]){
+for(const [name,archive] of [[packageName,ready],['@destyler/date',date]]){
  if(!archive)continue
  const entries=Object.entries(lock.packages).filter(([key])=>key.endsWith('node_modules/'+name))
  assert.equal(entries.length,1,name+' must not be duplicated')
