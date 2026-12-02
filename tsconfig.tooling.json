@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "skipLibCheck": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "noEmit": true,
+    "types": [
+      "node"
+    ]
+  },
+  "include": [
+    "scripts/check.ts",
+    "scripts/build-system.ts",
+    "scripts/pack-system.ts",
+    "scripts/preset-packages.ts",
+    "scripts/prepare-ready-source.ts",
+    "scripts/copy-notices.ts",
+    "scripts/build-ui-framework.ts",
+    "scripts/build-ui-packages.ts",
+    "scripts/ready-type-dependencies.ts"
+  ]
+}

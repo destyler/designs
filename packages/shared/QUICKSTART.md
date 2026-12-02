@@ -29,7 +29,7 @@ repo="$PWD"
 work="$(mktemp -d /tmp/ready-guide-XXXXXX)"
 npm run build:fixture
 npm pack ./artifacts/ready-source --pack-destination "$work" --cache /tmp/ready-npm-cache
-node scripts/create-ready-consumer.mjs "$framework" "$work/app" "$work/destyler-ready-prototype-0.0.0.tgz"
+node scripts/create-ready-consumer.ts "$framework" "$work/app" "$work/destyler-ready-prototype-0.0.0.tgz"
 cd "$work/app"
 pnpm install --ignore-scripts
 pnpm run check
@@ -181,7 +181,7 @@ mount(App, { target: document.getElementById('app')! })
 ## Verification and limits
 
 From the **repository root**, run
-`node scripts/verify-ready-clean-consumers.mjs --pnpm --documented` to pack, generate
+`node scripts/verify-ready-clean-consumers.ts --pnpm --documented` to pack, generate
 these exact examples in four fresh `/tmp` consumers, install, check peer trees,
 compile and type-check, then verify a frozen lockfile reinstall with no existing
 node_modules. Logs and lockfiles remain in its printed directory. For npm, omit

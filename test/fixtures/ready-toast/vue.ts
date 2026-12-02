@@ -1,7 +1,7 @@
-import { createApp } from 'vue'
-import Fixture from './VueFixture.vue'
-import { expose } from './state'
+import { createApp } from "vue"
+import Fixture from "./VueFixture.vue"
+import { expose } from "./state"
 
 const app = createApp(Fixture)
-app.mount('#app')
+app.mount("#app")
 expose(() => app.unmount())

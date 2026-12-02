@@ -35,6 +35,6 @@
     "solid-js": "^1.9.17"
   },
   "scripts": {
-    "build": "node ../../scripts/build-ui-packages.mjs solid"
+    "build": "node ../../scripts/build-ui-packages.ts solid"
   }
 }

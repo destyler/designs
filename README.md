@@ -69,6 +69,9 @@ npm run dev              # Storybook
 npm run build            # UI archives, System and static Storybook
 npm run build --workspace @destyler-ui/vue # build a single framework
 npm run check:types
+npm run check:tooling    # strict core tooling types + native TS syntax
+npm run lint             # TypeScript source lint
+npm run format:check     # formatting for tooling, system and presets
 npm run test:ci
 npm run test:system:integrations
 npm run test:ui:consumers
@@ -77,3 +80,31 @@ npm run test:ui:consumers
 Storybook is a development and verification surface. Standalone consumer
 installations, native interactions, SSR/hydration, types and package builds
 are verified independently of the preview.
+
+### Code conventions
+
+- Use Node 24 or newer and TypeScript for authored scripts and tests. Run them
+  directly with Node's type stripping; imports between tooling files include
+  the `.ts` extension. Keep generated JavaScript (including package outputs
+  and test-consumer fixtures) as JavaScript to test the real distribution.
+- Three empty `svelte.config.js` compatibility entries remain because the
+  installed Svelte tooling discovers this filename. Do not add application
+  logic to them.
+- Follow the Chakra-inspired Prettier style: two spaces, double quotes,
+  no semicolons, trailing commas and an 80-column target. Run
+  `npm run format:write` for the enforced scope (scripts, tests, system and
+  presets). Existing framework components can adopt the same style separately
+  without mixing cosmetic rewrites into component changes.
+- Prefer named exports and explicit type imports. ESLint rejects duplicate
+  imports and debugger statements across authored TS/TSX files. Preserve
+  side-effect import order; do not use automatic import rearrangement.
+- The core packaging/build helpers have a separate strict, erasable-only
+  TypeScript project. Legacy dynamic browser/SSR regression helpers execute
+  as TS with runtime assertions and syntax checks; they are not yet all
+  included in strict type checking. Extend the typed tooling project as
+  those helpers acquire explicit contracts. Component packages retain their
+  own strict framework-native checks.
+
+CI enforces tooling type and syntax checks, lint, formatting, regression
+tests, and framework-specific builds. Source and test fixtures must not
+depend on generated artifacts checked into Git.

@@ -35,6 +35,6 @@
     "svelte": "^5.57.2"
   },
   "scripts": {
-    "build": "node ../../scripts/build-ui-packages.mjs svelte"
+    "build": "node ../../scripts/build-ui-packages.ts svelte"
   }
 }

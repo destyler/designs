@@ -1,0 +1,106 @@
+import { execFileSync } from "node:child_process"
+import {
+  mkdirSync,
+  mkdtempSync,
+  writeFileSync,
+  readFileSync,
+  rmSync,
+} from "node:fs"
+import { tmpdir } from "node:os"
+import { join, resolve } from "node:path"
+import { presetPackages } from "./preset-packages.ts"
+const output = resolve("artifacts/system-packages")
+mkdirSync(output, { recursive: true })
+const packages = ["system", ...presetPackages()]
+const archives = packages.map((name) => {
+  const info = JSON.parse(
+    execFileSync(
+      "npm",
+      ["pack", "--offline", "--json", "--pack-destination", output],
+      { cwd: resolve("packages", name), encoding: "utf8" },
+    ),
+  )[0]
+  return join(output, info.filename)
+})
+const dir = mkdtempSync(join(tmpdir(), "destyler-system-consumer-"))
+try {
+  writeFileSync(
+    join(dir, "package.json"),
+    JSON.stringify({ private: true, type: "module" }),
+  )
+  execFileSync(
+    "npm",
+    [
+      "install",
+      "--prefer-offline",
+      "--ignore-scripts",
+      "--no-audit",
+      "--no-fund",
+      "--omit=optional",
+      ...archives,
+    ],
+    { cwd: dir, stdio: "inherit" },
+  )
+  writeFileSync(
+    join(dir, "test.mjs"),
+    `
+ import assert from 'node:assert/strict'
+ import { readFileSync } from 'node:fs'
+ import { createSystem } from '@destyler-ui/system'
+ import { destyler } from '@destyler-ui/system/vite'
+ import { presetShadcn } from '@destyler-ui/preset-shadcn'
+ const config={presets:[presetShadcn()]}
+ const css=createSystem(config).generateCSS()
+ assert.equal(css,readFileSync(new URL(import.meta.resolve('@destyler-ui/preset-shadcn/styles.css')),'utf8'))
+ const plugin=destyler(config)
+ assert.equal(plugin.load(plugin.resolveId('destyler.css')),css)
+ assert.equal(plugin.load(plugin.resolveId('virtual:destyler.css')),css)
+ const webpack=await import('@destyler-ui/system/webpack')
+ const rspack=await import('@destyler-ui/system/rspack')
+ assert.equal(typeof webpack.default(config).apply,'function')
+ assert.equal(typeof rspack.default(config).apply,'function')
+ `,
+  )
+  execFileSync(process.execPath, ["test.mjs"], { cwd: dir, stdio: "inherit" })
+  writeFileSync(
+    join(dir, "types.ts"),
+    `
+ /// <reference types="@destyler-ui/system/client" />
+ import 'destyler.css'
+ import { defineSlotRecipe, type RecipeVariantProps } from '@destyler-ui/system'
+ import type { TokenKey, RecipeVariants } from '@destyler-ui/preset-shadcn/generated'
+ const recipe=defineSlotRecipe({slots:['root'],variants:{size:{sm:{root:{height:'10px'}},lg:{root:{height:'30px'}}}}})
+ const valid:RecipeVariantProps<typeof recipe>={size:'sm'}
+ // @ts-expect-error unknown size
+ const invalid:RecipeVariantProps<typeof recipe>={size:'xl'}
+ const token:TokenKey='sizes.control.md'
+ // @ts-expect-error unknown token
+ const badToken:TokenKey='foo.bar'
+ const select:RecipeVariants['select']={size:'lg'}
+ // @ts-expect-error unknown adapter variant
+ const badSelect:RecipeVariants['select']={size:'xl'}
+ `,
+  )
+  execFileSync(
+    process.execPath,
+    [
+      resolve("node_modules/typescript/bin/tsc"),
+      "--noEmit",
+      "--strict",
+      "--noUncheckedSideEffectImports",
+      "--skipLibCheck",
+      "--module",
+      "NodeNext",
+      "--moduleResolution",
+      "NodeNext",
+      "types.ts",
+    ],
+    { cwd: dir, stdio: "inherit" },
+  )
+  console.log(
+    "Independent install: two local npm archives, static CSS parity, virtual CSS and generated types passed",
+  )
+} finally {
+  rmSync(dir, { recursive: true, force: true })
+}
+console.log(archives.join("\n"))

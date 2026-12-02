@@ -11,7 +11,7 @@ npm ci
 npm run build:ui -- vue # or react, solid, svelte
 # The command prints the absolute local tarball path and integrity.
 # Substitute the exact printed archive path below.
-node scripts/create-ready-consumer.mjs vue /tmp/destyler-ui-vue-demo /absolute/destyler-ui-vue-0.0.0.tgz --ui
+node scripts/create-ready-consumer.ts vue /tmp/destyler-ui-vue-demo /absolute/destyler-ui-vue-0.0.0.tgz --ui
 cd /tmp/destyler-ui-vue-demo
 npm install
 npm run check

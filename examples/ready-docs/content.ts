@@ -86,7 +86,7 @@ export const api: Record<ComponentName, [string, string, string][]> = {
   ],
 };
 export function install(framework: Framework) {
-  return `# 获取试点分支；已有本地 checkout 可跳过前两行\ngit clone https://github.com/destyler/designs.git\ncd designs\n# 这是本地私有源码包，不是 npm 上已发布的包\nframework=${framework.toLowerCase()}\nwork="$(mktemp -d /tmp/ready-guide-XXXXXX)"\nnpm run build:fixture\nnpm pack ./artifacts/ready-source --pack-destination "$work"\nnode scripts/create-ready-consumer.mjs "$framework" "$work/app" \\\n  "$work/destyler-ready-prototype-0.0.0.tgz"\ncd "$work/app"\nnpm install\nnpm run check\nnpm run build\nnpm run dev`;
+  return `# 获取试点分支；已有本地 checkout 可跳过前两行\ngit clone https://github.com/destyler/designs.git\ncd designs\n# 这是本地私有源码包，不是 npm 上已发布的包\nframework=${framework.toLowerCase()}\nwork="$(mktemp -d /tmp/ready-guide-XXXXXX)"\nnpm run build:fixture\nnpm pack ./artifacts/ready-source --pack-destination "$work"\nnode scripts/create-ready-consumer.ts "$framework" "$work/app" \\\n  "$work/destyler-ready-prototype-0.0.0.tgz"\ncd "$work/app"\nnpm install\nnpm run check\nnpm run build\nnpm run dev`;
 }
 // These versions are the repository's verified consumer baseline, not registry latest.
 export const consumerSetup = {
