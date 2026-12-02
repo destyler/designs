@@ -1,7 +1,7 @@
 <script lang="ts">
   import { resolveSlotClass } from '../component-api'
   import { untrack } from 'svelte'
-  import { ColorPicker as Primitive, parseColor } from '@destyler-ui/svelte/color-picker'
+  import { ColorPicker as Primitive, parseColor } from '@destyler-kit/svelte/color-picker'
   import { colorPickerModel, commitColorInput, handleColorInputKey, initialColor, type ColorPickerProps } from '../ColorPicker'
 
   const props: ColorPickerProps = $props()

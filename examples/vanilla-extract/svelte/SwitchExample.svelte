@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Switch } from '@destyler-ui/svelte/switch'
+  import { Switch } from '@destyler-kit/svelte/switch'
   import { classes as c } from '@destyler/designs-vanilla-extract-poc'
 
   let checked = $state(false)

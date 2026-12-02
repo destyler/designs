@@ -16,7 +16,7 @@ if (!(await stat(tarball)).isFile()) throw Error('Expected a local tarball file'
 await mkdir(cwd, { recursive: true })
 if ((await readdir(cwd)).length) throw Error('Destination must be empty; existing files will not be overwritten')
 const versions = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'))
-const dependencies = Object.fromEntries(['vite', 'typescript', `@destyler-ui/${framework}`, ...config.deps].map(name => {
+const dependencies = Object.fromEntries(['vite', 'typescript', `@destyler-kit/${framework}`, ...config.deps].map(name => {
   const version = versions.dependencies?.[name] ?? versions.devDependencies?.[name]
   if (!version) throw Error(`Missing pinned version for ${name}`)
   return [name, version]

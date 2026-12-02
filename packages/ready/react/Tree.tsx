@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import { useMemo } from 'react'
-import { Tree as Primitive, createTreeCollection } from '@destyler-ui/react'
+import { Tree as Primitive, createTreeCollection } from '@destyler-kit/react'
 import { treeLabel, treeModel, treeState } from '../Tree'
 import type { TreeNode, TreeProps } from '../Tree'
 

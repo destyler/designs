@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import { computed, ref, watch } from 'vue'
-import { Collapse as Primitive } from '@destyler-ui/vue'
+import { Collapse as Primitive } from '@destyler-kit/vue'
 import { collapseItems, collapseValue } from '../Collapse'
 import type { CollapseItem, CollapseProps } from '../Collapse'
 

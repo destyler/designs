@@ -1,7 +1,7 @@
 import { createSignal, createMemo, onMount, Show } from 'solid-js'
 import { Portal } from 'solid-js/web'
-import { Dialog } from '@destyler-ui/solid/dialog'
-import { Switch } from '@destyler-ui/solid/switch'
+import { Dialog } from '@destyler-kit/solid/dialog'
+import { Switch } from '@destyler-kit/solid/switch'
 import { overrides, scopeClass, styles, type Engine } from '../shared/styles'
 export function Panel({ initialEngine, id, allowBaseline = true }: { initialEngine: Engine; id: string; allowBaseline?: boolean }) {
   const [engine, setEngine] = createSignal<Engine>(initialEngine)

@@ -1,6 +1,6 @@
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import { useId, useMemo, useState, useEffect, useRef } from 'react'
-import { Combobox as Primitive, createListCollection, useFieldContext } from '@destyler-ui/react'
+import { Combobox as Primitive, createListCollection, useFieldContext } from '@destyler-kit/react'
 import { comboboxOptions, comboboxPosition, comboboxText, comboboxTranslations, filterCombobox, selectedCombobox, type ComboboxProps } from '../Combobox'
 import { describeField } from '../switch-description'
 

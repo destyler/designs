@@ -1,5 +1,5 @@
 import { resolveSlotClass } from '../component-api'
-import { Pagination as UI } from '@destyler-ui/react'
+import { Pagination as UI } from '@destyler-kit/react'
 import { useEffect, useState } from 'react'
 import { paginationState, type PaginationProps } from '../Pagination'
 

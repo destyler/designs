@@ -1,6 +1,6 @@
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import { createEffect, createMemo, createSignal, createUniqueId, on, onCleanup, onMount, untrack } from 'solid-js'
-import { Clipboard as Primitive } from '@destyler-ui/solid/clipboard'
+import { Clipboard as Primitive } from '@destyler-kit/solid/clipboard'
 import { attachClipboard, clipboardStatus, clipboardText, type ClipboardPhase, type ClipboardProps } from '../Clipboard'
 
 export function Clipboard(props: ClipboardProps) {

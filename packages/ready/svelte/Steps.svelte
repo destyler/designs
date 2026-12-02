@@ -1,7 +1,7 @@
 <script lang="ts">
   import { resolveSlotClass } from '../component-api'
   import { untrack } from 'svelte'
-  import { Steps as Primitive } from '@destyler-ui/svelte/steps'
+  import { Steps as Primitive } from '@destyler-kit/svelte/steps'
   import { prepareSteps, validateStepsIndex, type StepsProps } from '../Steps'
 
   let { label, items, step, defaultStep, previousLabel, nextLabel, finishLabel, completedLabel, onStepChange, slotProps }: StepsProps = $props()

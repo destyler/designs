@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import { ref, watchPostEffect, computed, watch } from 'vue'
-import { Toast as Primitive, Toaster, createToaster } from '@destyler-ui/vue'
+import { Toast as Primitive, Toaster, createToaster } from '@destyler-kit/vue'
 import { bindToastHost, readyToastGroup, toastMessageView, type ToastProps } from '../Toast'
 import { validateAccessibleText } from '../accessible-text'
 

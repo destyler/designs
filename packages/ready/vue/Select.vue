@@ -2,7 +2,7 @@
 import { resolveFieldApi, resolveSingleSelection, toSingleSelection, resolveRootApi, attachRootRef, attachNativeRef, resolveSlotClass, resolveRecipeApi } from '../component-api'
 import { validateAccessibleText } from '../accessible-text'
 import { ref, computed, nextTick, watchPostEffect, watch, useId } from 'vue'
-import { Select, createListCollection, useFieldContext } from '@destyler-ui/vue'
+import { Select, createListCollection, useFieldContext } from '@destyler-kit/vue'
 import HiddenSelect from './HiddenSelect.vue'
 import type { SelectProps } from '../types'
 import { validateSelectOptions } from '../select-options'

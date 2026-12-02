@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { resolveSlotClass } from '../component-api'
 import { computed } from 'vue'
-import { ScrollArea as Primitive } from '@destyler-ui/vue'
+import { ScrollArea as Primitive } from '@destyler-kit/vue'
 import { scrollAreaOptions, type ScrollAreaProps } from '../ScrollArea'
 
 const props = defineProps<ScrollAreaProps>()

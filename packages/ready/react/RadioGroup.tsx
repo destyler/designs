@@ -1,6 +1,6 @@
 import { resolveSlotClass } from '../component-api'
 import { useId, useMemo } from 'react'
-import { Radio as Primitive } from '@destyler-ui/react'
+import { Radio as Primitive } from '@destyler-kit/react'
 import { radioItemIds, validateRadioGroup, type RadioGroupProps } from '../RadioGroup'
 
 export function RadioGroup({ label, items, value, defaultValue, disabled, name, required, orientation, slotProps,

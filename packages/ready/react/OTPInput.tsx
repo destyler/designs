@@ -1,6 +1,6 @@
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import { useEffect, useId, useRef, useState } from 'react'
-import { OtpInput as Primitive } from '@destyler-ui/react'
+import { OtpInput as Primitive } from '@destyler-kit/react'
 import { otpComplete, otpDigitCount, otpDigits, otpLabel, otpPaste, otpProposedDigits, syncOtpDigits, watchOtpReset } from '../OTPInput'
 import type { OTPInputProps } from '../OTPInput'
 

@@ -1,6 +1,6 @@
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import { createMemo, createEffect, onCleanup, untrack } from 'solid-js'
-import { Timer as Primitive } from '@destyler-ui/solid/timer'
+import { Timer as Primitive } from '@destyler-kit/solid/timer'
 import { readyTimerInterval, resetReadyTimer, timerAction, timerActionLabel, timerDisplay, timerText, type TimerProps } from '../Timer'
 
 export function Timer(props: TimerProps) {

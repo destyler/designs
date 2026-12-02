@@ -1,7 +1,7 @@
 import '@destyler/designs-css-only-poc/styles.css'
 import { createSignal, onMount, Show } from 'solid-js'
 import { Portal } from 'solid-js/web'
-import { Dialog } from '@destyler-ui/solid/dialog'
+import { Dialog } from '@destyler-kit/solid/dialog'
 
 export function DialogExample() {
   const [mounted, setMounted] = createSignal(false)

@@ -1,6 +1,6 @@
 import { resolveSlotClass } from '../component-api'
 import { createMemo, createUniqueId, For, onCleanup } from 'solid-js'
-import { Menu as Primitive } from '@destyler-ui/solid/menu'
+import { Menu as Primitive } from '@destyler-kit/solid/menu'
 import { allowMenuTab, emitMenuSelection, matchMenuClick, menuPosition, prepareMenu, preserveMenuOutsideFocus, type MenuProps } from '../Menu'
 
 export function Menu(props: MenuProps) {

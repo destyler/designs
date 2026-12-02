@@ -17,7 +17,7 @@ test('root showcases only real four-framework Switch/Dialog while preserving ear
     assert.match(adapter, /data-showcase/)
     for (const component of ['Switch', 'Dialog']) {
       const componentSource = await read(`examples/css-only/${framework}/${component}Example.${extension}`)
-      assert.ok(componentSource.includes(`@destyler-ui/${framework}`), `${framework}: published primitive import`)
+      assert.ok(componentSource.includes(`@destyler-kit/${framework}`), `${framework}: published primitive import`)
       assert.ok(componentSource.includes(`<${component}.Root`))
       assert.ok(adapter.includes(`<${component}Example`), `${framework}: renders the displayed file`)
       assert.ok(source.includes(`../css-only/${framework}/${component}Example.${extension}?raw`))

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
   import { untrack, type Snippet } from 'svelte'
-  import { FloatingPanel as Primitive } from '@destyler-ui/svelte/floating-panel'
+  import { FloatingPanel as Primitive } from '@destyler-kit/svelte/floating-panel'
   import { connectFloatingPanelFocus, floatingPanelGeometry, floatingPanelText, type FloatingPanelProps } from '../FloatingPanel'
 
   let { trigger, title, moveHint, closeLabel, open, defaultOpen, onOpenChange, children, slotProps, rootProps, rootRef }:

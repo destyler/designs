@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { resolveSlotClass } from '../component-api'
-import { Separator as Primitive } from '@destyler-ui/vue';
+import { Separator as Primitive } from '@destyler-kit/vue';
 import type { SeparatorProps } from '../Separator';
 
 defineOptions({ inheritAttrs: false });

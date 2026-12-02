@@ -3,7 +3,7 @@ import { validateAccessibleText } from '../accessible-text';
 import { HiddenSelect } from './HiddenSelect';
 import { validateSelectOptions } from '../select-options';
 import { createSignal, createUniqueId, createMemo, createEffect, onCleanup, untrack, type JSX } from 'solid-js';
-import { Checkbox as C, Select as S, Dialog as D, createListCollection, useFieldContext } from '@destyler-ui/solid';
+import { Checkbox as C, Select as S, Dialog as D, createListCollection, useFieldContext } from '@destyler-kit/solid';
 import type { CheckboxProps, SelectProps, DialogProps } from '../types';
 export function Checkbox(props: CheckboxProps) {
  const label=createMemo(()=>validateAccessibleText(props.label,'Checkbox','label'));

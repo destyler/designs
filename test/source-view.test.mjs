@@ -35,7 +35,7 @@ test('focused adapter excerpts are exact, ordered slices of the actual running s
 test('source highlighting preserves every byte, including long CSS and hostile-looking text', () => {
   const samples = [
     '',
-    'import { Switch } from "@destyler-ui/react"\n// comment\n<Switch.Root checked={true}> & <script>alert(1)</script>',
+    'import { Switch } from "@destyler-kit/react"\n// comment\n<Switch.Root checked={true}> & <script>alert(1)</script>',
     '/* Zinc */\n[data-design="shadcn"] { --radius: 0.625rem; color: red; }\n',
     "'unterminated string\n<!-- comment without close",
     'const value = "x";\n'.repeat(20_000),

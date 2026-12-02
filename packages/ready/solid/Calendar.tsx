@@ -1,6 +1,6 @@
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import { Index, createMemo, createEffect, onCleanup, untrack } from 'solid-js'
-import { Calendar as Primitive, parseDate } from '@destyler-ui/solid/calendar'
+import { Calendar as Primitive, parseDate } from '@destyler-kit/solid/calendar'
 import { calendarConstraints, calendarDate, handleCalendarGridKey } from '../Calendar'
 import type { CalendarProps } from '../Calendar'
 

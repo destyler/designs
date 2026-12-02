@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { resolveSlotClass } from '../component-api'
 import { useId } from 'vue'
-import { Fieldset as Primitive } from '@destyler-ui/vue'
+import { Fieldset as Primitive } from '@destyler-kit/vue'
 import { validateAccessibleText } from '../accessible-text'
 import type { FieldsetProps } from '../Fieldset'
 

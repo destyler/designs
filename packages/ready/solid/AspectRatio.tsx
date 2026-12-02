@@ -1,5 +1,5 @@
 import { resolveSlotClass } from '../component-api'
-import { AspectRatio as Primitive } from '@destyler-ui/solid/aspect-ratio';
+import { AspectRatio as Primitive } from '@destyler-kit/solid/aspect-ratio';
 import type { JSX } from 'solid-js';
 import { type AspectRatioProps, validateAspectRatio } from '../AspectRatio';
 

@@ -1,6 +1,6 @@
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import { createMemo, createUniqueId, Show, type JSX, createEffect, onCleanup, untrack } from 'solid-js'
-import { Popover as Primitive } from '@destyler-ui/solid/popover'
+import { Popover as Primitive } from '@destyler-kit/solid/popover'
 import { popoverPositioning, popoverText } from '../Popover'
 import type { PopoverProps } from '../Popover'
 

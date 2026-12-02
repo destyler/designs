@@ -1,6 +1,6 @@
 import { resolveSlotClass } from '../component-api'
 import { createMemo, For, onCleanup } from 'solid-js'
-import { NavigationMenu as Primitive } from '@destyler-ui/solid/navigation-menu'
+import { NavigationMenu as Primitive } from '@destyler-kit/solid/navigation-menu'
 import { navigationEscape, navigationFocusOut, navigationLinkClick, navigationLinkKeys, navigationTriggerDirection, prepareNavigationMenu, type NavigationMenuProps } from '../NavigationMenu'
 
 export function NavigationMenu(props: NavigationMenuProps) {

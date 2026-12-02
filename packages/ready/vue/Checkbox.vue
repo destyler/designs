@@ -3,7 +3,7 @@ import { resolveFieldApi, resolveRootApi, attachRootRef, attachNativeRef, resolv
 import type { CheckboxProps } from '../types'
 import { validateAccessibleText } from '../accessible-text'
 import { ref, computed, useId, watchPostEffect, watch } from 'vue'
-import { Checkbox, useFieldContext } from '@destyler-ui/vue'
+import { Checkbox, useFieldContext } from '@destyler-kit/vue'
 const props = withDefaults(defineProps<Omit<CheckboxProps, 'onCheckedChange'>>(), { checked: undefined, required: undefined, disabled: undefined })
 const emit = defineEmits<{ 'update:checked': [value: boolean]; checkedChange: [value: boolean] }>()
 const local = ref(props.defaultChecked ?? false)

@@ -1,6 +1,6 @@
 import { resolveSlotClass } from '../component-api'
 import { useId } from 'react'
-import { Menu as Primitive } from '@destyler-ui/react'
+import { Menu as Primitive } from '@destyler-kit/react'
 import { allowMenuTab, emitMenuSelection, matchMenuClick, menuPosition, prepareMenu, preserveMenuOutsideFocus, type MenuProps } from '../Menu'
 
 export function Menu({ trigger, items, onSelect, onOpenChange, slotProps }: MenuProps) {

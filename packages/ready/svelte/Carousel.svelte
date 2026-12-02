@@ -1,7 +1,7 @@
 <script lang="ts">
   import { resolveSlotClass } from '../component-api'
   import type { Snippet } from 'svelte'
-  import { Carousel as Primitive } from '@destyler-ui/svelte/carousel'
+  import { Carousel as Primitive } from '@destyler-kit/svelte/carousel'
   import { carouselPage, notifyCarouselPage, slideLabel, validateCarousel, type CarouselItem, type CarouselProps } from '../Carousel'
 
   let { label, items, onPageChange, slide, slotProps }: CarouselProps & { slide?: Snippet<[CarouselItem, number]> } = $props()

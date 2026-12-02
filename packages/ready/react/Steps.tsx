@@ -1,6 +1,6 @@
 import { resolveSlotClass } from '../component-api'
 import { useState } from 'react'
-import { Steps as Primitive } from '@destyler-ui/react'
+import { Steps as Primitive } from '@destyler-kit/react'
 import { prepareSteps, validateStepsIndex, type StepsProps } from '../Steps'
 
 export function Steps(props: StepsProps) {

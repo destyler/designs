@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { resolveSlotClass } from '../component-api'
 import { computed, useId } from 'vue';
-import { Progress as Primitive } from '@destyler-ui/vue';
+import { Progress as Primitive } from '@destyler-kit/vue';
 import { resolveProgress, type ProgressProps } from '../Progress';
 
 const props = defineProps<ProgressProps>();

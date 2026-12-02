@@ -1,6 +1,6 @@
 import { resolveSlotClass } from '../component-api'
 import { createMemo, createSignal, createUniqueId, For } from 'solid-js';
-import { Dynamic as Primitive } from '@destyler-ui/solid/dynamic';
+import { Dynamic as Primitive } from '@destyler-kit/solid/dynamic';
 import { addDynamicTag, dynamicHint, dynamicTranslations, resolveDynamic, type DynamicProps } from '../Dynamic';
 
 export function Dynamic(props: DynamicProps) {

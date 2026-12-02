@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { resolveSlotClass } from '../component-api'
 import { computed, onBeforeUnmount, ref, useId } from 'vue';
-import { useHoverCard } from '@destyler-ui/vue';
+import { useHoverCard } from '@destyler-kit/vue';
 import { createHoverCardIntent, hoverCardPart, hoverCardPositioning, hoverCardTiming,
   resolveHoverCard, type HoverCardProps } from '../HoverCard';
 

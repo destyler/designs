@@ -45,7 +45,7 @@ function App() {
   const Component = framework === 'react' ? ReactDemo : VueMount
   const panels = [
     { id: 'reference' as const, title: 'shadcn/ui', subtitle: 'React · Radix', component: ReferenceDemo },
-    { id: framework, title, subtitle: `@destyler-ui/${framework}`, component: Component },
+    { id: framework, title, subtitle: `@destyler-kit/${framework}`, component: Component },
   ]
   function selectView(code: boolean, focus = false) {
     setShowCode(code)

@@ -1,6 +1,6 @@
 import { resolveSlotClass } from '../component-api'
 import { createMemo, createSignal, createUniqueId, For, Show } from 'solid-js'
-import { ColorPicker as Primitive, parseColor } from '@destyler-ui/solid/color-picker'
+import { ColorPicker as Primitive, parseColor } from '@destyler-kit/solid/color-picker'
 import { colorPickerModel, commitColorInput, handleColorInputKey, initialColor, type ColorPickerProps } from '../ColorPicker'
 
 export function ColorPicker(props: ColorPickerProps) {

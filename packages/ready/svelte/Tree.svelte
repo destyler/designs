@@ -1,7 +1,7 @@
 <script lang="ts">
   import { untrack } from 'svelte'
   import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
-  import { Tree as Primitive, createTreeCollection } from '@destyler-ui/svelte/tree'
+  import { Tree as Primitive, createTreeCollection } from '@destyler-kit/svelte/tree'
   import { treeLabel, treeModel, treeState } from '../Tree'
   import type { TreeNode, TreeProps } from '../Tree'
 

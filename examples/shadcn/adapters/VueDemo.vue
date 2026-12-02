@@ -7,7 +7,7 @@ import {
   tabExamples,
   type DemoExample,
 } from '../components/examples'
-import { Checkbox, Dialog, Switch, Tabs } from '@destyler-ui/vue'
+import { Checkbox, Dialog, Switch, Tabs } from '@destyler-kit/vue'
 import { recipes as r } from '../styles/recipes'
 const props = withDefaults(
   defineProps<{ dark: boolean; example?: DemoExample }>(),

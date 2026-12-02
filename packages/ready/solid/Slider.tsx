@@ -1,6 +1,6 @@
 import { resolveSlotClass } from '../component-api'
 import { createMemo } from 'solid-js';
-import { Slider as Primitive } from '@destyler-ui/solid/slider';
+import { Slider as Primitive } from '@destyler-kit/solid/slider';
 import { resolveSlider, type SliderProps } from '../Slider';
 
 export function Slider(props: SliderProps) {

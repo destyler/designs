@@ -1,5 +1,5 @@
 import { resolveSlotClass } from '../component-api'
-import { NavigationMenu as Primitive } from '@destyler-ui/react'
+import { NavigationMenu as Primitive } from '@destyler-kit/react'
 import { navigationEscape, navigationFocusOut, navigationLinkClick, navigationLinkKeys, navigationTriggerDirection, prepareNavigationMenu, type NavigationMenuProps } from '../NavigationMenu'
 
 export function NavigationMenu({ label, items, onValueChange, slotProps }: NavigationMenuProps) {

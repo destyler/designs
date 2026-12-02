@@ -23,7 +23,7 @@ const entry='dist/'+framework+'/index.'+(framework==='solid'?'jsx':'js')
 const entryConditions=framework==='solid'?{solid:'./'+entry,default:'./'+entry}:framework==='svelte'?{svelte:'./'+entry,default:'./'+entry}:{import:'./'+entry}
 const manifest={...original,description:'Private '+framework+' distribution experiment',files:['dist','*.css','themes','README.md','THEMING.md'],
   exports:{['./'+framework]:{types:'./dist/'+framework+'/index.d.ts',...entryConditions},'./types':{types:'./dist/types.d.ts',import:'./dist/types.js'},'./theme.css':'./theme.css','./themes/shadcn.css':'./themes/shadcn.css','./package.json':'./package.json'},
-  peerDependencies:Object.fromEntries(Object.entries(original.peerDependencies).filter(([name])=>['@destyler-ui/'+framework,runtime,...(framework==='react'?['react-dom']:[])].includes(name)))}
+  peerDependencies:Object.fromEntries(Object.entries(original.peerDependencies).filter(([name])=>['@destyler-kit/'+framework,runtime,...(framework==='react'?['react-dom']:[])].includes(name)))}
 delete manifest.peerDependenciesMeta
 assert.equal(manifest.private,true)
 await writeFile(join(staging,'package.json'),JSON.stringify(manifest,null,2))
@@ -35,7 +35,7 @@ else if(framework==='vue') {
   await writeFile(configPath,JSON.stringify(config))
   await writeFile(join(evidence,'compile.log'),run(process.execPath,[join(root,'node_modules/vue-tsc/bin/vue-tsc.js'),'-p',configPath]))
   const {build}=await import('vite'), vue=(await import('@vitejs/plugin-vue')).default
-  await build({configFile:false,plugins:[vue()],build:{outDir:join(staging,'dist'),emptyOutDir:false,minify:false,lib:{entry:{'vue/index':join(packageRoot,'vue/index.ts'),types:join(packageRoot,'types.ts')},formats:['es']},rollupOptions:{external:id=>id==='vue'||id.startsWith('@destyler-ui/vue'),output:{preserveModules:true,preserveModulesRoot:packageRoot,entryFileNames:'[name].js'}}}})
+  await build({configFile:false,plugins:[vue()],build:{outDir:join(staging,'dist'),emptyOutDir:false,minify:false,lib:{entry:{'vue/index':join(packageRoot,'vue/index.ts'),types:join(packageRoot,'types.ts')},formats:['es']},rollupOptions:{external:id=>id==='vue'||id.startsWith('@destyler-kit/vue'),output:{preserveModules:true,preserveModulesRoot:packageRoot,entryFileNames:'[name].js'}}}})
 }
 
 else {
@@ -114,7 +114,7 @@ assert.ok(lock.includes(pack.integrity))
 await rm(join(consumer,'node_modules'),{recursive:true,force:true})
 await writeFile(join(consumer,'frozen-install.log'),run('pnpm',['install','--ignore-scripts','--offline','--frozen-lockfile'],consumer))
 assert.equal(await readFile(join(consumer,'pnpm-lock.yaml'),'utf8'),lock)
-assert.deepEqual(await readdir(join(consumer,'node_modules/@destyler-ui')),[framework])
+assert.deepEqual(await readdir(join(consumer,'node_modules/@destyler-kit')),[framework])
 await writeFile(join(consumer,'node-next.ts'),`import {Checkbox,Select,Dialog} from '@destyler/ready-prototype/${framework}'
 import type {CheckboxProps,ReadyTriggerRefOptions} from '@destyler/ready-prototype/types'
 const check:CheckboxProps={label:'Check',inputRef:node=>node?.focus()}

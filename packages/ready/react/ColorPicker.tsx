@@ -1,6 +1,6 @@
 import { resolveSlotClass } from '../component-api'
 import { useId, useLayoutEffect, useRef, useState } from 'react'
-import { ColorPicker as Primitive, parseColor } from '@destyler-ui/react'
+import { ColorPicker as Primitive, parseColor } from '@destyler-kit/react'
 import { colorPickerModel, commitColorInput, handleColorInputKey, initialColor, type ColorPickerProps } from '../ColorPicker'
 
 export function ColorPicker(props: ColorPickerProps) {

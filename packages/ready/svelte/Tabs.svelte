@@ -2,7 +2,7 @@
   import { untrack } from 'svelte'
   import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
   import type { Snippet } from 'svelte'
-  import { Tabs as Primitive } from '@destyler-ui/svelte/tabs'
+  import { Tabs as Primitive } from '@destyler-kit/svelte/tabs'
   import { validateTabs } from '../Tabs.model'
   import type { TabsItem, TabsProps } from '../Tabs.types'
 

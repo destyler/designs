@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte'
-  import { Dialog } from '@destyler-ui/svelte/dialog'
+  import { Dialog } from '@destyler-kit/svelte/dialog'
   import { classes as c, themes } from '@destyler/designs-vanilla-extract-poc'
 
   let { colorMode }: { colorMode: 'light' | 'dark' } = $props()

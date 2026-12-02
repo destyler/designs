@@ -1,7 +1,7 @@
 <script lang="ts">
   import { untrack } from 'svelte'
   import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
-  import { ToggleGroup as Primitive } from '@destyler-ui/svelte/toggle-group'
+  import { ToggleGroup as Primitive } from '@destyler-kit/svelte/toggle-group'
   import { toggleGroupModel, type ToggleGroupProps } from '../ToggleGroup'
 
   let props: ToggleGroupProps = $props()

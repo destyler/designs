@@ -1,7 +1,7 @@
 <script lang="ts">
   import { resolveSlotClass } from '../component-api'
   import { onDestroy } from 'svelte';
-  import { useHoverCard } from '@destyler-ui/svelte/hover-card';
+  import { useHoverCard } from '@destyler-kit/svelte/hover-card';
   import { createHoverCardIntent, hoverCardPart, hoverCardPositioning, hoverCardTiming,
     resolveHoverCard, type HoverCardProps } from '../HoverCard';
 

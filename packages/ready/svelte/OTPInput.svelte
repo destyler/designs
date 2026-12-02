@@ -2,7 +2,7 @@
   import { untrack } from 'svelte'
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
   import { onMount } from 'svelte'
-  import { OtpInput as Primitive } from '@destyler-ui/svelte/otp-input'
+  import { OtpInput as Primitive } from '@destyler-kit/svelte/otp-input'
   import { otpComplete, otpDigitCount, otpDigits, otpLabel, otpPaste, otpProposedDigits, syncOtpDigits, watchOtpReset } from '../OTPInput'
   import type { OTPInputProps } from '../OTPInput'
 

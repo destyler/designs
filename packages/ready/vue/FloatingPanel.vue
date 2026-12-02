@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
-import { FloatingPanel as Primitive } from '@destyler-ui/vue'
+import { FloatingPanel as Primitive } from '@destyler-kit/vue'
 import { connectFloatingPanelFocus, floatingPanelGeometry, floatingPanelText, type FloatingPanelProps } from '../FloatingPanel'
 
 const props = withDefaults(defineProps<Omit<FloatingPanelProps, 'onOpenChange'>>(), { open: undefined, defaultOpen: undefined })

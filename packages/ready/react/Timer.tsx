@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
-import { Timer as Primitive } from '@destyler-ui/react'
+import { Timer as Primitive } from '@destyler-kit/react'
 import { readyTimerInterval, resetReadyTimer, timerAction, timerActionLabel, timerDisplay, timerText, type TimerProps } from '../Timer'
 
 export function Timer(props: TimerProps) {

@@ -1,6 +1,6 @@
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import { createSignal, createUniqueId, onCleanup, onMount, type JSX, createMemo, createEffect, untrack } from 'solid-js'
-import { FloatingPanel as Primitive } from '@destyler-ui/solid/floating-panel'
+import { FloatingPanel as Primitive } from '@destyler-kit/solid/floating-panel'
 import { connectFloatingPanelFocus, floatingPanelGeometry, floatingPanelText, type FloatingPanelProps } from '../FloatingPanel'
 
 export type { FloatingPanelProps } from '../FloatingPanel'

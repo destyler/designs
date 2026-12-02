@@ -1,7 +1,7 @@
 <script lang="ts">
   import { untrack } from 'svelte'
   import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
-  import { Toast as Primitive, Toaster, createToaster } from '@destyler-ui/svelte/toast'
+  import { Toast as Primitive, Toaster, createToaster } from '@destyler-kit/svelte/toast'
   import { bindToastHost, readyToastGroup, toastMessageView, type ToastProps } from '../Toast'
   import { validateAccessibleText } from '../accessible-text'
 

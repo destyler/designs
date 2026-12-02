@@ -1,6 +1,6 @@
 <script lang="ts">
   import { resolveSlotClass } from '../component-api'
-  import { QrCode as Primitive } from '@destyler-ui/svelte/qr-code'
+  import { QrCode as Primitive } from '@destyler-kit/svelte/qr-code'
   import { prepareQRCode, qrEncoding, type QRCodeProps } from '../QRCode'
 
   const props: QRCodeProps = $props()

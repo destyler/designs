@@ -1,6 +1,6 @@
 <script lang="ts">
   import { resolveSlotClass } from '../component-api'
-  import { AspectRatio as Primitive } from '@destyler-ui/svelte/aspect-ratio';
+  import { AspectRatio as Primitive } from '@destyler-kit/svelte/aspect-ratio';
   import type { Snippet } from 'svelte';
   import { type AspectRatioProps, validateAspectRatio } from '../AspectRatio';
 

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
-import { Toggle as Primitive } from '@destyler-ui/react'
+import { Toggle as Primitive } from '@destyler-kit/react'
 import { validateAccessibleText } from '../accessible-text'
 import type { ToggleProps } from '../Toggle'
 

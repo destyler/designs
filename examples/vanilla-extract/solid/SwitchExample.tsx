@@ -1,5 +1,5 @@
 import { createSignal } from 'solid-js'
-import { Switch } from '@destyler-ui/solid/switch'
+import { Switch } from '@destyler-kit/solid/switch'
 import { classes as c } from '@destyler/designs-vanilla-extract-poc'
 
 export function SwitchExample() {

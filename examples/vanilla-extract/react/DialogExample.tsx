@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Dialog } from '@destyler-ui/react'
+import { Dialog } from '@destyler-kit/react'
 import { classes as c, themes } from '@destyler/designs-vanilla-extract-poc'
 
 export function DialogExample({ colorMode }: { colorMode: 'light' | 'dark' }) {

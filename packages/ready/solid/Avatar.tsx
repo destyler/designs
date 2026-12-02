@@ -1,6 +1,6 @@
 import { resolveSlotClass } from '../component-api'
 import { createMemo, Show } from 'solid-js';
-import { Avatar as Primitive } from '@destyler-ui/solid';
+import { Avatar as Primitive } from '@destyler-kit/solid';
 import { resolveAvatar, type AvatarProps } from '../Avatar';
 
 export function Avatar(props: AvatarProps) {

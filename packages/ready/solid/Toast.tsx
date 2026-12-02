@@ -1,6 +1,6 @@
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import { createEffect, onCleanup, createMemo, untrack } from 'solid-js'
-import { Toast as Primitive, Toaster, createToaster } from '@destyler-ui/solid/toast'
+import { Toast as Primitive, Toaster, createToaster } from '@destyler-kit/solid/toast'
 import { bindToastHost, readyToastGroup, toastMessageView, type ToastProps } from '../Toast'
 import { validateAccessibleText } from '../accessible-text'
 

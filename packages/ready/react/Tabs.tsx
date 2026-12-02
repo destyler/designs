@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import type { ReactNode } from 'react'
-import { Tabs as Primitive } from '@destyler-ui/react'
+import { Tabs as Primitive } from '@destyler-kit/react'
 import { validateTabs } from '../Tabs.model'
 import type { TabsItem, TabsProps } from '../Tabs.types'
 

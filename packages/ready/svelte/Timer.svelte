@@ -1,7 +1,7 @@
 <script lang="ts">
   import { untrack } from 'svelte'
   import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
-  import { Timer as Primitive } from '@destyler-ui/svelte/timer'
+  import { Timer as Primitive } from '@destyler-kit/svelte/timer'
   import { readyTimerInterval, resetReadyTimer, timerAction, timerActionLabel, timerDisplay, timerText, type TimerProps } from '../Timer'
 
   let { label, startLabel, pauseLabel, resumeLabel, resetLabel, slotProps, rootProps, rootRef }: TimerProps = $props()

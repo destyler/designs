@@ -1,6 +1,6 @@
 import { resolveSlotClass } from '../component-api'
 import { createMemo, createSignal, For, Show } from 'solid-js'
-import { Steps as Primitive } from '@destyler-ui/solid/steps'
+import { Steps as Primitive } from '@destyler-kit/solid/steps'
 import { prepareSteps, validateStepsIndex, type StepsProps } from '../Steps'
 
 export function Steps(props: StepsProps) {

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { resolveSlotClass } from '../component-api'
-  import { NavigationMenu as Primitive } from '@destyler-ui/svelte/navigation-menu'
+  import { NavigationMenu as Primitive } from '@destyler-kit/svelte/navigation-menu'
   import { navigationEscape, navigationFocusOut, navigationLinkClick, navigationLinkKeys, navigationTriggerDirection, prepareNavigationMenu, type NavigationMenuProps } from '../NavigationMenu'
 
   let { label, items, onValueChange, slotProps }: NavigationMenuProps = $props()

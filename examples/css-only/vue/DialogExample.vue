@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import '@destyler/designs-css-only-poc/styles.css'
 import { onMounted, ref } from 'vue'
-import { Dialog } from '@destyler-ui/vue'
+import { Dialog } from '@destyler-kit/vue'
 
 const mounted = ref(false)
 onMounted(() => { mounted.value = true })

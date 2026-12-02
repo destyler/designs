@@ -1,6 +1,6 @@
 import { resolveSlotClass } from '../component-api'
 import { createMemo, createUniqueId, Show } from 'solid-js'
-import { Field as UI } from '@destyler-ui/solid/field'
+import { Field as UI } from '@destyler-kit/solid/field'
 import { fieldText, type FieldProps } from '../Field'
 
 export function Field(props: FieldProps) {

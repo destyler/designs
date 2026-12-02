@@ -1,7 +1,7 @@
 <script lang="ts">
   import { resolveSlotClass } from '../component-api'
   import type { Snippet } from 'svelte'
-  import { Fieldset as Primitive } from '@destyler-ui/svelte/fieldset'
+  import { Fieldset as Primitive } from '@destyler-kit/svelte/fieldset'
   import { validateAccessibleText } from '../accessible-text'
   import type { FieldsetProps } from '../Fieldset'
 

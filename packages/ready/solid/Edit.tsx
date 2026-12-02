@@ -1,6 +1,6 @@
 import { resolveSlotClass } from '../component-api'
 import { createMemo } from 'solid-js';
-import { useEdit } from '@destyler-ui/solid/edit';
+import { useEdit } from '@destyler-kit/solid/edit';
 import { createEditInput, editNativeHandlers, editOptions, editPresentation, type EditProps } from '../Edit';
 
 export function Edit(props: EditProps) {

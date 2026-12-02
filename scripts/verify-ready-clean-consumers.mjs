@@ -39,7 +39,7 @@ const results = []
 for (const [framework, config] of Object.entries(configurations)) {
   const cwd = join(folder, framework)
   await mkdir(cwd)
-  const dependencies = Object.fromEntries(['vite', 'typescript', `@destyler-ui/${framework}`, ...config.packages].map(name => [name, versions.dependencies?.[name] ?? versions.devDependencies[name]]))
+  const dependencies = Object.fromEntries(['vite', 'typescript', `@destyler-kit/${framework}`, ...config.packages].map(name => [name, versions.dependencies?.[name] ?? versions.devDependencies[name]]))
   for (const [name, version] of Object.entries(dependencies)) assert.ok(version, `Missing exact version: ${name}`)
   dependencies['@destyler/ready-prototype'] = `file:${join(folder, packed.filename)}`
   if (documented) run('node', [join(root, 'scripts/create-ready-consumer.mjs'), framework, cwd, join(folder, packed.filename)], root)
@@ -69,10 +69,10 @@ for (const [framework, config] of Object.entries(configurations)) {
     await writeFile(join(cwd, 'tsconfig.json'), JSON.stringify(tsconfig, null, 2))
     await writeFile(join(cwd, 'vite.config.mjs'), `${config.plugin};\nexport default {plugins:[${config.pluginCall}],build:{minify:false}}`)
     }
-    const resolveScript = `import assert from 'node:assert/strict';for(const name of ${JSON.stringify([`@destyler/ready-prototype/${framework}`, '@destyler/ready-prototype/theme.css', '@destyler/ready-prototype/themes/shadcn.css', ...[`@destyler-ui/${framework}`, ...config.packages.filter(n => ['react', 'react-dom', 'vue', 'solid-js', 'svelte'].includes(n))]])}){const path=import.meta.resolve(name);assert.ok(path.startsWith(new URL('./node_modules/', import.meta.url).href),path);console.log(name,path)}`
+    const resolveScript = `import assert from 'node:assert/strict';for(const name of ${JSON.stringify([`@destyler/ready-prototype/${framework}`, '@destyler/ready-prototype/theme.css', '@destyler/ready-prototype/themes/shadcn.css', ...[`@destyler-kit/${framework}`, ...config.packages.filter(n => ['react', 'react-dom', 'vue', 'solid-js', 'svelte'].includes(n))]])}){const path=import.meta.resolve(name);assert.ok(path.startsWith(new URL('./node_modules/', import.meta.url).href),path);console.log(name,path)}`
     await writeFile(join(cwd, 'resolve.mjs'), resolveScript)
     await writeFile(join(cwd, 'resolve.log'), run('node', ['resolve.mjs'], cwd))
-    const adapters = await readdir(join(cwd, 'node_modules/@destyler-ui'))
+    const adapters = await readdir(join(cwd, 'node_modules/@destyler-kit'))
     assert.deepEqual(adapters, [framework], 'Only the selected UI adapter is installed')
     await writeFile(join(cwd, 'peer-tree.json'), run(manager, pnpm ? ['list','--depth','Infinity','--json'] : ['ls', '--all', '--json'], cwd))
     await writeFile(join(cwd, 'build.log'), documented ? run(manager, ['run', 'build'], cwd) : run('node', ['node_modules/vite/bin/vite.js', 'build'], cwd))

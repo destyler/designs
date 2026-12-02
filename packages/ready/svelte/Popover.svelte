@@ -2,7 +2,7 @@
   import { untrack } from 'svelte'
   import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
   import type { Snippet } from 'svelte'
-  import { Popover as Primitive } from '@destyler-ui/svelte/popover'
+  import { Popover as Primitive } from '@destyler-kit/svelte/popover'
   import { popoverPositioning, popoverText } from '../Popover'
   import type { PopoverProps } from '../Popover'
 

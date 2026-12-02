@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
-import { Splitter as Primitive } from '@destyler-ui/vue';
+import { Splitter as Primitive } from '@destyler-kit/vue';
 import { computed, ref, watch } from 'vue';
 import { preventSplitterHover, resolveSplitter, splitterFirstSize, splitterPanels, type SplitterProps } from '../Splitter';
 

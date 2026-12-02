@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
-import { useTour } from '@destyler-ui/vue';
+import { useTour } from '@destyler-kit/vue';
 import { createTourSession, prepareTour, tourDialogProps, tourLabel, tourOptions, type TourOutcome, type TourProps } from '../Tour';
 
 defineOptions({ inheritAttrs: false });

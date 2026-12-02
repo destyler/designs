@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import { computed, ref, watch } from 'vue'
-import { Breadcrumbs as Primitive } from '@destyler-ui/vue'
+import { Breadcrumbs as Primitive } from '@destyler-kit/vue'
 import { prepareBreadcrumbs } from '../Breadcrumbs'
 import type { BreadcrumbsItem, BreadcrumbsProps } from '../Breadcrumbs'
 

@@ -26,7 +26,7 @@ try {
   let tree, render, hydrate, cleanup
   if (framework === 'react') {
     const React = await import('react')
-    const { Switch, Dialog } = await import('@destyler-ui/react')
+    const { Switch, Dialog } = await import('@destyler-kit/react')
     const h = React.createElement
     tree = h('section', { className: styles.themes.light },
       h(Switch.Root, { id: 'ssr-switch', className: c.switchRoot },
@@ -46,7 +46,7 @@ try {
     }
   } else if (framework === 'vue') {
     const { h, createSSRApp } = await import('vue')
-    const { Switch, Dialog } = await import('@destyler-ui/vue')
+    const { Switch, Dialog } = await import('@destyler-kit/vue')
     const comp = { render: () => h('section', { class: styles.themes.light }, [
       h(Switch.Root, { id: 'ssr-switch', class: c.switchRoot }, { default: () => [
         h(Switch.Label, { class: c.switchLabel }, { default: () => 'Notifications' }),

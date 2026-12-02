@@ -1,6 +1,6 @@
 <script lang="ts">
   import { resolveSlotClass } from '../component-api'
-  import { useEdit } from '@destyler-ui/svelte/edit';
+  import { useEdit } from '@destyler-kit/svelte/edit';
   import { createEditInput, editNativeHandlers, editOptions, editPresentation, isComposingEditInput, type EditProps } from '../Edit';
 
   const props: EditProps = $props();

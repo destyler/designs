@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { resolveSlotClass } from '../component-api'
 import { computed } from 'vue'
-import { QrCode as Primitive } from '@destyler-ui/vue'
+import { QrCode as Primitive } from '@destyler-kit/vue'
 import { prepareQRCode, qrEncoding, type QRCodeProps } from '../QRCode'
 
 const props = defineProps<QRCodeProps>()

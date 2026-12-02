@@ -1,6 +1,6 @@
 import { resolveSlotClass } from '../component-api'
 import { useId } from 'react'
-import { Field as UI } from '@destyler-ui/react'
+import { Field as UI } from '@destyler-kit/react'
 import { fieldText, type FieldProps } from '../Field'
 
 export function Field({

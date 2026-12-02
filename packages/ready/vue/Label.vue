@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { resolveSlotClass } from '../component-api'
-import { Label as Primitive } from '@destyler-ui/vue'
+import { Label as Primitive } from '@destyler-kit/vue'
 import type { LabelProps } from '../Label'
 
 defineOptions({ inheritAttrs: false })

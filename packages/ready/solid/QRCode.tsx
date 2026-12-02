@@ -1,6 +1,6 @@
 import { resolveSlotClass } from '../component-api'
 import { createMemo } from 'solid-js'
-import { QrCode as Primitive } from '@destyler-ui/solid/qr-code'
+import { QrCode as Primitive } from '@destyler-kit/solid/qr-code'
 import { prepareQRCode, qrEncoding, type QRCodeProps } from '../QRCode'
 
 export function QRCode(props: QRCodeProps) {

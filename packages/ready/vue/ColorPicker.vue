@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { resolveSlotClass } from '../component-api'
 import { computed, ref, useId } from 'vue'
-import { ColorPicker as Primitive, parseColor } from '@destyler-ui/vue'
+import { ColorPicker as Primitive, parseColor } from '@destyler-kit/vue'
 import { colorPickerModel, commitColorInput, handleColorInputKey, initialColor, type ColorPickerProps } from '../ColorPicker'
 
 defineOptions({ inheritAttrs: false })

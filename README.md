@@ -1,10 +1,10 @@
 # Destyler Designs
 
-A library of ready-to-use styled components for **React, Vue, Solid and Svelte**, built on the unstyled Destyler UI primitives. Designs owns composition, defaults, accessibility conventions and styling; UI/Core own reusable low-level behavior.
+A library of ready-to-use styled components for **React, Vue, Solid and Svelte**, built on the unstyled Destyler Kit primitives. Designs owns composition, defaults, accessibility conventions and styling; Kit/Core own reusable low-level behavior.
 
 ## Use the component library
 
-The current candidate contains 45 consumer component families. It is still a private Vite-source package, not a published npm release. To try the exact candidate in a new application, follow the [consumer quickstart](docs/ready-quickstart.md).
+The current candidate contains 45 consumer component families, using the four published `@destyler-kit/*@0.0.9` primitive adapters (Core 0.3.7). It is still a private Vite-source package, not a published npm release. To try the exact candidate in a new application, follow the [consumer quickstart](docs/ready-quickstart.md).
 
 ```tsx
 import { Select } from '@destyler/ready-prototype/react'
@@ -42,7 +42,7 @@ The sections below document the prior CSS-only and comparison proof of concept. 
 
 ### Historical component comparison
 
-A separate design layer for **real, unstyled Destyler UI components**. This repository does not add styles to `destyler/ui` or the underlying state machines.
+A separate design layer for **real, unstyled Destyler UI components**. This repository does not add styles to `destyler/kit` or the underlying state machines.
 
 ## Run the Astro comparison
 
@@ -189,7 +189,7 @@ Sample inputs live in [the Storybook catalog](examples/storybook/catalog.ts) and
 its fixture files. The npm dev and build scripts generate one CSF file per
 component; restart the dev command after adding or removing a component.
 
-The Ready Calendar uses the mount-time inline mode of UI 0.0.7 (Core 0.3.7).
+The Ready Calendar uses the mount-time inline mode of Kit 0.0.9 (Core 0.3.7).
 The strict Chromium check renders all 180 stories and separately exercises
 a real inline Calendar inside Dialog in all four native runtimes, including
 Escape and focus restoration. Geometry checks cover usable Calendar

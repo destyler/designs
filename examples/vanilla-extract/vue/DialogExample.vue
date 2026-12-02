@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
-import { Dialog } from '@destyler-ui/vue'
+import { Dialog } from '@destyler-kit/vue'
 import { classes as c, themes } from '@destyler/designs-vanilla-extract-poc'
 
 const props = defineProps<{ colorMode: 'light' | 'dark' }>()

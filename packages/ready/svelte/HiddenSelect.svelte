@@ -1,7 +1,7 @@
 <script lang="ts">
  import { mergeDescriptionIds } from '../component-api'
- import { useSelectContext } from '@destyler-ui/svelte/select'
- import { useFieldContext } from '@destyler-ui/svelte/field'
+ import { useSelectContext } from '@destyler-kit/svelte/select'
+ import { useFieldContext } from '@destyler-kit/svelte/field'
  let {descriptionId,errorId,emptyId,invalid}:{descriptionId?:string;errorId?:string;emptyId?:string;invalid?:boolean}=$props()
  const select = useSelectContext()
  const field = useFieldContext()

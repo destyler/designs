@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import { computed, ref, watch } from 'vue'
-import { Timer as Primitive } from '@destyler-ui/vue'
+import { Timer as Primitive } from '@destyler-kit/vue'
 import { readyTimerInterval, resetReadyTimer, timerAction, timerActionLabel, timerDisplay, timerText, type TimerProps } from '../Timer'
 
 const props = defineProps<TimerProps>()

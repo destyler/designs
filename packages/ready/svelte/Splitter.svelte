@@ -1,7 +1,7 @@
 <script lang="ts">
   import { untrack } from 'svelte'
   import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
-  import { Splitter as Primitive } from '@destyler-ui/svelte/splitter';
+  import { Splitter as Primitive } from '@destyler-kit/svelte/splitter';
   import type { Snippet } from 'svelte';
   import { preventSplitterHover, resolveSplitter, splitterFirstSize, splitterPanels, type SplitterProps } from '../Splitter';
 

@@ -1,7 +1,7 @@
 <script lang="ts">
   import '@destyler/designs-css-only-poc/styles.css'
   import { onMount } from 'svelte'
-  import { Dialog } from '@destyler-ui/svelte/dialog'
+  import { Dialog } from '@destyler-kit/svelte/dialog'
 
   let mounted = $state(false)
   onMount(() => { mounted = true })

@@ -1,9 +1,9 @@
 <script lang="ts">
 import '@destyler/designs-css-only-poc/styles.css'
 import { onMount } from 'svelte'
-import { Switch } from '@destyler-ui/svelte/switch'
-import { LocaleProvider } from '@destyler-ui/svelte/locale'
-import { Dialog } from '@destyler-ui/svelte/dialog'
+import { Switch } from '@destyler-kit/svelte/switch'
+import { LocaleProvider } from '@destyler-kit/svelte/locale'
+import { Dialog } from '@destyler-kit/svelte/dialog'
 let mounted = $state(false)
 let checked = $state(true)
 onMount(() => { mounted = true })

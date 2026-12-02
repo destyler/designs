@@ -2,7 +2,7 @@
   import { untrack } from 'svelte'
   import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
   import type { Snippet } from 'svelte'
-  import { Collapse as Primitive } from '@destyler-ui/svelte/collapse'
+  import { Collapse as Primitive } from '@destyler-kit/svelte/collapse'
   import { collapseItems, collapseValue } from '../Collapse'
   import type { CollapseItem, CollapseProps } from '../Collapse'
 

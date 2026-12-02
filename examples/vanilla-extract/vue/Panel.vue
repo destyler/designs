@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
-import { Dialog, Switch } from '@destyler-ui/vue'
+import { Dialog, Switch } from '@destyler-kit/vue'
 import { overrides, scopeClass, styles, type Engine } from '../shared/styles'
 const props = withDefaults(defineProps<{ initialEngine: Engine; id: string; allowBaseline?: boolean }>(), { allowBaseline: true })
 const engine = ref<Engine>(props.initialEngine)

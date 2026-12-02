@@ -1,7 +1,7 @@
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import { createEffect, createMemo, createUniqueId, Show, onCleanup, untrack } from 'solid-js'
-import { NumberInput as Primitive } from '@destyler-ui/solid/number-input'
-import { useFieldContext } from '@destyler-ui/solid/field'
+import { NumberInput as Primitive } from '@destyler-kit/solid/number-input'
+import { useFieldContext } from '@destyler-kit/solid/field'
 import { numberInputOptions, type NumberInputProps } from '../NumberInput'
 import { describeField } from '../switch-description'
 

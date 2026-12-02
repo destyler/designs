@@ -1,6 +1,6 @@
 <script lang="ts">
 import { resolveSlotClass } from '../component-api'
-  import { Radio as Primitive } from '@destyler-ui/svelte/radio'
+  import { Radio as Primitive } from '@destyler-kit/svelte/radio'
   import { radioItemIds, validateRadioGroup, type RadioGroupProps } from '../RadioGroup'
 
   let { label, items, value, defaultValue, disabled, name, required, orientation, onValueChange, slotProps }: RadioGroupProps = $props()

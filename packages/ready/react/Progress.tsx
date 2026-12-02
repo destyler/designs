@@ -1,6 +1,6 @@
 import { resolveSlotClass } from '../component-api'
 import { useId } from 'react';
-import { Progress as Primitive } from '@destyler-ui/react';
+import { Progress as Primitive } from '@destyler-kit/react';
 import { resolveProgress, type ProgressProps } from '../Progress';
 
 export function Progress(props: ProgressProps) {

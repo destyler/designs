@@ -1,6 +1,6 @@
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import { createMemo, createSignal, onCleanup, onMount, createEffect, untrack } from 'solid-js'
-import { Tooltip as Primitive } from '@destyler-ui/solid/tooltip'
+import { Tooltip as Primitive } from '@destyler-kit/solid/tooltip'
 import { attachTooltipPolicy, tooltipPositioning, tooltipText, type TooltipProps } from '../Tooltip'
 
 export function Tooltip(props: TooltipProps) {

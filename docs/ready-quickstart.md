@@ -2,7 +2,7 @@
 
 This guide uses the private source package, not a published npm package. Use the
 recommended Node 24.22.1/npm 11.9.0 environment (verified), with registry access
-and a checkout of this branch. The Node 22 line requires at least 22.22.3 due to Destyler UI
+and a checkout of this branch. The Node 22 line requires at least 22.22.3 due to Destyler Kit
 and core dependencies; that minimum has not been runtime-tested. Do not use Node 23
 (the Svelte compiler plugin excludes it). The generator only writes files into an empty directory. It reads
 the exact source blocks below, so the documented examples are the ones compiled
@@ -48,12 +48,12 @@ The generator creates a normal editable `package.json`, `vite.config.mjs`,
 It installs nothing itself; inspect the files before running `pnpm install`.
 The generated manifest pins the versions from the repository manifest:
 
-| Framework | Runtime/UI peer | Compiler and types |
+| Framework | Runtime/Kit peer | Compiler and types |
 | --- | --- | --- |
-| React | react + react-dom 19.2.0; @destyler-ui/react 0.0.7 | @vitejs/plugin-react 5.0.4; @types/react + @types/react-dom 19.2.2 |
-| Vue | vue 3.5.22; @destyler-ui/vue 0.0.7 | @vitejs/plugin-vue 6.0.1; vue-tsc 3.1.1 |
-| Solid | solid-js 1.9.17; @destyler-ui/solid 0.0.7 | vite-plugin-solid 2.11.14 |
-| Svelte | svelte 5.57.2; @destyler-ui/svelte 0.0.7 | @sveltejs/vite-plugin-svelte 6.2.4; svelte-check 4.7.8 |
+| React | react + react-dom 19.2.0; @destyler-kit/react 0.0.9 | @vitejs/plugin-react 5.0.4; @types/react + @types/react-dom 19.2.2 |
+| Vue | vue 3.5.22; @destyler-kit/vue 0.0.9 | @vitejs/plugin-vue 6.0.1; vue-tsc 3.1.1 |
+| Solid | solid-js 1.9.17; @destyler-kit/solid 0.0.9 | vite-plugin-solid 2.11.14 |
+| Svelte | svelte 5.57.2; @destyler-kit/svelte 0.0.9 | @sveltejs/vite-plugin-svelte 6.2.4; svelte-check 4.7.8 |
 
 Each uses Vite 7.1.12 and TypeScript 5.9.3. Only the chosen framework's peers are
 requested. These are tested versions, not a promise that every version or bundler

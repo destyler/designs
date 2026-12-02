@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import type { ReactNode } from 'react'
-import { Collapse as Primitive } from '@destyler-ui/react'
+import { Collapse as Primitive } from '@destyler-kit/react'
 import { collapseItems, collapseValue } from '../Collapse'
 import type { CollapseItem, CollapseProps } from '../Collapse'
 

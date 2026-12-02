@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { resolveSlotClass } from '../component-api'
 import { computed, ref, useId } from 'vue';
-import { Dynamic as Primitive } from '@destyler-ui/vue';
+import { Dynamic as Primitive } from '@destyler-kit/vue';
 import { addDynamicTag, dynamicHint, dynamicTranslations, resolveDynamic, type DynamicProps } from '../Dynamic';
 
 defineOptions({ inheritAttrs: false });

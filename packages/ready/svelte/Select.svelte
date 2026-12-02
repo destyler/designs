@@ -2,10 +2,10 @@
   import { untrack } from 'svelte'
   import { resolveFieldApi, resolveSingleSelection, toSingleSelection, resolveRootApi, attachRootRef, attachNativeRef, resolveSlotClass, resolveRecipeApi } from '../component-api'
   import { validateAccessibleText } from '../accessible-text'
-  import { useFieldContext } from '@destyler-ui/svelte/field'
+  import { useFieldContext } from '@destyler-kit/svelte/field'
   import HiddenSelect from './HiddenSelect.svelte'
   import { tick } from 'svelte'
-  import { Select as Primitive, createListCollection } from '@destyler-ui/svelte/select'
+  import { Select as Primitive, createListCollection } from '@destyler-kit/svelte/select'
   import type { SelectProps } from '../types'
   import { validateSelectOptions } from '../select-options'
   let { label, options, value, defaultValue, name, required, error, description, placeholder = 'Choose an option', emptyMessage = 'No options available', disabled, onValueChange, rootProps, rootRef, triggerRef, slotProps, size }: SelectProps = $props()

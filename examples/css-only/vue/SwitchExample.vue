@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import '@destyler/designs-css-only-poc/styles.css'
 import { ref } from 'vue'
-import { Switch } from '@destyler-ui/vue'
+import { Switch } from '@destyler-kit/vue'
 
 const checked = ref(false)
 </script>

@@ -1,7 +1,7 @@
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import { createMemo, createSignal, createUniqueId, For, Show, createEffect, onCleanup, untrack } from 'solid-js'
-import { Combobox as Primitive, createListCollection } from '@destyler-ui/solid/combobox'
-import { useFieldContext } from '@destyler-ui/solid/field'
+import { Combobox as Primitive, createListCollection } from '@destyler-kit/solid/combobox'
+import { useFieldContext } from '@destyler-kit/solid/field'
 import { comboboxOptions, comboboxPosition, comboboxText, comboboxTranslations, filterCombobox, selectedCombobox, type ComboboxProps } from '../Combobox'
 import { describeField } from '../switch-description'
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
 import { computed, ref, useId, watchPostEffect, watch } from 'vue'
-import { NumberInput as Primitive, useFieldContext } from '@destyler-ui/vue'
+import { NumberInput as Primitive, useFieldContext } from '@destyler-kit/vue'
 import { numberInputOptions, type NumberInputProps } from '../NumberInput'
 import { describeField } from '../switch-description'
 

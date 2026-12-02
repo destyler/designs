@@ -9,7 +9,7 @@ import { classes, themes, vars } from '@destyler/designs-vanilla-extract-poc'
 import '@destyler/designs-vanilla-extract-poc/styles.css'
 ```
 
-Apply `themes.light` or `themes.dark` to a wrapper. Apply class strings to the matching `@destyler-ui/react`, `@destyler-ui/vue`, `@destyler-ui/solid`, or `@destyler-ui/svelte` primitive parts. `Switch.Control` needs `data-size="default"` or `"sm"`; the normal Destyler data-state/data-disabled/data-focus-visible attributes drive the styles. `Switch.HiddenInput` remains the real focusable input; the example assigns `role="switch"`.
+Apply `themes.light` or `themes.dark` to a wrapper. Apply class strings to the matching `@destyler-kit/react`, `@destyler-kit/vue`, `@destyler-kit/solid`, or `@destyler-kit/svelte` primitive parts. `Switch.Control` needs `data-size="default"` or `"sm"`; the normal Destyler data-state/data-disabled/data-focus-visible attributes drive the styles. `Switch.HiddenInput` remains the real focusable input; the example assigns `role="switch"`.
 
 `classes` exposes `switchRoot`, `switchControl`, `switchThumb`, `switchLabel`, `button`, `dialogBackdrop`, `dialogPositioner`, `dialogContent`, `dialogHeader`, `dialogTitle`, `dialogDescription`, `dialogFooter`, and `dialogClose`.
 

@@ -1,5 +1,5 @@
 <script>
-  import { Switch, Dialog } from '@destyler-ui/svelte'
+  import { Switch, Dialog } from '@destyler-kit/svelte'
   let { styles } = $props()
   const c = styles.classes
 </script>

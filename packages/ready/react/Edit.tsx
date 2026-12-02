@@ -1,6 +1,6 @@
 import { resolveSlotClass } from '../component-api'
 import { useState } from 'react';
-import { useEdit } from '@destyler-ui/react';
+import { useEdit } from '@destyler-kit/react';
 import { createEditInput, editNativeHandlers, editOptions, editPresentation, isComposingEditInput, type EditProps } from '../Edit';
 
 export function Edit(props: EditProps) {

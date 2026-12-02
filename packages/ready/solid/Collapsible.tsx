@@ -1,6 +1,6 @@
 import { resolveSlotClass } from '../component-api'
 import { createMemo, type JSX } from 'solid-js';
-import { Collapsible as Primitive } from '@destyler-ui/solid';
+import { Collapsible as Primitive } from '@destyler-kit/solid';
 import type { CollapsibleProps } from '../Collapsible';
 import { validateAccessibleText } from '../accessible-text';
 

@@ -1,6 +1,6 @@
 import { resolveSlotClass } from '../component-api'
 import { createMemo, createUniqueId, For, Show } from 'solid-js'
-import { FileUpload as Primitive } from '@destyler-ui/solid/file-upload'
+import { FileUpload as Primitive } from '@destyler-kit/solid/file-upload'
 import { fileUploadOptions, fileUploadStatus, fileUploadTranslations, returnFileUploadFocus, type FileUploadProps } from '../FileUpload'
 
 export function FileUpload(props: FileUploadProps) {

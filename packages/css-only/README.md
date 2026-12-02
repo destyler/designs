@@ -1,6 +1,6 @@
 # CSS-only Switch + Dialog proof
 
-A private, unpublished proof for `@destyler-ui/react`, `/vue`, `/solid` and `/svelte` **0.0.4**, with core **0.3.4** resolved in the repository lockfile. Keep using those headless primitives. Add one application import:
+A private, unpublished proof for `@destyler-kit/react`, `/vue`, `/solid` and `/svelte` **0.0.9**, with core **0.3.7** resolved in the repository lockfile. Keep using those headless primitives. Add one application import:
 
 ```ts
 import '@destyler/designs-css-only-poc/styles.css'
@@ -9,7 +9,7 @@ import '@destyler/designs-css-only-poc/styles.css'
 No generated class names, part-by-part style bindings, styling JavaScript, style compiler, Tailwind, UnoCSS, or vanilla-extract is required. The package exports CSS only and has no runtime or peer dependencies. Existing framework and headless UI code still run normally; UI-provided inline styles for hidden inputs, pointer events and stacking remain intact.
 
 ```tsx
-import { Switch } from '@destyler-ui/react'
+import { Switch } from '@destyler-kit/react'
 
 <Switch.Root>
   <Switch.Control><Switch.Thumb /></Switch.Control>

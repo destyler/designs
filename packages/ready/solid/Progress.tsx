@@ -1,6 +1,6 @@
 import { resolveSlotClass } from '../component-api'
 import { createMemo, createUniqueId } from 'solid-js';
-import { Progress as Primitive } from '@destyler-ui/solid';
+import { Progress as Primitive } from '@destyler-kit/solid';
 import { resolveProgress, type ProgressProps } from '../Progress';
 
 export function Progress(props: ProgressProps) {

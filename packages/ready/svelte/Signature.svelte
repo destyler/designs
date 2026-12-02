@@ -1,6 +1,6 @@
 <script lang="ts">
   import { resolveSlotClass } from '../component-api'
-  import { useSignature } from '@destyler-ui/svelte/signature';
+  import { useSignature } from '@destyler-kit/svelte/signature';
   import { createSignatureSession, signatureClearButton, signatureDrawing, signatureHint, signatureLabels,
     signatureStatus, signatureSurface, type SignatureProps } from '../Signature';
 

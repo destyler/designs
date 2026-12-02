@@ -254,7 +254,7 @@ require `^0.3.7`; updating only UI React in a real existing UI 0.0.6/Core
 0.3.6 npm lock (without dependency overrides) moved all 69 Core packages to
 0.3.7 and passed strict-peer frozen `npm ci`.
 
-The private Ready prototype now pins the four UI adapters to 0.0.7; name,
+At that checkpoint, the private Ready prototype pinned the four UI adapters to 0.0.7; name,
 version, publication status and licensing remain unchanged. The updated
 source passed 353/353 tests. Fresh framework-specific compiled archives
 passed frozen pnpm installs, NodeNext declarations, production Vite builds

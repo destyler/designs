@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { resolveSlotClass, resolveRootApi, attachRootRef } from '../component-api'
-import { Toggle as Primitive } from '@destyler-ui/vue'
+import { Toggle as Primitive } from '@destyler-kit/vue'
 import { validateAccessibleText } from '../accessible-text'
 import type { ToggleProps } from '../Toggle'
 

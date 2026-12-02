@@ -1,6 +1,6 @@
 import { resolveSlotClass } from '../component-api'
 import { createEffect, createMemo, createSignal, createUniqueId, For, Show } from 'solid-js';
-import { useSignature } from '@destyler-ui/solid/signature';
+import { useSignature } from '@destyler-kit/solid/signature';
 import { createSignatureSession, signatureClearButton, signatureDrawing, signatureHint, signatureLabels,
   signatureStatus, signatureSurface, type SignatureProps } from '../Signature';
 
