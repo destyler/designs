@@ -4,11 +4,11 @@ A library of ready-to-use styled components for **React, Vue, Solid and Svelte**
 
 ## Use the component library
 
-The current candidate contains 45 consumer component families, using the four published `@destyler-kit/*@0.0.9` primitive adapters (Core 0.3.7). It is still a private Vite-source package, not a published npm release. To try the exact candidate in a new application, follow the [consumer quickstart](docs/ready-quickstart.md).
+The current Destyler UI candidate contains 45 consumer component families, using the four published `@destyler-kit/*@0.0.9` primitive adapters (Core 0.3.7). Build four independently named private previews with `npm run build:ui`. They are not published yet; the older `@destyler-ui/*@0.0.7` on npm remains headless. To try the exact candidate, follow the [Destyler UI quickstart](docs/ui-quickstart.md).
 
 ```tsx
-import { Select } from '@destyler/ready-prototype/react'
-import '@destyler/ready-prototype/theme.css'
+import { Select } from '@destyler-ui/react'
+import '@destyler-ui/react/theme.css'
 
 <Select label="Workspace" options={[
   { label: 'Personal', value: 'personal' },

@@ -55,7 +55,7 @@ try {
   await checked.waitFor({ state: 'attached' })
   await codeTab.click()
   await snippet.waitFor()
-  assert.match(await snippet.textContent(), /from ['"]@destyler\/ready-prototype\/react['"]/)
+  assert.match(await snippet.textContent(), /from ['"]@destyler-ui\/react['"]/)
   assert.match(await snippet.textContent(), /label="Email me product updates"/)
   assert.match(await snippet.textContent(), /name="product-updates"/)
   assert.match(await snippet.textContent(), /import ['"]\.\/shadcn-ready\.css['"]/)
@@ -97,7 +97,7 @@ try {
       await canvas.locator(`[data-ready-story="Splitter"][data-framework="${framework}"][data-status="ready"]`).waitFor()
     }
     await snippet.waitFor()
-    await manager.waitForFunction(framework => document.querySelector('.docblock-source pre > div')?.textContent?.includes(`@destyler/ready-prototype/${framework}`), framework)
+    await manager.waitForFunction(framework => document.querySelector('.docblock-source pre > div')?.textContent?.includes(`@destyler-ui/${framework}`), framework)
     const rendered = await snippet.textContent()
     assert.match(rendered, syntax)
     assert.match(rendered, /label="Files"/)
@@ -113,7 +113,7 @@ try {
   const docs = manager.frameLocator('#storybook-preview-iframe')
   await docs.getByRole('link', { name: 'View implementation on GitHub' }).first().waitFor()
   assert.match(await docs.getByRole('link', { name: 'View implementation on GitHub' }).first().getAttribute('href'), /packages\/ready\/react\/index\.tsx$/)
-  assert.match(await docs.getByRole('link', { name: 'Install Ready' }).first().getAttribute('href'), /docs\/ready-quickstart\.md$/)
+  assert.match(await docs.getByRole('link', { name: 'Install Ready' }).first().getAttribute('href'), /docs\/ui-quickstart\.md$/)
   const installUrl = await docs.getByRole('link', { name: 'Install Ready' }).first().getAttribute('href')
   const revision = installUrl.match(/\/blob\/([a-f0-9]{40})\//)?.[1]
   assert.ok(revision)

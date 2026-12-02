@@ -17,14 +17,14 @@ const frameworks = [
 ]
 const entries = Object.entries(catalog)
 const installLink = new URL(getInstallUrl())
-const revision = installLink.pathname.match(/^\/destyler\/designs\/blob\/([a-f0-9]{40})\/docs\/ready-quickstart\.md$/)?.[1]
+const revision = installLink.pathname.match(/^\/destyler\/designs\/blob\/([a-f0-9]{40})\/docs\/ui-quickstart\.md$/)?.[1]
 assert.equal(installLink.origin, 'https://github.com')
 assert.ok(revision, 'Install link must use an immutable Ready revision')
 async function assertLinkedContents(path) {
   const linked = execFileSync('git', ['show', `${revision}:${path}`], { cwd: root })
   assert.deepEqual(linked, await readFile(join(root, path)), `Storybook link has stale contents: ${path}`)
 }
-await assertLinkedContents('docs/ready-quickstart.md')
+await assertLinkedContents('docs/ui-quickstart.md')
 for (const name of await readdir(readyPackage)) {
   if (name.endsWith('.css') || name === 'package.json') await assertLinkedContents(`packages/ready/${name}`)
 }
@@ -35,9 +35,15 @@ const scratch = await mkdtemp(join(artifactDir, 'storybook-source-check-'))
 try {
   // Resolve the snippets' real public exports. No global npm link, source
   // rewriting, production artifact, or extra dependency is needed.
-  const scope = join(scratch, 'node_modules', '@destyler')
+  const scope = join(scratch, 'node_modules', '@destyler-ui')
   await mkdir(scope, { recursive: true })
-  await symlink(readyPackage, join(scope, 'ready-prototype'), process.platform === 'win32' ? 'junction' : 'dir')
+  const packages = JSON.parse(await readFile(join(artifactDir, 'ui-packages/results.json'), 'utf8'))
+  assert.equal(packages.length, 4, 'Build all four UI packages first')
+  for (const pack of packages) {
+    const destination=join(scope, pack.framework)
+    await mkdir(destination)
+    execFileSync('tar',['-xzf',pack.archive,'--strip-components=1','-C',destination],{cwd:root})
+  }
 
   for (const { name, extension, checker } of frameworks) {
     const framework = name.toLowerCase()
@@ -46,8 +52,8 @@ try {
     await writeFile(join(dir, 'shadcn-ready.css'), await readFile(join(artifactDir, 'storybook-style', 'shadcn-ready.css')))
     for (const [component, demo] of entries) {
       const source = getUsageSource(component, name, demo)
-      assert.ok(source.includes(`from '@destyler/ready-prototype/${framework}'`), `${name} ${component}: incorrect package import`)
-      assert.ok(source.includes("import '@destyler/ready-prototype/theme.css'"), `${name} ${component}: missing theme import`)
+      assert.ok(source.includes(`from '@destyler-ui/${framework}'`), `${name} ${component}: incorrect package import`)
+      assert.ok(source.includes(`import '@destyler-ui/${framework}/theme.css'`), `${name} ${component}: missing theme import`)
       assert.ok(source.includes("import './shadcn-ready.css'"), `${name} ${component}: missing actual Shadcn theme import`)
       assert.doesNotMatch(source, /\bv-bind\s*=|\{\s*\.\.\./, `${name} ${component}: consumer code must use explicit props`)
       const assertAttributes = (componentName, args) => {

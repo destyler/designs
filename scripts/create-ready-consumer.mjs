@@ -3,7 +3,9 @@ import { mkdir, readFile, writeFile, readdir, stat } from 'node:fs/promises'
 import { resolve, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 const root = fileURLToPath(new URL('../', import.meta.url))
-const [framework, destination, archive] = process.argv.slice(2)
+const [framework, destination, archive, mode] = process.argv.slice(2)
+const ui = mode === '--ui'
+if (mode && !ui) throw Error('Expected --ui or no mode')
 const configs = {
   react: { deps: ['react', 'react-dom', '@types/react', '@types/react-dom', '@vitejs/plugin-react'], plugin: "import plugin from '@vitejs/plugin-react'", check: 'tsc --noEmit', jsx: 'react-jsx' },
   solid: { deps: ['solid-js', 'vite-plugin-solid'], plugin: "import plugin from 'vite-plugin-solid'", check: 'tsc --noEmit', jsx: 'preserve', jsxImportSource: 'solid-js' },
@@ -21,7 +23,7 @@ const dependencies = Object.fromEntries(['vite', 'typescript', `@destyler-kit/${
   if (!version) throw Error(`Missing pinned version for ${name}`)
   return [name, version]
 }))
-dependencies['@destyler/ready-prototype'] = `file:${tarball}`
+dependencies[ui ? `@destyler-ui/${framework}` : '@destyler/ready-prototype'] = `file:${tarball}`
 await writeFile(join(cwd, 'package.json'), JSON.stringify({ name: `ready-${framework}-consumer`, private: true, type: 'module', scripts: { dev: 'vite --host 127.0.0.1', build: 'vite build', check: config.check }, dependencies }, null, 2))
 await writeFile(join(cwd, 'vite.config.mjs'), `${config.plugin}\nexport default { plugins: [plugin()] }\n`)
 await writeFile(join(cwd, 'tsconfig.json'), JSON.stringify({ compilerOptions: { target: 'ES2022', lib: ['ES2022','DOM','DOM.Iterable'], module: 'ESNext', moduleResolution: 'Bundler', strict: true, skipLibCheck: true, noEmit: true, esModuleInterop: true, isolatedModules: true, allowJs: framework === 'svelte', types: ['vite/client'], ...(config.jsx ? { jsx: config.jsx } : {}), ...(config.jsxImportSource ? { jsxImportSource: config.jsxImportSource } : {}) }, include: ['*.ts','*.tsx','*.vue','*.svelte'], exclude: ['node_modules','dist'] }, null, 2))
@@ -30,7 +32,8 @@ const markdown = await readFile(join(root, 'docs/ready-quickstart.md'), 'utf8')
 let files = 0
 for (const match of markdown.matchAll(/```\w+ file=(common|react|vue|solid|svelte)\/([\w.-]+)\n([\s\S]*?)\n```/g)) {
   if (match[1] !== 'common' && match[1] !== framework) continue
-  await writeFile(join(cwd, match[2]), `${match[3]}\n`); files++
+  const source = ui ? match[3].replaceAll(`@destyler/ready-prototype/${framework}`,`@destyler-ui/${framework}`).replaceAll('@destyler/ready-prototype/',`@destyler-ui/${framework}/`) : match[3]
+  await writeFile(join(cwd, match[2]), `${source}\n`); files++
 }
 if (files < 3) throw Error('Documented consumer source blocks are missing')
 console.log(`Created documented ${framework} consumer in ${cwd}. Run npm install, npm run check, npm run build there.`)

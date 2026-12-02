@@ -10,6 +10,10 @@ import { resolve, join } from 'node:path'
 import { chromium } from 'playwright'
 
 const args=process.argv.slice(2)
+const ui=args.includes('--ui')
+const name=ui?'@destyler-ui/react':'@destyler/ready-prototype'
+const entry=ui?name:name+'/react'
+const theme=name+'/theme.css'
 const ready=args[0]&&resolve(args[0])
 const dateIndex=args.indexOf('--date-archive')
 const date=dateIndex>=0&&args[dateIndex+1]?resolve(args[dateIndex+1]):undefined
@@ -17,17 +21,17 @@ assert.ok(ready,'Usage: node scripts/verify-ready-next-consumer.mjs <Ready tarba
 if(dateIndex>=0)assert.ok(date,'--date-archive requires a local tarball')
 const directory=await mkdtemp('/tmp/ready-next-verified-')
 console.log('Next consumer evidence:',directory)
-const manifest={private:true,type:'module',scripts:{build:'next build',start:'next start'},dependencies:{next:'16.4.6',react:'19.2.0','react-dom':'19.2.0','@destyler-kit/react':'0.0.9','@destyler/ready-prototype':'file:'+ready,...(date?{'@destyler/date':'file:'+date}:{})}}
+const manifest={private:true,type:'module',scripts:{build:'next build',start:'next start'},dependencies:{next:'16.4.6',react:'19.2.0','react-dom':'19.2.0','@destyler-kit/react':'0.0.9',[name]:'file:'+ready,...(date?{'@destyler/date':'file:'+date}:{})}}
 await mkdir(join(directory,'app'))
 await writeFile(join(directory,'package.json'),JSON.stringify(manifest,null,2))
-await writeFile(join(directory,'app/layout.jsx'),`import '@destyler/ready-prototype/theme.css'
+await writeFile(join(directory,'app/layout.jsx'),`import '${theme}'
 export default function RootLayout({children}){return <html lang="en"><body><main data-rd-theme="default">{children}</main></body></html>}`)
-await writeFile(join(directory,'app/page.jsx'),`import {Select} from '@destyler/ready-prototype/react'
+await writeFile(join(directory,'app/page.jsx'),`import {Select} from '${entry}'
 import Client from './client'
 export default function Page(){return <><h1>Ready App Router</h1><Select label="Server plan" options={[{label:'Starter',value:'starter'},{label:'Studio',value:'studio'}]} defaultValue="studio"/><Client/></>}`)
 await writeFile(join(directory,'app/client.jsx'),`'use client'
 import {useState} from 'react'
-import {Checkbox,Select,Dialog,Calendar} from '@destyler/ready-prototype/react'
+import {Checkbox,Select,Dialog,Calendar} from '${entry}'
 export default function Client(){const [current,setCurrent]=useState('studio');const [date,setDate]=useState('2026-12-01');return <><Checkbox label="Email me" defaultChecked/><Select label="Client plan" options={[{label:'Starter',value:'starter'},{label:'Studio',value:'studio'}]} value={current} onValueChange={setCurrent}/><output>{current}</output><Dialog title="About" trigger="Explain"/><Calendar label="Select a date" value={date} onValueChange={setDate}/><span data-calendar-result>{date}</span></>}`)
 const env={...process.env,NEXT_TELEMETRY_DISABLED:'1',NODE_PATH:''}
 const run=async(command,argv,log)=>{
@@ -38,7 +42,7 @@ const run=async(command,argv,log)=>{
 }
 await run('npm',['install','--ignore-scripts','--no-audit','--no-fund','--fetch-retries=0','--fetch-timeout=30000',...(args.includes('--offline')?['--offline']:[])],'install.log')
 const lock=JSON.parse(await readFile(join(directory,'package-lock.json'),'utf8'))
-for(const [name,archive] of [['@destyler/ready-prototype',ready],['@destyler/date',date]]){
+for(const [name,archive] of [[name,ready],['@destyler/date',date]]){
  if(!archive)continue
  const entries=Object.entries(lock.packages).filter(([key])=>key.endsWith('node_modules/'+name))
  assert.equal(entries.length,1,name+' must not be duplicated')

@@ -1,8 +1,8 @@
 import type { Demo } from './demo-types'
 import type { Framework } from './host'
 
-const packageName = '@destyler/ready-prototype'
-const implementationRevision = 'a42debede8a270df39bb841e2db43798a0d348c8'
+const packageName = '@destyler-ui'
+const implementationRevision = 'e25475b9bfd0a1ca673b476e7e160696fbef8d8b'
 const barrelComponents = new Set(['Checkbox', 'Select', 'Dialog'])
 const indent = (code: string, spaces: number) => code.split('\n').map(line => line ? ' '.repeat(spaces) + line : line).join('\n')
 const literal = (value: unknown) => JSON.stringify(value, null, 2)
@@ -12,7 +12,7 @@ const text = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;
   .replace(/{/g, '&#123;').replace(/}/g, '&#125;')
 
 export function getInstallUrl(): string {
-  return `https://github.com/destyler/designs/blob/${implementationRevision}/docs/ready-quickstart.md`
+  return `https://github.com/destyler/designs/blob/${implementationRevision}/docs/ui-quickstart.md`
 }
 
 export function getImplementationUrl(name: string, framework: Framework): string {
@@ -87,7 +87,7 @@ export function getUsageSource(name: string, framework: Framework, demo: Demo): 
 
   const importsCode = [
     `import { ${[...imports].join(', ')} } from '${packageName}/${framework.toLowerCase()}'`,
-    `import '${packageName}/theme.css'`,
+    `import '${packageName}/${framework.toLowerCase()}/theme.css'`,
     "// For the Shadcn preview, save the downloaded CSS beside this file.",
     "// Set data-rd-theme=\"shadcn\" on the app's <html> element.",
     "import './shadcn-ready.css'",

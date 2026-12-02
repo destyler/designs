@@ -42,7 +42,9 @@
     "check:storybook": "vue-tsc --noEmit -p .storybook/tsconfig.json && tsc --noEmit -p .storybook/tsconfig.solid.json && svelte-check --tsconfig ./.storybook/tsconfig.svelte.json",
     "test:storybook": "node scripts/test-ready-storybook-browser.mjs",
     "check:storybook:source": "node scripts/check-ready-storybook-source.mjs",
-    "test:storybook:source": "node scripts/test-ready-storybook-source-browser.mjs"
+    "test:storybook:source": "node scripts/test-ready-storybook-source-browser.mjs",
+    "build:ui": "node scripts/build-ui-packages.mjs",
+    "test:ui:consumers": "node scripts/verify-ui-consumers.mjs"
   },
   "dependencies": {
     "@destyler-kit/react": "0.0.9",
@@ -67,6 +69,7 @@
     "@astrojs/react": "4.4.2",
     "@storybook/addon-docs": "10.6.8",
     "@storybook/html-vite": "10.6.8",
+    "@sveltejs/package": "2.5.8",
     "@sveltejs/vite-plugin-svelte": "6.2.4",
     "@tailwindcss/node": "4.3.4",
     "@tailwindcss/vite": "4.3.4",
