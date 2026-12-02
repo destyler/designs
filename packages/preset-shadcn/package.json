@@ -1,5 +1,5 @@
 {
-  "name": "@destyler-ui/preset-compact",
+  "name": "@destyler-ui/preset-shadcn",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -7,10 +7,15 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./generated": {
+      "types": "./dist/generated.d.ts"
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "SHADCN-NOTICE.md"
   ],
   "peerDependencies": {
     "@destyler-ui/system": "0.0.0"

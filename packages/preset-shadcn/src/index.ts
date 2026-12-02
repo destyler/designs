@@ -1,16 +1,16 @@
 import type { Preset } from '@destyler-ui/system'
-/** All visual decisions are in the preset, not the adapters. */
-export function presetDefault(): Preset {
+/** New York-inspired shadcn visual recipe. All visual decisions are in the preset, not the adapters. */
+export function presetShadcn(): Preset {
   return {
-    name:'destyler-default',
+    name:'destyler-shadcn',
     theme:{
       tokens:{
-        colors:{white:'#fff',ink:'#172033',muted:'#536176',border:'#7b8799',blue:'#3155d9',night:'#1c3029',nightText:'#edf9ed',nightMuted:'#adccba',nightBorder:'#648b78',lime:'#c8f078',nightAccentText:'#172614'},
-        sizes:{control:{sm:'32px',md:'42px',lg:'52px'},indicator:{sm:'14px',md:'22px',lg:'28px'},checkRow:{sm:'24px',md:'32px',lg:'44px'}},
+        colors:{white:'#fff',ink:'#18181b',muted:'#52525b',border:'#71717a',accent:'#f4f4f5',dark:'#18181b',darkText:'#fafafa',darkMuted:'#a1a1aa',darkBorder:'#71717a',darkAccent:'#27272a'},
+        sizes:{control:{sm:'32px',md:'36px',lg:'40px'},indicator:{sm:'14px',md:'16px',lg:'20px'},checkRow:{sm:'24px',md:'28px',lg:'36px'}},
         spacing:{1:'4px',2:'8px',3:'12px',4:'16px',xs:'4px',sm:'8px',md:'12px',lg:'16px'},
-        radii:{sm:'5px',md:'10px'},
-        fonts:{body:'Inter,ui-sans-serif,system-ui,sans-serif'},
-        fontSizes:{sm:'14px',md:'16px',lg:'18px'},
+        radii:{sm:'4px',md:'6px',lg:'8px'},
+        fonts:{body:'ui-sans-serif,system-ui,sans-serif'},
+        fontSizes:{sm:'12px',md:'14px',lg:'16px'},
         fontWeights:{normal:400,medium:500,semibold:600,bold:700},
         lineHeights:{tight:1.2,normal:1.5,relaxed:1.75},
         zIndex:{dropdown:20,overlay:40,modal:50,toast:60},
@@ -19,10 +19,10 @@ export function presetDefault(): Preset {
         opacity:{disabled:0.5,muted:0.7},
         borderWidths:{thin:'1px',medium:'2px'},
         aspectRatios:{square:'1 / 1',video:'16 / 9'},
-        shadows:{overlay:'0 12px 32px #17203326'},
+        shadows:{overlay:'0 4px 12px rgb(0 0 0 / 12%)'},
       },
-      semanticTokens:{colors:{surface:'{colors.white}',foreground:'{colors.ink}',secondary:'{colors.muted}',outline:'{colors.border}',primary:'{colors.blue}',onPrimary:'{colors.white}'}},
-      modes:{midnight:{colors:{surface:'{colors.night}',foreground:'{colors.nightText}',secondary:'{colors.nightMuted}',outline:'{colors.nightBorder}',primary:'{colors.lime}',onPrimary:'{colors.nightAccentText}'}}},
+      semanticTokens:{colors:{surface:'{colors.white}',foreground:'{colors.ink}',secondary:'{colors.muted}',outline:'{colors.border}',primary:'{colors.ink}',onPrimary:'{colors.white}',highlight:'{colors.accent}'}},
+      modes:{dark:{colors:{surface:'{colors.dark}',foreground:'{colors.darkText}',secondary:'{colors.darkMuted}',outline:'{colors.darkBorder}',primary:'{colors.darkText}',onPrimary:'{colors.ink}',highlight:'{colors.darkAccent}'}}},
       breakpoints:{sm:'640px',md:'768px',lg:'1024px',wide:'768px'},
       textStyles:{helper:{color:'{colors.secondary}',fontSize:'{fontSizes.sm}',lineHeight:1.5}},
       slotRecipes:{
@@ -32,20 +32,20 @@ export function presetDefault(): Preset {
             root:{display:'grid',gap:'sm',fontFamily:'{fonts.body}',color:'foreground'},
             trigger:{boxSizing:'border-box',font:'inherit',display:'flex',alignItems:'center',justifyContent:'space-between',gap:'md',width:'100%',border:'1px solid {colors.outline}',rounded:'md',bg:'surface',color:'foreground',cursor:'pointer',_disabled:{opacity:0.5,cursor:'not-allowed'},_focusVisible:{outline:'3px solid {colors.primary}',outlineOffset:'3px'}},
             label:{fontWeight:'medium'},
-            content:{zIndex:'dropdown',boxSizing:'border-box',minWidth:'var(--reference-width)',maxHeight:'min(20rem,var(--available-height,20rem))',overflowY:'auto',overscrollBehavior:'contain',padding:'6px',border:'1px solid {colors.outline}',rounded:'md',bg:'surface',color:'foreground',boxShadow:'{shadows.overlay}'},
-            item:{display:'flex',justifyContent:'space-between',gap:'md',rounded:'sm',cursor:'pointer',_highlighted:{bg:'primary',color:'onPrimary'},_disabled:{opacity:0.4,cursor:'not-allowed'}},
+            content:{zIndex:'dropdown',boxSizing:'border-box',minWidth:'var(--reference-width)',maxHeight:'min(20rem,var(--available-height,20rem))',overflowY:'auto',overscrollBehavior:'contain',padding:'4px',fontSize:'{fontSizes.md}',border:'1px solid {colors.outline}',rounded:'md',bg:'surface',color:'foreground',boxShadow:'{shadows.overlay}'},
+            item:{display:'flex',justifyContent:'space-between',gap:'md',rounded:'sm',cursor:'pointer',_highlighted:{bg:'highlight',color:'foreground'},_disabled:{opacity:0.4,cursor:'not-allowed'}},
             description:{textStyle:'helper',margin:0},empty:{textStyle:'helper',margin:0},error:{textStyle:'helper',marginBlockStart:'8px'},
           },
           variants:{size:{
             sm:{trigger:{minH:'control.sm',padding:'4px 10px',fontSize:'{fontSizes.sm}'},item:{padding:'4px 8px'}},
-            md:{trigger:{minH:'control.md',padding:'8px 14px',fontSize:'{fontSizes.md}'},item:{padding:'10px'}},
-            lg:{trigger:{minH:'control.lg',padding:'12px 16px',fontSize:'{fontSizes.lg}'},item:{padding:'12px'}},
+            md:{trigger:{minH:'control.md',padding:'6px 12px',fontSize:'{fontSizes.md}'},item:{padding:'6px 8px'}},
+            lg:{trigger:{minH:'control.lg',padding:'8px 16px',fontSize:'{fontSizes.lg}'},item:{padding:'8px 10px'}},
           }},defaultVariants:{size:'md'},
         },
         checkbox:{
           slots:['root','control','indicator','label','description','error'],
           base:{
-            root:{position:'relative',display:'flex',alignItems:'center',gap:'md',fontFamily:'{fonts.body}',color:'foreground',_disabled:{opacity:0.5,cursor:'not-allowed'},_inputFocus:{outline:'3px solid {colors.primary}',outlineOffset:'3px'}},
+            root:{position:'relative',display:'flex',alignItems:'center',gap:'sm',fontFamily:'{fonts.body}',color:'foreground',_disabled:{opacity:0.5,cursor:'not-allowed'},_inputFocus:{outline:'3px solid {colors.primary}',outlineOffset:'3px'}},
             control:{boxSizing:'border-box',display:'grid',placeItems:'center',flex:'none',border:'1px solid {colors.outline}',rounded:'sm',bg:'surface',_checked:{bg:'primary',color:'onPrimary',borderColor:'{colors.primary}'}},
             description:{textStyle:'helper',marginBlockStart:'8px'},error:{textStyle:'helper',marginBlockStart:'8px'},
           },

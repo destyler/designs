@@ -1,29 +1,29 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {createSystem,defineConfig,definePreset} from '../packages/system/dist/index.js'
-import {presetDefault} from '../packages/preset-default/dist/index.js'
+import {presetShadcn} from '../packages/preset-shadcn/dist/index.js'
 import {readFileSync} from 'node:fs'
 
-const base=()=>({presets:[presetDefault()]})
+const base=()=>({presets:[presetShadcn()]})
 test('preset CSS is deterministic and identical to prebuilt artifact',()=>{
  const system=createSystem(base())
  assert.equal(system.generateCSS(),createSystem(base()).generateCSS())
- assert.equal(system.generateCSS(),readFileSync(new URL('../packages/preset-default/dist/styles.css',import.meta.url),'utf8'))
+ assert.equal(system.generateCSS(),readFileSync(new URL('../packages/preset-shadcn/dist/styles.css',import.meta.url),'utf8'))
  assert.match(system.generateCSS(),/@layer theme, base, components, utilities;/)
  assert.match(system.generateCSS(),/\[data-rd-size="sm"\].*min-height:var\(--rd-system-sizes--control--sm\)/)
 })
 test('preset layering and project overrides, without mutation',()=>{
- const preset=presetDefault()
+ const preset=presetShadcn()
  const config=defineConfig({presets:[preset,definePreset({name:'brand',theme:{tokens:{sizes:{control:{md:'44px'}}},semanticTokens:{colors:{primary:'#f00'}}}})],theme:{tokens:{sizes:{control:{md:'46px'}}}}})
  const css=createSystem(config).generateCSS({components:['select']})
  assert.match(css,/--rd-system-sizes--control--md:46px/)
  assert.match(css,/--rd-system-colors--primary:#f00/)
  assert.doesNotMatch(css,/data-rd-recipe="checkbox"/)
  assert.match(css,/\[hidden\]\{display:none!important/)
- assert.equal(preset.theme.tokens.sizes.control.md,'42px')
+ assert.equal(preset.theme.tokens.sizes.control.md,'36px')
 })
 test('styles, composition, conditions, utility transforms and typegen',()=>{
- const system=createSystem({...base(),theme:{slotRecipes:{select:{slots:presetDefault().theme.slotRecipes.select.slots,base:{trigger:{br:'sm',_wide:{bg:'primary'}}}}}},utilities:{br:{property:'border-radius',tokens:'radii',transform:v=>'calc('+v+' * 2)'}}})
+ const system=createSystem({...base(),theme:{slotRecipes:{select:{slots:presetShadcn().theme.slotRecipes.select.slots,base:{trigger:{br:'sm',_wide:{bg:'primary'}}}}}},utilities:{br:{property:'border-radius',tokens:'radii',transform:v=>'calc('+v+' * 2)'}}})
  const css=system.generateCSS()
  assert.match(css,/border-radius:calc\(var\(--rd-system-radii--sm\) \* 2\)/)
  assert.match(css,/@media \(min-width: 768px\)/)
@@ -36,12 +36,12 @@ test('invalid config fails instead of shipping missing CSS or runtime-mismatched
   {theme:{tokens:{a:'{b}',b:'{a}'}}},
   {theme:{modes:{night:{sizes:{control:{md:'44px'}}}}}},
   {theme:{slotRecipes:{select:{slots:['bogus']}}}},
-  {theme:{slotRecipes:{select:{slots:presetDefault().theme.slotRecipes.select.slots,variants:{size:{xl:{trigger:{height:'70px'}}}}}}}},
-  {theme:{slotRecipes:{select:{slots:presetDefault().theme.slotRecipes.select.slots,base:{bogus:{color:'red'}}}}}},
-  {theme:{slotRecipes:{select:{slots:presetDefault().theme.slotRecipes.select.slots,base:{trigger:{_unknown:{color:'red'}}}}}}},
+  {theme:{slotRecipes:{select:{slots:presetShadcn().theme.slotRecipes.select.slots,variants:{size:{xl:{trigger:{height:'70px'}}}}}}}},
+  {theme:{slotRecipes:{select:{slots:presetShadcn().theme.slotRecipes.select.slots,base:{bogus:{color:'red'}}}}}},
+  {theme:{slotRecipes:{select:{slots:presetShadcn().theme.slotRecipes.select.slots,base:{trigger:{_unknown:{color:'red'}}}}}}},
  ]
  for (const config of invalids) assert.throws(()=>createSystem({...base(),...config}))
- assert.throws(()=>createSystem({presets:[presetDefault(),presetDefault()]}),/Duplicate preset/)
+ assert.throws(()=>createSystem({presets:[presetShadcn(),presetShadcn()]}),/Duplicate preset/)
  const cycle={name:'cycle',presets:[]};cycle.presets.push(cycle)
  assert.throws(()=>createSystem({presets:[cycle]}),/cycle/)
  assert.throws(()=>createSystem(base()).generateCSS({components:['typo']}),/Unknown component/)
@@ -56,17 +56,16 @@ test('plugin order is deterministic and user config wins; behavior guards cannot
  assert.ok(css.indexOf('/*first*/')<css.indexOf('/*last*/'))
  assert.ok(css.indexOf('/*last*/')<css.lastIndexOf('[hidden]'))
 })
-test('compact preset is composable',async()=>{
- const {presetCompact}=await import('../packages/preset-compact/dist/index.js')
- const css=createSystem({presets:[presetDefault(),presetCompact()]}).generateCSS()
- assert.match(css,/--rd-system-sizes--control--md:36px/)
- assert.match(css,/--rd-system-radii--md:6px/)
-})
-
 test('numeric token scales and generated utility/slot names are supported',()=>{
  const system=createSystem({...base(),theme:{tokens:{colors:{brand:{500:'#7c3aed'}}},semanticTokens:{colors:{primary:'{colors.brand.500}'}}}})
  assert.match(system.generateCSS(),/--rd-system-colors--brand--500:#7c3aed/)
  assert.match(system.generateTypes(),/"colors.brand.500"/)
  assert.match(system.generateTypes(),/export type UtilityKey/)
  assert.match(system.generateTypes(),/export interface RecipeSlots/)
+})
+
+test('system itself installs no visual preset',()=>{
+ const css=createSystem({}).generateCSS()
+ assert.doesNotMatch(css,/data-rd-recipe=/)
+ assert.doesNotMatch(css,/--rd-system-colors/)
 })

@@ -12,21 +12,19 @@ do not import the legacy full theme in the same pilot app.
   slot/recipe metadata.
 - `@destyler-ui/system`: framework-independent config resolver, design-token
   dictionary, conditions, utility aliases, slot recipe compiler and type output.
-- `@destyler-ui/preset-default`: complete visual recipe for the pilot.
-- `@destyler-ui/preset-compact`: composable dense design tokens.
+- `@destyler-ui/preset-shadcn`: New York-inspired shadcn visual recipe for the pilot.
 
-These packages are not published. `npm run pack:system` creates three local
+These packages are not published. `npm run pack:system` creates two local
 archives, then verifies they install in an independent consumer.
 
 ## Vite
 
 ```ts
 import { defineConfig } from '@destyler-ui/system'
-import { presetDefault } from '@destyler-ui/preset-default'
-import { presetCompact } from '@destyler-ui/preset-compact'
+import { presetShadcn } from '@destyler-ui/preset-shadcn'
 
 export default defineConfig({
-  presets: [presetDefault(), presetCompact()],
+  presets: [presetShadcn()],
   theme: {
     semanticTokens: { colors: { primary: '#7c3aed' } },
     tokens: { sizes: { control: { md: '40px' } } },
@@ -54,7 +52,7 @@ import { Select, Checkbox } from '@destyler-ui/react'
 ```
 
 The Vite adapter is explicit: no source scanner, no runtime injection.
-Alternatively import `@destyler-ui/preset-default/styles.css` for default
+Alternatively import `@destyler-ui/preset-shadcn/styles.css` for shadcn
 static CSS, without a Vite plugin or a Provider. The generator can be called
 directly as `createSystem(config).generateCSS()` in any build tool and writes
 custom CSS that can be loaded in SSR without executing a style engine.

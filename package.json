@@ -45,7 +45,7 @@
     "test:storybook:source": "node scripts/test-ready-storybook-source-browser.mjs",
     "build:ui": "node scripts/build-ui-packages.mjs",
     "test:ui:consumers": "node scripts/verify-ui-consumers.mjs",
-    "build:system": "tsc -p packages/system/tsconfig.json && tsc -p packages/preset-default/tsconfig.json && tsc -p packages/preset-compact/tsconfig.json && node scripts/build-system.mjs",
+    "build:system": "tsc -p packages/system/tsconfig.json && tsc -p packages/preset-shadcn/tsconfig.json && node scripts/build-system.mjs",
     "test:system": "npm run build:system && node --test test/system.test.mjs",
     "test:system:browser": "npm run build:system && node scripts/test-system-browser.mjs",
     "pack:system": "npm run build:system && node scripts/pack-system.mjs"
