@@ -1,4 +1,5 @@
-import { resolveSlotClass, resolveRootApi, attachRootRef } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { createMemo, createSignal, createUniqueId, Index, onCleanup, onMount, Show, createEffect, untrack } from 'solid-js'
 import { OtpInput as Primitive } from '@destyler-kit/solid/otp-input'
 import { otpComplete, otpDigitCount, otpDigits, otpLabel, otpPaste, otpProposedDigits, syncOtpDigits, watchOtpReset } from '../../../../shared/OTPInput'

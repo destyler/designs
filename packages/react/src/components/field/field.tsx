@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { useId } from 'react'
 import { Field as UI } from '@destyler-kit/react'
 import { fieldText, type FieldProps } from '../../../../shared/Field'

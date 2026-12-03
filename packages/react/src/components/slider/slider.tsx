@@ -5,7 +5,7 @@ import {
   useSliderRecipeProps,
 } from "./slots"
 import { resolveRecipeStyles } from "../../styled-system/use-slot-recipe"
-import { resolveOrientation } from "../../../../shared/component-api"
+import { resolveOrientation } from "../../styled-system/recipe-contract"
 import { resolveSlider, type SliderProps } from "../../../../shared/Slider"
 
 export function Slider(props: SliderProps) {

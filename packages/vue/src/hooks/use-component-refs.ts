@@ -1,11 +1,7 @@
 import { watch } from "vue"
 import type { Ref } from "vue"
-import { attachNativeRef, attachRootRef } from "../../../shared/component-api"
-import type {
-  NativeControl,
-  NativeElement,
-  ReadyRootOptions,
-} from "../../../shared/component-api"
+import { attachNativeRef, attachRootRef } from "./dom-ref"
+import type { NativeControl, NativeElement, ReadyRootOptions } from "./dom-ref"
 
 type RootElement = Ref<HTMLDivElement | undefined>
 

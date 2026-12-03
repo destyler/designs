@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { useId, useState } from 'react';
 import { Dynamic as Primitive } from '@destyler-kit/react';
 import { addDynamicTag, dynamicHint, dynamicTranslations, resolveDynamic, type DynamicProps } from '../../../../shared/Dynamic';

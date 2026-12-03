@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveSlotClass } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { computed, ref } from 'vue'
 import { Steps as Primitive } from '@destyler-kit/vue'
 import { prepareSteps, validateStepsIndex, type StepsProps } from '../../../../shared/Steps'

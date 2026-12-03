@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { resolveSlotClass } from '../../../../shared/component-api.js'
+  import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
   import { Progress as Primitive } from '@destyler-kit/svelte/progress';
   import { resolveProgress, type ProgressProps } from '../../../../shared/Progress.js';
 

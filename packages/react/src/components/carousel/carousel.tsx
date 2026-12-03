@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { useId, type ReactNode } from 'react'
 import { Carousel as Primitive } from '@destyler-kit/react'
 import { carouselPage, notifyCarouselPage, slideLabel, validateCarousel, type CarouselItem, type CarouselProps } from '../../../../shared/Carousel'

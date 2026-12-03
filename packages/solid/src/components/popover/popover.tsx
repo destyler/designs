@@ -1,4 +1,5 @@
-import { resolveSlotClass, resolveRootApi, attachRootRef } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { createMemo, createUniqueId, Show, type JSX, createEffect, onCleanup, untrack } from 'solid-js'
 import { Popover as Primitive } from '@destyler-kit/solid/popover'
 import { popoverPositioning, popoverText } from '../../../../shared/Popover'

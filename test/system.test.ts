@@ -177,7 +177,7 @@ test("system itself installs no visual preset", () => {
 
 test("compiler anatomy and finite variant contracts match every migrated Ready family", async () => {
   const { readyRecipeContracts: adapterContracts, resolveRecipeApi } =
-    await import("../artifacts/ready-source/component-api.ts")
+    await import("../artifacts/ready-source/system/src/recipe-contract.ts")
   assert.deepEqual(readyRecipeContracts, adapterContracts)
   const preset = presetShadcn()
   for (const [name, contract] of Object.entries(adapterContracts)) {

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { resolveSlotClass } from '../../../../shared/component-api.js'
+  import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
   import { NavigationMenu as Primitive } from '@destyler-kit/svelte/navigation-menu'
   import { navigationEscape, navigationFocusOut, navigationLinkClick, navigationLinkKeys, navigationTriggerDirection, prepareNavigationMenu, type NavigationMenuProps } from '../../../../shared/NavigationMenu.js'
 

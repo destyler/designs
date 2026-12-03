@@ -15,11 +15,7 @@ import type {
   ReactNode,
 } from "react"
 import { createContext } from "../create-context"
-import type {
-  ReadyRecipe,
-  RecipeSlot,
-  RecipeStyleOptions,
-} from "../../../shared/component-api"
+import type { ReadyRecipe, RecipeSlot, RecipeStyleOptions } from "./recipe-contract"
 import { mergeRecipeDefaults, splitRecipeProps } from "./resolve-props"
 import type { RecipeDefaults } from "./resolve-props"
 import { mergeRefs } from "../merge-refs"

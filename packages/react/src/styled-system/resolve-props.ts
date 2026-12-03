@@ -1,11 +1,5 @@
-import {
-  readyRecipeContracts,
-  resolveOrientation,
-} from "../../../shared/component-api"
-import type {
-  ReadyRecipe,
-  RecipeStyleOptions,
-} from "../../../shared/component-api"
+import { readyRecipeContracts, resolveOrientation } from "./recipe-contract"
+import type { ReadyRecipe, RecipeStyleOptions } from "./recipe-contract"
 import { cx } from "../utils/cx"
 
 export type RecipeDefaults<R extends ReadyRecipe> = Omit<

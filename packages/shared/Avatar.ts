@@ -1,4 +1,4 @@
-import type { ReadySlotProps, AvatarSlot } from './component-api.js'
+import type { ReadySlotProps, AvatarSlot } from '../system/src/recipe-contract.js'
 export type AvatarProps = {
   slotProps?: ReadySlotProps<AvatarSlot>;
   /** The accessible label of the avatar; pass "" when decorative. */

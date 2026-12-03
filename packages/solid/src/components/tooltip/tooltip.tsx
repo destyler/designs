@@ -1,4 +1,5 @@
-import { resolveSlotClass, resolveRootApi, attachRootRef } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { createMemo, createSignal, onCleanup, onMount, createEffect, untrack } from 'solid-js'
 import { Tooltip as Primitive } from '@destyler-kit/solid/tooltip'
 import { attachTooltipPolicy, tooltipPositioning, tooltipText, type TooltipProps } from '../../../../shared/Tooltip'

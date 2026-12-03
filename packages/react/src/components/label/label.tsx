@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import type { ReactNode } from 'react'
 import { Label as Primitive } from '@destyler-kit/react'
 import type { LabelProps } from '../../../../shared/Label'

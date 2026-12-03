@@ -1,4 +1,4 @@
-import type { ReadySlotProps, EditSlot } from './component-api.js'
+import type { ReadySlotProps, EditSlot } from '../system/src/recipe-contract.js'
 import { validateAccessibleText } from './accessible-text.js';
 
 export type EditProps = {

@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { useId, type ReactNode } from 'react'
 import { Fieldset as Primitive } from '@destyler-kit/react'
 import { validateAccessibleText } from '../../../../shared/accessible-text'

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { resolveSlotClass } from '../../../../shared/component-api.js'
+  import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
   import { useSignature } from '@destyler-kit/svelte/signature';
   import { createSignatureSession, signatureClearButton, signatureDrawing, signatureHint, signatureLabels,
     signatureStatus, signatureSurface, type SignatureProps } from '../../../../shared/Signature.js';

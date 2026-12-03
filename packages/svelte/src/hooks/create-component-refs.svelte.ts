@@ -1,13 +1,6 @@
 import { untrack } from "svelte"
-import {
-  attachNativeRef,
-  attachRootRef,
-} from "../../../shared/component-api.js"
-import type {
-  NativeControl,
-  NativeElement,
-  ReadyRootOptions,
-} from "../../../shared/component-api.js"
+import { attachNativeRef, attachRootRef } from "./dom-ref.js"
+import type { NativeControl, NativeElement, ReadyRootOptions } from "./dom-ref.js"
 
 type RootElement = () => HTMLDivElement | undefined
 

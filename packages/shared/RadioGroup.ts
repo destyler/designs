@@ -1,4 +1,4 @@
-import type { ReadyRecipeOptions, ReadySlotProps, RadioGroupSlot } from './component-api.js'
+import type { ReadyRecipeOptions, ReadySlotProps, RadioGroupSlot } from '../system/src/recipe-contract.js'
 import { validateAccessibleText } from './accessible-text.js'
 
 export interface RadioGroupItem {

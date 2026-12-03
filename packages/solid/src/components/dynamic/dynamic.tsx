@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { createMemo, createSignal, createUniqueId, For } from 'solid-js';
 import { Dynamic as Primitive } from '@destyler-kit/solid/dynamic';
 import { addDynamicTag, dynamicHint, dynamicTranslations, resolveDynamic, type DynamicProps } from '../../../../shared/Dynamic';

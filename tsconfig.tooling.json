@@ -24,7 +24,6 @@
     "scripts/build-ui-packages.ts",
     "scripts/prepare-svelte-package.ts",
     "scripts/copy-svelte-node-types.ts",
-    "scripts/ready-type-dependencies.ts",
-    "scripts/sync-recipe-contract.ts"
+    "scripts/ready-type-dependencies.ts"
   ]
 }

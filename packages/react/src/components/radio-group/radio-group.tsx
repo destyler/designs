@@ -5,7 +5,7 @@ import {
   useRadioGroupRecipeProps,
 } from "./slots"
 import { resolveRecipeStyles } from "../../styled-system/use-slot-recipe"
-import { resolveOrientation } from "../../../../shared/component-api"
+import { resolveOrientation } from "../../styled-system/recipe-contract"
 import { useId, useMemo } from "react"
 import {
   radioItemIds,

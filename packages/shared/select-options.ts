@@ -20,3 +20,17 @@ export function validateSelectOptions<T extends Option>(options: T[]): T[] {
   }
   return options;
 }
+
+/** Keep a requested controlled key until its async option becomes available. */
+export function resolveSingleSelection(requested: string, options: readonly {value: string}[]) {
+  return {
+    requested,
+    primitiveValue: requested ? [requested] : [],
+    visibleValue: options.some(option => option.value === requested) ? requested : '',
+  }
+}
+
+/** The consumer's single-select event exposes one scalar, never the primitive payload. */
+export function toSingleSelection(values: readonly string[]): string {
+  return values[0] ?? ''
+}

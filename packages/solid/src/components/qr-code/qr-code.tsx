@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { createMemo } from 'solid-js'
 import { QrCode as Primitive } from '@destyler-kit/solid/qr-code'
 import { prepareQRCode, qrEncoding, type QRCodeProps } from '../../../../shared/QRCode'

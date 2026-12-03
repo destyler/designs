@@ -1,4 +1,4 @@
-import type { ReadySlotProps, FieldSlot } from './component-api.js'
+import type { ReadySlotProps, FieldSlot } from '../system/src/recipe-contract.js'
 import { validateAccessibleText } from './accessible-text.js'
 
 /** A single native text input, not a wrapper around another Ready control. */

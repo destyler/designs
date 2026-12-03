@@ -1,4 +1,5 @@
-import type { ReadySlotProps, TimerSlot, ReadyRootOptions } from './component-api.js'
+import type { ReadySlotProps, TimerSlot } from '../system/src/recipe-contract.js'
+import type { ReadyRootOptions } from './legacy-root.js'
 import { validateAccessibleText } from './accessible-text.js'
 
 export interface TimerProps extends ReadyRootOptions {

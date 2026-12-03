@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
-import { resolveSlotClass, resolveRootApi, attachRootRef } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { Timer as Primitive } from '@destyler-kit/react'
 import { readyTimerInterval, resetReadyTimer, timerAction, timerActionLabel, timerDisplay, timerText, type TimerProps } from '../../../../shared/Timer'
 

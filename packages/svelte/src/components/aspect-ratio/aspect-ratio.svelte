@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { resolveSlotClass } from '../../../../shared/component-api.js'
+  import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
   import { AspectRatio as Primitive } from '@destyler-kit/svelte/aspect-ratio';
   import type { Snippet } from 'svelte';
   import { type AspectRatioProps, validateAspectRatio } from '../../../../shared/AspectRatio.js';

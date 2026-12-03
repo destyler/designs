@@ -1,4 +1,5 @@
-import { resolveSlotClass, resolveRootApi, attachRootRef } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { createSignal, createUniqueId, onCleanup, onMount, type JSX, createMemo, createEffect, untrack } from 'solid-js'
 import { FloatingPanel as Primitive } from '@destyler-kit/solid/floating-panel'
 import { connectFloatingPanelFocus, floatingPanelGeometry, floatingPanelText, type FloatingPanelProps } from '../../../../shared/FloatingPanel'

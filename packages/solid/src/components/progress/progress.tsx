@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { createMemo, createUniqueId } from 'solid-js';
 import { Progress as Primitive } from '@destyler-kit/solid';
 import { resolveProgress, type ProgressProps } from '../../../../shared/Progress';

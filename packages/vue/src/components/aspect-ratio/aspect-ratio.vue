@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveSlotClass } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { AspectRatio as Primitive } from '@destyler-kit/vue';
 import { type AspectRatioProps, validateAspectRatio } from '../../../../shared/AspectRatio';
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { resolveSlotClass } from '../../../../shared/component-api.js'
+  import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
   import { FileUpload as Primitive } from '@destyler-kit/svelte/file-upload'
   import { fileUploadOptions, fileUploadStatus, fileUploadTranslations, returnFileUploadFocus, type FileUploadProps } from '../../../../shared/FileUpload.js'
 

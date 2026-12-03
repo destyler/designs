@@ -1,4 +1,5 @@
-import type { ReadyRecipeOptions, ReadySlotProps, ComboboxSlot, ReadyRootOptions } from './component-api.js'
+import type { ReadyRecipeOptions, ReadySlotProps, ComboboxSlot } from '../system/src/recipe-contract.js'
+import type { ReadyRootOptions } from './legacy-root.js'
 import { validateAccessibleText } from './accessible-text.js'
 
 export interface ComboboxOption {

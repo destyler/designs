@@ -23,6 +23,22 @@ export async function prepareReadySource() {
       await cp(join(shared, name), join(target, name), { recursive: true })
     }
   }
+  await mkdir(join(target, "system/src"), { recursive: true })
+  await cp(
+    join(root, "packages/system/src/recipe-contract.ts"),
+    join(target, "system/src/recipe-contract.ts"),
+  )
+  for (const file of await readdir(target)) {
+    if (!file.endsWith(".ts")) continue
+    const path = join(target, file)
+    await writeFile(
+      path,
+      (await readFile(path, "utf8")).replaceAll(
+        "../system/src/",
+        "./system/src/",
+      ),
+    )
+  }
   for (const framework of ["react", "vue", "solid", "svelte"]) {
     const dir = join(target, framework)
     await cp(join(root, "packages", framework, "src"), dir, { recursive: true })
@@ -39,7 +55,9 @@ export async function prepareReadySource() {
         const source = await readFile(file, "utf8")
         await writeFile(
           file,
-          source.replace(/(?:\.\.\/)+shared\//g, sharedPath),
+          source
+            .replace(/(?:\.\.\/)+shared\//g, sharedPath)
+            .replace(/(?:\.\.\/)+system\/src\//g, sharedPath + "system/src/"),
         )
       }
     }

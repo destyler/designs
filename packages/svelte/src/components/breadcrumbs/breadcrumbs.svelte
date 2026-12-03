@@ -1,6 +1,7 @@
 <script lang="ts">
   import { untrack } from 'svelte'
-  import { resolveSlotClass, resolveRootApi, attachRootRef } from '../../../../shared/component-api.js'
+  import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
+import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref.js'
   import { Breadcrumbs as Primitive } from '@destyler-kit/svelte/breadcrumbs'
   import { prepareBreadcrumbs } from '../../../../shared/Breadcrumbs.js'
   import type { BreadcrumbsItem, BreadcrumbsProps } from '../../../../shared/Breadcrumbs.js'

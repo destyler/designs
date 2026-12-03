@@ -1,5 +1,5 @@
 import { createRecipeStyles } from "../../styled-system/create-slot-recipe"
-import { resolveOrientation } from "../../../../shared/component-api"
+import { resolveOrientation } from "../../styled-system/recipe-contract"
 import { createMemo, createUniqueId, For } from "solid-js"
 import { Radio as Primitive } from "@destyler-kit/solid/radio"
 import {

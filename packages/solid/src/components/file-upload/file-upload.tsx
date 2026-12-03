@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { createMemo, createUniqueId, For, Show } from 'solid-js'
 import { FileUpload as Primitive } from '@destyler-kit/solid/file-upload'
 import { fileUploadOptions, fileUploadStatus, fileUploadTranslations, returnFileUploadFocus, type FileUploadProps } from '../../../../shared/FileUpload'

@@ -1,4 +1,5 @@
-import { resolveSlotClass, resolveRootApi, attachRootRef } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { createEffect, onCleanup, untrack, createMemo, For, type JSX } from 'solid-js'
 import { Tabs as Primitive } from '@destyler-kit/solid/tabs'
 import { validateTabs } from '../../../../shared/Tabs.model'

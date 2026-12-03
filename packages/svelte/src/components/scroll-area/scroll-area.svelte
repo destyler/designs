@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { resolveSlotClass } from '../../../../shared/component-api.js'
+  import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
   import type { Snippet } from 'svelte'
   import { ScrollArea as Primitive } from '@destyler-kit/svelte/scroll-area'
   import { scrollAreaOptions, type ScrollAreaProps } from '../../../../shared/ScrollArea.js'

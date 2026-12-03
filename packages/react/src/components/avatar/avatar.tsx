@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { Avatar as Primitive } from '@destyler-kit/react';
 import { resolveAvatar, type AvatarProps } from '../../../../shared/Avatar';
 

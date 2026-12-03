@@ -1,9 +1,5 @@
-import type {
-  ReadyRootProps,
-  ReadySlotProps,
-  SelectRecipeOptions,
-  SelectSlot,
-} from "../../../../shared/component-api.js"
+import type { ReadyRootProps } from "../../hooks/dom-ref.js"
+import type { ReadySlotProps, SelectRecipeOptions, SelectSlot } from "../../styled-system/recipe-contract.js"
 import type { Option } from "../../../../shared/select-options.js"
 export type { Option } from "../../../../shared/select-options.js"
 

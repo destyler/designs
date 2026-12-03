@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { resolveSlotClass } from '../../../../shared/component-api.js'
+  import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
   import { untrack } from 'svelte'
   import { ColorPicker as Primitive, parseColor } from '@destyler-kit/svelte/color-picker'
   import { colorPickerModel, commitColorInput, handleColorInputKey, initialColor, type ColorPickerProps } from '../../../../shared/ColorPicker.js'

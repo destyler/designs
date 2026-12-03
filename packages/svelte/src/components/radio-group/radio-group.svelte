@@ -1,6 +1,6 @@
 <script lang="ts">
   import { createSlotRecipe } from '../../styled-system/create-slot-recipe.svelte.js'
-  import { resolveOrientation } from '../../../../shared/component-api.js'
+  import { resolveOrientation } from '../../styled-system/recipe-contract.js'
   import { Radio as Primitive } from '@destyler-kit/svelte/radio'
   import { radioItemIds, validateRadioGroup, type RadioGroupProps } from '../../../../shared/RadioGroup.js'
 

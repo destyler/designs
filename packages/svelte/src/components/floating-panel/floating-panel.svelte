@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { resolveSlotClass, resolveRootApi, attachRootRef } from '../../../../shared/component-api.js'
+  import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
+import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref.js'
   import { untrack, type Snippet } from 'svelte'
   import { FloatingPanel as Primitive } from '@destyler-kit/svelte/floating-panel'
   import { connectFloatingPanelFocus, floatingPanelGeometry, floatingPanelText, type FloatingPanelProps } from '../../../../shared/FloatingPanel.js'

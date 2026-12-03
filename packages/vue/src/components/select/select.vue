@@ -1,11 +1,8 @@
 <script setup lang="ts">
 import { useSlotRecipe } from "../../styled-system/use-slot-recipe"
 import { useNativeControlRef } from "../../hooks/use-component-refs"
-import {
-  resolveFieldApi,
-  resolveSingleSelection,
-  toSingleSelection,
-} from "../../../../shared/component-api"
+import { resolveFieldApi } from "../../../../shared/field-api"
+import { resolveSingleSelection, toSingleSelection, validateSelectOptions } from "../../../../shared/select-options"
 import { validateAccessibleText } from "../../../../shared/accessible-text"
 import { ref, computed, nextTick, watchPostEffect, useId } from "vue"
 import {
@@ -15,7 +12,7 @@ import {
 } from "@destyler-kit/vue"
 import HiddenSelect from "./hidden-select.vue"
 import type { SelectProps } from "./types"
-import { validateSelectOptions } from "../../../../shared/select-options"
+
 const props = withDefaults(defineProps<Omit<SelectProps, "onValueChange">>(), {
   required: undefined,
   disabled: undefined,

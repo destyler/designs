@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { resolveSlotClass } from '../../../../shared/component-api.js'
+  import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
   import { tick, untrack } from 'svelte'
   import type { HTMLInputAttributes } from 'svelte/elements'
   import { Field as UI } from '@destyler-kit/svelte/field'

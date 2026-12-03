@@ -1,9 +1,5 @@
-import type {
-  ReadyRootProps,
-  ReadySlotProps,
-  CheckboxRecipeOptions,
-  CheckboxSlot,
-} from "../../../../shared/component-api.js"
+import type { ReadyRootProps } from "../../hooks/dom-ref.js"
+import type { ReadySlotProps, CheckboxRecipeOptions, CheckboxSlot } from "../../styled-system/recipe-contract.js"
 
 export interface CheckboxProps extends CheckboxRecipeOptions {
   rootProps?: ReadyRootProps

@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { createMemo, type JSX } from 'solid-js';
 import { Collapsible as Primitive } from '@destyler-kit/solid';
 import type { CollapsibleProps } from '../../../../shared/Collapsible';

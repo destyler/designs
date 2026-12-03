@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import type { JSX } from 'solid-js'
 import { Label as Primitive } from '@destyler-kit/solid/label'
 import type { LabelProps } from '../../../../shared/Label'

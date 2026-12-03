@@ -1,4 +1,5 @@
-import { resolveSlotClass, resolveRootApi, attachRootRef } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { createMemo, For, Show, createEffect, onCleanup, untrack } from 'solid-js'
 import { Tree as Primitive, createTreeCollection } from '@destyler-kit/solid/tree'
 import { treeLabel, treeModel, treeState } from '../../../../shared/Tree'

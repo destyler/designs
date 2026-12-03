@@ -1,4 +1,4 @@
-import type { ReadySlotProps, PaginationSlot } from './component-api.js'
+import type { ReadySlotProps, PaginationSlot } from '../system/src/recipe-contract.js'
 import { validateAccessibleText } from './accessible-text.js'
 
 export type PaginationProps = {

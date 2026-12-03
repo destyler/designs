@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveSlotClass } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { computed, nextTick, useId } from 'vue'
 import { Field as UI } from '@destyler-kit/vue'
 import { fieldText, type FieldProps } from '../../../../shared/Field'

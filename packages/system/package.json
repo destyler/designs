@@ -48,7 +48,6 @@
     "unconfig": "7.5.0"
   },
   "scripts": {
-    "prebuild": "node ../../scripts/sync-recipe-contract.ts",
     "build": "tsdown"
   }
 }

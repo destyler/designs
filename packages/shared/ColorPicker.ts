@@ -1,4 +1,4 @@
-import type { ReadySlotProps, ColorPickerSlot } from './component-api.js'
+import type { ReadySlotProps, ColorPickerSlot } from '../system/src/recipe-contract.js'
 import { validateAccessibleText } from './accessible-text.js'
 
 export interface ColorPickerProps {

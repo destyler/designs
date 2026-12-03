@@ -1,4 +1,5 @@
-import type { ReadySlotProps, ToggleSlot, ReadyRootOptions } from './component-api.js'
+import type { ReadySlotProps, ToggleSlot } from '../system/src/recipe-contract.js'
+import type { ReadyRootOptions } from './legacy-root.js'
 /** A button with a stable visible label and an on/off pressed state. */
 export interface ToggleProps extends ReadyRootOptions {
   slotProps?: ReadySlotProps<ToggleSlot>

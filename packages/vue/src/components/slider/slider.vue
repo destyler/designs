@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useRecipeStyles } from "../../styled-system/use-slot-recipe"
-import { resolveOrientation } from "../../../../shared/component-api"
+import { resolveOrientation } from "../../styled-system/recipe-contract"
 import { computed } from "vue"
 import { Slider as Primitive } from "@destyler-kit/vue"
 import { resolveSlider, type SliderProps } from "../../../../shared/Slider"

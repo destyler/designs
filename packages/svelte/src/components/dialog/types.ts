@@ -1,9 +1,5 @@
-import type {
-  ReadyRootProps,
-  ReadySlotProps,
-  ReadyRecipeOptions,
-  DialogSlot,
-} from "../../../../shared/component-api.js"
+import type { ReadyRootProps } from "../../hooks/dom-ref.js"
+import type { ReadySlotProps, ReadyRecipeOptions, DialogSlot } from "../../styled-system/recipe-contract.js"
 
 export interface DialogProps extends ReadyRecipeOptions {
   rootProps?: ReadyRootProps

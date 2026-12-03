@@ -1,4 +1,5 @@
-import type { ReadySlotProps, TourSlot, ReadyRootOptions } from './component-api.js'
+import type { ReadySlotProps, TourSlot } from '../system/src/recipe-contract.js'
+import type { ReadyRootOptions } from './legacy-root.js'
 import { validateAccessibleText } from './accessible-text.js';
 
 export type TourStep = { id: string; title: string; description: string };

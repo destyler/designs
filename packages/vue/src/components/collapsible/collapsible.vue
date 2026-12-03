@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveSlotClass } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { computed } from 'vue';
 import { Collapsible as Primitive } from '@destyler-kit/vue';
 import type { CollapsibleProps } from '../../../../shared/Collapsible';

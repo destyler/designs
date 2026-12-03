@@ -2,12 +2,8 @@
 
 import { useEffect } from "react"
 import type { RefObject } from "react"
-import { attachNativeRef, attachRootRef } from "../../../shared/component-api"
-import type {
-  NativeControl,
-  NativeElement,
-  ReadyRootOptions,
-} from "../../../shared/component-api"
+import { attachNativeRef, attachRootRef } from "./dom-ref"
+import type { NativeControl, NativeElement, ReadyRootOptions } from "./dom-ref"
 
 type RootElement = RefObject<HTMLDivElement | null>
 

@@ -1,4 +1,5 @@
-import { resolveSlotClass, resolveRootApi, attachRootRef } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { createMemo, For, type JSX, createEffect, onCleanup, untrack } from 'solid-js'
 import { Collapse as Primitive } from '@destyler-kit/solid/collapse'
 import { collapseItems, collapseValue } from '../../../../shared/Collapse'

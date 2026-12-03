@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { resolveSlotClass, resolveRootApi, attachRootRef } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
 import { FloatingPanel as Primitive } from '@destyler-kit/vue'
 import { connectFloatingPanelFocus, floatingPanelGeometry, floatingPanelText, type FloatingPanelProps } from '../../../../shared/FloatingPanel'

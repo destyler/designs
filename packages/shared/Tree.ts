@@ -1,4 +1,5 @@
-import type { ReadySlotProps, TreeSlot, ReadyRootOptions } from './component-api.js'
+import type { ReadySlotProps, TreeSlot } from '../system/src/recipe-contract.js'
+import type { ReadyRootOptions } from './legacy-root.js'
 export interface TreeNode {
   /** Stable, globally unique identifier without whitespace. */
   value: string

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { resolveSlotClass } from '../../../../shared/component-api.js'
+  import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
   import type { Snippet } from 'svelte'
   import { Carousel as Primitive } from '@destyler-kit/svelte/carousel'
   import { carouselPage, notifyCarouselPage, slideLabel, validateCarousel, type CarouselItem, type CarouselProps } from '../../../../shared/Carousel.js'

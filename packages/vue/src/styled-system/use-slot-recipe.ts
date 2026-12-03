@@ -1,14 +1,7 @@
 import { computed, ref } from "vue"
-import {
-  resolveRecipeApi,
-  resolveRootApi,
-  resolveSlotClass,
-} from "../../../shared/component-api"
-import type {
-  ReadyRecipe,
-  RecipeSlot,
-  RecipeStyleOptions,
-} from "../../../shared/component-api"
+import { resolveRecipeApi, resolveSlotClass } from "./recipe-contract"
+import { resolveRootApi } from "../hooks/dom-ref"
+import type { ReadyRecipe, RecipeSlot, RecipeStyleOptions } from "./recipe-contract"
 import { useRootRef } from "../hooks/use-component-refs"
 
 /** Reactive visual metadata for a direct primitive root. */

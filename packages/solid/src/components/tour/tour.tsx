@@ -1,4 +1,5 @@
-import { resolveSlotClass, resolveRootApi, attachRootRef } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { createMemo, onCleanup, createEffect, untrack } from 'solid-js';
 import { useTour } from '@destyler-kit/solid/tour';
 import { createTourSession, prepareTour, tourDialogProps, tourLabel, tourOptions, type TourProps } from '../../../../shared/Tour';

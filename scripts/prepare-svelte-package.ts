@@ -21,6 +21,11 @@ await cp(join(project, "src"), join(stage, "svelte/src"), {
     )
   },
 })
+await mkdir(join(stage, "system/src"), { recursive: true })
+await cp(
+  join(root, "system/src/recipe-contract.ts"),
+  join(stage, "system/src/recipe-contract.ts"),
+)
 for (const name of await readdir(shared)) {
   if (name.endsWith(".ts"))
     await cp(join(shared, name), join(stage, "shared", name))

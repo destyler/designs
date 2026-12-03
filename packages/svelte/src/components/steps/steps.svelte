@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { resolveSlotClass } from '../../../../shared/component-api.js'
+  import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
   import { untrack } from 'svelte'
   import { Steps as Primitive } from '@destyler-kit/svelte/steps'
   import { prepareSteps, validateStepsIndex, type StepsProps } from '../../../../shared/Steps.js'

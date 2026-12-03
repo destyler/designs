@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useSlotRecipe } from "../../styled-system/use-slot-recipe"
 import { useNativeControlRef } from "../../hooks/use-component-refs"
-import { resolveFieldApi } from "../../../../shared/component-api"
+import { resolveFieldApi } from "../../../../shared/field-api"
 import type { CheckboxProps } from "./types"
 import { validateAccessibleText } from "../../../../shared/accessible-text"
 import { ref, computed, useId, watchPostEffect } from "vue"

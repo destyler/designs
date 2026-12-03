@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { createMemo, createUniqueId, For, onCleanup } from 'solid-js'
 import { Menu as Primitive } from '@destyler-kit/solid/menu'
 import { allowMenuTab, emitMenuSelection, matchMenuClick, menuPosition, prepareMenu, preserveMenuOutsideFocus, type MenuProps } from '../../../../shared/Menu'

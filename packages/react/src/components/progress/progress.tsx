@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { useId } from 'react';
 import { Progress as Primitive } from '@destyler-kit/react';
 import { resolveProgress, type ProgressProps } from '../../../../shared/Progress';

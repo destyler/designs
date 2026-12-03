@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { resolveSlotClass } from '../../../../shared/component-api.js'
+  import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
   import type { Snippet } from 'svelte'
   import { Label as Primitive } from '@destyler-kit/svelte/label'
   import type { LabelProps } from '../../../../shared/Label.js'

@@ -1,4 +1,4 @@
-import type { ReadySlotProps, ScrollAreaSlot } from './component-api.js'
+import type { ReadySlotProps, ScrollAreaSlot } from '../system/src/recipe-contract.js'
 export type ScrollAreaProps = {
   slotProps?: ReadySlotProps<ScrollAreaSlot>;
   /** Accessible name of the focusable scroll region. */

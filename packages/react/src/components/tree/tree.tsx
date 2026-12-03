@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react'
-import { resolveSlotClass, resolveRootApi, attachRootRef } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { Tree as Primitive, createTreeCollection } from '@destyler-kit/react'
 import { treeLabel, treeModel, treeState } from '../../../../shared/Tree'
 import type { TreeNode, TreeProps } from '../../../../shared/Tree'

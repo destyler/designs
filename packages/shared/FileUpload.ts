@@ -1,4 +1,4 @@
-import type { ReadySlotProps, FileUploadSlot } from './component-api.js'
+import type { ReadySlotProps, FileUploadSlot } from '../system/src/recipe-contract.js'
 import { validateAccessibleText } from './accessible-text.js'
 
 /**

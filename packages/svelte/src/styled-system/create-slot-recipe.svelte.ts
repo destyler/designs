@@ -1,13 +1,6 @@
-import {
-  resolveRecipeApi,
-  resolveRootApi,
-  resolveSlotClass,
-} from "../../../shared/component-api.js"
-import type {
-  ReadyRecipe,
-  RecipeSlot,
-  RecipeStyleOptions,
-} from "../../../shared/component-api.js"
+import { resolveRecipeApi, resolveSlotClass } from "./recipe-contract.js"
+import { resolveRootApi } from "../hooks/dom-ref.js"
+import type { ReadyRecipe, RecipeSlot, RecipeStyleOptions } from "./recipe-contract.js"
 
 /** Read Svelte props via an accessor so variant changes stay reactive. */
 export function createSlotRecipe<R extends ReadyRecipe>(

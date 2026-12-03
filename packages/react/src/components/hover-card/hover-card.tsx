@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { useEffect, useId, useState } from 'react';
 import { useHoverCard } from '@destyler-kit/react';
 import { createHoverCardIntent, hoverCardPart, hoverCardPositioning, hoverCardTiming,

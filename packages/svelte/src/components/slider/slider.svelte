@@ -1,6 +1,6 @@
 <script lang="ts">
   import { createSlotRecipe } from '../../styled-system/create-slot-recipe.svelte.js'
-  import { resolveOrientation } from '../../../../shared/component-api.js'
+  import { resolveOrientation } from '../../styled-system/recipe-contract.js'
   import { Slider as Primitive } from '@destyler-kit/svelte/slider';
   import { resolveSlider, type SliderProps } from '../../../../shared/Slider.js';
 

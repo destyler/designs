@@ -1,6 +1,6 @@
 "use client"
 
-import { resolveFieldApi } from "../../../../shared/component-api"
+import { resolveFieldApi } from "../../../../shared/field-api"
 import { validateAccessibleText } from "../../../../shared/accessible-text"
 import type { CheckboxProps } from "./types"
 import { useState, useId, useEffect } from "react"

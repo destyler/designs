@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { resolveSlotClass, resolveRootApi, attachRootRef } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { computed, onMounted, onUnmounted, ref, useId, watch } from 'vue'
 import { OtpInput as Primitive } from '@destyler-kit/vue'
 import { otpComplete, otpDigitCount, otpDigits, otpLabel, otpPaste, otpProposedDigits, syncOtpDigits, watchOtpReset } from '../../../../shared/OTPInput'

@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { createMemo, createSignal, createUniqueId, For, Show } from 'solid-js'
 import { ColorPicker as Primitive, parseColor } from '@destyler-kit/solid/color-picker'
 import { colorPickerModel, commitColorInput, handleColorInputKey, initialColor, type ColorPickerProps } from '../../../../shared/ColorPicker'

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { resolveSlotClass, resolveRootApi, attachRootRef } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { computed, useId, ref, watch } from 'vue'
 import { Popover as Primitive } from '@destyler-kit/vue'
 import { popoverPositioning, popoverText } from '../../../../shared/Popover'

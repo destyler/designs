@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { createMemo, createUniqueId, For, Show, type JSX } from 'solid-js'
 import { Carousel as Primitive } from '@destyler-kit/solid/carousel'
 import { carouselPage, notifyCarouselPage, slideLabel, validateCarousel, type CarouselItem, type CarouselProps } from '../../../../shared/Carousel'

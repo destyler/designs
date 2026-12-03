@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { resolveSlotClass, resolveRootApi, attachRootRef } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { ref, watchPostEffect, computed, watch } from 'vue'
 import { Toast as Primitive, Toaster, createToaster } from '@destyler-kit/vue'
 import { bindToastHost, readyToastGroup, toastMessageView, type ToastProps } from '../../../../shared/Toast'

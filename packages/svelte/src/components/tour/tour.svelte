@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { resolveSlotClass, resolveRootApi, attachRootRef } from '../../../../shared/component-api.js'
+  import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
+import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref.js'
   import { onDestroy, untrack } from 'svelte';
   import { useTour } from '@destyler-kit/svelte/tour';
   import { createTourSession, prepareTour, tourDialogProps, tourLabel, tourOptions, type TourProps } from '../../../../shared/Tour.js';

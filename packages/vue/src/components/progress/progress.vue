@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveSlotClass } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { computed, useId } from 'vue';
 import { Progress as Primitive } from '@destyler-kit/vue';
 import { resolveProgress, type ProgressProps } from '../../../../shared/Progress';

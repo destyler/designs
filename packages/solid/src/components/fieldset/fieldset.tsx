@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { createUniqueId, Show, type JSX } from 'solid-js'
 import { Fieldset as Primitive } from '@destyler-kit/solid/fieldset'
 import { validateAccessibleText } from '../../../../shared/accessible-text'

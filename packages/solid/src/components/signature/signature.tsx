@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { createEffect, createMemo, createSignal, createUniqueId, For, Show } from 'solid-js';
 import { useSignature } from '@destyler-kit/solid/signature';
 import { createSignatureSession, signatureClearButton, signatureDrawing, signatureHint, signatureLabels,

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveSlotClass } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { computed, ref, useId } from 'vue'
 import { ColorPicker as Primitive, parseColor } from '@destyler-kit/vue'
 import { colorPickerModel, commitColorInput, handleColorInputKey, initialColor, type ColorPickerProps } from '../../../../shared/ColorPicker'

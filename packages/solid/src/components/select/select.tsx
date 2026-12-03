@@ -1,12 +1,9 @@
-import {
-  resolveFieldApi,
-  resolveSingleSelection,
-  toSingleSelection,
-} from "../../../../shared/component-api"
+import { resolveFieldApi } from "../../../../shared/field-api"
+import { resolveSingleSelection, toSingleSelection, validateSelectOptions } from "../../../../shared/select-options"
 import { validateAccessibleText } from "../../../../shared/accessible-text"
 import type { SelectProps } from "./types"
 import { HiddenSelect } from "./hidden-select"
-import { validateSelectOptions } from "../../../../shared/select-options"
+
 import {
   createSignal,
   createUniqueId,

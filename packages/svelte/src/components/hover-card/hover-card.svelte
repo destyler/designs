@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { resolveSlotClass } from '../../../../shared/component-api.js'
+  import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
   import { onDestroy } from 'svelte';
   import { useHoverCard } from '@destyler-kit/svelte/hover-card';
   import { createHoverCardIntent, hoverCardPart, hoverCardPositioning, hoverCardTiming,

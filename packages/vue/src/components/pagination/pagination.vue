@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveSlotClass } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { Pagination as UI } from '@destyler-kit/vue'
 import { computed, ref, watch } from 'vue'
 import { paginationState, type PaginationProps } from '../../../../shared/Pagination'

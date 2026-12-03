@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { resolveSlotClass } from '../../../../shared/component-api.js'
+  import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
   import { Avatar as Primitive } from '@destyler-kit/svelte/avatar';
   import { resolveAvatar, type AvatarProps } from '../../../../shared/Avatar.js';
 

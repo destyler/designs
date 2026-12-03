@@ -1,4 +1,5 @@
-import type { ReadySlotProps, OTPInputSlot, ReadyRootOptions } from './component-api.js'
+import type { ReadySlotProps, OTPInputSlot } from '../system/src/recipe-contract.js'
+import type { ReadyRootOptions } from './legacy-root.js'
 /** Numeric OTP with positional digit values. Keep length stable during entry. */
 export interface OTPInputProps extends ReadyRootOptions {
   slotProps?: ReadySlotProps<OTPInputSlot>

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { resolveSlotClass } from '../../../../shared/component-api.js'
+  import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
   import { Pagination as UI } from '@destyler-kit/svelte'
   import { paginationState, type PaginationProps } from '../../../../shared/Pagination.js'
 

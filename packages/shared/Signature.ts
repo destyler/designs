@@ -1,4 +1,4 @@
-import type { ReadySlotProps, SignatureSlot } from './component-api.js'
+import type { ReadySlotProps, SignatureSlot } from '../system/src/recipe-contract.js'
 import { validateAccessibleText } from './accessible-text.js';
 
 export type SignatureProps = {

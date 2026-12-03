@@ -1,11 +1,7 @@
 import { createEffect, onCleanup, untrack } from "solid-js"
 import type { Accessor } from "solid-js"
-import { attachNativeRef, attachRootRef } from "../../../shared/component-api"
-import type {
-  NativeControl,
-  NativeElement,
-  ReadyRootOptions,
-} from "../../../shared/component-api"
+import { attachNativeRef, attachRootRef } from "./dom-ref"
+import type { NativeControl, NativeElement, ReadyRootOptions } from "./dom-ref"
 
 type RootElement = Accessor<HTMLDivElement | undefined>
 

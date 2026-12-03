@@ -1,4 +1,4 @@
-import { mergeDescriptionIds } from "../../../../shared/component-api"
+import { mergeDescriptionIds } from "../../../../shared/field-api"
 import { For, Show } from "solid-js"
 import { useSelectContext, useFieldContext } from "@destyler-kit/solid"
 // Native select defaultValue does not serialize selected options in Solid SSR.

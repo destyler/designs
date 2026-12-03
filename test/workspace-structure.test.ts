@@ -79,13 +79,20 @@ test("each framework owns an independent private npm workspace and all component
           relative(join(dir, "src"), sourcePath),
         )
         const fixture = await readFile(fixturePath, "utf8")
+        assert.doesNotMatch(
+          source,
+          /shared\/component-api/,
+          "framework sources must not depend on legacy mixed API",
+        )
         const sharedPath =
           relative(dirname(fixturePath), "artifacts/ready-source")
             .split("\\")
             .join("/") + "/"
         assert.equal(
           fixture,
-          source.replace(/(?:\.\.\/)+shared\//g, sharedPath),
+          source
+            .replace(/(?:\.\.\/)+shared\//g, sharedPath)
+            .replace(/(?:\.\.\/)+system\/src\//g, sharedPath + "system/src/"),
           framework + "/" + entry.name + " fixture matches real source",
         )
       }

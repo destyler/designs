@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { createMemo, createUniqueId, Show } from 'solid-js'
 import { Field as UI } from '@destyler-kit/solid/field'
 import { fieldText, type FieldProps } from '../../../../shared/Field'

@@ -1,5 +1,6 @@
 import { createEffect, createMemo, onCleanup, untrack } from 'solid-js'
-import { resolveSlotClass, resolveRootApi, attachRootRef } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { Toggle as Primitive } from '@destyler-kit/solid/toggle'
 import { validateAccessibleText } from '../../../../shared/accessible-text'
 import type { ToggleProps } from '../../../../shared/Toggle'

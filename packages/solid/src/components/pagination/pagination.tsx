@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { Pagination as UI } from '@destyler-kit/solid'
 import { For, createEffect, createMemo, createSignal } from 'solid-js'
 import { paginationState, type PaginationProps } from '../../../../shared/Pagination'

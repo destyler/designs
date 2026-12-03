@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useRecipeStyles } from "../../styled-system/use-slot-recipe"
-import { resolveOrientation } from "../../../../shared/component-api"
+import { resolveOrientation } from "../../styled-system/recipe-contract"
 import { computed, useId } from "vue"
 import { Radio as Primitive } from "@destyler-kit/vue"
 import {

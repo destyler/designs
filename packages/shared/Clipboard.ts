@@ -1,4 +1,5 @@
-import type { ReadySlotProps, ClipboardSlot, ReadyRootOptions } from './component-api.js'
+import type { ReadySlotProps, ClipboardSlot } from '../system/src/recipe-contract.js'
+import type { ReadyRootOptions } from './legacy-root.js'
 import { validateAccessibleText } from './accessible-text.js'
 
 export interface ClipboardProps extends ReadyRootOptions {

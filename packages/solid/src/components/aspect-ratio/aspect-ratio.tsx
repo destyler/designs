@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { AspectRatio as Primitive } from '@destyler-kit/solid/aspect-ratio';
 import type { JSX } from 'solid-js';
 import { type AspectRatioProps, validateAspectRatio } from '../../../../shared/AspectRatio';

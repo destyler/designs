@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { createMemo, createSignal, createUniqueId, onCleanup, Show } from 'solid-js';
 import { useHoverCard } from '@destyler-kit/solid/hover-card';
 import { createHoverCardIntent, hoverCardPart, hoverCardPositioning, hoverCardTiming,

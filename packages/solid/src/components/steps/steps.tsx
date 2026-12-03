@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { createMemo, createSignal, For, Show } from 'solid-js'
 import { Steps as Primitive } from '@destyler-kit/solid/steps'
 import { prepareSteps, validateStepsIndex, type StepsProps } from '../../../../shared/Steps'

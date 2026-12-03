@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveSlotClass } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { Separator as Primitive } from '@destyler-kit/vue';
 import type { SeparatorProps } from '../../../../shared/Separator';
 

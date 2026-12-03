@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveSlotClass } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { computed, onBeforeUnmount, ref, useId } from 'vue';
 import { useHoverCard } from '@destyler-kit/vue';
 import { createHoverCardIntent, hoverCardPart, hoverCardPositioning, hoverCardTiming,

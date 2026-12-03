@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { Pagination as UI } from '@destyler-kit/react'
 import { useEffect, useState } from 'react'
 import { paginationState, type PaginationProps } from '../../../../shared/Pagination'

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { resolveSlotClass } from '../../../../shared/component-api.js'
+  import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
   import { QrCode as Primitive } from '@destyler-kit/svelte/qr-code'
   import { prepareQRCode, qrEncoding, type QRCodeProps } from '../../../../shared/QRCode.js'
 

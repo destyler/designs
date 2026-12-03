@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { useState } from 'react'
 import { Steps as Primitive } from '@destyler-kit/react'
 import { prepareSteps, validateStepsIndex, type StepsProps } from '../../../../shared/Steps'

@@ -1,4 +1,4 @@
-import type { ReadySlotProps, DynamicSlot } from './component-api.js'
+import type { ReadySlotProps, DynamicSlot } from '../system/src/recipe-contract.js'
 import { validateAccessibleText } from './accessible-text.js';
 
 export type DynamicProps = {

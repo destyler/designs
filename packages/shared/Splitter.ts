@@ -1,4 +1,5 @@
-import type { ReadySlotProps, SplitterSlot, ReadyRootOptions } from './component-api.js'
+import type { ReadySlotProps, SplitterSlot } from '../system/src/recipe-contract.js'
+import type { ReadyRootOptions } from './legacy-root.js'
 export type SplitterProps = ReadyRootOptions & {
   slotProps?: ReadySlotProps<SplitterSlot>;
   /** Accessible name of the first pane, used to name the resize handle. */

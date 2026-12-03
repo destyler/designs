@@ -1,4 +1,5 @@
-import { resolveSlotClass, resolveRootApi, attachRootRef } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { Splitter as Primitive } from '@destyler-kit/solid/splitter';
 import { createMemo, type JSX, createEffect, onCleanup, untrack } from 'solid-js';
 import { preventSplitterHover, resolveSplitter, splitterFirstSize, splitterPanels, type SplitterProps } from '../../../../shared/Splitter';

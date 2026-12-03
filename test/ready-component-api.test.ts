@@ -3,13 +3,19 @@ import test from "node:test"
 import {
   mergeDescriptionIds,
   resolveFieldApi,
+} from "../artifacts/ready-source/field-api.ts"
+import {
   resolveSingleSelection,
   toSingleSelection,
+} from "../artifacts/ready-source/select-options.ts"
+import {
   resolveRootApi,
   attachRootRef,
+} from "../artifacts/ready-source/react/hooks/dom-ref.ts"
+import {
   resolveSlotClass,
   resolveRecipeApi,
-} from "../artifacts/ready-source/component-api.ts"
+} from "../artifacts/ready-source/system/src/recipe-contract.ts"
 
 test("field API only routes owned behavioral attributes, including explicit false", () => {
   const model = resolveFieldApi(

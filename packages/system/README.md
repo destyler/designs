@@ -131,10 +131,9 @@ All support size `sm/md/lg` (default `md`). Select also supports
 Kit behavior or arbitrary DOM attributes. Presets may customize each
 style independently, but unknown axes or unsupported values are rejected
 at generation time. The authoritative schema is in
-`packages/shared/component-api.ts`; `npm run generate:recipes` emits the
-compiler contract, which the System build verifies against the source.
+`packages/system/src/recipe-contract.ts`; the compiler and native adapters consume this same source.
 This gives independent packages the same typed contract without private
-dependencies. RadioGroup and Slider expose native orientation (vertical/horizontal) to Kit and the same finite visual axis; the defaults remain vertical for RadioGroup and horizontal for Slider. All eight use the same generated contract. Explicit slot targets support layout wrappers, helper nodes, and direct primitive roots. Custom app-defined variant axes/module augmentation are
+dependencies. RadioGroup and Slider expose native orientation (vertical/horizontal) to Kit and the same finite visual axis; the defaults remain vertical for RadioGroup and horizontal for Slider. All eight use the same static contract. Explicit slot targets support layout wrappers, helper nodes, and direct primitive roots. Custom app-defined variant axes/module augmentation are
 future work.
 
 The existing adapters use CSS `@scope` boundaries to avoid leaking sizing

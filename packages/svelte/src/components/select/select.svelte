@@ -2,14 +2,15 @@
   import { createSlotRecipe } from '../../styled-system/create-slot-recipe.svelte.js'
   import { createRootRef, createNativeControlRef } from '../../hooks/create-component-refs.svelte.js'
   import { untrack } from 'svelte'
-  import { resolveFieldApi, resolveSingleSelection, toSingleSelection } from '../../../../shared/component-api.js'
+  import { resolveFieldApi } from '../../../../shared/field-api.js'
+import { resolveSingleSelection, toSingleSelection, validateSelectOptions } from '../../../../shared/select-options.js'
   import { validateAccessibleText } from '../../../../shared/accessible-text.js'
   import { useFieldContext } from '@destyler-kit/svelte/field'
   import HiddenSelect from './hidden-select.svelte'
   import { tick } from 'svelte'
   import { Select as Primitive, createListCollection } from '@destyler-kit/svelte/select'
   import type { SelectProps } from './types.js'
-  import { validateSelectOptions } from '../../../../shared/select-options.js'
+
   let { label, options, value, defaultValue, name, required, error, description, placeholder = 'Choose an option', emptyMessage = 'No options available', disabled, onValueChange, rootProps, rootRef, triggerRef, slotProps, size, variant }: SelectProps = $props()
   let local = $state(untrack(() => defaultValue ?? ''))
   let element: HTMLDivElement

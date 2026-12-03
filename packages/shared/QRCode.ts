@@ -1,4 +1,4 @@
-import type { ReadySlotProps, QRCodeSlot } from './component-api.js'
+import type { ReadySlotProps, QRCodeSlot } from '../system/src/recipe-contract.js'
 import { validateAccessibleText } from './accessible-text.js'
 
 export interface QRCodeProps {

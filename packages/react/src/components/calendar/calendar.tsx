@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
-import { resolveSlotClass, resolveRootApi, attachRootRef } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { Calendar as Primitive, parseDate } from '@destyler-kit/react'
 import { calendarConstraints, calendarDate, handleCalendarGridKey } from '../../../../shared/Calendar'
 import type { CalendarProps } from '../../../../shared/Calendar'

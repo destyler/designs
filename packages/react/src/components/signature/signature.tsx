@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { useEffect, useId, useState } from 'react';
 import { useSignature } from '@destyler-kit/react';
 import { createSignatureSession, signatureClearButton, signatureDrawing, signatureHint, signatureLabels,

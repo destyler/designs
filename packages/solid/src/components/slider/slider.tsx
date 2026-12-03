@@ -1,5 +1,5 @@
 import { createRecipeStyles } from "../../styled-system/create-slot-recipe"
-import { resolveOrientation } from "../../../../shared/component-api"
+import { resolveOrientation } from "../../styled-system/recipe-contract"
 import { createMemo } from "solid-js"
 import { Slider as Primitive } from "@destyler-kit/solid/slider"
 import { resolveSlider, type SliderProps } from "../../../../shared/Slider"

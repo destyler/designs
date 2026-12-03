@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveSlotClass } from '../../../../shared/component-api'
+import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { computed } from 'vue'
 import { ScrollArea as Primitive } from '@destyler-kit/vue'
 import { scrollAreaOptions, type ScrollAreaProps } from '../../../../shared/ScrollArea'

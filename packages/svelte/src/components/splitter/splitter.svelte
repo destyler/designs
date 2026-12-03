@@ -1,6 +1,7 @@
 <script lang="ts">
   import { untrack } from 'svelte'
-  import { resolveSlotClass, resolveRootApi, attachRootRef } from '../../../../shared/component-api.js'
+  import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
+import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref.js'
   import { Splitter as Primitive } from '@destyler-kit/svelte/splitter';
   import type { Snippet } from 'svelte';
   import { preventSplitterHover, resolveSplitter, splitterFirstSize, splitterPanels, type SplitterProps } from '../../../../shared/Splitter.js';

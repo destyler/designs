@@ -1,6 +1,7 @@
 <script lang="ts">
   import { untrack } from 'svelte'
-import { resolveSlotClass, resolveRootApi, attachRootRef } from '../../../../shared/component-api.js'
+import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
+import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref.js'
   import { onMount } from 'svelte'
   import { OtpInput as Primitive } from '@destyler-kit/svelte/otp-input'
   import { otpComplete, otpDigitCount, otpDigits, otpLabel, otpPaste, otpProposedDigits, syncOtpDigits, watchOtpReset } from '../../../../shared/OTPInput.js'

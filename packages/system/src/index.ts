@@ -1,5 +1,5 @@
-import { readyRecipeContracts } from "./recipe-contract.generated.js"
-export { readyRecipeContracts } from "./recipe-contract.generated.js"
+import { readyRecipeContracts } from "./recipe-contract.js"
+export * from "./recipe-contract.js"
 
 /** Build-time design system, independent of rendering frameworks. */
 export type TokenTree = { [key: string]: string | number | TokenTree }

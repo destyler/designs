@@ -1,4 +1,4 @@
-import type { ReadyRecipeOptions, ReadySlotProps, SliderSlot } from './component-api.js'
+import type { ReadyRecipeOptions, ReadySlotProps, SliderSlot } from '../system/src/recipe-contract.js'
 import { validateAccessibleText } from './accessible-text.js';
 
 export type SliderProps = ReadyRecipeOptions & {
