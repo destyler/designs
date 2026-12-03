@@ -9,7 +9,7 @@ import {
 import { join } from "node:path"
 import type { Config } from "./index.js"
 import {
-  generateStylesheet,
+  generateIntegrationStylesheet,
   resolveIntegrationConfig,
   type IntegrationOptions,
 } from "./integration.js"
@@ -22,7 +22,7 @@ export function createStylesheetFile(
   options?: IntegrationOptions,
 ) {
   let loaded = resolveIntegrationConfig(context, inline, options)
-  let css = generateStylesheet(loaded.config, options)
+  let css = generateIntegrationStylesheet(context, loaded.config, options)
   const dir = join(context, "node_modules", ".cache", "destyler")
   mkdirSync(dir, { recursive: true })
   const name =
@@ -55,7 +55,7 @@ export function createStylesheetFile(
     },
     refresh() {
       loaded = resolveIntegrationConfig(context, inline, options)
-      css = generateStylesheet(loaded.config, options)
+      css = generateIntegrationStylesheet(context, loaded.config, options)
       return write(css)
     },
   }

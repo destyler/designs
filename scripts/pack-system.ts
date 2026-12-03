@@ -56,7 +56,7 @@ try {
   import { createSystem } from '@destyler-ui/system'
  import { destyler } from '@destyler-ui/system/vite'
  import { presetShadcn } from '@destyler-ui/preset-shadcn'
- const config={presets:[presetShadcn()]}
+ const config={presets:[presetShadcn()],theme:{tokens:{colors:{brand:{500:"#abcd12"}}}}}
  const css=createSystem(config).generateCSS()
  assert.throws(()=>import.meta.resolve('@destyler-ui/preset-shadcn/styles.css'),{code:'ERR_PACKAGE_PATH_NOT_EXPORTED'})
  const plugin=destyler(config)
@@ -76,6 +76,14 @@ try {
  import 'virtual:destyler.css'
  import { defineSlotRecipe, type RecipeVariantProps } from '@destyler-ui/system'
  import type { TokenKey, RecipeVariants } from '@destyler-ui/preset-shadcn/generated'
+ import type { TokenReference, RecipeStyle, TypedSystem } from './.destyler/types.js'
+ import { createSystem } from '@destyler-ui/system'
+ const typed:TypedSystem=createSystem({})
+ const custom=typed.token('colors.brand.500')
+ const ref:TokenReference='{colors.brand.500}'
+ const style:RecipeStyle<'select'>={trigger:{bg:'brand.500'}}
+ // @ts-expect-error invalid token
+ typed.token('colors.nonexistent')
  const recipe=defineSlotRecipe({slots:['root'],variants:{size:{sm:{root:{height:'10px'}},lg:{root:{height:'30px'}}}}})
  const valid:RecipeVariantProps<typeof recipe>={size:'sm'}
  // @ts-expect-error unknown size

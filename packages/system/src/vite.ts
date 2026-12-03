@@ -2,7 +2,7 @@ import type { Plugin, ViteDevServer } from "vite"
 import type { Config } from "./index.js"
 import {
   styleId,
-  generateStylesheet,
+  generateIntegrationStylesheet,
   resolveIntegrationConfig,
   type IntegrationOptions,
 } from "./integration.js"
@@ -34,7 +34,7 @@ export function destyler(
         this?.addWatchFile?.(file)
         server?.watcher.add(file)
       }
-      return generateStylesheet(loaded.config, options)
+      return generateIntegrationStylesheet(root, loaded.config, options)
     },
     handleHotUpdate(ctx) {
       if (!files.includes(ctx.file)) return

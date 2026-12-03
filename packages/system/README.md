@@ -148,3 +148,41 @@ Official presets live under `packages/presets/<name>`, with the separate npm
 package name `@destyler-ui/preset-<name>`. A preset exports its factory as the
 default export. The workspace glob and build/pack scripts discover those
 packages automatically; no built-in visual preset is installed by System.
+
+## IntelliSense
+
+Like UnoCSS, suggestions are derived from your actual merged presets and
+project config, not a hardcoded list. Importing `virtual:destyler.css` with
+any of the three bundler plugins generates `.destyler/types.d.ts`; config
+changes regenerate it. Ignore `.destyler/` in version control. Set
+`Destyler(undefined, { types: false })` to opt out.
+
+```ts
+import type { RecipeStyle, RecipeVariants, TypedSystem, TokenReference } from './.destyler/types'
+import { createSystem } from '@destyler-ui/system'
+import config from './destyler.config'
+
+const system: TypedSystem = createSystem(config)
+system.token('colors.primary') // completion for all resolved token paths
+
+const reference: TokenReference = '{sizes.control.md}'
+const variants = { size: 'sm', variant: 'outline' } satisfies RecipeVariants['select']
+const style = {
+  trigger: {
+    bg: 'primary',
+    rounded: 'md',
+    _focusVisible: { borderColor: 'ring' },
+  },
+} satisfies RecipeStyle<'select'>
+```
+
+`SystemStyle` provides utility and condition suggestions and permits raw CSS.
+`RecipeStyle` checks slot names, and `RecipeVariants` checks finite variant
+values. Ready components already have native framework prop types; their
+supported variants are fixed by the adapter contract, not expanded by adding
+a token. All four frameworks can import the generated types.
+
+For editor integrations, `createSystem(config).getAutocomplete()` returns
+resolved tokens, references, conditions, utility values, recipes, slots and
+variants. This is an editor-independent foundation, not a VS Code extension
+or class-name scanning engine. No CLI or PostCSS plugin is required.

@@ -14,3 +14,6 @@ artifacts/
 
 # Svelte package declaration compiler output
 .svelte-kit/
+
+# Generated project-specific System declarations
+.destyler/

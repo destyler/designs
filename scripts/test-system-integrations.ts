@@ -74,6 +74,10 @@ for (const [name, bundler, plugin] of [
     false,
     stats.toString({ errors: true, errorDetails: true }),
   )
+  assert.match(
+    await readFile(join(dir, ".destyler/types.d.ts"), "utf8"),
+    /"sizes.control.md"/,
+  )
   const files = await readdir(join(dir, "dist"))
   assert.ok(files.includes("styles.css"), name + " emits native CSS file")
   const css = await readFile(join(dir, "dist", "styles.css"), "utf8")
@@ -123,9 +127,15 @@ for (const [name, bundler, plugin] of [
               assert.match(css, /--rd-system-sizes--control--md:\s*49px/)
               await writeFile(
                 join(dir, "destyler.config.ts"),
-                fixtureConfig.replace("49px", "53px"),
+                fixtureConfig
+                  .replace("49px", "53px")
+                  .replace("md:'53px'", "md:'53px',custom:'54px'"),
               )
             } else if (/--rd-system-sizes--control--md:\s*53px/.test(css)) {
+              assert.match(
+                await readFile(join(dir, ".destyler/types.d.ts"), "utf8"),
+                /"sizes.control.custom"/,
+              )
               clearTimeout(timer)
               resolve()
             }
@@ -246,7 +256,9 @@ try {
     )
     await writeFile(
       join(devDir, "destyler.config.ts"),
-      fixtureConfig.replace("49px", "53px"),
+      fixtureConfig
+        .replace("49px", "53px")
+        .replace("md:'53px'", "md:'53px',custom:'54px'"),
     )
     await page.waitForFunction(
       () =>
@@ -254,6 +266,10 @@ try {
           .minHeight === "53px",
       {},
       { timeout: 15000 },
+    )
+    assert.match(
+      await readFile(join(devDir, ".destyler/types.d.ts"), "utf8"),
+      /"sizes.control.custom"/,
     )
     await page.close()
     console.log("Vite dev CSS HMR after TypeScript config change passed")
