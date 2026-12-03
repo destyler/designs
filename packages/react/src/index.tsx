@@ -3,7 +3,7 @@
 export { Checkbox } from "./components/checkbox"
 export type { CheckboxProps } from "./components/checkbox"
 export { Select } from "./components/select"
-export type { SelectProps } from "./components/select"
+export type { SelectProps, Option } from "./components/select"
 export { Dialog } from "./components/dialog"
 export type { DialogProps } from "./components/dialog"
 

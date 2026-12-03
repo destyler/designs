@@ -5,7 +5,7 @@ import { computed, useId, watchPostEffect } from "vue"
 import { Switch as Primitive, useFieldContext } from "@destyler-kit/vue"
 import { validateAccessibleText } from "../../../../shared/accessible-text"
 import { describeField } from "../../../../shared/switch-description"
-import type { SwitchProps } from "../../../../shared/types"
+import type { SwitchProps } from "./types"
 
 const props = withDefaults(
   defineProps<Omit<SwitchProps, "onCheckedChange">>(),

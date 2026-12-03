@@ -14,7 +14,7 @@ import {
   useFieldContext,
 } from "@destyler-kit/vue"
 import HiddenSelect from "./hidden-select.vue"
-import type { SelectProps } from "../../../../shared/types"
+import type { SelectProps } from "./types"
 import { validateSelectOptions } from "../../../../shared/select-options"
 const props = withDefaults(defineProps<Omit<SelectProps, "onValueChange">>(), {
   required: undefined,

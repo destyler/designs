@@ -20,8 +20,8 @@
       "default": "./dist/svelte/src/index.js"
     },
     "./types": {
-      "types": "./dist/shared/types.d.ts",
-      "import": "./dist/shared/types.js"
+      "types": "./dist/svelte/src/types.d.ts",
+      "import": "./dist/svelte/src/types.js"
     },
     "./theme.css": "./dist/theme.css",
     "./themes/shadcn.css": "./dist/themes/shadcn.css",

@@ -10,7 +10,7 @@ import { useEffect, useId, useRef } from "react"
 import { useFieldContext } from "@destyler-kit/react"
 import { validateAccessibleText } from "../../../../shared/accessible-text"
 import { describeField } from "../../../../shared/switch-description"
-import type { SwitchProps } from "../../../../shared/types"
+import type { SwitchProps } from "./types"
 
 export function Switch({
   label,

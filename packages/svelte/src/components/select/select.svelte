@@ -8,7 +8,7 @@
   import HiddenSelect from './hidden-select.svelte'
   import { tick } from 'svelte'
   import { Select as Primitive, createListCollection } from '@destyler-kit/svelte/select'
-  import type { SelectProps } from '../../../../shared/types.js'
+  import type { SelectProps } from './types.js'
   import { validateSelectOptions } from '../../../../shared/select-options.js'
   let { label, options, value, defaultValue, name, required, error, description, placeholder = 'Choose an option', emptyMessage = 'No options available', disabled, onValueChange, rootProps, rootRef, triggerRef, slotProps, size, variant }: SelectProps = $props()
   let local = $state(untrack(() => defaultValue ?? ''))

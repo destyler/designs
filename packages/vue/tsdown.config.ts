@@ -15,7 +15,7 @@ const componentEntries = Object.fromEntries(
 export default defineConfig({
   entry: {
     "vue/index": "./src/index.ts",
-    types: "../shared/types.ts",
+    types: "./src/types.ts",
     ...componentEntries,
   },
   platform: "neutral",

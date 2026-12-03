@@ -1,8 +1,12 @@
 export { Checkbox } from "./components/checkbox/index.js"
+export type { CheckboxProps } from "./components/checkbox/index.js"
 export { Select } from "./components/select/index.js"
+export type { SelectProps, Option } from "./components/select/index.js"
 export { Dialog } from "./components/dialog/index.js"
+export type { DialogProps } from "./components/dialog/index.js"
 
 export { Switch } from "./components/switch/index.js"
+export type { SwitchProps } from "./components/switch/index.js"
 export { Progress } from "./components/progress/index.js"
 export { Collapsible } from "./components/collapsible/index.js"
 export { Pagination } from "./components/pagination/index.js"

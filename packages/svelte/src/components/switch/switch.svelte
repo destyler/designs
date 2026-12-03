@@ -5,7 +5,7 @@
   import { useFieldContext } from '@destyler-kit/svelte/field'
   import { validateAccessibleText } from '../../../../shared/accessible-text.js'
   import { describeField } from '../../../../shared/switch-description.js'
-  import type { SwitchProps } from '../../../../shared/types.js'
+  import type { SwitchProps } from './types.js'
 
   let { label, description, error, checked, defaultChecked, disabled, required, name, value, onCheckedChange, rootProps, rootRef, inputRef, slotProps, size }: SwitchProps = $props()
   const field = useFieldContext()

@@ -1,2 +1,2 @@
 export { Dialog } from "./dialog"
-export type { DialogProps } from "../../../../shared/types"
+export type { DialogProps } from "./types"

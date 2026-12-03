@@ -42,7 +42,11 @@ All 45 families have dedicated directories and export-only package entries.
 Each framework exposes all 45 independent component subpaths, for example
 `@destyler-ui/react/select` or `@destyler-ui/vue/select`, as well as its root entry.
 Keep framework-native state, controls and accessibility behavior in the
-component; keep deterministic API/recipe contracts in `packages/shared`;
+component; each component owns its public props in a local `types.ts`.
+Shared modules own neutral data and deterministic API/recipe contracts, not
+framework-specific public props. Select, Checkbox, Switch and Dialog now
+follow this boundary in all four packages; other families are migrating.
+Keep common style inputs and reusable pure logic in `packages/shared`;
 keep native ref and style binding lifecycles in the framework adapter. The
 style engine generates CSS at build time, not each time a component renders.
 The public component API is intentionally closed: consumers pass business

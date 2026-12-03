@@ -2,7 +2,7 @@
   import { createSlotRecipe } from '../../styled-system/create-slot-recipe.svelte.js'
   import { createRootRef, createNativeControlRef } from '../../hooks/create-component-refs.svelte.js'
   import { untrack } from 'svelte'
-  import type { DialogProps } from '../../../../shared/types.js'
+  import type { DialogProps } from './types.js'
   import { validateAccessibleText } from '../../../../shared/accessible-text.js'
   import type { Snippet } from 'svelte'
   import { Dialog as Primitive } from '@destyler-kit/svelte/dialog'

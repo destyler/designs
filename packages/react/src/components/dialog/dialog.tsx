@@ -1,7 +1,7 @@
 "use client"
 
 import { validateAccessibleText } from "../../../../shared/accessible-text"
-import type { DialogProps } from "../../../../shared/types"
+import type { DialogProps } from "./types"
 import { useState, useId } from "react"
 import type { ReactNode } from "react"
 import * as Parts from "./namespace"

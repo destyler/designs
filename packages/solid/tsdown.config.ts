@@ -15,7 +15,7 @@ const componentEntries = Object.fromEntries(
 export default defineConfig({
   entry: {
     "solid/index": "./src/index.tsx",
-    types: "../shared/types.ts",
+    types: "./src/types.ts",
     ...componentEntries,
   },
   platform: "neutral",

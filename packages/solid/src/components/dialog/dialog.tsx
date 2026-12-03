@@ -1,5 +1,5 @@
 import { validateAccessibleText } from "../../../../shared/accessible-text"
-import type { DialogProps } from "../../../../shared/types"
+import type { DialogProps } from "./types"
 import { createSignal, createUniqueId, createMemo } from "solid-js"
 import type { JSX } from "solid-js"
 import { Dialog as Primitive } from "@destyler-kit/solid"

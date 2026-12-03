@@ -4,7 +4,7 @@ import {
   toSingleSelection,
 } from "../../../../shared/component-api"
 import { validateAccessibleText } from "../../../../shared/accessible-text"
-import type { SelectProps } from "../../../../shared/types"
+import type { SelectProps } from "./types"
 import { HiddenSelect } from "./hidden-select"
 import { validateSelectOptions } from "../../../../shared/select-options"
 import {

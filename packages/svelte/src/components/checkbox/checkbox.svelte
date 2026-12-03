@@ -3,7 +3,7 @@
   import { createRootRef, createNativeControlRef } from '../../hooks/create-component-refs.svelte.js'
   import { untrack } from 'svelte'
   import { resolveFieldApi } from '../../../../shared/component-api.js'
-  import type { CheckboxProps } from '../../../../shared/types.js'
+  import type { CheckboxProps } from './types.js'
   import { validateAccessibleText } from '../../../../shared/accessible-text.js'
   import { useFieldContext } from '@destyler-kit/svelte/field'
   import { Checkbox as Primitive } from '@destyler-kit/svelte/checkbox'

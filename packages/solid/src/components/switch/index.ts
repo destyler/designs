@@ -1,2 +1,2 @@
 export { Switch } from "./switch"
-export type { SwitchProps } from "../../../../shared/types"
+export type { SwitchProps } from "./types"

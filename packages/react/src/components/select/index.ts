@@ -1,2 +1,2 @@
 export { Select } from "./select"
-export type { SelectProps } from "../../../../shared/types"
+export type { SelectProps, Option } from "./types"

@@ -2,7 +2,7 @@
 import { useSlotRecipe } from "../../styled-system/use-slot-recipe"
 import { useNativeControlRef } from "../../hooks/use-component-refs"
 import { resolveFieldApi } from "../../../../shared/component-api"
-import type { CheckboxProps } from "../../../../shared/types"
+import type { CheckboxProps } from "./types"
 import { validateAccessibleText } from "../../../../shared/accessible-text"
 import { ref, computed, useId, watchPostEffect } from "vue"
 import { Checkbox, useFieldContext } from "@destyler-kit/vue"

@@ -2,7 +2,7 @@
 
 import { useRef, useEffect } from "react"
 import { useSelectContext, useFieldContext } from "@destyler-kit/react"
-import type { Option } from "../../../../shared/types"
+import type { Option } from "./types"
 
 // Preserve the primitive's requested reset baseline, but serialize only available options.
 export function HiddenSelect({

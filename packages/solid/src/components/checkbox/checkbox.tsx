@@ -1,6 +1,6 @@
 import { resolveFieldApi } from "../../../../shared/component-api"
 import { validateAccessibleText } from "../../../../shared/accessible-text"
-import type { CheckboxProps } from "../../../../shared/types"
+import type { CheckboxProps } from "./types"
 import {
   createSignal,
   createUniqueId,

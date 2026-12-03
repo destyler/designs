@@ -1,2 +1,2 @@
 export { Checkbox } from "./checkbox"
-export type { CheckboxProps } from "../../../../shared/types"
+export type { CheckboxProps } from "./types"

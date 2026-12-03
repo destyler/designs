@@ -123,7 +123,15 @@ const invalidCombo: ${typeOf("Combobox")} = {label:"Search",options:[],size:4}
     `
 import {Checkbox,Select,Dialog} from '${name}'
 import {Checkbox as SubpathCheckbox} from '${name}/checkbox'
-import type {CheckboxProps,ReadyTriggerRefOptions} from '${name}/types'
+import type {CheckboxProps,ReadyTriggerRefOptions,SelectProps as AggregatedSelectProps} from '${name}/types'
+import type {SelectProps as RootSelectProps} from '${name}'
+import type {SelectProps as SubpathSelectProps} from '${name}/select'
+const rootSelect:RootSelectProps={label:'Workspace',description:'Choose your workspace',options:[{label:'Studio',value:'studio'}],value:'studio',onValueChange:next=>{const scalar:string=next;void scalar},size:'sm',slotProps:{trigger:{className:'workspace-trigger'}},triggerRef:node=>{const trigger:HTMLButtonElement|null=node;trigger?.focus()}}
+const subpathSelect:SubpathSelectProps=rootSelect
+const aggregateSelect:AggregatedSelectProps=subpathSelect
+// @ts-expect-error public Select accepts one scalar, not a primitive collection value
+const invalidSelect:RootSelectProps={...aggregateSelect,value:['studio']}
+void [rootSelect,subpathSelect,aggregateSelect,invalidSelect]
 const check:CheckboxProps={label:'Check',inputRef:node=>node?.focus()}
 const focus:ReadyTriggerRefOptions={triggerRef:node=>node?.focus()}
 ${componentProps}

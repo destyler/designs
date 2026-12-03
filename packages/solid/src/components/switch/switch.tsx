@@ -5,7 +5,7 @@ import { Switch as Primitive } from "@destyler-kit/solid/switch"
 import { useFieldContext } from "@destyler-kit/solid/field"
 import { validateAccessibleText } from "../../../../shared/accessible-text"
 import { describeField } from "../../../../shared/switch-description"
-import type { SwitchProps } from "../../../../shared/types"
+import type { SwitchProps } from "./types"
 
 export function Switch(props: SwitchProps) {
   const { element, ref, rootProps, slotClass } = createSlotRecipe(
