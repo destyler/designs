@@ -136,7 +136,7 @@ try {
     )
     assert.equal(
       await style(trigger, "borderRadius"),
-      isStatic ? "6px" : "0px",
+      isStatic ? "8px" : "0px",
       name + " Tailwind override",
     )
     assert.match(await trigger.innerText(), /Studio/)
@@ -150,7 +150,7 @@ try {
     )
     assert.equal(
       await style(control, "backgroundColor"),
-      isStatic ? "rgb(24, 24, 27)" : "rgb(124, 58, 237)",
+      isStatic ? "oklch(0.21 0.006 285.885)" : "rgb(124, 58, 237)",
       name + " semantic override",
     )
     const night = page.locator(
@@ -158,12 +158,12 @@ try {
     )
     assert.equal(
       await style(night, "backgroundColor"),
-      "rgb(24, 24, 27)",
+      "oklch(1 0 0 / 0.045)",
       name + " night",
     )
     assert.equal(
       await style(page.locator('[data-rd-theme="dark"]'), "backgroundColor"),
-      "rgb(24, 24, 27)",
+      "oklch(0.141 0.005 285.823)",
       name + " readable theme container",
     )
     assert.equal(await style(night, "minHeight"), "32px", name + " night size")
@@ -172,7 +172,7 @@ try {
     )
     assert.equal(
       await style(nested, "backgroundColor"),
-      isStatic ? "rgb(24, 24, 27)" : "rgb(124, 58, 237)",
+      isStatic ? "oklch(0.21 0.006 285.885)" : "rgb(124, 58, 237)",
       name + " nested default",
     )
     assert.equal(await style(nested, "width"), "20px", name + " nested size")
@@ -183,7 +183,7 @@ try {
       .first()
     assert.equal(
       await style(filled, "backgroundColor"),
-      "rgb(244, 244, 245)",
+      "oklch(0.967 0.001 286.375)",
       name + " filled select",
     )
     await filled.evaluate((node) =>
@@ -193,7 +193,7 @@ try {
     const changed = page.locator('[data-test-preserved="true"]')
     assert.equal(
       await style(changed, "backgroundColor"),
-      "rgb(255, 255, 255)",
+      "rgba(0, 0, 0, 0)",
       name + " reactive variant",
     )
     assert.equal(
@@ -212,7 +212,7 @@ try {
     )
     assert.equal(
       await style(outline, "backgroundColor"),
-      "rgb(255, 255, 255)",
+      "oklch(1 0 0)",
       name + " outline checkbox",
     )
     const switchControl = page.locator(
@@ -232,7 +232,7 @@ try {
     )
     assert.equal(
       await style(switchControl, "backgroundColor"),
-      isStatic ? "rgb(24, 24, 27)" : "rgb(124, 58, 237)",
+      isStatic ? "oklch(0.21 0.006 285.885)" : "rgb(124, 58, 237)",
       name + " switch semantic color",
     )
     await page.getByRole("button", { name: "Preferences" }).click()
@@ -397,7 +397,7 @@ try {
     )
     assert.equal(
       await style(trigger, "backgroundColor"),
-      "rgb(24, 24, 27)",
+      "oklch(1 0 0 / 0.045)",
       name + " root theme",
     )
     await page.evaluate(() => delete document.documentElement.dataset.rdTheme)
@@ -436,7 +436,7 @@ try {
     )
     assert.equal(
       await style(toggle, "backgroundColor"),
-      isStatic ? "rgb(24, 24, 27)" : "rgb(124, 58, 237)",
+      isStatic ? "oklch(0.21 0.006 285.885)" : "rgb(124, 58, 237)",
       name + " pressed toggle",
     )
     const progress = page.locator('[data-rd-recipe="progress"]')

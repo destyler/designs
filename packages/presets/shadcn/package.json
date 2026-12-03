@@ -14,7 +14,8 @@
   },
   "files": [
     "dist",
-    "SHADCN-NOTICE.md"
+    "SHADCN-NOTICE.md",
+    "UPSTREAM.md"
   ],
   "peerDependencies": {
     "@destyler-ui/system": "0.0.0"

@@ -13,21 +13,24 @@ const helper: Style = {
   overflowWrap: "anywhere",
 }
 const focus: Style = {
-  outline: "3px solid {colors.primary}",
-  outlineOffset: "3px",
+  outline: "2px solid transparent",
+  outlineOffset: "2px",
+  borderColor: "ring",
+  boxShadow: "0 0 0 3px {colors.ringHalf}",
+  _forcedColors: { outline: "2px solid Highlight", boxShadow: "none" },
 }
 const disabled: Style = { opacity: "disabled", cursor: "not-allowed" }
 const control: Style = {
   boxSizing: "border-box",
   minWidth: 0,
   maxWidth: "100%",
-  border: "1px solid {colors.hairline}",
+  border: "1px solid {colors.input}",
   rounded: "md",
   shadow: "control",
-  bg: "surface",
+  bg: "controlSurface",
   color: "foreground",
   font: "inherit",
-  px: "sm",
+  px: "md",
   _focusVisible: focus,
   _invalid: { borderColor: "destructive" },
   _disabled: disabled,

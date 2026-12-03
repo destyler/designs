@@ -146,6 +146,11 @@ const verifiers = {
         .filter({ hasText: new RegExp(`^${number}$`) })
         .first()
     assert.equal(await selected.innerText(), "15")
+    assert.equal(
+      await day(14).evaluate((node) => getComputedStyle(node).boxShadow),
+      "none",
+      "Calendar dates use the upstream ghost button, not elevated controls",
+    )
     const colors = (node) =>
       node.evaluate((element) => {
         const style = getComputedStyle(element)
@@ -202,14 +207,26 @@ const verifiers = {
     assert.equal(geometry.gap, "16px")
     assert.notEqual(geometry.shadow, "none")
     const closer = dialog.locator('[data-part="close-trigger"]')
+    const icon = await closer.evaluate((node) => ({
+      position: getComputedStyle(node).position,
+      top: getComputedStyle(node).top,
+      right: getComputedStyle(node).right,
+      background: getComputedStyle(node).backgroundColor,
+      hitArea: getComputedStyle(node).width,
+      cross: getComputedStyle(node, "::before").width,
+    }))
+    assert.deepEqual(icon, {
+      position: "absolute",
+      top: "8px",
+      right: "8px",
+      background: "rgba(0, 0, 0, 0)",
+      hitArea: "32px",
+      cross: "12px",
+    })
     assert.equal(
-      await closer.evaluate((node) => getComputedStyle(node).justifySelf),
-      "end",
-    )
-    assert.equal(
-      await closer.evaluate((node) => getComputedStyle(node).backgroundColor),
-      "rgb(255, 255, 255)",
-      "Storybook helpers must not override the outline close button",
+      await closer.getAttribute("aria-hidden"),
+      null,
+      "Close retains accessible name",
     )
     await dialog
       .getByText("Only workspace owners can change these settings.", {
@@ -288,7 +305,7 @@ const verifiers = {
     })
     assert.deepEqual(
       silhouette,
-      { border: "1px", radius: "6px", gap: "0px", inner: ["0px", "0px"] },
+      { border: "1px", radius: "8px", gap: "0px", inner: ["0px", "0px"] },
       "Combobox is one bordered input group, not two unrelated boxes",
     )
     await trigger.click()
@@ -350,7 +367,7 @@ const verifiers = {
       ),
       "OTPInput slots are a contiguous 36px medium control",
     )
-    assert.equal(geometry[0].radius, "6px")
+    assert.equal(geometry[0].radius, "8px")
     assert.equal(geometry[5].borderRight, "1px")
   },
   async HoverCard(page, host) {

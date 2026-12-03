@@ -8,8 +8,11 @@ const muted = "{colors.secondary}"
 const border = "1px solid {colors.hairline}"
 const radius = "{radii.md}"
 const focus: Style = {
-  outline: "2px solid {colors.primary}",
+  outline: "2px solid transparent",
   outlineOffset: "2px",
+  borderColor: "{colors.ring}",
+  boxShadow: "0 0 0 3px {colors.ringHalf}",
+  _forcedColors: { outline: "2px solid Highlight", boxShadow: "none" },
 }
 const disabled: Style = { opacity: "{opacity.disabled}", cursor: "not-allowed" }
 const selected: Style = {
@@ -28,6 +31,9 @@ const button: Style = {
   boxShadow: "{shadows.control}",
   backgroundColor: surface,
   color: foreground,
+  "&:not(:disabled,[data-disabled],[aria-disabled=true]):hover": {
+    backgroundColor: "{colors.highlight}",
+  },
   paddingInline: "{spacing.3}",
   font: "inherit",
   cursor: "pointer",
@@ -72,11 +78,18 @@ const navigationAction: Style = {
 }
 const dateButton: Style = {
   ...button,
+  boxShadow: "none",
+  backgroundColor: "transparent",
   padding: 0,
   border: "1px solid transparent",
   borderRadius: "{radii.sm}",
   "&[data-today]": { borderColor: primary },
+  "&:not([data-selected],[data-disabled],:disabled):hover": {
+    backgroundColor: "{colors.highlight}",
+  },
   _selected: { ...selected, fontWeight: "{fontWeights.bold}" },
+  "&[data-selected]:hover": selected,
+  "&[data-disabled]:hover": { backgroundColor: "transparent" },
   _disabled: {
     color: muted,
     textDecoration: "line-through",
@@ -98,6 +111,7 @@ const tabsButton: Style = {
   whiteSpace: "nowrap",
   maxWidth: "100%",
   fontWeight: "{fontWeights.medium}",
+  "&[data-selected]:hover": { backgroundColor: surface },
   _selected: {
     backgroundColor: surface,
     color: foreground,
@@ -143,7 +157,7 @@ export const collectionRecipes = {
       root: {
         boxSizing: "border-box",
         minWidth: 0,
-        width: "min(100%, 22rem)",
+        width: "min(100%, 17.5rem)",
         padding: "{spacing.3}",
         border,
         borderRadius: "{radii.lg}",
@@ -182,8 +196,18 @@ export const collectionRecipes = {
         width: "100%",
         "&[data-outside-range]": { visibility: "hidden" },
       },
-      prevTrigger: { ...dateButton, minWidth: "{sizes.control.md}", border },
-      nextTrigger: { ...dateButton, minWidth: "{sizes.control.md}", border },
+      prevTrigger: {
+        ...dateButton,
+        minWidth: "{sizes.control.sm}",
+        minHeight: "{sizes.control.sm}",
+        border: "1px solid transparent",
+      },
+      nextTrigger: {
+        ...dateButton,
+        minWidth: "{sizes.control.sm}",
+        minHeight: "{sizes.control.sm}",
+        border: "1px solid transparent",
+      },
     },
     variants: {
       size: {
@@ -203,7 +227,10 @@ export const collectionRecipes = {
             minWidth: "{sizes.control.sm}",
           },
         },
-        md: { root: { fontSize: "{fontSizes.md}" } },
+        md: {
+          root: { fontSize: "{fontSizes.md}" },
+          tableCellTrigger: { minHeight: "32px" },
+        },
         lg: {
           root: {
             width: "min(100%, 25rem)",
@@ -235,7 +262,7 @@ export const collectionRecipes = {
     ],
     base: {
       root: { minWidth: 0, color: foreground, fontFamily: "{fonts.body}" },
-      item: { borderBottom: border },
+      item: { borderBottom: border, "&:last-child": { borderBottom: 0 } },
       heading: { margin: 0 },
       itemTrigger: {
         ...button,
@@ -243,12 +270,16 @@ export const collectionRecipes = {
         display: "flex",
         justifyContent: "space-between",
         gap: "{spacing.2}",
-        padding: "{spacing.2} {spacing.1}",
+        padding: "16px 0",
         border: 0,
         borderRadius: 0,
         backgroundColor: "transparent",
-        fontWeight: "{fontWeights.semibold}",
+        fontWeight: "{fontWeights.medium}",
         textAlign: "start",
+        "&:not([data-disabled],:disabled):hover": {
+          textDecoration: "underline",
+          backgroundColor: "transparent",
+        },
       },
       itemIndicator: {
         flexShrink: 0,
@@ -472,7 +503,9 @@ export const collectionRecipes = {
         },
       },
       list: {
-        display: "flex",
+        display: "inline-flex",
+        alignItems: "center",
+        boxSizing: "border-box",
         flexWrap: "wrap",
         gap: 0,
         width: "fit-content",
@@ -482,25 +515,25 @@ export const collectionRecipes = {
         backgroundColor: "{colors.highlight}",
         "&[data-orientation=vertical]": { flexDirection: "column" },
       },
-      trigger: tabsButton,
+      trigger: { ...tabsButton, minHeight: 0, padding: "4px 8px", gap: "6px" },
       content: { minWidth: 0, overflowWrap: "anywhere", _focusVisible: focus },
     },
     variants: {
       size: {
         sm: {
           trigger: {
-            minHeight: "{sizes.control.sm}",
+            minHeight: "25px",
             fontSize: "{fontSizes.sm}",
           },
           content: { fontSize: "{fontSizes.sm}" },
         },
         md: {
-          trigger: { fontSize: "{fontSizes.md}" },
+          trigger: { minHeight: "29px", fontSize: "{fontSizes.md}" },
           content: { fontSize: "{fontSizes.md}" },
         },
         lg: {
           trigger: {
-            minHeight: "{sizes.control.lg}",
+            minHeight: "33px",
             fontSize: "{fontSizes.lg}",
           },
           content: { fontSize: "{fontSizes.lg}" },
@@ -585,15 +618,15 @@ export const collectionRecipes = {
       positioner: { zIndex: "{zIndex.overlay}" },
       content: {
         boxSizing: "border-box",
-        minInlineSize: "min(11rem, 85vw)",
+        minInlineSize: "min(8rem, 85vw)",
         maxInlineSize: "min(24rem, 90vw)",
         maxBlockSize: "min(22rem, 70vh)",
         overflow: "auto",
         padding: "{spacing.1}",
         border,
         borderRadius: radius,
-        color: foreground,
-        backgroundColor: surface,
+        color: "{colors.popoverForeground}",
+        backgroundColor: "{colors.popover}",
         boxShadow: "{shadows.overlay}",
         _focusVisible: focus,
       },
@@ -601,12 +634,15 @@ export const collectionRecipes = {
         boxSizing: "border-box",
         display: "flex",
         alignItems: "center",
-        minHeight: "{sizes.control.md}",
-        padding: "{spacing.1} {spacing.2}",
+        minHeight: "32px",
+        padding: "6px 8px",
         borderRadius: "{radii.sm}",
         overflowWrap: "anywhere",
-        cursor: "pointer",
-        _highlighted: { color: onPrimary, backgroundColor: primary },
+        cursor: "default",
+        _highlighted: {
+          color: foreground,
+          backgroundColor: "{colors.highlight}",
+        },
         _disabled: disabled,
       },
     },

@@ -1,8 +1,11 @@
 import type { Recipe, Style } from "@destyler-ui/system"
 
 const focus: Style = {
-  outline: "2px solid {colors.primary}",
+  outline: "2px solid transparent",
   outlineOffset: "2px",
+  borderColor: "{colors.ring}",
+  boxShadow: "0 0 0 3px {colors.ringHalf}",
+  _forcedColors: { outline: "2px solid Highlight", boxShadow: "none" },
 }
 const disabled: Style = { opacity: "{opacity.disabled}", cursor: "not-allowed" }
 const button: Style = {
@@ -35,9 +38,9 @@ const primaryButton: Style = {
 const panel: Style = {
   boxSizing: "border-box",
   border: "1px solid {colors.hairline}",
-  borderRadius: "{radii.lg}",
-  background: "{colors.surface}",
-  color: "{colors.foreground}",
+  borderRadius: "{radii.md}",
+  background: "{colors.popover}",
+  color: "{colors.popoverForeground}",
   boxShadow: "{shadows.overlay}",
   fontFamily: "{fonts.body}",
   overflowWrap: "anywhere",
@@ -145,7 +148,8 @@ export const overlayRecipes = {
         md: {
           content: {
             ...sizing("md"),
-            inlineSize: "min(18rem, calc(100vw - 24px))",
+            inlineSize: "min(16rem, calc(100vw - 24px))",
+            padding: "16px",
           },
         },
         lg: {
@@ -197,8 +201,9 @@ export const overlayRecipes = {
           closeTrigger: height("md"),
           content: {
             ...sizing("md"),
+            padding: "16px",
             inlineSize:
-              "min(20rem, max(0px, var(--available-width, calc(100vw - 2rem))))",
+              "min(18rem, max(0px, var(--available-width, calc(100vw - 2rem))))",
           },
         },
         lg: {
@@ -410,8 +415,8 @@ export const overlayRecipes = {
       positioner: { zIndex: "calc({zIndex.overlay} + 3)" },
       content: {
         ...panel,
-        background: "{colors.primary}",
-        color: "{colors.onPrimary}",
+        background: "{colors.foreground}",
+        color: "{colors.surface}",
         border: "1px solid transparent",
         boxShadow: "none",
         lineHeight: "{lineHeights.normal}",
