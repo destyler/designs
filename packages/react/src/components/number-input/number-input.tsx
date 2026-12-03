@@ -1,60 +1,90 @@
-"use client"
-
-import { NumberInput as Primitive } from "@destyler-kit/react"
-import { createSlotRecipeContext } from "../../styled-system"
-import type { SlotRecipeProps } from "../../styled-system"
-
-const {
-  RecipeProvider: NumberInputRecipeProvider,
-  PropsProvider: NumberInputPropsProvider,
-  useRecipeProps: useNumberInputRecipeProps,
-  withRootProvider,
-  useStyles: useNumberInputStyles,
-  withProvider,
-  withContext,
-} = /* @__PURE__ */ createSlotRecipeContext({ key: "number-input" })
-export {
+import * as Parts from "./namespace"
+import {
   NumberInputRecipeProvider,
-  NumberInputPropsProvider,
+  NumberInputRootSlot,
   useNumberInputRecipeProps,
-  useNumberInputStyles,
+} from "./slots"
+import { useSlotRecipe } from "../../styled-system/use-slot-recipe"
+import { useEffect, useId, useRef } from "react"
+import { useFieldContext } from "@destyler-kit/react"
+import {
+  numberInputOptions,
+  type NumberInputProps,
+} from "../../../../shared/NumberInput"
+import { describeField } from "../../../../shared/switch-description"
+
+export function NumberInput({
+  label,
+  min,
+  max,
+  step,
+  description,
+  error,
+  onValueChange,
+  rootProps,
+  rootRef,
+  slotProps,
+  size,
+  name,
+  form,
+  value,
+  defaultValue,
+  disabled,
+  required,
+  readOnly,
+}: NumberInputProps) {
+  const input = useRef<HTMLInputElement>(null)
+  const id = useId()
+  const field = useFieldContext()
+  const text = describeField(id, description, error, field?.ariaDescribedby)
+  useEffect(() => {
+    input.current?.setCustomValidity(error ?? "")
+  }, [error])
+  const recipeProps = useNumberInputRecipeProps({
+    rootProps,
+    rootRef,
+    slotProps,
+    size,
+  })
+  const { element: wrapper, rootProps: wrapperProps } = useSlotRecipe(
+    "number-input",
+    { rootProps, rootRef, slotProps, size },
+  )
+  return (
+    <NumberInputRecipeProvider
+      options={{ rootProps, rootRef, slotProps, size }}
+    >
+      <div ref={wrapper} {...wrapperProps}>
+        <NumberInputRootSlot
+          {...numberInputOptions({ label, min, max, step })}
+          name={name}
+          form={form}
+          value={value}
+          defaultValue={defaultValue}
+          disabled={disabled}
+          required={required}
+          readOnly={readOnly}
+          invalid={Boolean(error) || field?.invalid}
+          onValueChange={(event) => onValueChange?.(event.value)}
+        >
+          <Parts.Label>{label}</Parts.Label>
+          <Parts.Control>
+            <Parts.DecrementTrigger>
+              <span aria-hidden="true">−</span>
+            </Parts.DecrementTrigger>
+            <Parts.Input ref={input} aria-describedby={text.describedBy} />
+            <Parts.IncrementTrigger>
+              <span aria-hidden="true">+</span>
+            </Parts.IncrementTrigger>
+          </Parts.Control>
+        </NumberInputRootSlot>
+        {text.hasDescription && (
+          <Parts.Description id={text.descriptionId}>
+            {description}
+          </Parts.Description>
+        )}
+        {error && <Parts.Error id={text.errorId}>{error}</Parts.Error>}
+      </div>
+    </NumberInputRecipeProvider>
+  )
 }
-export type NumberInputRootProps = Omit<
-  Primitive.RootProps,
-  keyof SlotRecipeProps<"number-input">
-> &
-  SlotRecipeProps<"number-input">
-export const NumberInputRoot = withProvider(Primitive.Root, "root")
-export type NumberInputRootProviderProps = Omit<
-  Primitive.RootProviderProps,
-  keyof SlotRecipeProps<"number-input">
-> &
-  SlotRecipeProps<"number-input">
-export const NumberInputRootProvider = withRootProvider(
-  Primitive.RootProvider,
-  "root",
-)
-export const NumberInputRootSlot = withContext(Primitive.Root, "root")
-export type NumberInputLabelProps = Primitive.LabelProps
-export const NumberInputLabel = withContext(Primitive.Label, "label")
-export type NumberInputControlProps = Primitive.ControlProps
-export const NumberInputControl = withContext(Primitive.Control, "control")
-export type NumberInputDecrementTriggerProps = Primitive.DecrementTriggerProps
-export const NumberInputDecrementTrigger = withContext(
-  Primitive.DecrementTrigger,
-  "decrementTrigger",
-)
-export type NumberInputInputProps = Primitive.InputProps
-export const NumberInputInput = withContext(Primitive.Input, "input")
-export type NumberInputIncrementTriggerProps = Primitive.IncrementTriggerProps
-export const NumberInputIncrementTrigger = withContext(
-  Primitive.IncrementTrigger,
-  "incrementTrigger",
-)
-export const NumberInputContext: typeof Primitive.Context = Primitive.Context
-export const NumberInputDescription = withContext(
-  "p",
-  "description",
-  "rd-description",
-)
-export const NumberInputError = withContext("p", "error", "rd-error")

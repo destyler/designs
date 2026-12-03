@@ -13,7 +13,7 @@ export {
   SliderMarkerGroup as MarkerGroup,
   SliderDraggingIndicator as DraggingIndicator,
   SliderControlWrap as ControlWrap,
-} from "./slider"
+} from "./slots"
 export type {
   SliderRootProps as RootProps,
   SliderRootProviderProps as RootProviderProps,
@@ -22,4 +22,4 @@ export type {
   SliderTrackProps as TrackProps,
   SliderRangeProps as RangeProps,
   SliderThumbProps as ThumbProps,
-} from "./slider"
+} from "./slots"

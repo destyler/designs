@@ -1,14 +1,15 @@
 import { useRef, useState } from "react"
-import {
-  Checkbox,
-  Dialog,
-  Switch,
-  RadioGroup,
-  Slider,
-  NumberInput,
-  Combobox,
-} from "@destyler-ui/react"
-import { Select, SelectTrigger } from "@destyler-ui/react/select"
+import * as Checkbox from "../../../packages/react/src/components/checkbox/namespace"
+import * as Select from "../../../packages/react/src/components/select/namespace"
+import * as Dialog from "../../../packages/react/src/components/dialog/namespace"
+import * as Switch from "../../../packages/react/src/components/switch/namespace"
+import * as RadioGroup from "../../../packages/react/src/components/radio-group/namespace"
+import * as Slider from "../../../packages/react/src/components/slider/namespace"
+import * as NumberInput from "../../../packages/react/src/components/number-input/namespace"
+import * as Combobox from "../../../packages/react/src/components/combobox/namespace"
+import { SelectTrigger } from "../../../packages/react/src/components/select/slots"
+import { Select as InternalSelect } from "../../../packages/react/src/components/select"
+import { Select as PublicSelect } from "@destyler-ui/react/select"
 import { createListCollection, useSelect, useSlider } from "@destyler-kit/react"
 import "@destyler-ui/preset-shadcn/styles.css"
 
@@ -21,6 +22,7 @@ const collection = createListCollection({ items })
 export default function App() {
   const [size, setSize] = useState<"sm" | "lg">("sm")
   const [value, setValue] = useState(["studio"])
+  const [workspace, setWorkspace] = useState("studio")
   const trigger = useRef<HTMLButtonElement>(null)
   const api = useSelect({ collection, defaultValue: ["studio"] })
   const sliderApi = useSlider({
@@ -169,13 +171,25 @@ export default function App() {
           </Combobox.Positioner>
         </Combobox.Root>
       </section>
+      <form id="public-form">
+        <PublicSelect
+          label="Public workspace"
+          description="Choose your workspace"
+          options={items}
+          value={workspace}
+          onValueChange={setWorkspace}
+          name="workspace"
+          size="sm"
+          slotProps={{ trigger: { className: "workspace-trigger" } }}
+        />
+      </form>
       <Select.PropsProvider
         value={{
           size: "lg",
           slotProps: { trigger: { className: "provider-override" } },
         }}
       >
-        <Select
+        <InternalSelect
           label="Ready choice"
           options={items}
           defaultValue="studio"

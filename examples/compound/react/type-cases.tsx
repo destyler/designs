@@ -1,5 +1,9 @@
 import type { ComponentProps } from "react"
-import { type Checkbox, type Dialog, Select } from "@destyler-ui/react"
+import type * as Checkbox from "../../../packages/react/src/components/checkbox/namespace"
+import type * as Dialog from "../../../packages/react/src/components/dialog/namespace"
+import * as Select from "../../../packages/react/src/components/select/namespace"
+import { Select as PublicSelect } from "@destyler-ui/react"
+import { Select as SubpathSelect } from "@destyler-ui/react/select"
 import { createListCollection } from "@destyler-kit/react"
 const collection = createListCollection({
   items: [{ label: "One", value: "one" }],
@@ -21,4 +25,11 @@ export const invalidRef: ComponentProps<typeof Dialog.Trigger>["ref"] = (
   _element: HTMLInputElement | null,
 ) => {}
 // @ts-expect-error the Ready API still validates its scalar value
-export const invalidReady: ComponentProps<typeof Select>["value"] = ["one"]
+export const invalidReady: ComponentProps<typeof PublicSelect>["value"] = [
+  "one",
+]
+
+// @ts-expect-error compound parts are internal implementation details
+export const invalidPublicRoot = PublicSelect.Root
+// @ts-expect-error subpaths expose the same closed component contract
+export const invalidSubpathRoot = SubpathSelect.Root

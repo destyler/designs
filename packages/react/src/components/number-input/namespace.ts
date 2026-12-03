@@ -10,7 +10,7 @@ export {
   NumberInputContext as Context,
   NumberInputDescription as Description,
   NumberInputError as Error,
-} from "./number-input"
+} from "./slots"
 export type {
   NumberInputRootProps as RootProps,
   NumberInputRootProviderProps as RootProviderProps,
@@ -19,4 +19,4 @@ export type {
   NumberInputDecrementTriggerProps as DecrementTriggerProps,
   NumberInputInputProps as InputProps,
   NumberInputIncrementTriggerProps as IncrementTriggerProps,
-} from "./number-input"
+} from "./slots"

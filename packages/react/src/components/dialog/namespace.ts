@@ -11,7 +11,7 @@ export {
   DialogCloseTrigger as CloseTrigger,
   DialogContext as Context,
   DialogBody as Body,
-} from "./dialog"
+} from "./slots"
 export type {
   DialogRootProps as RootProps,
   DialogRootProviderProps as RootProviderProps,
@@ -22,4 +22,4 @@ export type {
   DialogTitleProps as TitleProps,
   DialogDescriptionProps as DescriptionProps,
   DialogCloseTriggerProps as CloseTriggerProps,
-} from "./dialog"
+} from "./slots"

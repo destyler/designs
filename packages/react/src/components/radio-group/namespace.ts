@@ -11,7 +11,7 @@ export {
   RadioGroupItemContext as ItemContext,
   RadioGroupIndicator as Indicator,
   RadioGroupItems as Items,
-} from "./radio-group"
+} from "./slots"
 export type {
   RadioGroupRootProps as RootProps,
   RadioGroupRootProviderProps as RootProviderProps,
@@ -19,4 +19,4 @@ export type {
   RadioGroupItemProps as ItemProps,
   RadioGroupItemControlProps as ItemControlProps,
   RadioGroupItemTextProps as ItemTextProps,
-} from "./radio-group"
+} from "./slots"

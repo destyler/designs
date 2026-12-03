@@ -10,11 +10,11 @@ export {
   CheckboxContext as Context,
   CheckboxDescription as Description,
   CheckboxError as Error,
-} from "./checkbox"
+} from "./slots"
 export type {
   CheckboxRootProps as RootProps,
   CheckboxRootProviderProps as RootProviderProps,
   CheckboxControlProps as ControlProps,
   CheckboxIndicatorProps as IndicatorProps,
   CheckboxLabelProps as LabelProps,
-} from "./checkbox"
+} from "./slots"

@@ -1,4 +1,4 @@
-/** Public Ready family names, independent of newly added compound part exports. */
+/** Public styled component families, independent of internal composition. */
 export const readyComponentNames = [
   "Checkbox",
   "Select",

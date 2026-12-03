@@ -9,11 +9,11 @@ export {
   SwitchContext as Context,
   SwitchDescription as Description,
   SwitchError as Error,
-} from "./switch"
+} from "./slots"
 export type {
   SwitchRootProps as RootProps,
   SwitchRootProviderProps as RootProviderProps,
   SwitchControlProps as ControlProps,
   SwitchThumbProps as ThumbProps,
   SwitchLabelProps as LabelProps,
-} from "./switch"
+} from "./slots"

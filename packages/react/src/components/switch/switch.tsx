@@ -1,52 +1,89 @@
-"use client"
-
-import { Switch as Primitive } from "@destyler-kit/react"
-import { createSlotRecipeContext } from "../../styled-system"
-import type { SlotRecipeProps } from "../../styled-system"
-
-const {
-  RecipeProvider: SwitchRecipeProvider,
-  PropsProvider: SwitchPropsProvider,
-  useRecipeProps: useSwitchRecipeProps,
-  withRootProvider,
-  useStyles: useSwitchStyles,
-  withProvider,
-  withContext,
-} = /* @__PURE__ */ createSlotRecipeContext({ key: "switch" })
-export {
+import * as Parts from "./namespace"
+import {
   SwitchRecipeProvider,
-  SwitchPropsProvider,
+  SwitchRootSlot,
   useSwitchRecipeProps,
-  useSwitchStyles,
+} from "./slots"
+import { useSlotRecipe } from "../../styled-system/use-slot-recipe"
+import { useNativeControlRef } from "../../hooks/use-component-refs"
+import { useEffect, useId, useRef } from "react"
+import { useFieldContext } from "@destyler-kit/react"
+import { validateAccessibleText } from "../../../../shared/accessible-text"
+import { describeField } from "../../../../shared/switch-description"
+import type { SwitchProps } from "../../../../shared/types"
+
+export function Switch({
+  label,
+  description,
+  error,
+  checked,
+  defaultChecked,
+  disabled,
+  required,
+  name,
+  value,
+  onCheckedChange,
+  rootProps,
+  rootRef,
+  inputRef,
+  slotProps,
+  size,
+}: SwitchProps) {
+  const recipeProps = useSwitchRecipeProps({
+    rootProps,
+    rootRef,
+    slotProps,
+    size,
+  })
+  const { element: container, rootProps: wrapperProps } = useSlotRecipe(
+    "switch",
+    { rootProps, rootRef, slotProps, size },
+  )
+  useNativeControlRef("switch", inputRef, container)
+  const id = useId()
+  const input = useRef<HTMLInputElement>(null)
+  const field = useFieldContext()
+  const { hasDescription, descriptionId, errorId, describedBy } = describeField(
+    id,
+    description,
+    error,
+    field?.ariaDescribedby,
+  )
+  useEffect(() => {
+    input.current?.setCustomValidity(error ?? "")
+  }, [error])
+  return (
+    <SwitchRecipeProvider options={recipeProps}>
+      <div ref={container} {...wrapperProps}>
+        <SwitchRootSlot
+          checked={checked}
+          defaultChecked={defaultChecked}
+          disabled={disabled}
+          required={required}
+          name={name}
+          value={value}
+          invalid={Boolean(error) || field?.invalid}
+          onCheckedChange={(event) => onCheckedChange?.(event.checked)}
+        >
+          <Parts.Control>
+            <Parts.Thumb />
+          </Parts.Control>
+          <Parts.Label>
+            {validateAccessibleText(label, "Switch", "label")}
+          </Parts.Label>
+          <Parts.HiddenInput
+            ref={input}
+            role="switch"
+            aria-describedby={describedBy}
+          />
+        </SwitchRootSlot>
+        {hasDescription && (
+          <Parts.Description id={descriptionId}>
+            {description}
+          </Parts.Description>
+        )}
+        {error && <Parts.Error id={errorId}>{error}</Parts.Error>}
+      </div>
+    </SwitchRecipeProvider>
+  )
 }
-export type SwitchRootProps = Omit<
-  Primitive.RootProps,
-  keyof SlotRecipeProps<"switch">
-> &
-  SlotRecipeProps<"switch">
-export const SwitchRoot = withProvider(Primitive.Root, "root")
-export type SwitchRootProviderProps = Omit<
-  Primitive.RootProviderProps,
-  keyof SlotRecipeProps<"switch">
-> &
-  SlotRecipeProps<"switch">
-export const SwitchRootProvider = withRootProvider(
-  Primitive.RootProvider,
-  "root",
-)
-export const SwitchRootSlot = withContext(Primitive.Root, "root")
-export type SwitchControlProps = Primitive.ControlProps
-export const SwitchControl = withContext(Primitive.Control, "control")
-export type SwitchThumbProps = Primitive.ThumbProps
-export const SwitchThumb = withContext(Primitive.Thumb, "thumb")
-export type SwitchLabelProps = Primitive.LabelProps
-export const SwitchLabel = withContext(Primitive.Label, "label")
-export const SwitchHiddenInput: typeof Primitive.HiddenInput =
-  Primitive.HiddenInput
-export const SwitchContext: typeof Primitive.Context = Primitive.Context
-export const SwitchDescription = withContext(
-  "p",
-  "description",
-  "rd-description",
-)
-export const SwitchError = withContext("p", "error", "rd-error")

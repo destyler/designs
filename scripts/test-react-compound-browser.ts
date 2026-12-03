@@ -1,6 +1,6 @@
-/** Verify the public React compound API against the actual built npm archive. */
+/** Verify private React composition and the public closed Select from the actual archive. */
 import assert from "node:assert/strict"
-import { cp, mkdir, mkdtemp, readFile, rm } from "node:fs/promises"
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises"
 import { execFileSync } from "node:child_process"
 import { join, extname } from "node:path"
 import { fileURLToPath } from "node:url"
@@ -26,6 +26,16 @@ try {
   await mkdir(target, { recursive: true })
   execFileSync("tar", ["-xzf", archive, "--strip-components=1", "-C", target])
   await cp(join(root, "examples/compound/react"), temp, { recursive: true })
+  for (const file of ["App.tsx", "type-cases.tsx"]) {
+    const path = join(temp, file)
+    await writeFile(
+      path,
+      (await readFile(path, "utf8")).replaceAll(
+        "../../../packages/",
+        "../../packages/",
+      ),
+    )
+  }
   // Typecheck the actual archived declarations, with a standalone consumer config.
   execFileSync(
     process.execPath,
@@ -203,9 +213,22 @@ try {
   const readyTrigger = page.locator(".ready-local")
   assert.equal(await computed(readyTrigger, "minHeight"), "40px")
   assert.match(await readyTrigger.getAttribute("class"), /provider-override/)
+  const publicTrigger = page.locator(".workspace-trigger")
+  assert.equal(await computed(publicTrigger, "minHeight"), "32px")
+  assert.match(await publicTrigger.innerText(), /Studio/)
+  await publicTrigger.click()
+  await page
+    .locator("#public-form")
+    .getByRole("option", { name: "Personal" })
+    .click()
+  await page.waitForFunction(
+    () =>
+      new FormData(document.querySelector("#public-form")).get("workspace") ===
+      "personal",
+  )
   assert.deepEqual(errors, [])
   console.log(
-    "React packed compound API: finite variants, slots, native refs, controlled form, external RootProvider, nested recipes and dialog keyboard passed",
+    "React internal compound + packed public API: finite variants, slots, native refs, controlled form, external RootProvider, nested recipes and dialog keyboard passed",
   )
 } finally {
   await browser?.close()

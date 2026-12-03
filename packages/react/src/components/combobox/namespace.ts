@@ -18,7 +18,7 @@ export {
   ComboboxItemGroupLabel as ItemGroupLabel,
   ComboboxEmpty as Empty,
   ComboboxDescription as Description,
-} from "./combobox"
+} from "./slots"
 export type {
   ComboboxRootProps as RootProps,
   ComboboxRootProviderProps as RootProviderProps,
@@ -32,4 +32,4 @@ export type {
   ComboboxItemProps as ItemProps,
   ComboboxItemTextProps as ItemTextProps,
   ComboboxItemIndicatorProps as ItemIndicatorProps,
-} from "./combobox"
+} from "./slots"

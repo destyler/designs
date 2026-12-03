@@ -22,7 +22,7 @@ export {
   SelectDescription as Description,
   SelectEmpty as Empty,
   SelectError as Error,
-} from "./select"
+} from "./slots"
 export type {
   SelectRootProps as RootProps,
   SelectRootProviderProps as RootProviderProps,
@@ -36,4 +36,4 @@ export type {
   SelectItemProps as ItemProps,
   SelectItemTextProps as ItemTextProps,
   SelectItemIndicatorProps as ItemIndicatorProps,
-} from "./select"
+} from "./slots"
