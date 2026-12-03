@@ -15,7 +15,9 @@ import { createSystem } from "../packages/system/dist/index.js"
 const root = resolve("artifacts/system-integrations")
 await mkdir(root, { recursive: true })
 const fixtureConfig =
-  "import { defineConfig } from '../../../packages/system/dist/index.js';import { presetShadcn } from '../../../packages/presets/shadcn/dist/index.js';export default defineConfig({presets:[presetShadcn()],theme:{tokens:{sizes:{control:{md:'49px'}}},semanticTokens:{colors:{primary:'#7c3aed'}}}})"
+  "import { defineConfig } from '../../../packages/system/dist/index.js';import { presetShadcn } from '../../../packages/presets/shadcn/dist/index.js';import { unocssStyles } from '../../../packages/plugins/unocss/dist/index.js';export default defineConfig({presets:[presetShadcn()],plugins:[unocssStyles()],components:{select:{trigger:'local-trigger'}},theme:{tokens:{sizes:{control:{md:'49px'}}},semanticTokens:{colors:{primary:'#7c3aed'}}}})"
+const unoConfig =
+  "import { defineConfig } from 'unocss';export default defineConfig({rules:[['brand-tracking',{'letter-spacing':'2px'}]],shortcuts:{'local-trigger':'brand-tracking'}})"
 for (const [name, bundler, plugin] of [
   ["webpack", webpack, webpackPlugin],
   ["rspack", rspack, rspackPlugin],
@@ -23,6 +25,7 @@ for (const [name, bundler, plugin] of [
   const dir = join(root, name)
   await mkdir(dir, { recursive: true })
   await writeFile(join(dir, "destyler.config.ts"), fixtureConfig)
+  await writeFile(join(dir, "uno.config.ts"), unoConfig)
   // Compile only the Ready source TS/JSX to JS; each actual bundler resolves
   // React and Kit dependencies and processes the stylesheet through its CSS pipeline.
   await compileTypescript({
@@ -45,7 +48,10 @@ for (const [name, bundler, plugin] of [
   const config = resolveIntegrationConfig(dir)
   assert.equal(config.sources[0], join(dir, "destyler.config.ts"))
   assert.match(
-    createSystem(config.config).generateCSS(),
+    await createSystem(config.config).generateCSSAsync(
+      {},
+      { root: dir, addWatchFile: () => {} },
+    ),
     /--rd-system-sizes--control--md:49px/,
   )
   const compiler = bundler({
@@ -82,6 +88,7 @@ for (const [name, bundler, plugin] of [
   assert.ok(files.includes("styles.css"), name + " emits native CSS file")
   const css = await readFile(join(dir, "dist", "styles.css"), "utf8")
   assert.match(css, /--rd-system-sizes--control--md:\s*49px/)
+  assert.match(css, /letter-spacing:\s*2px/)
   await writeFile(
     join(dir, "dist", "index.html"),
     '<html><head><link rel="stylesheet" href="./styles.css"></head><style>#app{display:grid;gap:16px;max-width:360px}</style><body><div id="app"></div><script src="./bundle.js"></script></body></html>',
@@ -108,6 +115,7 @@ for (const [name, bundler, plugin] of [
   try {
     await new Promise((resolve, reject) => {
       let first = true
+      let nativeChanged = false
       const timer = setTimeout(
         () => reject(new Error(name + " configuration watch timed out")),
         20000,
@@ -136,8 +144,16 @@ for (const [name, bundler, plugin] of [
                 await readFile(join(dir, ".destyler/types.d.ts"), "utf8"),
                 /"sizes.control.custom"/,
               )
-              clearTimeout(timer)
-              resolve()
+              if (!nativeChanged) {
+                nativeChanged = true
+                await writeFile(
+                  join(dir, "uno.config.ts"),
+                  unoConfig.replace("2px", "3px"),
+                )
+              } else if (/letter-spacing:\s*3px/.test(css)) {
+                clearTimeout(timer)
+                resolve()
+              }
             }
           } catch (e) {
             clearTimeout(timer)
@@ -196,6 +212,11 @@ try {
       "49px",
       name,
     )
+    assert.equal(
+      await trigger.evaluate((e) => getComputedStyle(e).letterSpacing),
+      "2px",
+      name,
+    )
     const control = page.locator('[data-scope="checkbox"][data-part="control"]')
     assert.equal(
       await control.evaluate((e) => getComputedStyle(e).backgroundColor),
@@ -233,6 +254,7 @@ try {
   const devDir = join(root, "vite")
   await mkdir(devDir, { recursive: true })
   await writeFile(join(devDir, "destyler.config.ts"), fixtureConfig)
+  await writeFile(join(devDir, "uno.config.ts"), unoConfig)
   await writeFile(join(devDir, "entry.js"), "import 'virtual:destyler.css'")
   await writeFile(
     join(devDir, "index.html"),
@@ -270,6 +292,17 @@ try {
     assert.match(
       await readFile(join(devDir, ".destyler/types.d.ts"), "utf8"),
       /"sizes.control.custom"/,
+    )
+    await writeFile(
+      join(devDir, "uno.config.ts"),
+      unoConfig.replace("2px", "3px"),
+    )
+    await page.waitForFunction(
+      () =>
+        getComputedStyle(document.querySelector('[data-part="trigger"]'))
+          .letterSpacing === "3px",
+      {},
+      { timeout: 15000 },
     )
     await page.close()
     console.log("Vite dev CSS HMR after TypeScript config change passed")

@@ -39,6 +39,34 @@ discover JavaScript configuration files):
 }
 ```
 
+To apply native Tailwind utilities to every instance of a component,
+enable the compiler in the Destyler configuration and reference the
+actual Tailwind v4 stylesheet:
+
+```ts
+// destyler.config.ts
+import { defineConfig } from '@destyler-ui/system'
+import { presetShadcn } from '@destyler-ui/preset-shadcn'
+import { tailwindStyles } from '@destyler-ui/tailwind'
+
+export default defineConfig({
+  presets: [presetShadcn()],
+  plugins: [tailwindStyles('./app.css')],
+  components: {
+    select: {
+      trigger: 'rounded-xl bg-primary px-4 hover:bg-brand md:w-64',
+      variants: { size: { sm: { trigger: 'h-8' } } },
+    },
+  },
+})
+```
+
+The compiler uses native Tailwind `@reference` and `@apply`, including
+the stylesheet's `@theme`, `@config`, `@utility` and `@custom-variant`.
+The referenced stylesheet and imported config dependencies are watched
+by the System bundler integration. Import your normal Tailwind stylesheet
+as usual; no extra reset or global utility CSS is injected by the compiler.
+
 Continue to load the generated Destyler stylesheet with the System bundler
 integration:
 
@@ -73,7 +101,7 @@ Native Tailwind `theme.extend`, `@theme`, `@utility`, variants, source scanning
 and other plugins remain available. Explicit user overrides in the Tailwind
 configuration or stylesheet take precedence on the Tailwind side; change
 the shared Destyler configuration when both recipes and utilities should
-use the same new token value. There is no extra compiler or runtime CSS
+use the same new token value. There is no Destyler-owned utility parser or runtime CSS
 injection. The plugin exports a standard Tailwind plugin for its native
 configuration and tooling. Tailwind v4.3.4 is verified by real compiler and
 Chromium tests; editor-extension UI behavior and other Tailwind versions

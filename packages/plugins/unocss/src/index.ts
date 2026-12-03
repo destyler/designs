@@ -1,5 +1,14 @@
-import { createSystem, type Config } from "@destyler-ui/system"
-import type { Preset, Rule } from "unocss"
+import { createSystem, definePlugin, type Config } from "@destyler-ui/system"
+import {
+  createGenerator,
+  expandVariantGroup,
+  type UserConfig,
+  type Preset,
+  type Rule,
+} from "unocss"
+import { loadConfig } from "@unocss/config"
+import { transformDirectives } from "@unocss/transformer-directives"
+import MagicString from "magic-string"
 
 type Colors = { [key: string]: string | Colors }
 
@@ -200,4 +209,49 @@ export function presetDestyler<Theme extends object = object>(
   }
 }
 
+/** Use the project's own UnoCSS config (or pass one explicitly). */
+export function unocssStyles<Theme extends object = object>(
+  config?: string | UserConfig<Theme>,
+) {
+  return definePlugin({
+    name: "unocss-styles",
+    async compileAtomicCSS(css, context) {
+      const loaded = await loadConfig(
+        context.root,
+        config as string | UserConfig | undefined,
+      )
+      for (const file of [...loaded.sources, ...(loaded.dependencies ?? [])])
+        context.addWatchFile(file)
+      const uno = await createGenerator(loaded.config)
+      // The native directive transformer may silently ignore unknown tokens in
+      // a mixed expression. Validate through the same native token parser.
+      const tokens = new Set(
+        context.styles.flatMap((style) =>
+          expandVariantGroup(style)
+            .split(/\s+/g)
+            .filter(Boolean)
+            .map((token) => token.replace(/\\/, "")),
+        ),
+      )
+      for (const token of tokens)
+        if (!(await uno.parseToken(token, "-"))?.length)
+          throw new Error("Unknown UnoCSS atomic utility: " + token)
+      const code = new MagicString(css)
+      await transformDirectives(
+        code,
+        uno,
+        { throwOnMissing: true },
+        "destyler.css",
+      )
+      // Wind4 emits theme variables on demand. Include just its native theme
+      // layer so strings need not appear in source scanning or a safelist.
+      // Do not inject native reset or global utility classes.
+      const generated = await uno.generate(tokens, { preflights: true })
+      const theme = generated.layers.includes("theme")
+        ? generated.getLayer("theme")
+        : ""
+      return theme + "\n" + code.toString()
+    },
+  })
+}
 export default presetDestyler

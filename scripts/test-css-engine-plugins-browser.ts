@@ -32,7 +32,24 @@ for (const engine of ["unocss", "unocssMini", "unocssWind4", "tailwind"]) {
         ? "presetMini"
         : "presetWind3"
   await mkdir(dir, { recursive: true })
-  await writeFile(join(dir, "destyler.config.ts"), config)
+  const engineImport = isUno
+    ? "import { unocssStyles } from '../../../packages/plugins/unocss/dist/index.js'"
+    : "import { tailwindStyles } from '../../../packages/plugins/tailwind/dist/index.js'"
+  const styles = isUno ? "unocssStyles()" : 'tailwindStyles("./tailwind.css")'
+  const trigger = isUno
+    ? "workspace-trigger"
+    : "bg-primary rounded-brand native-padding"
+  await writeFile(
+    join(dir, "destyler.config.ts"),
+    engineImport +
+      "\n" +
+      config.replace(
+        "presets: [presetShadcn()],",
+        `presets: [presetShadcn()],
+    plugins: [${styles}],
+    components: { select: { trigger: "${trigger} hover:bg-customaccent md:w-64 dark:opacity-70", content: "${isUno ? "!flex" : "flex!"}", variants: { size: { sm: { trigger: "rounded-none" } } } } },`,
+      ),
+  )
   await writeFile(
     join(dir, "uno.config.ts"),
     `import { defineConfig, ${utilityPreset} } from 'unocss'
@@ -54,23 +71,20 @@ export default { plugins: [pluginDestyler(config)], theme: { extend: { colors: {
   )
   await writeFile(
     join(dir, "tailwind.css"),
-    '@import "tailwindcss";\n@config "./tailwind.config.ts";\n@utility native-padding { padding-inline: 23px; }\n',
+    '@import "tailwindcss";\n@config "./tailwind.config.ts";\n@utility native-padding { padding-inline: 23px; }\n@custom-variant dark (&:where(.dark, .dark *));\n',
   )
-  const classes = isUno
-    ? "workspace-trigger"
-    : "bg-primary rounded-brand native-padding"
   await writeFile(
     join(dir, "App.tsx"),
     `import {createRoot} from 'react-dom/client'
 import {Select} from '../../../packages/react/src/index'
-import 'virtual:destyler.css'
-import '${isUno ? "virtual:uno.css" : "./tailwind.css"}'
+${isUno ? "import 'virtual:destyler.css'\nimport 'virtual:uno.css'" : "import './tailwind.css'\nimport 'virtual:destyler.css'"}
 const options = [{label:'Personal',value:'personal'},{label:'Studio',value:'studio'}]
-function Demo({id}:{id:string}) {return <div id={id}><Select label={id} options={options} defaultValue="studio" slotProps={{trigger:{className:'${classes}'}}}/></div>}
+function Demo({id}:{id:string}) {return <div id={id}><Select label={id} options={options} defaultValue="studio" /></div>}
 createRoot(document.querySelector('#app')!).render(<>
   <Demo id="light"/>
-  <section data-rd-theme="dark"><Demo id="dark"/><section data-rd-theme="default"><Demo id="nested"/></section></section>
-  <div id="preset"><Select label="Preset" options={options}/></div>
+  <section className="dark" data-rd-theme="dark"><Demo id="dark"/><section data-rd-theme="default"><Demo id="nested"/></section></section>
+  <div id="preset"><Select label="Preset" options={options} size="sm"/></div>
+  <div id="instance"><Select label="Instance" options={options} slotProps={{trigger:{className:"rounded-none"}}}/></div>
   <div id="local" className="bg-customaccent">Local theme</div>
 </>)`,
   )
@@ -157,7 +171,7 @@ try {
       await page
         .locator('#preset [data-part="trigger"]')
         .evaluate((e) => getComputedStyle(e).borderRadius),
-      "6px",
+      "0px",
     )
     assert.equal(
       await page.locator("#local").evaluate((e) => {
@@ -174,16 +188,65 @@ try {
       }),
       "rgb(172, 19, 0)",
     )
-    await page.locator('#light [data-part="trigger"]').click()
+    assert.equal(
+      await page
+        .locator('#dark [data-part="trigger"]')
+        .evaluate((e) => getComputedStyle(e).opacity),
+      "0.7",
+      engine + " native dark variant",
+    )
+    assert.equal(
+      await page
+        .locator('#light [data-part="trigger"]')
+        .evaluate((e) => getComputedStyle(e).opacity),
+      "1",
+    )
+    assert.equal(
+      await page
+        .locator('#instance [data-part="trigger"]')
+        .evaluate((e) => getComputedStyle(e).borderRadius),
+      "0px",
+      engine + " normal utility override",
+    )
+    const trigger = page.locator('#light [data-part="trigger"]')
+    await trigger.hover()
+    assert.equal(
+      await trigger.evaluate((e) => {
+        const canvas = document.createElement("canvas").getContext("2d")!
+        canvas.fillStyle = getComputedStyle(e).backgroundColor
+        canvas.fillRect(0, 0, 1, 1)
+        return Array.from(canvas.getImageData(0, 0, 1, 1).data)
+          .slice(0, 3)
+          .join(",")
+      }),
+      "172,19,0",
+      engine + " native hover variant",
+    )
+    assert.equal(
+      await trigger.evaluate((e) => getComputedStyle(e).width),
+      "256px",
+    )
+    await page.setViewportSize({ width: 500, height: 700 })
+    assert.notEqual(
+      await trigger.evaluate((e) => getComputedStyle(e).width),
+      "256px",
+    )
+    await page
+      .locator('#light [data-part="content"]')
+      .waitFor({ state: "hidden" })
+    await trigger.click()
     await page.getByRole("option", { name: "Personal" }).click()
     assert.match(
       (await page.locator('#light [data-part="trigger"]').textContent()) ?? "",
       /Personal/,
     )
+    await page
+      .locator('#light [data-part="content"]')
+      .waitFor({ state: "hidden" })
     await page.close()
     console.log(
       engine +
-        ": native Vite configuration, real Select slot override, scoped dark mode, user theme and interaction passed",
+        ": native Vite configuration, real Select component override, scoped dark mode, user theme and interaction passed",
     )
   }
 } finally {

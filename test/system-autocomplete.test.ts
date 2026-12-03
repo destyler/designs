@@ -56,12 +56,19 @@ test("generated declaration drives actual TypeScript language service completion
     assert.equal(original, createSystem(config).generateTypes())
     const filename = join(dir, "example.ts")
     const source = `
-import type { TypedSystem, RecipeStyle, RecipeVariants, TokenReference } from './.destyler/types.js'
+import type { TypedSystem, RecipeStyle, RecipeVariants, TokenReference, ComponentOverrides } from './.destyler/types.js'
 import { createSystem } from '@destyler-ui/system'
 const system: TypedSystem = createSystem({})
 system.token('colors.brand.500')
 const ref: TokenReference = '{colors.brandAccent}'
 const variants: RecipeVariants['select'] = { size: 'sm', variant: 'outline' }
+const components: ComponentOverrides = { select: { trigger: 'rounded-lg', variants: { size: { sm: { trigger: 'h-8' } } } } }
+// @ts-expect-error unknown component
+const badComponent: ComponentOverrides = { bogus: {} }
+// @ts-expect-error unknown slot
+const badSlot: ComponentOverrides = { select: { bogus: '' } }
+// @ts-expect-error unknown variant
+const badSize: ComponentOverrides = { select: { variants: { size: { tiny: { trigger: '' } } } } }
 const style: RecipeStyle<'select'> = { trigger: { bg: 'brand.500', _desktop: { rounded: 'md' } } }
 // @ts-expect-error unknown token
 system.token('colors.missing')
@@ -119,6 +126,8 @@ const bad: RecipeStyle<'select'> = { bogus: {} }
         ["bg: '", "brand.500"],
         ["trigger: { ", "_focusVisible"],
         ["RecipeStyle<'select'> = { ", "content"],
+        ["ComponentOverrides = { ", "select"],
+        ["ComponentOverrides = { select: { ", "trigger"],
       ]) {
         const position = source.indexOf(marker) + marker.length
         const entries =

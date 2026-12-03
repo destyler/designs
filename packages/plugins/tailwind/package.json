@@ -9,7 +9,10 @@
       "default": "./dist/index.js"
     }
   },
-  "files": ["dist", "README.md"],
+  "files": [
+    "dist",
+    "README.md"
+  ],
   "peerDependencies": {
     "@destyler-ui/system": "0.0.0",
     "tailwindcss": "^4.0.0"
@@ -22,5 +25,8 @@
   "scripts": {
     "build": "tsdown",
     "test": "node --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@tailwindcss/node": "^4.0.0"
   }
 }

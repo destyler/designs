@@ -25,5 +25,10 @@
   "scripts": {
     "build": "tsdown",
     "test": "node --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@unocss/config": "^66.13.0",
+    "@unocss/transformer-directives": "^66.13.0",
+    "magic-string": "^1.4.4"
   }
 }

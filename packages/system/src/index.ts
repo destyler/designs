@@ -45,6 +45,24 @@ export interface Theme {
   animationStyles?: Record<string, Style>
   slotRecipes?: Record<string, RecipePatch>
 }
+/** Public component style overrides; strings are compiled by a native engine. */
+export type ComponentStyle = Style | string
+export type ComponentSlots = Record<string, ComponentStyle>
+export type ComponentOverride =
+  | ComponentSlots
+  | {
+      variants: Record<string, Record<string, ComponentSlots>>
+      [slot: string]:
+        | ComponentStyle
+        | Record<string, Record<string, ComponentSlots>>
+    }
+export interface AtomicStyleContext {
+  root: string
+  addWatchFile: (file: string) => void
+}
+export interface AtomicCompileContext extends AtomicStyleContext {
+  styles: readonly string[]
+}
 export interface SystemPlugin {
   name: string
   enforce?: "pre" | "post"
@@ -52,6 +70,11 @@ export interface SystemPlugin {
   config?: (
     config: Readonly<Omit<Config, "plugins" | "presets">>,
   ) => Omit<Config, "plugins" | "presets"> | void
+  /** Compile atomic @apply directives using the user's native CSS engine. */
+  compileAtomicCSS?: (
+    css: string,
+    context: AtomicCompileContext,
+  ) => Promise<string>
   /** Transform generated visual CSS only; behavior guards are appended afterwards. */
   transformCSS?: (css: string, options: Readonly<GenerateOptions>) => string
 }
@@ -78,6 +101,7 @@ export interface Config {
   plugins?: readonly SystemPlugin[]
   presets?: readonly Preset[]
   theme?: Theme
+  components?: Record<string, ComponentOverride>
   conditions?: Record<string, string>
   utilities?: Record<string, Utility>
   globalCss?: Record<string, Style>
@@ -437,7 +461,87 @@ export function createSystem(config: Config) {
     Object.entries(when)
       .map(([axis, value]) => "[data-rd-" + axis + '="' + value + '"]')
       .join("")
-  function generateCSS(options: GenerateOptions = {}) {
+  const overrides = resolved.components ?? {}
+  const atomicCompilers = plugins.filter((plugin) => plugin.compileAtomicCSS)
+  if (atomicCompilers.length > 1)
+    throw new Error(
+      "Choose exactly one atomic CSS engine for component overrides",
+    )
+  function overrideStyles(name: string, override: ComponentOverride) {
+    if (!Object.hasOwn(recipes, name))
+      throw new Error("Unknown component override: " + name)
+    if (!plain(override)) throw new Error("Invalid component override: " + name)
+    const { variants, ...slots } = override
+    const recipe = recipes[name]
+    const entries: [Record<string, string>, ComponentSlots][] = [
+      [{}, slots as ComponentSlots],
+    ]
+    if (variants !== undefined) {
+      if (!plain(variants))
+        throw new Error("Invalid component variants: " + name)
+      for (const [axis, values] of Object.entries(variants)) {
+        if (!plain(values))
+          throw new Error("Invalid component variant: " + axis)
+        for (const [value, styles] of Object.entries(values)) {
+          if (!Object.hasOwn(recipe.variants?.[axis] ?? {}, value))
+            throw new Error(
+              "Unknown variant " + name + "." + axis + "." + value,
+            )
+          if (!plain(styles))
+            throw new Error("Invalid component variant styles")
+          entries.push([{ [axis]: value }, styles as ComponentSlots])
+        }
+      }
+    }
+    for (const [, styles] of entries)
+      for (const [slot, style] of Object.entries(styles)) {
+        if (!recipe.slots.includes(slot))
+          throw new Error("Unknown slot " + name + "." + slot)
+        if (typeof style === "string") {
+          if (!style.trim() || /[;{}]/.test(style))
+            throw new Error("Invalid atomic style: " + name + "." + slot)
+        } else {
+          if (!plain(style))
+            throw new Error("Invalid component style: " + name + "." + slot)
+          declarations(".validate", style)
+        }
+      }
+    return entries
+  }
+  for (const [name, override] of Object.entries(overrides))
+    overrideStyles(name, override)
+  function generateOverrides(options: GenerateOptions) {
+    let css = ""
+    const styles: string[] = []
+    for (const [name, override] of Object.entries(overrides)) {
+      if (options.components && !options.components.includes(name)) continue
+      const scope =
+        "@scope (" +
+        scopePrefix +
+        '[data-rd-recipe="' +
+        name +
+        '"]) to (' +
+        scopeBoundary +
+        "){\n"
+      let rules = ""
+      for (const [when, slots] of overrideStyles(name, override))
+        for (const [slot, style] of Object.entries(slots)) {
+          const target = slotSelector(name, slot)
+          const selector =
+            rootSelector(name, when) + (target === ":scope" ? "" : " " + target)
+          if (typeof style === "string") {
+            styles.push(style)
+            rules += selector + "{@apply " + style + ";}\n"
+          } else rules += declarations(selector, style)
+        }
+      if (rules) css += scope + rules + "}\n"
+    }
+    return { css, styles }
+  }
+  function generateCSSInternal(
+    options: GenerateOptions,
+    compiledOverrides: string,
+  ) {
     const selected = new Set(options.components ?? ordered(recipes))
     for (const name of selected)
       if (!Object.hasOwn(recipes, name))
@@ -459,6 +563,7 @@ export function createSystem(config: Config) {
     for (const [selector, style] of Object.entries(resolved.globalCss ?? {}))
       css += declarations(selector, style)
     css += "}\n@layer components{\n"
+    if (compiledOverrides) css += "@layer preset, overrides;\n@layer preset{\n"
     for (const [name, frames] of Object.entries(theme.keyframes ?? {})) {
       key(name)
       css += "@keyframes " + name + "{\n"
@@ -505,6 +610,11 @@ export function createSystem(config: Config) {
           css += emit(variant.css, variant.when)
         css += "}\n"
       }
+    if (compiledOverrides) {
+      // Keep both layers inside components so they stay below the utility
+      // layer when the shared cascade order has been established.
+      css += "}\n@layer overrides{\n" + compiledOverrides + "}\n"
+    }
     css += "}\n"
     for (const plugin of plugins)
       if (plugin.transformCSS) {
@@ -513,11 +623,39 @@ export function createSystem(config: Config) {
           throw new Error("Invalid CSS plugin output: " + plugin.name)
       }
     // Nonvisual rules cannot be removed by a visual CSS transformer.
-    for (const [selector, style] of Object.entries(
-      resolved.behaviorGuards ?? {},
-    ))
-      css += declarations(safeSelector(selector), style)
-    return css
+    const guards = Object.entries(resolved.behaviorGuards ?? {})
+      .map(([selector, style]) => declarations(safeSelector(selector), style))
+      .join("")
+    // Important declarations reverse layer order. Protect hidden parts even
+    // when a native utility such as flex! is applied to a component slot.
+    if (compiledOverrides && guards) css += "@layer theme{\n" + guards + "}\n"
+    return css + guards
+  }
+  function generateCSS(options: GenerateOptions = {}) {
+    const { css, styles } = generateOverrides(options)
+    if (styles.length)
+      throw new Error(
+        "Atomic component styles require generateCSSAsync() and a native CSS engine plugin",
+      )
+    return generateCSSInternal(options, css)
+  }
+  async function generateCSSAsync(
+    options: GenerateOptions = {},
+    context: AtomicStyleContext = { root: ".", addWatchFile: () => {} },
+  ) {
+    const { css, styles } = generateOverrides(options)
+    if (!styles.length) return generateCSSInternal(options, css)
+    const compiler = atomicCompilers[0]?.compileAtomicCSS
+    if (!compiler)
+      throw new Error(
+        "Atomic component styles require a native CSS engine plugin",
+      )
+    const compiled = await compiler(css, { ...context, styles })
+    if (typeof compiled !== "string" || /@apply\b/.test(compiled))
+      throw new Error(
+        "Native CSS engine did not compile all atomic component styles",
+      )
+    return generateCSSInternal(options, compiled)
   }
   /** Theme bridge for external atomic-CSS engines. Values reference the live
    * System variables, so nested mode overrides remain effective. */
@@ -626,8 +764,17 @@ export function createSystem(config: Config) {
       "type CSSValue = (string & {}) | number;\n" +
       "export type SystemStyle = Style & { [K in UtilityKey]?: UtilityValues[K] | TokenReference | CSSValue } & { [K in ConditionKey as \`_\${K}\`]?: SystemStyle };\n" +
       "export type RecipeStyle<R extends RecipeName> = Partial<Record<RecipeSlots[R], SystemStyle>>;\n" +
+      "export type ComponentStyle<R extends RecipeName> = Partial<Record<RecipeSlots[R], SystemStyle | string>> & { variants?: { [A in keyof RecipeVariants[R]]?: Partial<Record<NonNullable<RecipeVariants[R][A]> & string, Partial<Record<RecipeSlots[R], SystemStyle | string>>>> } };\n" +
+      "export type ComponentOverrides = { [R in RecipeName]?: ComponentStyle<R> };\n" +
       "export type TypedSystem = Omit<ReturnType<typeof createSystem>, 'token' | 'generateCSS'> & { token(path: TokenKey): string; generateCSS(options?: { components?: readonly RecipeName[] }): string };\n"
     )
   }
-  return { token, generateCSS, generateTypes, getAutocomplete, getTokenTheme }
+  return {
+    token,
+    generateCSS,
+    generateCSSAsync,
+    generateTypes,
+    getAutocomplete,
+    getTokenTheme,
+  }
 }

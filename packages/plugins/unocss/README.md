@@ -29,8 +29,38 @@ export default defineConfig({
 })
 ```
 
+To override every instance of a component, enable the native directive
+compiler in your Destyler configuration:
+
+```ts
+// destyler.config.ts
+import { defineConfig } from '@destyler-ui/system'
+import { presetShadcn } from '@destyler-ui/preset-shadcn'
+import { unocssStyles } from '@destyler-ui/unocss'
+
+export default defineConfig({
+  presets: [presetShadcn()],
+  plugins: [unocssStyles()],
+  components: {
+    select: {
+      trigger: 'select-trigger hover:bg-customaccent md:w-64',
+      variants: { size: { sm: { trigger: 'h-8' } } },
+    },
+  },
+})
+```
+
+`unocssStyles()` loads the native UnoCSS configuration from the project
+root. An explicit native config object or config path is also accepted.
+It invokes UnoCSS's own directive transformer, preserving rules, shortcuts,
+variant groups, variants, themes and native preset postprocessors.
+Extraction-only features such as Attributify and Tagify still work in
+templates; component strings represent utility candidates, not markup.
+No utility preset is installed by the bridge or compiler.
+
 Keep the existing System integration and UnoCSS integration in the bundler
-configuration. Import both virtual stylesheet entries in your app:
+configuration. Import both virtual stylesheet entries in your app, with
+System first to establish the component/utility cascade order:
 
 ```ts
 import "virtual:destyler.css"

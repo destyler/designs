@@ -33,6 +33,59 @@ export default defineConfig({
 })
 ```
 
+### Override components directly
+
+The public override API uses component names and actual slots, without
+requiring knowledge of the preset's internal recipe schema:
+
+```ts
+export default defineConfig({
+  presets: [presetShadcn()],
+  components: {
+    select: {
+      trigger: { borderRadius: '16px' },
+      variants: {
+        size: { sm: { trigger: { minHeight: '32px' } } },
+      },
+    },
+  },
+})
+```
+
+Strings use a **user-selected native CSS engine**, never a System-owned
+utility parser. Install the matching optional plugin:
+
+```ts
+import { unocssStyles } from '@destyler-ui/unocss'
+
+export default defineConfig({
+  presets: [presetShadcn()],
+  plugins: [unocssStyles()], // reads your own uno.config.ts
+  components: {
+    select: {
+      trigger: 'rounded-lg bg-primary px-4 hover:bg-accent md:w-64',
+      variants: { size: { sm: { trigger: 'h-8' } } },
+    },
+    button: { root: 'rounded-full' },
+  },
+})
+```
+
+For Tailwind, use `tailwindStyles('./src/app.css')` from
+`@destyler-ui/tailwind` and your native v4 stylesheet. Do not install both
+compilers in one System configuration. Object and string overrides can
+coexist across slots. User overrides are emitted after all preset variant
+rules in the `components.overrides` cascade layer, before the application's
+ordinary utilities. Unmodified slots and preset recipes stay intact;
+unknown names, variants, slots and utility tokens are errors. The engine
+uses native apply compilation rather than adding runtime class names.
+With no atomic strings, the synchronous generator works as before. For
+atomic strings outside a bundler use
+`await createSystem(config).generateCSSAsync(options, { root, addWatchFile })`.
+All supported bundlers handle the async compilation automatically.
+Generated `.destyler/types.d.ts` exports `ComponentOverrides` for
+component, slot and variant completion; use `satisfies ComponentOverrides`.
+
 ### Vite
 
 ```ts
@@ -103,7 +156,7 @@ custom CSS that can be loaded in SSR without executing a style engine.
 
 Presets declare partial configs; nested presets are visited first, then
 presets in list order, then the user's config. Named plugins support
-`config` and `transformCSS` hooks and stable `pre`, normal, `post` order.
+`config`, `transformCSS` and optional async `compileAtomicCSS` hooks and stable `pre`, normal, `post` order.
 The user config wins over plugin defaults. Config/recipe maps merge deeply,
 arrays replace rather than concatenate; plugin/preset names must be unique.
 Invalid anatomy, token cycles, unresolved references, unknown conditions and

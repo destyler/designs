@@ -65,6 +65,25 @@ export function generateIntegrationStylesheet(
 ) {
   const system = createSystem(config)
   const css = system.generateCSS(options)
+  writeTypes(root, system, options)
+  return css
+}
+export async function generateIntegrationStylesheetAsync(
+  root: string,
+  config: Config,
+  options?: IntegrationOptions,
+  addWatchFile: (file: string) => void = () => {},
+) {
+  const system = createSystem(config)
+  const css = await system.generateCSSAsync(options, { root, addWatchFile })
+  writeTypes(root, system, options)
+  return css
+}
+function writeTypes(
+  root: string,
+  system: ReturnType<typeof createSystem>,
+  options?: IntegrationOptions,
+) {
   if (options?.types !== false) {
     const path = resolve(root, ".destyler/types.d.ts")
     const next = system.generateTypes()
@@ -94,5 +113,4 @@ export function generateIntegrationStylesheet(
       }
     }
   }
-  return css
 }
