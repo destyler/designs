@@ -21,6 +21,6 @@
     "./**/*.ts",
     "./**/*.tsx",
     "../../../packages/react/src/**/*.tsx",
-    "../../../packages/shared/types.ts"
+    "../../../packages/react/src/types.ts"
   ]
 }

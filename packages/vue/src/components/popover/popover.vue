@@ -3,8 +3,8 @@ import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { computed, useId, ref, watch } from 'vue'
 import { Popover as Primitive } from '@destyler-kit/vue'
-import { popoverPositioning, popoverText } from '../../../../shared/Popover'
-import type { PopoverProps } from '../../../../shared/Popover'
+import { popoverPositioning, popoverText } from './model'
+import type { PopoverProps } from './types'
 
 const props = withDefaults(defineProps<Omit<PopoverProps, 'onOpenChange'>>(), { open: undefined, defaultOpen: undefined })
 const emit = defineEmits<{ 'update:open': [open: boolean]; openChange: [open: boolean] }>()

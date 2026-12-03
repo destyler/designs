@@ -3,11 +3,11 @@ import test from "node:test"
 import {
   mergeDescriptionIds,
   resolveFieldApi,
-} from "../artifacts/ready-source/field-api.ts"
+} from "../artifacts/ready-source/react/hooks/field-api.ts"
 import {
   resolveSingleSelection,
   toSingleSelection,
-} from "../artifacts/ready-source/select-options.ts"
+} from "../artifacts/ready-source/react/components/select/model.ts"
 import {
   resolveRootApi,
   attachRootRef,

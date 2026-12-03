@@ -1,7 +1,8 @@
 <script lang="ts">
   import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
   import { Progress as Primitive } from '@destyler-kit/svelte/progress';
-  import { resolveProgress, type ProgressProps } from '../../../../shared/Progress.js';
+  import { resolveProgress } from './model.js'
+import type { ProgressProps } from './types.js';
 
   let { label, value, min, max, slotProps }: ProgressProps = $props();
   const labelId = $props.id();

@@ -397,5 +397,9 @@ const extra:C={label:'C','aria-label':'Alternative'};
   )
   const pkg = JSON.parse(await readFile(join(ready, "package.json"), "utf8"))
   assert.ok(pkg.exports["./" + framework])
-  assert.ok(pkg.files.includes("accessible-text.ts"))
+  assert.ok(pkg.files.includes(framework))
+  assert.match(
+    await readFile(join(ready, framework, "utils/accessible-text.ts"), "utf8"),
+    /export function validateAccessibleText/,
+  )
 }

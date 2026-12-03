@@ -3,8 +3,8 @@
   import { createRootRef, createNativeControlRef } from '../../hooks/create-component-refs.svelte.js'
   import { Switch as Primitive } from '@destyler-kit/svelte/switch'
   import { useFieldContext } from '@destyler-kit/svelte/field'
-  import { validateAccessibleText } from '../../../../shared/accessible-text.js'
-  import { describeField } from '../../../../shared/switch-description.js'
+  import { validateAccessibleText } from '../../utils/accessible-text.js'
+  import { describeField } from '../../hooks/field-api.js'
   import type { SwitchProps } from './types.js'
 
   let { label, description, error, checked, defaultChecked, disabled, required, name, value, onCheckedChange, rootProps, rootRef, inputRef, slotProps, size }: SwitchProps = $props()

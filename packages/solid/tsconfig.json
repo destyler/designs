@@ -1,7 +1,6 @@
 {
   "extends": "../../examples/ready/solid/tsconfig.json",
   "include": [
-    "src/**/*",
-    "../shared/**/*.ts"
+    "src/**/*"
   ]
 }

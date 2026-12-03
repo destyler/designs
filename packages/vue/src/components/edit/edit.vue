@@ -2,7 +2,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { computed } from 'vue';
 import { useEdit } from '@destyler-kit/vue';
-import { createEditInput, editNativeHandlers, editOptions, editPresentation, isComposingEditInput, type EditProps } from '../../../../shared/Edit';
+import { createEditInput, editNativeHandlers, editOptions, editPresentation, isComposingEditInput } from './model'
+import type { EditProps } from './types';
 
 defineOptions({ inheritAttrs: false });
 const props = defineProps<Omit<EditProps, 'onValueCommit'>>();

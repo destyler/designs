@@ -2,7 +2,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { Pagination as UI } from '@destyler-kit/vue'
 import { computed, ref, watch } from 'vue'
-import { paginationState, type PaginationProps } from '../../../../shared/Pagination'
+import { paginationState } from './model'
+import type { PaginationProps } from './types'
 
 const props = defineProps<Omit<PaginationProps, 'onPageChange'>>()
 const emit = defineEmits<{ 'update:page': [page: number]; pageChange: [page: number] }>()

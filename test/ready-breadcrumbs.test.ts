@@ -111,7 +111,7 @@ if (process.argv[2] === "--worker") {
 } else {
   test("Ready Breadcrumbs requires ancestor links and rejects executable schemes without rewriting native hrefs", async () => {
     const { prepareBreadcrumbs } =
-      await import("../artifacts/ready-source/Breadcrumbs.ts")
+      await import("../artifacts/ready-source/react/components/breadcrumbs/model.ts")
     assert.deepEqual(prepareBreadcrumbs([]), [])
     assert.throws(
       () => prepareBreadcrumbs([{ label: "Home" }, { label: "Current" }]),

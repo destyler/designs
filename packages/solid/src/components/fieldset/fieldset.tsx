@@ -1,8 +1,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { createUniqueId, Show, type JSX } from 'solid-js'
 import { Fieldset as Primitive } from '@destyler-kit/solid/fieldset'
-import { validateAccessibleText } from '../../../../shared/accessible-text'
-import type { FieldsetProps } from '../../../../shared/Fieldset'
+import { validateAccessibleText } from '../../utils/accessible-text'
+import type { FieldsetProps } from './types'
 
 export function Fieldset(props: FieldsetProps & { children?: JSX.Element }) {
   const descriptionId = createUniqueId()

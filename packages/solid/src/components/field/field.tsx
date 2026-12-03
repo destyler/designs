@@ -1,7 +1,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { createMemo, createUniqueId, Show } from 'solid-js'
 import { Field as UI } from '@destyler-kit/solid/field'
-import { fieldText, type FieldProps } from '../../../../shared/Field'
+import { fieldText } from './model'
+import type { FieldProps } from './types'
 
 export function Field(props: FieldProps) {
   const id = createUniqueId()

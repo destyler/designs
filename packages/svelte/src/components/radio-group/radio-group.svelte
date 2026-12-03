@@ -2,7 +2,8 @@
   import { createSlotRecipe } from '../../styled-system/create-slot-recipe.svelte.js'
   import { resolveOrientation } from '../../styled-system/recipe-contract.js'
   import { Radio as Primitive } from '@destyler-kit/svelte/radio'
-  import { radioItemIds, validateRadioGroup, type RadioGroupProps } from '../../../../shared/RadioGroup.js'
+  import { radioItemIds, validateRadioGroup } from './model.js'
+import type { RadioGroupProps } from './types.js'
 
   let { label, items, value, defaultValue, disabled, name, required, orientation, size, onValueChange, slotProps }: RadioGroupProps = $props()
   const id = $props.id()

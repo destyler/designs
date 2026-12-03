@@ -2,10 +2,10 @@ import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { createMemo, For, type JSX, createEffect, onCleanup, untrack } from 'solid-js'
 import { Collapse as Primitive } from '@destyler-kit/solid/collapse'
-import { collapseItems, collapseValue } from '../../../../shared/Collapse'
-import type { CollapseItem, CollapseProps } from '../../../../shared/Collapse'
+import { collapseItems, collapseValue } from './model'
+import type { CollapseItem, CollapseProps } from './types'
 
-export type { CollapseItem, CollapseProps } from '../../../../shared/Collapse'
+export type { CollapseItem, CollapseProps } from './types'
 
 export function Collapse(props: CollapseProps & { renderPanel?: (item: CollapseItem) => JSX.Element }) {
   const known = createMemo(() => collapseItems(props.items))

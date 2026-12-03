@@ -6,16 +6,9 @@ import {
   createListCollection,
   useFieldContext,
 } from "@destyler-kit/vue"
-import {
-  comboboxOptions,
-  comboboxPosition,
-  comboboxText,
-  comboboxTranslations,
-  filterCombobox,
-  selectedCombobox,
-  type ComboboxProps,
-} from "../../../../shared/Combobox"
-import { describeField } from "../../../../shared/switch-description"
+import { comboboxOptions, comboboxPosition, comboboxText, comboboxTranslations, filterCombobox, selectedCombobox } from "./model"
+import type { ComboboxProps } from "./types"
+import { describeField } from "../../hooks/field-api"
 
 const props = withDefaults(
   defineProps<Omit<ComboboxProps, "onValueChange">>(),

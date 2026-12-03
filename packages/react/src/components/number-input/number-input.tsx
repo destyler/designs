@@ -7,11 +7,9 @@ import {
 import { useSlotRecipe } from "../../styled-system/use-slot-recipe"
 import { useEffect, useId, useRef } from "react"
 import { useFieldContext } from "@destyler-kit/react"
-import {
-  numberInputOptions,
-  type NumberInputProps,
-} from "../../../../shared/NumberInput"
-import { describeField } from "../../../../shared/switch-description"
+import { numberInputOptions } from "./model"
+import type { NumberInputProps } from "./types"
+import { describeField } from "../../hooks/field-api"
 
 export function NumberInput({
   label,

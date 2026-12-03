@@ -224,7 +224,7 @@ if (process.argv[2] !== "--worker")
             entry,
             code +
               `
-export { toggleGroupModel } from '${root}artifacts/ready-source/ToggleGroup.ts'`,
+export { toggleGroupModel } from '${root}artifacts/ready-source/react/components/toggle-group/model.ts'`,
           )
           const { build } = await import("vite")
           await build({

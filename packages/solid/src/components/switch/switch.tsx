@@ -3,8 +3,8 @@ import { createNativeControlRef } from "../../hooks/create-component-refs"
 import { createEffect, createMemo, createUniqueId, Show } from "solid-js"
 import { Switch as Primitive } from "@destyler-kit/solid/switch"
 import { useFieldContext } from "@destyler-kit/solid/field"
-import { validateAccessibleText } from "../../../../shared/accessible-text"
-import { describeField } from "../../../../shared/switch-description"
+import { validateAccessibleText } from "../../utils/accessible-text"
+import { describeField } from "../../hooks/field-api"
 import type { SwitchProps } from "./types"
 
 export function Switch(props: SwitchProps) {

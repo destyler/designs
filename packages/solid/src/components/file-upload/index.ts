@@ -1,2 +1,2 @@
 export { FileUpload } from "./file-upload"
-export type { FileUploadProps } from "../../../../shared/types"
+export type { FileUploadProps } from "./types"

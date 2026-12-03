@@ -1,6 +1,7 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { NavigationMenu as Primitive } from '@destyler-kit/react'
-import { navigationEscape, navigationFocusOut, navigationLinkClick, navigationLinkKeys, navigationTriggerDirection, prepareNavigationMenu, type NavigationMenuProps } from '../../../../shared/NavigationMenu'
+import { navigationEscape, navigationFocusOut, navigationLinkClick, navigationLinkKeys, navigationTriggerDirection, prepareNavigationMenu } from './model'
+import type { NavigationMenuProps } from './types'
 
 export function NavigationMenu({ label, items, onValueChange, slotProps }: NavigationMenuProps) {
   const entries = prepareNavigationMenu(label, items)

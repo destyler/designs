@@ -2,10 +2,10 @@ import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { createEffect, onCleanup, untrack, createMemo, For, type JSX } from 'solid-js'
 import { Tabs as Primitive } from '@destyler-kit/solid/tabs'
-import { validateTabs } from '../../../../shared/Tabs.model'
-import type { TabsItem, TabsProps } from '../../../../shared/Tabs.types'
+import { validateTabs } from './model'
+import type { TabsItem, TabsProps } from './types'
 
-export type { TabsItem, TabsProps } from '../../../../shared/Tabs.types'
+export type { TabsItem, TabsProps } from './types'
 
 export function Tabs(props: TabsProps & { renderPanel?: (item: TabsItem) => JSX.Element }) {
   const initial = createMemo(() => validateTabs(props.label, props.items, props.value, props.defaultValue))

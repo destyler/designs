@@ -2,11 +2,8 @@ import { createRecipeStyles } from "../../styled-system/create-slot-recipe"
 import { resolveOrientation } from "../../styled-system/recipe-contract"
 import { createMemo, createUniqueId, For } from "solid-js"
 import { Radio as Primitive } from "@destyler-kit/solid/radio"
-import {
-  radioItemIds,
-  validateRadioGroup,
-  type RadioGroupProps,
-} from "../../../../shared/RadioGroup"
+import { radioItemIds, validateRadioGroup } from "./model"
+import type { RadioGroupProps } from "./types"
 
 export function RadioGroup(props: RadioGroupProps) {
   const ids = radioItemIds(createUniqueId())

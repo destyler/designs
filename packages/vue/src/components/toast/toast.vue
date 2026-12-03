@@ -3,8 +3,9 @@ import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { ref, watchPostEffect, computed, watch } from 'vue'
 import { Toast as Primitive, Toaster, createToaster } from '@destyler-kit/vue'
-import { bindToastHost, readyToastGroup, toastMessageView, type ToastProps } from '../../../../shared/Toast'
-import { validateAccessibleText } from '../../../../shared/accessible-text'
+import { bindToastHost, readyToastGroup, toastMessageView } from './model'
+import type { ToastProps } from './types'
+import { validateAccessibleText } from '../../utils/accessible-text'
 
 const props = withDefaults(defineProps<ToastProps>(), { label: 'Notifications' })
 const host = ref<HTMLDivElement>()

@@ -1,8 +1,8 @@
 <script lang="ts">
   import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
   import { useSignature } from '@destyler-kit/svelte/signature';
-  import { createSignatureSession, signatureClearButton, signatureDrawing, signatureHint, signatureLabels,
-    signatureStatus, signatureSurface, type SignatureProps } from '../../../../shared/Signature.js';
+  import { createSignatureSession, signatureClearButton, signatureDrawing, signatureHint, signatureLabels, signatureStatus, signatureSurface } from './model.js'
+import type { SignatureProps } from './types.js';
 
   const props: SignatureProps = $props();
   const id = $props.id();

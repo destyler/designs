@@ -1,7 +1,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { createMemo } from 'solid-js'
 import { QrCode as Primitive } from '@destyler-kit/solid/qr-code'
-import { prepareQRCode, qrEncoding, type QRCodeProps } from '../../../../shared/QRCode'
+import { prepareQRCode, qrEncoding } from './model'
+import type { QRCodeProps } from './types'
 
 export function QRCode(props: QRCodeProps) {
   const code = createMemo(() => prepareQRCode(props))

@@ -117,7 +117,7 @@ if (process.argv[2] === "--worker") {
 } else
   test("Ready Tabs validates names, ID-safe values and the initial selection", async () => {
     const { validateTabs } =
-      await import("../artifacts/ready-source/Tabs.model.ts")
+      await import("../artifacts/ready-source/react/components/tabs/model.ts")
     const off = { value: "off", label: "Off", disabled: true }
     const on = { value: "on", label: "On" }
     const alternate = { value: "next", label: "Next" }

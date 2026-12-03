@@ -4,8 +4,8 @@
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref.js'
   import type { Snippet } from 'svelte'
   import { Popover as Primitive } from '@destyler-kit/svelte/popover'
-  import { popoverPositioning, popoverText } from '../../../../shared/Popover.js'
-  import type { PopoverProps } from '../../../../shared/Popover.js'
+  import { popoverPositioning, popoverText } from './model.js'
+  import type { PopoverProps } from './types.js'
 
   let { trigger, title, description, closeLabel, open, defaultOpen, onOpenChange, children, slotProps, rootProps, rootRef }:
     PopoverProps & { children?: Snippet } = $props()

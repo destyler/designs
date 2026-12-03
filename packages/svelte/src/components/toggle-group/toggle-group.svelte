@@ -3,7 +3,8 @@
   import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref.js'
   import { ToggleGroup as Primitive } from '@destyler-kit/svelte/toggle-group'
-  import { toggleGroupModel, type ToggleGroupProps } from '../../../../shared/ToggleGroup.js'
+  import { toggleGroupModel } from './model.js'
+import type { ToggleGroupProps } from './types.js'
 
   let props: ToggleGroupProps = $props()
   const model = $derived(toggleGroupModel(props))

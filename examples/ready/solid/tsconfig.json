@@ -22,7 +22,7 @@
     "./**/*.ts",
     "./**/*.tsx",
     "../../../packages/solid/src/**/*.tsx",
-    "../../../packages/shared/types.ts"
+    "../../../packages/solid/src/types.ts"
   ],
   "exclude": [
     "vite.config.ts",

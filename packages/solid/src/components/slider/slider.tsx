@@ -2,7 +2,8 @@ import { createRecipeStyles } from "../../styled-system/create-slot-recipe"
 import { resolveOrientation } from "../../styled-system/recipe-contract"
 import { createMemo } from "solid-js"
 import { Slider as Primitive } from "@destyler-kit/solid/slider"
-import { resolveSlider, type SliderProps } from "../../../../shared/Slider"
+import { resolveSlider } from "./model"
+import type { SliderProps } from "./types"
 
 export function Slider(props: SliderProps) {
   const resolved = createMemo(() => resolveSlider(props))

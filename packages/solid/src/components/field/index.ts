@@ -1,2 +1,2 @@
 export { Field } from "./field"
-export type { FieldProps } from "../../../../shared/types"
+export type { FieldProps } from "./types"

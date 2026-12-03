@@ -1,7 +1,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { createMemo, createUniqueId, For, onCleanup } from 'solid-js'
 import { Menu as Primitive } from '@destyler-kit/solid/menu'
-import { allowMenuTab, emitMenuSelection, matchMenuClick, menuPosition, prepareMenu, preserveMenuOutsideFocus, type MenuProps } from '../../../../shared/Menu'
+import { allowMenuTab, emitMenuSelection, matchMenuClick, menuPosition, prepareMenu, preserveMenuOutsideFocus } from './model'
+import type { MenuProps } from './types'
 
 export function Menu(props: MenuProps) {
   const id = createUniqueId()

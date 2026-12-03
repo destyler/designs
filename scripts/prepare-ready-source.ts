@@ -1,5 +1,5 @@
 /** Assemble the historical source-package contract for regression tests only.
- * The authoritative sources are the independent packages and shared helpers.
+ * The authoritative sources are the independent native packages and System.
  */
 import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises"
 import { fileURLToPath } from "node:url"
@@ -16,7 +16,6 @@ export async function prepareReadySource() {
   )
   for (const name of await readdir(shared)) {
     if (
-      name.endsWith(".ts") ||
       name.endsWith(".css") ||
       ["README.md", "THEMING.md", "themes"].includes(name)
     ) {
@@ -28,17 +27,10 @@ export async function prepareReadySource() {
     join(root, "packages/system/src/recipe-contract.ts"),
     join(target, "system/src/recipe-contract.ts"),
   )
-  for (const file of await readdir(target)) {
-    if (!file.endsWith(".ts")) continue
-    const path = join(target, file)
-    await writeFile(
-      path,
-      (await readFile(path, "utf8")).replaceAll(
-        "../system/src/",
-        "./system/src/",
-      ),
-    )
-  }
+  await writeFile(
+    join(target, "types.ts"),
+    'export type * from "./react/types.js"\n',
+  )
   for (const framework of ["react", "vue", "solid", "svelte"]) {
     const dir = join(target, framework)
     await cp(join(root, "packages", framework, "src"), dir, { recursive: true })

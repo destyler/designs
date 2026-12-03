@@ -1,2 +1,2 @@
 export { OTPInput } from "./otp-input"
-export type { OTPInputProps } from "../../../../shared/types"
+export type { OTPInputProps } from "./types"

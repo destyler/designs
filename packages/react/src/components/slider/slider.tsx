@@ -6,7 +6,8 @@ import {
 } from "./slots"
 import { resolveRecipeStyles } from "../../styled-system/use-slot-recipe"
 import { resolveOrientation } from "../../styled-system/recipe-contract"
-import { resolveSlider, type SliderProps } from "../../../../shared/Slider"
+import { resolveSlider } from "./model"
+import type { SliderProps } from "./types"
 
 export function Slider(props: SliderProps) {
   const { label, ...resolved } = resolveSlider(props)

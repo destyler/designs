@@ -8,8 +8,8 @@ import { useSlotRecipe } from "../../styled-system/use-slot-recipe"
 import { useNativeControlRef } from "../../hooks/use-component-refs"
 import { useEffect, useId, useRef } from "react"
 import { useFieldContext } from "@destyler-kit/react"
-import { validateAccessibleText } from "../../../../shared/accessible-text"
-import { describeField } from "../../../../shared/switch-description"
+import { validateAccessibleText } from "../../utils/accessible-text"
+import { describeField } from "../../hooks/field-api"
 import type { SwitchProps } from "./types"
 
 export function Switch({

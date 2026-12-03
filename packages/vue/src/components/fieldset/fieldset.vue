@@ -2,8 +2,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { useId } from 'vue'
 import { Fieldset as Primitive } from '@destyler-kit/vue'
-import { validateAccessibleText } from '../../../../shared/accessible-text'
-import type { FieldsetProps } from '../../../../shared/Fieldset'
+import { validateAccessibleText } from '../../utils/accessible-text'
+import type { FieldsetProps } from './types'
 
 const props = withDefaults(defineProps<FieldsetProps>(), { disabled: undefined })
 const descriptionId = useId()

@@ -1,7 +1,8 @@
 <script lang="ts">
   import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
   import { QrCode as Primitive } from '@destyler-kit/svelte/qr-code'
-  import { prepareQRCode, qrEncoding, type QRCodeProps } from '../../../../shared/QRCode.js'
+  import { prepareQRCode, qrEncoding } from './model.js'
+import type { QRCodeProps } from './types.js'
 
   const props: QRCodeProps = $props()
   const code = $derived(prepareQRCode(props))

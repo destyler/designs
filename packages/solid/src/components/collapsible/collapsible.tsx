@@ -1,8 +1,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { createMemo, type JSX } from 'solid-js';
 import { Collapsible as Primitive } from '@destyler-kit/solid';
-import type { CollapsibleProps } from '../../../../shared/Collapsible';
-import { validateAccessibleText } from '../../../../shared/accessible-text';
+import type { CollapsibleProps } from './types';
+import { validateAccessibleText } from '../../utils/accessible-text';
 
 export function Collapsible(props: CollapsibleProps & { children?: JSX.Element }) {
   const text = createMemo(() => validateAccessibleText(props.trigger, 'Collapsible', 'trigger'));

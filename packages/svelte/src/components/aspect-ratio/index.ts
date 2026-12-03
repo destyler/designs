@@ -1,2 +1,2 @@
 export { default as AspectRatio } from "./aspect-ratio.svelte"
-export type { AspectRatioProps } from "../../../../shared/types.js"
+export type { AspectRatioProps } from "./types.js"

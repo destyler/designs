@@ -3,8 +3,9 @@
   import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref.js'
   import { Toast as Primitive, Toaster, createToaster } from '@destyler-kit/svelte/toast'
-  import { bindToastHost, readyToastGroup, toastMessageView, type ToastProps } from '../../../../shared/Toast.js'
-  import { validateAccessibleText } from '../../../../shared/accessible-text.js'
+  import { bindToastHost, readyToastGroup, toastMessageView } from './model.js'
+import type { ToastProps } from './types.js'
+  import { validateAccessibleText } from '../../utils/accessible-text.js'
 
   let { controller, label = 'Notifications', slotProps, rootProps, rootRef }: ToastProps = $props()
   const toaster = createToaster(readyToastGroup)

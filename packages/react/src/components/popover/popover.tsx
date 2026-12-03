@@ -2,10 +2,10 @@ import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { useId, type ReactNode, useEffect, useRef } from 'react'
 import { Popover as Primitive } from '@destyler-kit/react'
-import { popoverPositioning, popoverText } from '../../../../shared/Popover'
-import type { PopoverProps } from '../../../../shared/Popover'
+import { popoverPositioning, popoverText } from './model'
+import type { PopoverProps } from './types'
 
-export type { PopoverProps } from '../../../../shared/Popover'
+export type { PopoverProps } from './types'
 
 export function Popover({ trigger, title, description, closeLabel, open, defaultOpen, onOpenChange, children, slotProps, rootProps, rootRef }: PopoverProps & { children?: ReactNode }) {
   const text = popoverText(trigger, title, closeLabel, description)

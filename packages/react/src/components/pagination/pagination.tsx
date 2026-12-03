@@ -1,7 +1,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { Pagination as UI } from '@destyler-kit/react'
 import { useEffect, useState } from 'react'
-import { paginationState, type PaginationProps } from '../../../../shared/Pagination'
+import { paginationState } from './model'
+import type { PaginationProps } from './types'
 
 export function Pagination(props: PaginationProps) {
   const [local, setLocal] = useState(() => props.defaultPage ?? 1)

@@ -1,2 +1,2 @@
 export { default as Dynamic } from "./dynamic.svelte"
-export type { DynamicProps } from "../../../../shared/Dynamic.js"
+export type { DynamicProps } from "./types.js"

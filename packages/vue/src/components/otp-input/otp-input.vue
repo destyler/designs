@@ -3,8 +3,8 @@ import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { computed, onMounted, onUnmounted, ref, useId, watch } from 'vue'
 import { OtpInput as Primitive } from '@destyler-kit/vue'
-import { otpComplete, otpDigitCount, otpDigits, otpLabel, otpPaste, otpProposedDigits, syncOtpDigits, watchOtpReset } from '../../../../shared/OTPInput'
-import type { OTPInputProps } from '../../../../shared/OTPInput'
+import { otpComplete, otpDigitCount, otpDigits, otpLabel, otpPaste, otpProposedDigits, syncOtpDigits, watchOtpReset } from './model'
+import type { OTPInputProps } from './types'
 
 const props = defineProps<Omit<OTPInputProps, 'onValueChange'>>()
 const emit = defineEmits<{ 'update:value': [digits: string[]]; valueChange: [digits: string[]] }>()

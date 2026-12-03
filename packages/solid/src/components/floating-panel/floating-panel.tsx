@@ -2,9 +2,10 @@ import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { createSignal, createUniqueId, onCleanup, onMount, type JSX, createMemo, createEffect, untrack } from 'solid-js'
 import { FloatingPanel as Primitive } from '@destyler-kit/solid/floating-panel'
-import { connectFloatingPanelFocus, floatingPanelGeometry, floatingPanelText, type FloatingPanelProps } from '../../../../shared/FloatingPanel'
+import { connectFloatingPanelFocus, floatingPanelGeometry, floatingPanelText } from './model'
+import type { FloatingPanelProps } from './types'
 
-export type { FloatingPanelProps } from '../../../../shared/FloatingPanel'
+export type { FloatingPanelProps } from './types'
 
 export function FloatingPanel(props: FloatingPanelProps & { children?: JSX.Element }) {
   const text = () => floatingPanelText(props.trigger, props.title, props.moveHint, props.closeLabel)

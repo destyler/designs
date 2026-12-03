@@ -3,7 +3,8 @@ import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
 import { FloatingPanel as Primitive } from '@destyler-kit/vue'
-import { connectFloatingPanelFocus, floatingPanelGeometry, floatingPanelText, type FloatingPanelProps } from '../../../../shared/FloatingPanel'
+import { connectFloatingPanelFocus, floatingPanelGeometry, floatingPanelText } from './model'
+import type { FloatingPanelProps } from './types'
 
 const props = withDefaults(defineProps<Omit<FloatingPanelProps, 'onOpenChange'>>(), { open: undefined, defaultOpen: undefined })
 const emit = defineEmits<{ 'update:open': [open: boolean]; openChange: [open: boolean] }>()

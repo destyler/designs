@@ -1,0 +1,20 @@
+import type {
+  ReadySlotProps,
+  OTPInputSlot,
+} from "../../styled-system/recipe-contract"
+import type { ReadyRootOptions } from "../../hooks/dom-ref"
+
+/** Numeric OTP with positional digit values. Keep length stable during entry. */
+export interface OTPInputProps extends ReadyRootOptions {
+  slotProps?: ReadySlotProps<OTPInputSlot>
+  label: string
+  length?: number
+  name?: string
+  value?: readonly string[]
+  defaultValue?: readonly string[]
+  required?: boolean
+  disabled?: boolean
+  /** Visual masking only: accepted digits are still available to page scripts and the form. */
+  mask?: boolean
+  onValueChange?: (digits: string[]) => void
+}

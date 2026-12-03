@@ -2,8 +2,8 @@
   import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
   import type { Snippet } from 'svelte'
   import { Fieldset as Primitive } from '@destyler-kit/svelte/fieldset'
-  import { validateAccessibleText } from '../../../../shared/accessible-text.js'
-  import type { FieldsetProps } from '../../../../shared/Fieldset.js'
+  import { validateAccessibleText } from '../../utils/accessible-text.js'
+  import type { FieldsetProps } from './types.js'
 
   let { legend, description, disabled, children, slotProps }: FieldsetProps & { children?: Snippet } = $props()
   const descriptionId = $props.id()

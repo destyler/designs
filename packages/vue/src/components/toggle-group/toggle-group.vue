@@ -3,7 +3,8 @@ import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { computed, ref, watch } from 'vue'
 import { ToggleGroup as Primitive } from '@destyler-kit/vue'
-import { toggleGroupModel, type ToggleGroupProps } from '../../../../shared/ToggleGroup'
+import { toggleGroupModel } from './model'
+import type { ToggleGroupProps } from './types'
 
 const props = withDefaults(defineProps<Omit<ToggleGroupProps, 'onValueChange'>>(), {
   disabled: undefined, loopFocus: undefined,

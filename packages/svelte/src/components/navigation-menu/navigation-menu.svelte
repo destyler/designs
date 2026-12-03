@@ -1,7 +1,8 @@
 <script lang="ts">
   import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
   import { NavigationMenu as Primitive } from '@destyler-kit/svelte/navigation-menu'
-  import { navigationEscape, navigationFocusOut, navigationLinkClick, navigationLinkKeys, navigationTriggerDirection, prepareNavigationMenu, type NavigationMenuProps } from '../../../../shared/NavigationMenu.js'
+  import { navigationEscape, navigationFocusOut, navigationLinkClick, navigationLinkKeys, navigationTriggerDirection, prepareNavigationMenu } from './model.js'
+import type { NavigationMenuProps } from './types.js'
 
   let { label, items, onValueChange, slotProps }: NavigationMenuProps = $props()
   const entries = $derived(prepareNavigationMenu(label, items))

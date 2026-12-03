@@ -1,7 +1,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { useState } from 'react';
 import { useEdit } from '@destyler-kit/react';
-import { createEditInput, editNativeHandlers, editOptions, editPresentation, isComposingEditInput, type EditProps } from '../../../../shared/Edit';
+import { createEditInput, editNativeHandlers, editOptions, editPresentation, isComposingEditInput } from './model'
+import type { EditProps } from './types';
 
 export function Edit(props: EditProps) {
   const [input] = useState(createEditInput);

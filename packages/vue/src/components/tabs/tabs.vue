@@ -3,8 +3,8 @@ import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { computed, ref, watch } from 'vue'
 import { Tabs as Primitive } from '@destyler-kit/vue'
-import { validateTabs } from '../../../../shared/Tabs.model'
-import type { TabsItem, TabsProps } from '../../../../shared/Tabs.types'
+import { validateTabs } from './model'
+import type { TabsItem, TabsProps } from './types'
 
 const props = defineProps<Omit<TabsProps, 'onValueChange'>>()
 const emit = defineEmits<{ 'update:value': [value: string]; valueChange: [value: string] }>()

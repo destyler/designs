@@ -1,2 +1,2 @@
 export { Popover } from "./popover"
-export type { PopoverProps } from "../../../../shared/Popover"
+export type { PopoverProps } from "./types"

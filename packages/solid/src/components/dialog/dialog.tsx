@@ -1,4 +1,4 @@
-import { validateAccessibleText } from "../../../../shared/accessible-text"
+import { validateAccessibleText } from "../../utils/accessible-text"
 import type { DialogProps } from "./types"
 import { createSignal, createUniqueId, createMemo } from "solid-js"
 import type { JSX } from "solid-js"

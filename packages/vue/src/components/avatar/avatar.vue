@@ -2,7 +2,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { computed } from 'vue';
 import { Avatar as Primitive } from '@destyler-kit/vue';
-import { resolveAvatar, type AvatarProps } from '../../../../shared/Avatar';
+import { resolveAvatar } from './model'
+import type { AvatarProps } from './types';
 
 const props = defineProps<AvatarProps>();
 const resolved = computed(() => resolveAvatar(props));

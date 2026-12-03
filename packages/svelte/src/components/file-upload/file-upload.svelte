@@ -1,7 +1,8 @@
 <script lang="ts">
   import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
   import { FileUpload as Primitive } from '@destyler-kit/svelte/file-upload'
-  import { fileUploadOptions, fileUploadStatus, fileUploadTranslations, returnFileUploadFocus, type FileUploadProps } from '../../../../shared/FileUpload.js'
+  import { fileUploadOptions, fileUploadStatus, fileUploadTranslations, returnFileUploadFocus } from './model.js'
+import type { FileUploadProps } from './types.js'
 
   const props: FileUploadProps = $props()
   const id = $props.id()

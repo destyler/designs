@@ -2,7 +2,8 @@ import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { createMemo, createEffect, onCleanup, untrack } from 'solid-js'
 import { Timer as Primitive } from '@destyler-kit/solid/timer'
-import { readyTimerInterval, resetReadyTimer, timerAction, timerActionLabel, timerDisplay, timerText, type TimerProps } from '../../../../shared/Timer'
+import { readyTimerInterval, resetReadyTimer, timerAction, timerActionLabel, timerDisplay, timerText } from './model'
+import type { TimerProps } from './types'
 
 export function Timer(props: TimerProps) {
   const text = createMemo(() => timerText(props))

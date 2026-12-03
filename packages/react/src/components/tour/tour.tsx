@@ -2,7 +2,8 @@ import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { useEffect, useRef, useState } from 'react';
 import { useTour } from '@destyler-kit/react';
-import { createTourSession, prepareTour, tourDialogProps, tourLabel, tourOptions, type TourProps } from '../../../../shared/Tour';
+import { createTourSession, prepareTour, tourDialogProps, tourLabel, tourOptions } from './model'
+import type { TourProps } from './types';
 
 export function Tour(props: TourProps) {
   const [steps] = useState(() => prepareTour(props.steps));

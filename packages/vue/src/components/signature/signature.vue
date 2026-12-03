@@ -2,8 +2,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { computed, ref, useId, watch } from 'vue';
 import { useSignature } from '@destyler-kit/vue';
-import { createSignatureSession, signatureClearButton, signatureDrawing, signatureHint, signatureLabels,
-  signatureStatus, signatureSurface, type SignatureProps } from '../../../../shared/Signature';
+import { createSignatureSession, signatureClearButton, signatureDrawing, signatureHint, signatureLabels, signatureStatus, signatureSurface } from './model'
+import type { SignatureProps } from './types';
 
 defineOptions({ inheritAttrs: false });
 const props = defineProps<Omit<SignatureProps, 'onPathsChange'>>();

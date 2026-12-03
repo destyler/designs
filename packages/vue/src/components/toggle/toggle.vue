@@ -3,8 +3,8 @@ import { computed, ref, watch } from 'vue'
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { Toggle as Primitive } from '@destyler-kit/vue'
-import { validateAccessibleText } from '../../../../shared/accessible-text'
-import type { ToggleProps } from '../../../../shared/Toggle'
+import { validateAccessibleText } from '../../utils/accessible-text'
+import type { ToggleProps } from './types'
 
 defineOptions({ inheritAttrs: false })
 const props = withDefaults(defineProps<Omit<ToggleProps, 'onPressedChange'>>(), {

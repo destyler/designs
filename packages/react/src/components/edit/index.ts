@@ -1,2 +1,2 @@
 export { Edit } from "./edit"
-export type { EditProps } from "../../../../shared/Edit"
+export type { EditProps } from "./types"

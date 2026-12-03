@@ -2,7 +2,8 @@
   import { createSlotRecipe } from '../../styled-system/create-slot-recipe.svelte.js'
   import { resolveOrientation } from '../../styled-system/recipe-contract.js'
   import { Slider as Primitive } from '@destyler-kit/svelte/slider';
-  import { resolveSlider, type SliderProps } from '../../../../shared/Slider.js';
+  import { resolveSlider } from './model.js'
+import type { SliderProps } from './types.js';
 
   let props: SliderProps = $props();
   const resolved = $derived(resolveSlider(props));

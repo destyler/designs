@@ -3,9 +3,9 @@ import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { computed, defineComponent, h, ref, watch } from 'vue'
 import { Tree as Primitive, createTreeCollection } from '@destyler-kit/vue'
-import { treeLabel, treeModel, treeState } from '../../../../shared/Tree'
+import { treeLabel, treeModel, treeState } from './model'
 import type { PropType } from 'vue'
-import type { TreeNode, TreeProps } from '../../../../shared/Tree'
+import type { TreeNode, TreeProps } from './types'
 
 const props = defineProps<Omit<TreeProps, 'onExpandedChange' | 'onSelectionChange'>>()
 const emit = defineEmits<{

@@ -1,7 +1,9 @@
 import type { ReadyRootProps } from "../../hooks/dom-ref"
-import type { ReadySlotProps, SelectRecipeOptions, SelectSlot } from "../../styled-system/recipe-contract"
-import type { Option } from "../../../../shared/select-options"
-export type { Option } from "../../../../shared/select-options"
+import type {
+  ReadySlotProps,
+  SelectRecipeOptions,
+  SelectSlot,
+} from "../../styled-system/recipe-contract"
 
 export interface SelectProps extends SelectRecipeOptions {
   rootProps?: ReadyRootProps
@@ -20,4 +22,10 @@ export interface SelectProps extends SelectRecipeOptions {
   error?: string
   name?: string
   onValueChange?: (value: string) => void
+}
+
+export interface Option {
+  value: string
+  label: string
+  disabled?: boolean
 }

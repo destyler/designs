@@ -2,7 +2,7 @@
   import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
   import type { Snippet } from 'svelte'
   import { Label as Primitive } from '@destyler-kit/svelte/label'
-  import type { LabelProps } from '../../../../shared/Label.js'
+  import type { LabelProps } from './types.js'
 
   const props: LabelProps & { children?: Snippet } = $props()
 </script>

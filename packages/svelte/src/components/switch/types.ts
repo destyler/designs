@@ -1,5 +1,9 @@
 import type { ReadyRootProps } from "../../hooks/dom-ref.js"
-import type { ReadySlotProps, ReadyRecipeOptions, SwitchSlot } from "../../styled-system/recipe-contract.js"
+import type {
+  ReadySlotProps,
+  ReadyRecipeOptions,
+  SwitchSlot,
+} from "../../styled-system/recipe-contract.js"
 
 export interface SwitchProps extends ReadyRecipeOptions {
   rootProps?: ReadyRootProps

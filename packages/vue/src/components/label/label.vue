@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { Label as Primitive } from '@destyler-kit/vue'
-import type { LabelProps } from '../../../../shared/Label'
+import type { LabelProps } from './types'
 
 defineOptions({ inheritAttrs: false })
 const props = defineProps<LabelProps>()

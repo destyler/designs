@@ -1,2 +1,2 @@
 export { Steps } from "./steps"
-export type { StepsProps } from "../../../../shared/types"
+export type { StepsProps } from "./types"

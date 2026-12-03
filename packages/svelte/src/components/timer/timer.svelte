@@ -3,7 +3,8 @@
   import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref.js'
   import { Timer as Primitive } from '@destyler-kit/svelte/timer'
-  import { readyTimerInterval, resetReadyTimer, timerAction, timerActionLabel, timerDisplay, timerText, type TimerProps } from '../../../../shared/Timer.js'
+  import { readyTimerInterval, resetReadyTimer, timerAction, timerActionLabel, timerDisplay, timerText } from './model.js'
+import type { TimerProps } from './types.js'
 
   let { label, startLabel, pauseLabel, resumeLabel, resetLabel, slotProps, rootProps, rootRef }: TimerProps = $props()
   const text = $derived(timerText({ label, startLabel, pauseLabel, resumeLabel, resetLabel }))

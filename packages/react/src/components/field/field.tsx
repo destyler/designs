@@ -1,7 +1,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { useId } from 'react'
 import { Field as UI } from '@destyler-kit/react'
-import { fieldText, type FieldProps } from '../../../../shared/Field'
+import { fieldText } from './model'
+import type { FieldProps } from './types'
 
 export function Field({
   label, description, error, disabled, required, readOnly, onValueChange,

@@ -2,11 +2,9 @@
 import { useSlotRecipe } from "../../styled-system/use-slot-recipe"
 import { computed, useId, watchPostEffect } from "vue"
 import { NumberInput as Primitive, useFieldContext } from "@destyler-kit/vue"
-import {
-  numberInputOptions,
-  type NumberInputProps,
-} from "../../../../shared/NumberInput"
-import { describeField } from "../../../../shared/switch-description"
+import { numberInputOptions } from "./model"
+import type { NumberInputProps } from "./types"
+import { describeField } from "../../hooks/field-api"
 
 const props = withDefaults(
   defineProps<Omit<NumberInputProps, "onValueChange">>(),

@@ -1,7 +1,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { createMemo, For, onCleanup } from 'solid-js'
 import { NavigationMenu as Primitive } from '@destyler-kit/solid/navigation-menu'
-import { navigationEscape, navigationFocusOut, navigationLinkClick, navigationLinkKeys, navigationTriggerDirection, prepareNavigationMenu, type NavigationMenuProps } from '../../../../shared/NavigationMenu'
+import { navigationEscape, navigationFocusOut, navigationLinkClick, navigationLinkKeys, navigationTriggerDirection, prepareNavigationMenu } from './model'
+import type { NavigationMenuProps } from './types'
 
 export function NavigationMenu(props: NavigationMenuProps) {
   const entries = createMemo(() => prepareNavigationMenu(props.label, props.items))

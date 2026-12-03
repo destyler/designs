@@ -1,7 +1,8 @@
 <script lang="ts">
   import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
   import { Pagination as UI } from '@destyler-kit/svelte'
-  import { paginationState, type PaginationProps } from '../../../../shared/Pagination.js'
+  import { paginationState } from './model.js'
+import type { PaginationProps } from './types.js'
 
   const props: PaginationProps = $props()
   let local = $state(initialPage())

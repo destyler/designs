@@ -1,2 +1,2 @@
 export { default as Menu } from "./menu.vue"
-export type { MenuProps, MenuItem } from "../../../../shared/Menu"
+export type { MenuProps, MenuItem } from "./types"

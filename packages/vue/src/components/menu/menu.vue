@@ -2,7 +2,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { computed, useId } from 'vue'
 import { Menu as Primitive } from '@destyler-kit/vue'
-import { allowMenuTab, emitMenuSelection, matchMenuClick, menuPosition, prepareMenu, preserveMenuOutsideFocus, type MenuProps } from '../../../../shared/Menu'
+import { allowMenuTab, emitMenuSelection, matchMenuClick, menuPosition, prepareMenu, preserveMenuOutsideFocus } from './model'
+import type { MenuProps } from './types'
 
 const props = defineProps<Omit<MenuProps, 'onSelect' | 'onOpenChange'>>()
 const emit = defineEmits<{ select: [value: string]; openChange: [open: boolean] }>()

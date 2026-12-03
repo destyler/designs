@@ -1,7 +1,6 @@
 {
   "extends": "../../examples/ready/svelte/tsconfig.json",
   "include": [
-    "src/**/*",
-    "../shared/**/*.ts"
+    "src/**/*"
   ]
 }

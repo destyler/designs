@@ -1,7 +1,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { createMemo, createSignal, createUniqueId, For } from 'solid-js';
 import { Dynamic as Primitive } from '@destyler-kit/solid/dynamic';
-import { addDynamicTag, dynamicHint, dynamicTranslations, resolveDynamic, type DynamicProps } from '../../../../shared/Dynamic';
+import { addDynamicTag, dynamicHint, dynamicTranslations, resolveDynamic } from './model'
+import type { DynamicProps } from './types';
 
 export function Dynamic(props: DynamicProps) {
   const config = createMemo(() => resolveDynamic(props));

@@ -1,2 +1,2 @@
 export { ScrollArea } from "./scroll-area"
-export type { ScrollAreaProps } from "../../../../shared/types"
+export type { ScrollAreaProps } from "./types"

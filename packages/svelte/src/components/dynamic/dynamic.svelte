@@ -1,7 +1,8 @@
 <script lang="ts">
   import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
   import { Dynamic as Primitive } from '@destyler-kit/svelte/dynamic';
-  import { addDynamicTag, dynamicHint, dynamicTranslations, resolveDynamic, type DynamicProps } from '../../../../shared/Dynamic.js';
+  import { addDynamicTag, dynamicHint, dynamicTranslations, resolveDynamic } from './model.js'
+import type { DynamicProps } from './types.js';
 
   const props: DynamicProps = $props();
   const id = $props.id();

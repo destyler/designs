@@ -1,2 +1,2 @@
 export { Collapsible } from "./collapsible"
-export type { CollapsibleProps } from "../../../../shared/types"
+export type { CollapsibleProps } from "./types"

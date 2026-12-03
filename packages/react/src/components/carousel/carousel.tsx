@@ -1,7 +1,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { useId, type ReactNode } from 'react'
 import { Carousel as Primitive } from '@destyler-kit/react'
-import { carouselPage, notifyCarouselPage, slideLabel, validateCarousel, type CarouselItem, type CarouselProps } from '../../../../shared/Carousel'
+import { carouselPage, notifyCarouselPage, slideLabel, validateCarousel } from './model'
+import type { CarouselItem, CarouselProps } from './types'
 
 export function Carousel({ label, items, onPageChange, renderSlide, slotProps }: CarouselProps & {
   renderSlide?: (item: CarouselItem, index: number) => ReactNode

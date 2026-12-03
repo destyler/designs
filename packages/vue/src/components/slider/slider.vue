@@ -3,7 +3,8 @@ import { useRecipeStyles } from "../../styled-system/use-slot-recipe"
 import { resolveOrientation } from "../../styled-system/recipe-contract"
 import { computed } from "vue"
 import { Slider as Primitive } from "@destyler-kit/vue"
-import { resolveSlider, type SliderProps } from "../../../../shared/Slider"
+import { resolveSlider } from "./model"
+import type { SliderProps } from "./types"
 
 defineOptions({ inheritAttrs: false })
 const props = defineProps<Omit<SliderProps, "onValueChange">>()

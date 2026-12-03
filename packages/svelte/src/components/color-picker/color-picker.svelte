@@ -2,7 +2,8 @@
   import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
   import { untrack } from 'svelte'
   import { ColorPicker as Primitive, parseColor } from '@destyler-kit/svelte/color-picker'
-  import { colorPickerModel, commitColorInput, handleColorInputKey, initialColor, type ColorPickerProps } from '../../../../shared/ColorPicker.js'
+  import { colorPickerModel, commitColorInput, handleColorInputKey, initialColor } from './model.js'
+import type { ColorPickerProps } from './types.js'
 
   const props: ColorPickerProps = $props()
   let local = $state(untrack(() => initialColor(props.defaultValue)))

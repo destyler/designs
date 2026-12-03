@@ -1,7 +1,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { createMemo, type JSX } from 'solid-js'
 import { ScrollArea as Primitive } from '@destyler-kit/solid/scroll-area'
-import { scrollAreaOptions, type ScrollAreaProps } from '../../../../shared/ScrollArea'
+import { scrollAreaOptions } from './model'
+import type { ScrollAreaProps } from './types'
 
 export function ScrollArea(props: ScrollAreaProps & { children?: JSX.Element }) {
   const options = createMemo(() => scrollAreaOptions(props))

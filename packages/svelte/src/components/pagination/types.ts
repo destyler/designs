@@ -1,0 +1,22 @@
+import type {
+  ReadySlotProps,
+  PaginationSlot,
+} from "../../styled-system/recipe-contract.js"
+
+export type PaginationProps = {
+  slotProps?: ReadySlotProps<PaginationSlot>
+  /** Accessible name of this navigation landmark. */
+  label: string
+  /** Total number of items, not number of pages. */
+  count: number
+  /** Positive integer items per page. Defaults to 10. */
+  pageSize?: number
+  /** Controlled, one-based page. */
+  page?: number
+  /** Initial uncontrolled, one-based page. Defaults to 1. */
+  defaultPage?: number
+  previousLabel?: string
+  nextLabel?: string
+  /** Called when the user requests a different page. */
+  onPageChange?: (page: number) => void
+}

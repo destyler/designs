@@ -4,7 +4,8 @@
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref.js'
   import { onMount } from 'svelte'
   import { Tooltip as Primitive } from '@destyler-kit/svelte/tooltip'
-  import { attachTooltipPolicy, tooltipPositioning, tooltipText, type TooltipProps } from '../../../../shared/Tooltip.js'
+  import { attachTooltipPolicy, tooltipPositioning, tooltipText } from './model.js'
+import type { TooltipProps } from './types.js'
 
   let { trigger, text, slotProps, rootProps, rootRef }: TooltipProps = $props()
   const copy = $derived(tooltipText({ trigger, text }))

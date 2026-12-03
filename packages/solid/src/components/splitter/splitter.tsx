@@ -2,7 +2,8 @@ import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { Splitter as Primitive } from '@destyler-kit/solid/splitter';
 import { createMemo, type JSX, createEffect, onCleanup, untrack } from 'solid-js';
-import { preventSplitterHover, resolveSplitter, splitterFirstSize, splitterPanels, type SplitterProps } from '../../../../shared/Splitter';
+import { preventSplitterHover, resolveSplitter, splitterFirstSize, splitterPanels } from './model'
+import type { SplitterProps } from './types';
 
 type Props = SplitterProps & {
   first?: JSX.Element;

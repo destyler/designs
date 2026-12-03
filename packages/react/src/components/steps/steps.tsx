@@ -1,7 +1,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { useState } from 'react'
 import { Steps as Primitive } from '@destyler-kit/react'
-import { prepareSteps, validateStepsIndex, type StepsProps } from '../../../../shared/Steps'
+import { prepareSteps, validateStepsIndex } from './model'
+import type { StepsProps } from './types'
 
 export function Steps(props: StepsProps) {
   const model = prepareSteps(props)

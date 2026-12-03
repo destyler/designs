@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { Separator as Primitive } from '@destyler-kit/vue';
-import type { SeparatorProps } from '../../../../shared/Separator';
+import type { SeparatorProps } from './types';
 
 defineOptions({ inheritAttrs: false });
 const props = defineProps<SeparatorProps>();

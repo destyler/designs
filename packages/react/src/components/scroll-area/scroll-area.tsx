@@ -1,7 +1,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import type { ReactNode } from 'react'
 import { ScrollArea as Primitive } from '@destyler-kit/react'
-import { scrollAreaOptions, type ScrollAreaProps } from '../../../../shared/ScrollArea'
+import { scrollAreaOptions } from './model'
+import type { ScrollAreaProps } from './types'
 
 export function ScrollArea(props: ScrollAreaProps & { children?: ReactNode }) {
   const { label, orientation, style } = scrollAreaOptions(props)

@@ -211,6 +211,16 @@ if (process.argv[2] === "--worker") {
             configFile: false,
             logLevel: "error",
             plugins: [await plugin()],
+            resolve: {
+              alias: {
+                "@toast-controller": join(
+                  root,
+                  "artifacts/ready-source",
+                  name,
+                  "components/toast/model.ts",
+                ),
+              },
+            },
             build: {
               outDir: folder,
               minify: false,

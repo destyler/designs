@@ -69,7 +69,7 @@ export type {
   TourStep,
   TourOutcome,
 } from "./components/tour/index.js"
-export { createToastController } from "../../shared/Toast.js"
+export { createToastController } from "./components/toast/model.js"
 export { Clipboard } from "./components/clipboard/index.js"
 export type { ClipboardProps } from "./components/clipboard/index.js"
 export { Edit } from "./components/edit/index.js"
@@ -87,3 +87,5 @@ export { Signature } from "./components/signature/index.js"
 export type { SignatureProps } from "./components/signature/index.js"
 export { Timer } from "./components/timer/index.js"
 export type { TimerProps } from "./components/timer/index.js"
+
+export type * from "./types.js"

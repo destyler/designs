@@ -1,7 +1,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { useId } from 'react'
 import { FileUpload as Primitive } from '@destyler-kit/react'
-import { fileUploadOptions, fileUploadStatus, fileUploadTranslations, returnFileUploadFocus, type FileUploadProps } from '../../../../shared/FileUpload'
+import { fileUploadOptions, fileUploadStatus, fileUploadTranslations, returnFileUploadFocus } from './model'
+import type { FileUploadProps } from './types'
 
 export function FileUpload(props: FileUploadProps) {
   const id = useId()

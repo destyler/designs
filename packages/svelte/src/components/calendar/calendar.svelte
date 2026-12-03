@@ -3,8 +3,8 @@
   import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref.js'
   import { Calendar as Primitive, parseDate } from '@destyler-kit/svelte/calendar'
-  import { calendarConstraints, calendarDate, handleCalendarGridKey } from '../../../../shared/Calendar.js'
-  import type { CalendarProps } from '../../../../shared/Calendar.js'
+  import { calendarConstraints, calendarDate, handleCalendarGridKey } from './model.js'
+  import type { CalendarProps } from './types.js'
 
   const parseIsoDate = (iso: string) => parseDate(iso)
 

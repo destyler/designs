@@ -4,4 +4,4 @@ export type {
   NavigationMenuItem,
   NavigationMenuLink,
   NavigationMenuGroup,
-} from "../../../../shared/NavigationMenu"
+} from "./types"

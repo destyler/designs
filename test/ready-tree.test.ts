@@ -136,7 +136,7 @@ if (process.argv[2] === "--worker") {
 } else
   test("Ready Tree validates globally unique node IDs, bounded depth and state values", async () => {
     const { treeModel, treeState, treeLabel } =
-      await import("../artifacts/ready-source/Tree.ts")
+      await import("../artifacts/ready-source/react/components/tree/model.ts")
     const leaf = { value: "a", label: "A" }
     const known = treeModel([
       { value: "root", label: "Root", children: [leaf] },

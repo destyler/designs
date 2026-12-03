@@ -74,7 +74,7 @@ if (process.argv[2] === "--ready-fixture") {
 } else {
   test("Ready ScrollArea validates its name, height and axis", async () => {
     const { scrollAreaOptions } =
-      await import("../artifacts/ready-source/ScrollArea.ts")
+      await import("../artifacts/ready-source/react/components/scroll-area/model.ts")
     assert.throws(() => scrollAreaOptions({ label: " " }), /label/)
     assert.throws(
       () => scrollAreaOptions({ label: "Activity", maxHeight: 0 }),

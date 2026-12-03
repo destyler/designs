@@ -1,8 +1,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { useEffect, useId, useState } from 'react';
 import { useSignature } from '@destyler-kit/react';
-import { createSignatureSession, signatureClearButton, signatureDrawing, signatureHint, signatureLabels,
-  signatureStatus, signatureSurface, type SignatureProps } from '../../../../shared/Signature';
+import { createSignatureSession, signatureClearButton, signatureDrawing, signatureHint, signatureLabels, signatureStatus, signatureSurface } from './model'
+import type { SignatureProps } from './types';
 
 export function Signature(props: SignatureProps) {
   const [session] = useState(createSignatureSession);

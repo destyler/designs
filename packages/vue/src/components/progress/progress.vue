@@ -2,7 +2,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { computed, useId } from 'vue';
 import { Progress as Primitive } from '@destyler-kit/vue';
-import { resolveProgress, type ProgressProps } from '../../../../shared/Progress';
+import { resolveProgress } from './model'
+import type { ProgressProps } from './types';
 
 const props = defineProps<ProgressProps>();
 const labelId = useId();

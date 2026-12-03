@@ -2,7 +2,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { computed, ref } from 'vue'
 import { Steps as Primitive } from '@destyler-kit/vue'
-import { prepareSteps, validateStepsIndex, type StepsProps } from '../../../../shared/Steps'
+import { prepareSteps, validateStepsIndex } from './model'
+import type { StepsProps } from './types'
 
 const props = defineProps<Omit<StepsProps, 'onStepChange'>>()
 const emit = defineEmits<{ 'update:step': [step: number]; stepChange: [step: number] }>()

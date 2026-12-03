@@ -3,8 +3,8 @@
   import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref.js'
   import { Breadcrumbs as Primitive } from '@destyler-kit/svelte/breadcrumbs'
-  import { prepareBreadcrumbs } from '../../../../shared/Breadcrumbs.js'
-  import type { BreadcrumbsItem, BreadcrumbsProps } from '../../../../shared/Breadcrumbs.js'
+  import { prepareBreadcrumbs } from './model.js'
+  import type { BreadcrumbsItem, BreadcrumbsProps } from './types.js'
 
   let { items, label = 'Breadcrumb', separator = '/', onNavigate, slotProps, rootProps, rootRef }:
     BreadcrumbsProps & { onNavigate?: (event: MouseEvent, item: BreadcrumbsItem) => void } = $props()

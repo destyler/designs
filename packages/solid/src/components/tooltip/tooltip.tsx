@@ -2,7 +2,8 @@ import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { createMemo, createSignal, onCleanup, onMount, createEffect, untrack } from 'solid-js'
 import { Tooltip as Primitive } from '@destyler-kit/solid/tooltip'
-import { attachTooltipPolicy, tooltipPositioning, tooltipText, type TooltipProps } from '../../../../shared/Tooltip'
+import { attachTooltipPolicy, tooltipPositioning, tooltipText } from './model'
+import type { TooltipProps } from './types'
 
 export function Tooltip(props: TooltipProps) {
   let root: HTMLDivElement | undefined

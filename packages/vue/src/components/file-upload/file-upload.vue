@@ -2,7 +2,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { computed, useId } from 'vue'
 import { FileUpload as Primitive } from '@destyler-kit/vue'
-import { fileUploadOptions, fileUploadStatus, fileUploadTranslations, returnFileUploadFocus, type FileUploadProps } from '../../../../shared/FileUpload'
+import { fileUploadOptions, fileUploadStatus, fileUploadTranslations, returnFileUploadFocus } from './model'
+import type { FileUploadProps } from './types'
 
 const props = withDefaults(defineProps<Omit<FileUploadProps, 'onFilesChange'>>(), { disabled: undefined })
 defineOptions({ inheritAttrs: false })

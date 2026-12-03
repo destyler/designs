@@ -1,2 +1,2 @@
 export { default as Toggle } from "./toggle.vue"
-export type { ToggleProps } from "../../../../shared/types"
+export type { ToggleProps } from "./types"

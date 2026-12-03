@@ -5,7 +5,7 @@ import { join } from "node:path"
 import test from "node:test"
 import { fileURLToPath, pathToFileURL } from "node:url"
 import { build } from "vite"
-import { resolveSplitter } from "../artifacts/ready-source/Splitter.ts"
+import { resolveSplitter } from "../artifacts/ready-source/react/components/splitter/model.ts"
 
 const filename = fileURLToPath(import.meta.url)
 const root = fileURLToPath(new URL("../", import.meta.url))

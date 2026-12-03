@@ -1,2 +1,2 @@
 export { default as Collapse } from "./collapse.vue"
-export type { CollapseProps } from "../../../../shared/types"
+export type { CollapseProps } from "./types"

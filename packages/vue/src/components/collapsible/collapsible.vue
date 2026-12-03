@@ -2,8 +2,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { computed } from 'vue';
 import { Collapsible as Primitive } from '@destyler-kit/vue';
-import type { CollapsibleProps } from '../../../../shared/Collapsible';
-import { validateAccessibleText } from '../../../../shared/accessible-text';
+import type { CollapsibleProps } from './types';
+import { validateAccessibleText } from '../../utils/accessible-text';
 
 const props = withDefaults(defineProps<Omit<CollapsibleProps, 'onOpenChange'>>(), {
   open: undefined, defaultOpen: undefined, disabled: undefined,

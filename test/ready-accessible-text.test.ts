@@ -3,7 +3,10 @@ import assert from "node:assert/strict"
 import { readFile } from "node:fs/promises"
 import ts from "typescript"
 const source = await readFile(
-  new URL("../artifacts/ready-source/accessible-text.ts", import.meta.url),
+  new URL(
+    "../artifacts/ready-source/react/utils/accessible-text.ts",
+    import.meta.url,
+  ),
   "utf8",
 )
 const { outputText } = ts.transpileModule(source, {
@@ -39,5 +42,19 @@ test("Required naming validation ships with the packed source package", async ()
       "utf8",
     ),
   )
-  assert.ok(pkg.files.includes("accessible-text.ts"))
+  for (const framework of ["react", "vue", "solid", "svelte"]) {
+    assert.ok(pkg.files.includes(framework))
+    assert.match(
+      await readFile(
+        new URL(
+          "../artifacts/ready-source/" +
+            framework +
+            "/utils/accessible-text.ts",
+          import.meta.url,
+        ),
+        "utf8",
+      ),
+      /export function validateAccessibleText/,
+    )
+  }
 })

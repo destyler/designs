@@ -1,7 +1,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { useId, useLayoutEffect, useRef, useState } from 'react'
 import { ColorPicker as Primitive, parseColor } from '@destyler-kit/react'
-import { colorPickerModel, commitColorInput, handleColorInputKey, initialColor, type ColorPickerProps } from '../../../../shared/ColorPicker'
+import { colorPickerModel, commitColorInput, handleColorInputKey, initialColor } from './model'
+import type { ColorPickerProps } from './types'
 
 export function ColorPicker(props: ColorPickerProps) {
   const [local, setLocal] = useState(() => initialColor(props.defaultValue))

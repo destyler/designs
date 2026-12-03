@@ -2,7 +2,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { computed, nextTick, useId } from 'vue'
 import { Field as UI } from '@destyler-kit/vue'
-import { fieldText, type FieldProps } from '../../../../shared/Field'
+import { fieldText } from './model'
+import type { FieldProps } from './types'
 
 const props = withDefaults(defineProps<Omit<FieldProps, 'onValueChange'>>(), {
   disabled: undefined, required: undefined, readOnly: undefined,

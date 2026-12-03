@@ -4,8 +4,8 @@
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref.js'
   import type { Snippet } from 'svelte'
   import { Collapse as Primitive } from '@destyler-kit/svelte/collapse'
-  import { collapseItems, collapseValue } from '../../../../shared/Collapse.js'
-  import type { CollapseItem, CollapseProps } from '../../../../shared/Collapse.js'
+  import { collapseItems, collapseValue } from './model.js'
+  import type { CollapseItem, CollapseProps } from './types.js'
 
   let { items, value, defaultValue, multiple, collapsible, disabled, orientation = 'vertical',
     headingLevel = 3, onValueChange, panel, slotProps, rootProps, rootRef }: CollapseProps & { panel?: Snippet<[CollapseItem]> } = $props()

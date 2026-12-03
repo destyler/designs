@@ -1,7 +1,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { useId } from 'react';
 import { Progress as Primitive } from '@destyler-kit/react';
-import { resolveProgress, type ProgressProps } from '../../../../shared/Progress';
+import { resolveProgress } from './model'
+import type { ProgressProps } from './types';
 
 export function Progress(props: ProgressProps) {
   const labelId = useId();

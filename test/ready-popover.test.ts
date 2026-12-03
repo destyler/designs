@@ -252,7 +252,7 @@ if (process.argv[2] !== "--worker")
             entry,
             code +
               `
-export { popoverText } from '${root}artifacts/ready-source/Popover.ts'`,
+export { popoverText } from '${root}artifacts/ready-source/react/components/popover/model.ts'`,
           )
           const { build } = await import("vite")
           await build({

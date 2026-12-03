@@ -2,8 +2,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { computed, onBeforeUnmount, ref, useId } from 'vue';
 import { useHoverCard } from '@destyler-kit/vue';
-import { createHoverCardIntent, hoverCardPart, hoverCardPositioning, hoverCardTiming,
-  resolveHoverCard, type HoverCardProps } from '../../../../shared/HoverCard';
+import { createHoverCardIntent, hoverCardPart, hoverCardPositioning, hoverCardTiming, resolveHoverCard } from './model'
+import type { HoverCardProps } from './types';
 
 defineOptions({ inheritAttrs: false });
 const props = defineProps<HoverCardProps>();

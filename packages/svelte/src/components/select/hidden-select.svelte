@@ -1,5 +1,5 @@
 <script lang="ts">
- import { mergeDescriptionIds } from '../../../../shared/field-api.js'
+ import { mergeDescriptionIds } from '../../hooks/field-api.js'
  import { useSelectContext } from '@destyler-kit/svelte/select'
  import { useFieldContext } from '@destyler-kit/svelte/field'
  let {descriptionId,errorId,emptyId,invalid}:{descriptionId?:string;errorId?:string;emptyId?:string;invalid?:boolean}=$props()

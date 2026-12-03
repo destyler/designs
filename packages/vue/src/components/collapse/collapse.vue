@@ -3,8 +3,8 @@ import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { computed, ref, watch } from 'vue'
 import { Collapse as Primitive } from '@destyler-kit/vue'
-import { collapseItems, collapseValue } from '../../../../shared/Collapse'
-import type { CollapseItem, CollapseProps } from '../../../../shared/Collapse'
+import { collapseItems, collapseValue } from './model'
+import type { CollapseItem, CollapseProps } from './types'
 
 const props = defineProps<Omit<CollapseProps, 'onValueChange'>>()
 const emit = defineEmits<{ 'update:value': [value: string[]]; valueChange: [value: string[]] }>()

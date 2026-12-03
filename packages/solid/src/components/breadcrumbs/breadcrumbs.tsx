@@ -2,10 +2,10 @@ import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { createEffect, onCleanup, untrack, createMemo, For, Show } from 'solid-js'
 import { Breadcrumbs as Primitive } from '@destyler-kit/solid/breadcrumbs'
-import { prepareBreadcrumbs } from '../../../../shared/Breadcrumbs'
-import type { BreadcrumbsItem, BreadcrumbsProps } from '../../../../shared/Breadcrumbs'
+import { prepareBreadcrumbs } from './model'
+import type { BreadcrumbsItem, BreadcrumbsProps } from './types'
 
-export type { BreadcrumbsItem, BreadcrumbsProps } from '../../../../shared/Breadcrumbs'
+export type { BreadcrumbsItem, BreadcrumbsProps } from './types'
 
 export function Breadcrumbs(props: BreadcrumbsProps & { onNavigate?: (event: MouseEvent, item: BreadcrumbsItem) => void }) {
   const trail = createMemo(() => prepareBreadcrumbs(props.items))

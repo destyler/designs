@@ -1,8 +1,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import type { ReactNode } from 'react';
 import { Collapsible as Primitive } from '@destyler-kit/react';
-import type { CollapsibleProps } from '../../../../shared/Collapsible';
-import { validateAccessibleText } from '../../../../shared/accessible-text';
+import type { CollapsibleProps } from './types';
+import { validateAccessibleText } from '../../utils/accessible-text';
 
 export function Collapsible({ trigger, open, defaultOpen, disabled, onOpenChange, children, slotProps }: CollapsibleProps & { children?: ReactNode }) {
   const text = validateAccessibleText(trigger, 'Collapsible', 'trigger');

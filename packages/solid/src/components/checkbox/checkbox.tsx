@@ -1,5 +1,5 @@
-import { resolveFieldApi } from "../../../../shared/field-api"
-import { validateAccessibleText } from "../../../../shared/accessible-text"
+import { resolveFieldApi } from "../../hooks/field-api"
+import { validateAccessibleText } from "../../utils/accessible-text"
 import type { CheckboxProps } from "./types"
 import {
   createSignal,

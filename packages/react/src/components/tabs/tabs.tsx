@@ -3,10 +3,10 @@ import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import type { ReactNode } from 'react'
 import { Tabs as Primitive } from '@destyler-kit/react'
-import { validateTabs } from '../../../../shared/Tabs.model'
-import type { TabsItem, TabsProps } from '../../../../shared/Tabs.types'
+import { validateTabs } from './model'
+import type { TabsItem, TabsProps } from './types'
 
-export type { TabsItem, TabsProps } from '../../../../shared/Tabs.types'
+export type { TabsItem, TabsProps } from './types'
 
 export function Tabs({
   label, items, value, defaultValue,

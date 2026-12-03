@@ -1,8 +1,8 @@
 "use client"
 
-import { resolveFieldApi } from "../../../../shared/field-api"
-import { resolveSingleSelection, toSingleSelection, validateSelectOptions } from "../../../../shared/select-options"
-import { validateAccessibleText } from "../../../../shared/accessible-text"
+import { resolveFieldApi } from "../../hooks/field-api"
+import { resolveSingleSelection, toSingleSelection, validateSelectOptions } from "./model"
+import { validateAccessibleText } from "../../utils/accessible-text"
 import type { SelectProps } from "./types"
 import { HiddenSelect } from "./hidden-select"
 

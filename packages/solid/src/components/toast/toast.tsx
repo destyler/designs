@@ -2,8 +2,9 @@ import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { createEffect, onCleanup, createMemo, untrack } from 'solid-js'
 import { Toast as Primitive, Toaster, createToaster } from '@destyler-kit/solid/toast'
-import { bindToastHost, readyToastGroup, toastMessageView, type ToastProps } from '../../../../shared/Toast'
-import { validateAccessibleText } from '../../../../shared/accessible-text'
+import { bindToastHost, readyToastGroup, toastMessageView } from './model'
+import type { ToastProps } from './types'
+import { validateAccessibleText } from '../../utils/accessible-text'
 
 export function Toast(props: ToastProps) {
   const toaster = createToaster(readyToastGroup)

@@ -2,7 +2,7 @@
 import { useSlotRecipe } from "../../styled-system/use-slot-recipe"
 import { useNativeControlRef } from "../../hooks/use-component-refs"
 import type { DialogProps } from "./types"
-import { validateAccessibleText } from "../../../../shared/accessible-text"
+import { validateAccessibleText } from "../../utils/accessible-text"
 import { ref, computed, useId } from "vue"
 import { Dialog } from "@destyler-kit/vue"
 const props = withDefaults(defineProps<Omit<DialogProps, "onOpenChange">>(), {

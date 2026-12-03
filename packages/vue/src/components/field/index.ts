@@ -1,2 +1,2 @@
 export { default as Field } from "./field.vue"
-export type { FieldProps } from "../../../../shared/types"
+export type { FieldProps } from "./types"

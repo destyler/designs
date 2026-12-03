@@ -7,11 +7,8 @@ import {
 import { resolveRecipeStyles } from "../../styled-system/use-slot-recipe"
 import { resolveOrientation } from "../../styled-system/recipe-contract"
 import { useId, useMemo } from "react"
-import {
-  radioItemIds,
-  validateRadioGroup,
-  type RadioGroupProps,
-} from "../../../../shared/RadioGroup"
+import { radioItemIds, validateRadioGroup } from "./model"
+import type { RadioGroupProps } from "./types"
 
 export function RadioGroup({
   label,

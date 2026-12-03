@@ -3,7 +3,8 @@
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref.js'
   import { onDestroy, untrack } from 'svelte';
   import { useTour } from '@destyler-kit/svelte/tour';
-  import { createTourSession, prepareTour, tourDialogProps, tourLabel, tourOptions, type TourProps } from '../../../../shared/Tour.js';
+  import { createTourSession, prepareTour, tourDialogProps, tourLabel, tourOptions } from './model.js'
+import type { TourProps } from './types.js';
 
   const props: TourProps = $props();
   const id = $props.id();

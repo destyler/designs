@@ -3,7 +3,8 @@ import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { computed, onMounted, onUnmounted, ref, useId, watch } from 'vue'
 import { Clipboard as Primitive } from '@destyler-kit/vue'
-import { attachClipboard, clipboardStatus, clipboardText, type ClipboardPhase, type ClipboardProps } from '../../../../shared/Clipboard'
+import { attachClipboard, clipboardStatus, clipboardText } from './model'
+import type { ClipboardPhase, ClipboardProps } from './types'
 
 const props = defineProps<ClipboardProps>()
 const root = ref<HTMLDivElement>()

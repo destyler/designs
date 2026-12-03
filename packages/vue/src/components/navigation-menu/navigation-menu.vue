@@ -2,7 +2,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { computed } from 'vue'
 import { NavigationMenu as Primitive } from '@destyler-kit/vue'
-import { navigationEscape, navigationFocusOut, navigationLinkClick, navigationLinkKeys, navigationTriggerDirection, prepareNavigationMenu, type NavigationMenuProps } from '../../../../shared/NavigationMenu'
+import { navigationEscape, navigationFocusOut, navigationLinkClick, navigationLinkKeys, navigationTriggerDirection, prepareNavigationMenu } from './model'
+import type { NavigationMenuProps } from './types'
 
 const props = defineProps<Omit<NavigationMenuProps, 'onValueChange'>>()
 const emit = defineEmits<{ valueChange: [value: string | null] }>()

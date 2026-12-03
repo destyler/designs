@@ -277,7 +277,7 @@ if (process.argv[2] !== "--worker")
             entry,
             code +
               `
-export { floatingPanelText } from '${root}artifacts/ready-source/FloatingPanel.ts'`,
+export { floatingPanelText } from '${root}artifacts/ready-source/react/components/floating-panel/model.ts'`,
           )
           const { build } = await import("vite")
           await build({

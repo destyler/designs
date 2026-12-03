@@ -2,7 +2,8 @@
   import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
   import type { Snippet } from 'svelte'
   import { ScrollArea as Primitive } from '@destyler-kit/svelte/scroll-area'
-  import { scrollAreaOptions, type ScrollAreaProps } from '../../../../shared/ScrollArea.js'
+  import { scrollAreaOptions } from './model.js'
+import type { ScrollAreaProps } from './types.js'
 
   const props: ScrollAreaProps & { children?: Snippet } = $props()
   const options = $derived(scrollAreaOptions(props))

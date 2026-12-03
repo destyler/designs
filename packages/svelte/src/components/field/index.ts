@@ -1,2 +1,2 @@
 export { default as Field } from "./field.svelte"
-export type { FieldProps } from "../../../../shared/types.js"
+export type { FieldProps } from "./types.js"

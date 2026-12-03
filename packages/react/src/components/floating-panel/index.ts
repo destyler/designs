@@ -1,2 +1,2 @@
 export { FloatingPanel } from "./floating-panel"
-export type { FloatingPanelProps } from "../../../../shared/FloatingPanel"
+export type { FloatingPanelProps } from "./types"

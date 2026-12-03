@@ -1,2 +1,2 @@
 export { RadioGroup } from "./radio-group"
-export type { RadioGroupProps } from "../../../../shared/types"
+export type { RadioGroupProps } from "./types"

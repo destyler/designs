@@ -2,10 +2,10 @@ import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { createMemo, For, Show, createEffect, onCleanup, untrack } from 'solid-js'
 import { Tree as Primitive, createTreeCollection } from '@destyler-kit/solid/tree'
-import { treeLabel, treeModel, treeState } from '../../../../shared/Tree'
-import type { TreeNode, TreeProps } from '../../../../shared/Tree'
+import { treeLabel, treeModel, treeState } from './model'
+import type { TreeNode, TreeProps } from './types'
 
-export type { TreeNode, TreeProps } from '../../../../shared/Tree'
+export type { TreeNode, TreeProps } from './types'
 
 function Node(props: { node: TreeNode; indexPath: number[]; slotProps: TreeProps["slotProps"] }) {
   return <Primitive.NodeProvider node={props.node} indexPath={props.indexPath}>

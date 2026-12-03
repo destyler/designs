@@ -2,7 +2,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { computed, ref, useId } from 'vue';
 import { Dynamic as Primitive } from '@destyler-kit/vue';
-import { addDynamicTag, dynamicHint, dynamicTranslations, resolveDynamic, type DynamicProps } from '../../../../shared/Dynamic';
+import { addDynamicTag, dynamicHint, dynamicTranslations, resolveDynamic } from './model'
+import type { DynamicProps } from './types';
 
 defineOptions({ inheritAttrs: false });
 const props = defineProps<Omit<DynamicProps, 'onValueChange'>>();

@@ -1,7 +1,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { createMemo, createSignal, For, Show } from 'solid-js'
 import { Steps as Primitive } from '@destyler-kit/solid/steps'
-import { prepareSteps, validateStepsIndex, type StepsProps } from '../../../../shared/Steps'
+import { prepareSteps, validateStepsIndex } from './model'
+import type { StepsProps } from './types'
 
 export function Steps(props: StepsProps) {
   const model = createMemo(() => prepareSteps(props))

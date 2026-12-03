@@ -3,11 +3,8 @@ import { useRecipeStyles } from "../../styled-system/use-slot-recipe"
 import { resolveOrientation } from "../../styled-system/recipe-contract"
 import { computed, useId } from "vue"
 import { Radio as Primitive } from "@destyler-kit/vue"
-import {
-  radioItemIds,
-  validateRadioGroup,
-  type RadioGroupProps,
-} from "../../../../shared/RadioGroup"
+import { radioItemIds, validateRadioGroup } from "./model"
+import type { RadioGroupProps } from "./types"
 
 const props = withDefaults(
   defineProps<Omit<RadioGroupProps, "onValueChange">>(),

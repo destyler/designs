@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { useSlotRecipe } from "../../styled-system/use-slot-recipe"
 import { useNativeControlRef } from "../../hooks/use-component-refs"
-import { resolveFieldApi } from "../../../../shared/field-api"
-import { resolveSingleSelection, toSingleSelection, validateSelectOptions } from "../../../../shared/select-options"
-import { validateAccessibleText } from "../../../../shared/accessible-text"
+import { resolveFieldApi } from "../../hooks/field-api"
+import { resolveSingleSelection, toSingleSelection, validateSelectOptions } from "./model"
+import { validateAccessibleText } from "../../utils/accessible-text"
 import { ref, computed, nextTick, watchPostEffect, useId } from "vue"
 import {
   Select,

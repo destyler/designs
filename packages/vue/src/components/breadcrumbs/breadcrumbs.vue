@@ -3,8 +3,8 @@ import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { computed, ref, watch } from 'vue'
 import { Breadcrumbs as Primitive } from '@destyler-kit/vue'
-import { prepareBreadcrumbs } from '../../../../shared/Breadcrumbs'
-import type { BreadcrumbsItem, BreadcrumbsProps } from '../../../../shared/Breadcrumbs'
+import { prepareBreadcrumbs } from './model'
+import type { BreadcrumbsItem, BreadcrumbsProps } from './types'
 
 const props = withDefaults(defineProps<BreadcrumbsProps>(), { label: 'Breadcrumb', separator: '/' })
 const emit = defineEmits<{ navigate: [event: MouseEvent, item: BreadcrumbsItem] }>()

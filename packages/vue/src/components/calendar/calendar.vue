@@ -3,8 +3,8 @@ import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { computed, ref, watch } from 'vue'
 import { Calendar as Primitive, parseDate } from '@destyler-kit/vue'
-import { calendarConstraints, calendarDate, handleCalendarGridKey } from '../../../../shared/Calendar'
-import type { CalendarProps } from '../../../../shared/Calendar'
+import { calendarConstraints, calendarDate, handleCalendarGridKey } from './model'
+import type { CalendarProps } from './types'
 
 const parseIsoDate = (iso: string) => parseDate(iso)
 

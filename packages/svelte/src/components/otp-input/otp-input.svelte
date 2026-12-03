@@ -4,8 +4,8 @@ import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref.js'
   import { onMount } from 'svelte'
   import { OtpInput as Primitive } from '@destyler-kit/svelte/otp-input'
-  import { otpComplete, otpDigitCount, otpDigits, otpLabel, otpPaste, otpProposedDigits, syncOtpDigits, watchOtpReset } from '../../../../shared/OTPInput.js'
-  import type { OTPInputProps } from '../../../../shared/OTPInput.js'
+  import { otpComplete, otpDigitCount, otpDigits, otpLabel, otpPaste, otpProposedDigits, syncOtpDigits, watchOtpReset } from './model.js'
+  import type { OTPInputProps } from './types.js'
 
   let { label, length, name, value, defaultValue, required, disabled, mask, onValueChange, slotProps, rootProps, rootRef }: OTPInputProps = $props()
   const count = $derived(otpDigitCount(length))

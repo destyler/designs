@@ -3,7 +3,8 @@ import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { useTour } from '@destyler-kit/vue';
-import { createTourSession, prepareTour, tourDialogProps, tourLabel, tourOptions, type TourOutcome, type TourProps } from '../../../../shared/Tour';
+import { createTourSession, prepareTour, tourDialogProps, tourLabel, tourOptions } from './model'
+import type { TourOutcome, TourProps } from './types';
 
 defineOptions({ inheritAttrs: false });
 const props = defineProps<Omit<TourProps, 'onEnd'>>();

@@ -1,7 +1,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { useId } from 'react'
 import { Menu as Primitive } from '@destyler-kit/react'
-import { allowMenuTab, emitMenuSelection, matchMenuClick, menuPosition, prepareMenu, preserveMenuOutsideFocus, type MenuProps } from '../../../../shared/Menu'
+import { allowMenuTab, emitMenuSelection, matchMenuClick, menuPosition, prepareMenu, preserveMenuOutsideFocus } from './model'
+import type { MenuProps } from './types'
 
 export function Menu({ trigger, items, onSelect, onOpenChange, slotProps }: MenuProps) {
   const id = useId()

@@ -1,2 +1,2 @@
 export { Dynamic } from "./dynamic"
-export type { DynamicProps } from "../../../../shared/Dynamic"
+export type { DynamicProps } from "./types"

@@ -2,11 +2,9 @@ import { createSlotRecipe } from "../../styled-system/create-slot-recipe"
 import { createEffect, createMemo, createUniqueId, Show } from "solid-js"
 import { NumberInput as Primitive } from "@destyler-kit/solid/number-input"
 import { useFieldContext } from "@destyler-kit/solid/field"
-import {
-  numberInputOptions,
-  type NumberInputProps,
-} from "../../../../shared/NumberInput"
-import { describeField } from "../../../../shared/switch-description"
+import { numberInputOptions } from "./model"
+import type { NumberInputProps } from "./types"
+import { describeField } from "../../hooks/field-api"
 
 export function NumberInput(props: NumberInputProps) {
   const id = createUniqueId()

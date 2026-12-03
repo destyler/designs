@@ -1,7 +1,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { createMemo, createUniqueId } from 'solid-js';
 import { Progress as Primitive } from '@destyler-kit/solid';
-import { resolveProgress, type ProgressProps } from '../../../../shared/Progress';
+import { resolveProgress } from './model'
+import type { ProgressProps } from './types';
 
 export function Progress(props: ProgressProps) {
   const labelId = createUniqueId();

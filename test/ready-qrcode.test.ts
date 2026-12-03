@@ -126,7 +126,7 @@ if (process.argv[2] === "--worker") {
   assert.equal(requests, 0)
   await win.happyDOM.close()
 } else {
-  const state = `import { prepareQRCode } from '../../artifacts/ready-source/QRCode'; window.qrValidation = prepareQRCode;
+  const state = `import { prepareQRCode } from '../../artifacts/ready-source/react/components/qr-code/model'; window.qrValidation = prepareQRCode;
     export const initial = ${JSON.stringify(initial)};
     export const changed = ${JSON.stringify(changed)};
     export const max = ${JSON.stringify(max)};`

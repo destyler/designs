@@ -1,2 +1,2 @@
 export { Slider } from "./slider"
-export type { SliderProps } from "../../../../shared/types"
+export type { SliderProps } from "./types"

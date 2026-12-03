@@ -2,7 +2,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { computed } from 'vue'
 import { QrCode as Primitive } from '@destyler-kit/vue'
-import { prepareQRCode, qrEncoding, type QRCodeProps } from '../../../../shared/QRCode'
+import { prepareQRCode, qrEncoding } from './model'
+import type { QRCodeProps } from './types'
 
 const props = defineProps<QRCodeProps>()
 const code = computed(() => prepareQRCode(props))

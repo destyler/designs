@@ -1,2 +1,2 @@
 export { Avatar } from "./avatar"
-export type { AvatarProps } from "../../../../shared/types"
+export type { AvatarProps } from "./types"

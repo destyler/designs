@@ -3,7 +3,8 @@ import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { Splitter as Primitive } from '@destyler-kit/vue';
 import { computed, ref, watch } from 'vue';
-import { preventSplitterHover, resolveSplitter, splitterFirstSize, splitterPanels, type SplitterProps } from '../../../../shared/Splitter';
+import { preventSplitterHover, resolveSplitter, splitterFirstSize, splitterPanels } from './model'
+import type { SplitterProps } from './types';
 
 defineOptions({ inheritAttrs: false });
 const props = defineProps<Omit<SplitterProps, 'onSizeChange'>>();

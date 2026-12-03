@@ -2,7 +2,8 @@
   import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
   import type { Snippet } from 'svelte'
   import { Carousel as Primitive } from '@destyler-kit/svelte/carousel'
-  import { carouselPage, notifyCarouselPage, slideLabel, validateCarousel, type CarouselItem, type CarouselProps } from '../../../../shared/Carousel.js'
+  import { carouselPage, notifyCarouselPage, slideLabel, validateCarousel } from './model.js'
+import type { CarouselItem, CarouselProps } from './types.js'
 
   let { label, items, onPageChange, slide, slotProps }: CarouselProps & { slide?: Snippet<[CarouselItem, number]> } = $props()
   const rootId = $props.id()

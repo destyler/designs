@@ -4,8 +4,8 @@
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref.js'
   import type { Snippet } from 'svelte'
   import { Tabs as Primitive } from '@destyler-kit/svelte/tabs'
-  import { validateTabs } from '../../../../shared/Tabs.model.js'
-  import type { TabsItem, TabsProps } from '../../../../shared/Tabs.types.js'
+  import { validateTabs } from './model.js'
+  import type { TabsItem, TabsProps } from './types.js'
 
   let { label, items, value, defaultValue, orientation = 'horizontal', activationMode = 'automatic',
     onValueChange, panel, slotProps, rootProps, rootRef }: TabsProps & { panel?: Snippet<[TabsItem]> } = $props()

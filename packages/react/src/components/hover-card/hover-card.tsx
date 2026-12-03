@@ -1,8 +1,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { useEffect, useId, useState } from 'react';
 import { useHoverCard } from '@destyler-kit/react';
-import { createHoverCardIntent, hoverCardPart, hoverCardPositioning, hoverCardTiming,
-  resolveHoverCard, type HoverCardProps } from '../../../../shared/HoverCard';
+import { createHoverCardIntent, hoverCardPart, hoverCardPositioning, hoverCardTiming, resolveHoverCard } from './model'
+import type { HoverCardProps } from './types';
 
 export function HoverCard(props: HoverCardProps) {
   const config = resolveHoverCard(props);

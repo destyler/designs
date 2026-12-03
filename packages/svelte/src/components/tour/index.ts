@@ -3,4 +3,4 @@ export type {
   TourProps,
   TourStep,
   TourOutcome,
-} from "../../../../shared/Tour.js"
+} from "./types.js"

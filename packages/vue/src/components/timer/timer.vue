@@ -3,7 +3,8 @@ import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { computed, ref, watch } from 'vue'
 import { Timer as Primitive } from '@destyler-kit/vue'
-import { readyTimerInterval, resetReadyTimer, timerAction, timerActionLabel, timerDisplay, timerText, type TimerProps } from '../../../../shared/Timer'
+import { readyTimerInterval, resetReadyTimer, timerAction, timerActionLabel, timerDisplay, timerText } from './model'
+import type { TimerProps } from './types'
 
 const props = defineProps<TimerProps>()
 const text = computed(() => timerText(props))

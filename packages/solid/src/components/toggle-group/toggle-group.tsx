@@ -2,9 +2,10 @@ import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { For, createMemo, createEffect, onCleanup, untrack } from 'solid-js'
 import { ToggleGroup as Primitive } from '@destyler-kit/solid/toggle-group'
-import { toggleGroupModel, type ToggleGroupProps } from '../../../../shared/ToggleGroup'
+import { toggleGroupModel } from './model'
+import type { ToggleGroupProps } from './types'
 
-export type { ToggleGroupItem, ToggleGroupProps } from '../../../../shared/ToggleGroup'
+export type { ToggleGroupItem, ToggleGroupProps } from './types'
 
 export function ToggleGroup(props: ToggleGroupProps) {
   const model = createMemo(() => toggleGroupModel(props))

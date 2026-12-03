@@ -4,8 +4,9 @@
   import { untrack } from 'svelte'
   import { Combobox as Primitive, createListCollection } from '@destyler-kit/svelte/combobox'
   import { useFieldContext } from '@destyler-kit/svelte/field'
-  import { comboboxOptions, comboboxPosition, comboboxText, comboboxTranslations, filterCombobox, selectedCombobox, type ComboboxProps } from '../../../../shared/Combobox.js'
-  import { describeField } from '../../../../shared/switch-description.js'
+  import { comboboxOptions, comboboxPosition, comboboxText, comboboxTranslations, filterCombobox, selectedCombobox } from './model.js'
+import type { ComboboxProps } from './types.js'
+  import { describeField } from '../../hooks/field-api.js'
 
   let { label, options, value, defaultValue, disabled, description, placeholder, emptyMessage, onValueChange, slotProps, size, rootProps, rootRef }: ComboboxProps = $props()
   let local = $state(untrack(() => defaultValue ?? ''))

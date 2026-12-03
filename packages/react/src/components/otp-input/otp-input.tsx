@@ -2,10 +2,10 @@ import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { useEffect, useId, useRef, useState } from 'react'
 import { OtpInput as Primitive } from '@destyler-kit/react'
-import { otpComplete, otpDigitCount, otpDigits, otpLabel, otpPaste, otpProposedDigits, syncOtpDigits, watchOtpReset } from '../../../../shared/OTPInput'
-import type { OTPInputProps } from '../../../../shared/OTPInput'
+import { otpComplete, otpDigitCount, otpDigits, otpLabel, otpPaste, otpProposedDigits, syncOtpDigits, watchOtpReset } from './model'
+import type { OTPInputProps } from './types'
 
-export type { OTPInputProps } from '../../../../shared/OTPInput'
+export type { OTPInputProps } from './types'
 
 export function OTPInput({ label, length, name, value, defaultValue, required, disabled, mask, onValueChange, rootProps, rootRef, slotProps }: OTPInputProps) {
   const count = otpDigitCount(length)

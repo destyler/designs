@@ -1,7 +1,6 @@
 {
   "extends": "../../examples/ready/react/tsconfig.json",
   "include": [
-    "src/**/*",
-    "../shared/**/*.ts"
+    "src/**/*"
   ]
 }

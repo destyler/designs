@@ -1,8 +1,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { createMemo, createSignal, createUniqueId, onCleanup, Show } from 'solid-js';
 import { useHoverCard } from '@destyler-kit/solid/hover-card';
-import { createHoverCardIntent, hoverCardPart, hoverCardPositioning, hoverCardTiming,
-  resolveHoverCard, type HoverCardProps } from '../../../../shared/HoverCard';
+import { createHoverCardIntent, hoverCardPart, hoverCardPositioning, hoverCardTiming, resolveHoverCard } from './model'
+import type { HoverCardProps } from './types';
 
 export function HoverCard(props: HoverCardProps) {
   const config = createMemo(() => resolveHoverCard(props));

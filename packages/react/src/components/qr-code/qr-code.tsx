@@ -1,6 +1,7 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { QrCode as Primitive } from '@destyler-kit/react'
-import { prepareQRCode, qrEncoding, type QRCodeProps } from '../../../../shared/QRCode'
+import { prepareQRCode, qrEncoding } from './model'
+import type { QRCodeProps } from './types'
 
 export function QRCode(props: QRCodeProps) {
   const { value, label, size } = prepareQRCode(props)

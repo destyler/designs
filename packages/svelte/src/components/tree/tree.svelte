@@ -3,8 +3,8 @@
   import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref.js'
   import { Tree as Primitive, createTreeCollection } from '@destyler-kit/svelte/tree'
-  import { treeLabel, treeModel, treeState } from '../../../../shared/Tree.js'
-  import type { TreeNode, TreeProps } from '../../../../shared/Tree.js'
+  import { treeLabel, treeModel, treeState } from './model.js'
+  import type { TreeNode, TreeProps } from './types.js'
 
   let { label, items, expandedValue, defaultExpandedValue, selectedValue, defaultSelectedValue,
     onExpandedChange, onSelectionChange, slotProps, rootProps, rootRef }: TreeProps = $props()

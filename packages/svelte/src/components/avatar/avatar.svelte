@@ -1,7 +1,8 @@
 <script lang="ts">
   import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
   import { Avatar as Primitive } from '@destyler-kit/svelte/avatar';
-  import { resolveAvatar, type AvatarProps } from '../../../../shared/Avatar.js';
+  import { resolveAvatar } from './model.js'
+import type { AvatarProps } from './types.js';
 
   let { alt, src, fallback, slotProps }: AvatarProps = $props();
   const resolved = $derived(resolveAvatar({ alt, src, fallback }));

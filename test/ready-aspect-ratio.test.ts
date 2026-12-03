@@ -5,7 +5,7 @@ import { join } from "node:path"
 import test from "node:test"
 import { fileURLToPath, pathToFileURL } from "node:url"
 import { build } from "vite"
-import { validateAspectRatio } from "../artifacts/ready-source/AspectRatio.ts"
+import { validateAspectRatio } from "../artifacts/ready-source/react/components/aspect-ratio/model.ts"
 
 const filename = fileURLToPath(import.meta.url)
 const root = fileURLToPath(new URL("../", import.meta.url))

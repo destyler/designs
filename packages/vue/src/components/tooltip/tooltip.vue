@@ -3,7 +3,8 @@ import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { Tooltip as Primitive } from '@destyler-kit/vue'
-import { attachTooltipPolicy, tooltipPositioning, tooltipText, type TooltipProps } from '../../../../shared/Tooltip'
+import { attachTooltipPolicy, tooltipPositioning, tooltipText } from './model'
+import type { TooltipProps } from './types'
 
 const props = defineProps<TooltipProps>()
 const copy = computed(() => tooltipText(props))

@@ -2,9 +2,10 @@ import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { FloatingPanel as Primitive } from '@destyler-kit/react'
-import { connectFloatingPanelFocus, floatingPanelGeometry, floatingPanelText, type FloatingPanelProps } from '../../../../shared/FloatingPanel'
+import { connectFloatingPanelFocus, floatingPanelGeometry, floatingPanelText } from './model'
+import type { FloatingPanelProps } from './types'
 
-export type { FloatingPanelProps } from '../../../../shared/FloatingPanel'
+export type { FloatingPanelProps } from './types'
 
 export function FloatingPanel({ trigger, title, moveHint, closeLabel, open, defaultOpen, onOpenChange, children, slotProps, rootProps, rootRef }:
   FloatingPanelProps & { children?: ReactNode }) {

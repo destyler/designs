@@ -1,7 +1,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { createMemo, createSignal, createUniqueId, For, Show } from 'solid-js'
 import { ColorPicker as Primitive, parseColor } from '@destyler-kit/solid/color-picker'
-import { colorPickerModel, commitColorInput, handleColorInputKey, initialColor, type ColorPickerProps } from '../../../../shared/ColorPicker'
+import { colorPickerModel, commitColorInput, handleColorInputKey, initialColor } from './model'
+import type { ColorPickerProps } from './types'
 
 export function ColorPicker(props: ColorPickerProps) {
   const [local, setLocal] = createSignal(initialColor(props.defaultValue))

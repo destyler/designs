@@ -3,10 +3,10 @@ import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import type { MouseEvent } from 'react'
 import { Breadcrumbs as Primitive } from '@destyler-kit/react'
-import { prepareBreadcrumbs } from '../../../../shared/Breadcrumbs'
-import type { BreadcrumbsItem, BreadcrumbsProps } from '../../../../shared/Breadcrumbs'
+import { prepareBreadcrumbs } from './model'
+import type { BreadcrumbsItem, BreadcrumbsProps } from './types'
 
-export type { BreadcrumbsItem, BreadcrumbsProps } from '../../../../shared/Breadcrumbs'
+export type { BreadcrumbsItem, BreadcrumbsProps } from './types'
 
 export function Breadcrumbs({
   items, label = 'Breadcrumb', separator = '/', onNavigate, slotProps, rootProps, rootRef,

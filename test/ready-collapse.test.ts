@@ -145,7 +145,7 @@ if (process.argv[2] === "--worker") {
 } else
   test("Ready Collapse validates labels, IDs and expansion arrays", async () => {
     const { collapseItems, collapseValue } =
-      await import("../artifacts/ready-source/Collapse.ts")
+      await import("../artifacts/ready-source/react/components/collapse/model.ts")
     const first = { value: "first", label: "First" }
     const last = { value: "last", label: "Last" }
     const known = collapseItems([first, last])

@@ -4,7 +4,8 @@
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref.js'
   import { onMount } from 'svelte'
   import { Clipboard as Primitive } from '@destyler-kit/svelte/clipboard'
-  import { attachClipboard, clipboardStatus, clipboardText, type ClipboardPhase, type ClipboardProps } from '../../../../shared/Clipboard.js'
+  import { attachClipboard, clipboardStatus, clipboardText } from './model.js'
+import type { ClipboardPhase, ClipboardProps } from './types.js'
 
   let { label, value, copyLabel, pendingMessage, copiedMessage, errorMessage, slotProps, rootProps, rootRef }: ClipboardProps = $props()
   let root: HTMLDivElement

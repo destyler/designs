@@ -1,2 +1,2 @@
 export { Combobox } from "./combobox"
-export type { ComboboxProps, ComboboxOption } from "../../../../shared/Combobox"
+export type { ComboboxProps, ComboboxOption } from "./types"

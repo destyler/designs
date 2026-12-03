@@ -162,7 +162,7 @@ if (process.argv[2] === "--worker") {
 } else {
   test("Ready OTPInput validates positional numeric values", async () => {
     const { otpDigitCount, otpDigits, otpLabel } =
-      await import("../artifacts/ready-source/OTPInput.ts")
+      await import("../artifacts/ready-source/react/components/otp-input/model.ts")
     assert.equal(otpDigitCount(), 6)
     assert.throws(() => otpDigitCount(0), /length/)
     assert.throws(() => otpLabel(" "), /label/)

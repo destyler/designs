@@ -3,4 +3,6 @@ export type {
   ToastProps,
   ToastController,
   ToastMessage,
-} from "../../../../shared/Toast"
+} from "./types"
+
+export { createToastController } from "./model"

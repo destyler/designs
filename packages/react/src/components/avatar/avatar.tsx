@@ -1,6 +1,7 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { Avatar as Primitive } from '@destyler-kit/react';
-import { resolveAvatar, type AvatarProps } from '../../../../shared/Avatar';
+import { resolveAvatar } from './model'
+import type { AvatarProps } from './types';
 
 export function Avatar(props: AvatarProps) {
   const { source, label, text } = resolveAvatar(props);

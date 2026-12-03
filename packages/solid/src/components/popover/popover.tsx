@@ -2,10 +2,10 @@ import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { createMemo, createUniqueId, Show, type JSX, createEffect, onCleanup, untrack } from 'solid-js'
 import { Popover as Primitive } from '@destyler-kit/solid/popover'
-import { popoverPositioning, popoverText } from '../../../../shared/Popover'
-import type { PopoverProps } from '../../../../shared/Popover'
+import { popoverPositioning, popoverText } from './model'
+import type { PopoverProps } from './types'
 
-export type { PopoverProps } from '../../../../shared/Popover'
+export type { PopoverProps } from './types'
 
 export function Popover(props: PopoverProps & { children?: JSX.Element }) {
   const text = createMemo(() => popoverText(props.trigger, props.title, props.closeLabel, props.description))

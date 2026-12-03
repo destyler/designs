@@ -6,7 +6,10 @@ import { join } from "node:path"
 import { execFileSync } from "node:child_process"
 import ts from "typescript"
 const source = await readFile(
-  new URL("../artifacts/ready-source/select-options.ts", import.meta.url),
+  new URL(
+    "../artifacts/ready-source/react/components/select/model.ts",
+    import.meta.url,
+  ),
   "utf8",
 )
 const { outputText } = ts.transpileModule(source, {
@@ -223,7 +226,21 @@ if (process.argv[2] === "--worker") {
         "utf8",
       ),
     )
-    assert.ok(pkg.files.includes("select-options.ts"))
+    for (const framework of ["react", "vue", "solid", "svelte"]) {
+      assert.ok(pkg.files.includes(framework))
+      assert.match(
+        await readFile(
+          new URL(
+            "../artifacts/ready-source/" +
+              framework +
+              "/components/select/model.ts",
+            import.meta.url,
+          ),
+          "utf8",
+        ),
+        /export function validateSelectOptions/,
+      )
+    }
   })
   for (const framework of ["react", "solid", "vue", "svelte"])
     test(

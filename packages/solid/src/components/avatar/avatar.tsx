@@ -1,7 +1,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { createMemo, Show } from 'solid-js';
 import { Avatar as Primitive } from '@destyler-kit/solid';
-import { resolveAvatar, type AvatarProps } from '../../../../shared/Avatar';
+import { resolveAvatar } from './model'
+import type { AvatarProps } from './types';
 
 export function Avatar(props: AvatarProps) {
   const resolved = createMemo(() => resolveAvatar(props));

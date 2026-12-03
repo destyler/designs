@@ -3,7 +3,8 @@
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref.js'
   import { untrack, type Snippet } from 'svelte'
   import { FloatingPanel as Primitive } from '@destyler-kit/svelte/floating-panel'
-  import { connectFloatingPanelFocus, floatingPanelGeometry, floatingPanelText, type FloatingPanelProps } from '../../../../shared/FloatingPanel.js'
+  import { connectFloatingPanelFocus, floatingPanelGeometry, floatingPanelText } from './model.js'
+import type { FloatingPanelProps } from './types.js'
 
   let { trigger, title, moveHint, closeLabel, open, defaultOpen, onOpenChange, children, slotProps, rootProps, rootRef }:
     FloatingPanelProps & { children?: Snippet } = $props()

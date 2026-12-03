@@ -7,16 +7,9 @@ import {
 import { useSlotRecipe } from "../../styled-system/use-slot-recipe"
 import { useId, useMemo, useState } from "react"
 import { createListCollection, useFieldContext } from "@destyler-kit/react"
-import {
-  comboboxOptions,
-  comboboxPosition,
-  comboboxText,
-  comboboxTranslations,
-  filterCombobox,
-  selectedCombobox,
-  type ComboboxProps,
-} from "../../../../shared/Combobox"
-import { describeField } from "../../../../shared/switch-description"
+import { comboboxOptions, comboboxPosition, comboboxText, comboboxTranslations, filterCombobox, selectedCombobox } from "./model"
+import type { ComboboxProps } from "./types"
+import { describeField } from "../../hooks/field-api"
 
 export function Combobox(props: ComboboxProps) {
   const [local, setLocal] = useState(props.defaultValue ?? "")

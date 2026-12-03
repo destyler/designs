@@ -4,7 +4,8 @@
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref.js'
   import { Splitter as Primitive } from '@destyler-kit/svelte/splitter';
   import type { Snippet } from 'svelte';
-  import { preventSplitterHover, resolveSplitter, splitterFirstSize, splitterPanels, type SplitterProps } from '../../../../shared/Splitter.js';
+  import { preventSplitterHover, resolveSplitter, splitterFirstSize, splitterPanels } from './model.js'
+import type { SplitterProps } from './types.js';
 
   let { first, second, onSizeChange, ...props }: SplitterProps & {
     first?: Snippet;

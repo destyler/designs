@@ -1,2 +1,2 @@
 export { NumberInput } from "./number-input"
-export type { NumberInputProps } from "../../../../shared/types"
+export type { NumberInputProps } from "./types"

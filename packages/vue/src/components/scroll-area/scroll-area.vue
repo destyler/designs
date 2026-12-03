@@ -2,7 +2,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { computed } from 'vue'
 import { ScrollArea as Primitive } from '@destyler-kit/vue'
-import { scrollAreaOptions, type ScrollAreaProps } from '../../../../shared/ScrollArea'
+import { scrollAreaOptions } from './model'
+import type { ScrollAreaProps } from './types'
 
 const props = defineProps<ScrollAreaProps>()
 const options = computed(() => scrollAreaOptions(props))

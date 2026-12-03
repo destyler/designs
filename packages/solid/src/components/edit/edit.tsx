@@ -1,7 +1,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { createMemo } from 'solid-js';
 import { useEdit } from '@destyler-kit/solid/edit';
-import { createEditInput, editNativeHandlers, editOptions, editPresentation, type EditProps } from '../../../../shared/Edit';
+import { createEditInput, editNativeHandlers, editOptions, editPresentation } from './model'
+import type { EditProps } from './types';
 
 export function Edit(props: EditProps) {
   const input = createEditInput();

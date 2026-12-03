@@ -2,10 +2,10 @@ import { useEffect, useMemo, useRef } from 'react'
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { Tree as Primitive, createTreeCollection } from '@destyler-kit/react'
-import { treeLabel, treeModel, treeState } from '../../../../shared/Tree'
-import type { TreeNode, TreeProps } from '../../../../shared/Tree'
+import { treeLabel, treeModel, treeState } from './model'
+import type { TreeNode, TreeProps } from './types'
 
-export type { TreeNode, TreeProps } from '../../../../shared/Tree'
+export type { TreeNode, TreeProps } from './types'
 
 function Node({ node, indexPath, slotProps }: { node: TreeNode; indexPath: number[]; slotProps: TreeProps["slotProps"] }) {
   return <Primitive.NodeProvider node={node} indexPath={indexPath}>

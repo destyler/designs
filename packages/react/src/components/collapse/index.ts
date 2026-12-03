@@ -1,2 +1,2 @@
 export { Collapse } from "./collapse"
-export type { CollapseProps } from "../../../../shared/types"
+export type { CollapseProps } from "./types"

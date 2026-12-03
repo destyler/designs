@@ -3,7 +3,7 @@
   import { createRootRef, createNativeControlRef } from '../../hooks/create-component-refs.svelte.js'
   import { untrack } from 'svelte'
   import type { DialogProps } from './types.js'
-  import { validateAccessibleText } from '../../../../shared/accessible-text.js'
+  import { validateAccessibleText } from '../../utils/accessible-text.js'
   import type { Snippet } from 'svelte'
   import { Dialog as Primitive } from '@destyler-kit/svelte/dialog'
   let { trigger, title, closeLabel = 'Close', description, open, defaultOpen, onOpenChange, children, rootProps, rootRef, triggerRef, slotProps, size }: DialogProps & { children?: Snippet } = $props()

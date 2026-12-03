@@ -2,10 +2,10 @@ import { useEffect, useRef } from 'react'
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { Calendar as Primitive, parseDate } from '@destyler-kit/react'
-import { calendarConstraints, calendarDate, handleCalendarGridKey } from '../../../../shared/Calendar'
-import type { CalendarProps } from '../../../../shared/Calendar'
+import { calendarConstraints, calendarDate, handleCalendarGridKey } from './model'
+import type { CalendarProps } from './types'
 
-export type { CalendarProps } from '../../../../shared/Calendar'
+export type { CalendarProps } from './types'
 
 const parseIsoDate = (iso: string) => parseDate(iso)
 

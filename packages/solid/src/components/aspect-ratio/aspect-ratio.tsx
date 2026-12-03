@@ -1,7 +1,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { AspectRatio as Primitive } from '@destyler-kit/solid/aspect-ratio';
 import type { JSX } from 'solid-js';
-import { type AspectRatioProps, validateAspectRatio } from '../../../../shared/AspectRatio';
+import { validateAspectRatio } from './model'
+import type { AspectRatioProps } from './types';
 
 export function AspectRatio(props: AspectRatioProps & { children?: JSX.Element }) {
   return (

@@ -1,2 +1,2 @@
 export { Tooltip } from "./tooltip"
-export type { TooltipProps } from "../../../../shared/Tooltip"
+export type { TooltipProps } from "./types"

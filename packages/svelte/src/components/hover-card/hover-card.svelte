@@ -2,8 +2,8 @@
   import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
   import { onDestroy } from 'svelte';
   import { useHoverCard } from '@destyler-kit/svelte/hover-card';
-  import { createHoverCardIntent, hoverCardPart, hoverCardPositioning, hoverCardTiming,
-    resolveHoverCard, type HoverCardProps } from '../../../../shared/HoverCard.js';
+  import { createHoverCardIntent, hoverCardPart, hoverCardPositioning, hoverCardTiming, resolveHoverCard } from './model.js'
+import type { HoverCardProps } from './types.js';
 
   const props: HoverCardProps = $props();
   const config = $derived(resolveHoverCard(props));

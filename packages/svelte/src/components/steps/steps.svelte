@@ -2,7 +2,8 @@
   import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
   import { untrack } from 'svelte'
   import { Steps as Primitive } from '@destyler-kit/svelte/steps'
-  import { prepareSteps, validateStepsIndex, type StepsProps } from '../../../../shared/Steps.js'
+  import { prepareSteps, validateStepsIndex } from './model.js'
+import type { StepsProps } from './types.js'
 
   let { label, items, step, defaultStep, previousLabel, nextLabel, finishLabel, completedLabel, onStepChange, slotProps }: StepsProps = $props()
   const model = $derived(prepareSteps({ label, items, previousLabel, nextLabel, finishLabel, completedLabel }))

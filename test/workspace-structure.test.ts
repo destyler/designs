@@ -57,6 +57,19 @@ test("each framework owns an independent private npm workspace and all component
       const files = await readdir(join(componentRoot, name))
       assert.ok(files.includes("index.ts"), framework + "/" + name + " barrel")
       assert.ok(
+        files.includes("types.ts"),
+        framework + "/" + name + " owns its public Props",
+      )
+      const barrel = await readFile(
+        join(componentRoot, name, "index.ts"),
+        "utf8",
+      )
+      assert.match(
+        barrel,
+        /from ["']\.\/types(?:\.js)?["']/,
+        framework + "/" + name + " exports its local types",
+      )
+      assert.ok(
         manifest.exports["./" + name],
         framework + "/" + name + " public subpath",
       )
@@ -81,8 +94,8 @@ test("each framework owns an independent private npm workspace and all component
         const fixture = await readFile(fixturePath, "utf8")
         assert.doesNotMatch(
           source,
-          /shared\/component-api/,
-          "framework sources must not depend on legacy mixed API",
+          /(?:\.\.\/)+shared\//,
+          "framework sources must not import another package’s shared source",
         )
         const sharedPath =
           relative(dirname(fixturePath), "artifacts/ready-source")

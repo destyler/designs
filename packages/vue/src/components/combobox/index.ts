@@ -1,2 +1,2 @@
 export { default as Combobox } from "./combobox.vue"
-export type { ComboboxProps, ComboboxOption } from "../../../../shared/Combobox"
+export type { ComboboxProps, ComboboxOption } from "./types"

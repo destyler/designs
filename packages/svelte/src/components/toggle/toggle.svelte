@@ -3,8 +3,8 @@
   import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref.js'
   import { Toggle as Primitive } from '@destyler-kit/svelte/toggle'
-  import { validateAccessibleText } from '../../../../shared/accessible-text.js'
-  import type { ToggleProps } from '../../../../shared/Toggle.js'
+  import { validateAccessibleText } from '../../utils/accessible-text.js'
+  import type { ToggleProps } from './types.js'
 
   let { label, pressed, defaultPressed, disabled, onPressedChange, slotProps, rootProps, rootRef }: ToggleProps = $props()
   let element:HTMLDivElement

@@ -1,4 +1,4 @@
-import { createToastController } from "../../../artifacts/ready-source/Toast"
+import { createToastController } from "@toast-controller"
 
 export const controller = createToastController()
 export const unused = createToastController()

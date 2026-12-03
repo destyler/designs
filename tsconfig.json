@@ -19,7 +19,6 @@
     ]
   },
   "include": [
-    "packages/shared/*.ts",
     "examples/ready-docs/**/*.ts",
     "examples/ready-docs/**/*.tsx"
   ]

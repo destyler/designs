@@ -1,2 +1,2 @@
 export { QRCode } from "./qr-code"
-export type { QRCodeProps } from "../../../../shared/QRCode"
+export type { QRCodeProps } from "./types"

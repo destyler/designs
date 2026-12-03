@@ -3,7 +3,8 @@
   import { tick, untrack } from 'svelte'
   import type { HTMLInputAttributes } from 'svelte/elements'
   import { Field as UI } from '@destyler-kit/svelte/field'
-  import { fieldText, type FieldProps } from '../../../../shared/Field.js'
+  import { fieldText } from './model.js'
+import type { FieldProps } from './types.js'
 
   const props: FieldProps = $props()
   const id = $props.id()

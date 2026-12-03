@@ -1,2 +1,2 @@
 export { default as Popover } from "./popover.vue"
-export type { PopoverProps } from "../../../../shared/Popover"
+export type { PopoverProps } from "./types"

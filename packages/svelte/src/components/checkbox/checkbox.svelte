@@ -2,9 +2,9 @@
   import { createSlotRecipe } from '../../styled-system/create-slot-recipe.svelte.js'
   import { createRootRef, createNativeControlRef } from '../../hooks/create-component-refs.svelte.js'
   import { untrack } from 'svelte'
-  import { resolveFieldApi } from '../../../../shared/field-api.js'
+  import { resolveFieldApi } from '../../hooks/field-api.js'
   import type { CheckboxProps } from './types.js'
-  import { validateAccessibleText } from '../../../../shared/accessible-text.js'
+  import { validateAccessibleText } from '../../utils/accessible-text.js'
   import { useFieldContext } from '@destyler-kit/svelte/field'
   import { Checkbox as Primitive } from '@destyler-kit/svelte/checkbox'
   let { label, checked, defaultChecked, name, required, error, description, disabled, onCheckedChange, rootProps, rootRef, inputRef, slotProps, size, variant }: CheckboxProps = $props()

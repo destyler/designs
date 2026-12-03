@@ -2,7 +2,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { computed, ref, useId } from 'vue'
 import { ColorPicker as Primitive, parseColor } from '@destyler-kit/vue'
-import { colorPickerModel, commitColorInput, handleColorInputKey, initialColor, type ColorPickerProps } from '../../../../shared/ColorPicker'
+import { colorPickerModel, commitColorInput, handleColorInputKey, initialColor } from './model'
+import type { ColorPickerProps } from './types'
 
 defineOptions({ inheritAttrs: false })
 const props = defineProps<Omit<ColorPickerProps, 'onValueChange'>>()

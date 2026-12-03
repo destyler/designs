@@ -1,2 +1,2 @@
 export { default as OTPInput } from "./otp-input.svelte"
-export type { OTPInputProps } from "../../../../shared/types.js"
+export type { OTPInputProps } from "./types.js"

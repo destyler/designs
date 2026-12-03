@@ -2,7 +2,8 @@ import { useEffect, useRef } from 'react'
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { Timer as Primitive } from '@destyler-kit/react'
-import { readyTimerInterval, resetReadyTimer, timerAction, timerActionLabel, timerDisplay, timerText, type TimerProps } from '../../../../shared/Timer'
+import { readyTimerInterval, resetReadyTimer, timerAction, timerActionLabel, timerDisplay, timerText } from './model'
+import type { TimerProps } from './types'
 
 export function Timer(props: TimerProps) {
   const text = timerText(props)

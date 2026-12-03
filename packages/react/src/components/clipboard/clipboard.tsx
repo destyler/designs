@@ -2,7 +2,8 @@ import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { useLayoutEffect, useId, useRef, useState, useEffect } from 'react'
 import { Clipboard as Primitive } from '@destyler-kit/react'
-import { attachClipboard, clipboardStatus, clipboardText, type ClipboardPhase, type ClipboardProps } from '../../../../shared/Clipboard'
+import { attachClipboard, clipboardStatus, clipboardText } from './model'
+import type { ClipboardPhase, ClipboardProps } from './types'
 
 export function Clipboard(props: ClipboardProps) {
   const root = useRef<HTMLDivElement>(null)

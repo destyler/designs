@@ -3,8 +3,9 @@
   import { createRootRef } from '../../hooks/create-component-refs.svelte.js'
   import { NumberInput as Primitive } from '@destyler-kit/svelte/number-input'
   import { useFieldContext } from '@destyler-kit/svelte/field'
-  import { numberInputOptions, type NumberInputProps } from '../../../../shared/NumberInput.js'
-  import { describeField } from '../../../../shared/switch-description.js'
+  import { numberInputOptions } from './model.js'
+import type { NumberInputProps } from './types.js'
+  import { describeField } from '../../hooks/field-api.js'
 
   let { label, description, error, name, form, value, defaultValue, min, max, step, disabled, required, readOnly, onValueChange, slotProps, size, rootProps, rootRef }: NumberInputProps = $props()
   const field = useFieldContext()

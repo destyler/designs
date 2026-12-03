@@ -1,7 +1,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { AspectRatio as Primitive } from '@destyler-kit/react';
 import type { ReactNode } from 'react';
-import { type AspectRatioProps, validateAspectRatio } from '../../../../shared/AspectRatio';
+import { validateAspectRatio } from './model'
+import type { AspectRatioProps } from './types';
 
 export function AspectRatio({ ratio, children, slotProps }: AspectRatioProps & { children?: ReactNode }) {
   return (

@@ -2,7 +2,8 @@
 import { resolveSlotClass } from '../../styled-system/recipe-contract'
 import { computed, useId } from 'vue'
 import { Carousel as Primitive } from '@destyler-kit/vue'
-import { carouselPage, notifyCarouselPage, slideLabel, validateCarousel, type CarouselItem, type CarouselProps } from '../../../../shared/Carousel'
+import { carouselPage, notifyCarouselPage, slideLabel, validateCarousel } from './model'
+import type { CarouselItem, CarouselProps } from './types'
 
 const props = defineProps<Omit<CarouselProps, 'onPageChange'>>()
 const emit = defineEmits<{ pageChange: [page: number] }>()
