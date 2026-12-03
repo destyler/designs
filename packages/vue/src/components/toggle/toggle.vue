@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { Toggle as Primitive } from '@destyler-kit/vue'
 import { validateAccessibleText } from '../../utils/accessible-text'
@@ -21,7 +21,7 @@ watch([()=>props.rootRef,element],([callback,node],_,onCleanup)=>{const cleanup=
 </script>
 
 <template>
-  <div ref="element" :class="readyRoot.className" v-bind="readyRoot.attributes">
+  <div ref="element" :class="readyRoot.className" v-bind="{ ...readyRoot.attributes, ...resolveRecipeApi('toggle', props) }">
     <Primitive.Root :class="resolveSlotClass(props.slotProps,'root')" :model-value="pressed" :default-pressed="defaultPressed" :disabled="disabled" @pressed-change="change">
       {{ validateAccessibleText(label, 'Toggle', 'label') }}
     </Primitive.Root>

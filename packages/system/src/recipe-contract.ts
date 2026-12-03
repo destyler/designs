@@ -24,6 +24,24 @@ export function resolveSlotClass<Slot extends string>(
 
 /** Shared recipe input, separate from field behavior and visual slot classes. */
 export const readyRecipeContracts = {
+  toggle: {
+    targets: {},
+    slots: ["root"],
+    variants: { size: ["sm", "md", "lg"], variant: ["outline", "solid"] },
+    defaults: { size: "md", variant: "outline" },
+  },
+  progress: {
+    targets: { root: ":scope", label: ".rd-progress-label" },
+    slots: ["root", "track", "range", "label"],
+    variants: { size: ["sm", "md", "lg"] },
+    defaults: { size: "md" },
+  },
+  collapsible: {
+    targets: { root: ":scope" },
+    slots: ["root", "trigger", "content"],
+    variants: { size: ["sm", "md", "lg"] },
+    defaults: { size: "md" },
+  },
   checkbox: {
     targets: { description: ".rd-description", error: ".rd-error" },
     slots: ["root", "control", "indicator", "label", "description", "error"],

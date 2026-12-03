@@ -124,7 +124,7 @@ layers. Resets are opt-in. Do not use a deliberate important override of
 behavior-critical styles.
 
 Recipes have base, variants, defaultVariants and compoundVariants.
-The eight migrated Ready recipes are Select, Checkbox, Switch, Dialog, RadioGroup, Slider, NumberInput and Combobox.
+The eleven migrated Ready recipes are Select, Checkbox, Switch, Dialog, RadioGroup, Slider, NumberInput, Combobox, Toggle, Progress and Collapsible.
 All support size `sm/md/lg` (default `md`). Select also supports
 `variant="outline" | "filled"` and Checkbox supports
 `variant="solid" | "outline"`. Their visual props are never forwarded to
@@ -133,7 +133,7 @@ style independently, but unknown axes or unsupported values are rejected
 at generation time. The authoritative schema is in
 `packages/system/src/recipe-contract.ts`; the compiler and native adapters consume this same source.
 This gives independent packages the same typed contract without private
-dependencies. RadioGroup and Slider expose native orientation (vertical/horizontal) to Kit and the same finite visual axis; the defaults remain vertical for RadioGroup and horizontal for Slider. All eight use the same static contract. Explicit slot targets support layout wrappers, helper nodes, and direct primitive roots. Custom app-defined variant axes/module augmentation are
+dependencies. RadioGroup and Slider expose native orientation (vertical/horizontal) to Kit and the same finite visual axis; the defaults remain vertical for RadioGroup and horizontal for Slider. All eleven use the same static contract. Explicit slot targets support layout wrappers, helper nodes, and direct primitive roots. Custom app-defined variant axes/module augmentation are
 future work.
 
 The existing adapters use CSS `@scope` boundaries to avoid leaking sizing

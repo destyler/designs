@@ -51,7 +51,7 @@ The public component API is intentionally closed: consumers pass business
 properties such as options, value, label and slotProps. Internal styled slots
 are not public package exports; Kit already provides composable primitives.
 React's eight System-backed families use private slots and recipe contexts,
-with the component itself coordinating the composition. The other 37 visual
+with the component itself coordinating the composition. Toggle, Progress and Collapsible use the native style adapter directly. The other 34 visual
 recipes are still being migrated. The scoped CSS path styles in-tree
 composition; detached portal styling requires a separately verified scope
 strategy. Kit remains the unstyled primitive layer.

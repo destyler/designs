@@ -24,23 +24,23 @@ const frameworks = {
   react: {
     ext: "tsx",
     plugin: async () => (await import("@vitejs/plugin-react")).default(),
-    source: `import {createRoot} from 'react-dom/client';import {useState} from 'react';import {Select,Checkbox,Switch,Dialog,RadioGroup,Slider,NumberInput,Combobox} from '../../../packages/react/src/index';import './tailwind.css';import 'destyler.css';const options=${JSON.stringify(options)};function App(){const [filled,setFilled]=useState(true);return <><Select label="Workspace" options={options} defaultValue="studio" size="md" slotProps={{trigger:{className:'rounded-none'}}}/><Checkbox label="Enabled" defaultChecked size="md"/><button onClick={()=>setFilled(v=>!v)}>Change appearance</button><Select label="Filled" options={options} defaultValue="studio" variant={filled?"filled":"outline"} size={filled?"sm":"lg"}/><Checkbox label="Outline" defaultChecked variant="outline"/><Switch label="Notifications" size="lg"/><Dialog trigger="Preferences" title="Preferences" description="Nested control" size="lg"><Select label="Inside" options={options} size="sm" variant="filled"/></Dialog><RadioGroup label="Frequency" items={options} defaultValue="studio" orientation="horizontal" size="lg"/><Slider label="Volume" defaultValue={30} step={10} orientation="vertical" size="lg"/><Slider label="Brightness" defaultValue={30} step={10} size="sm"/><NumberInput label="Quantity" defaultValue="2" min={0} max={10} size="lg"/><Combobox label="Search workspace" options={options} size="sm"/><section data-rd-theme="dark"><Select label="Dark" options={options} size="sm"/><section data-rd-theme="default"><Checkbox label="Nested" defaultChecked size="lg"/></section></section></>}createRoot(document.getElementById("app")).render(<App/>);`,
+    source: `import {createRoot} from 'react-dom/client';import {useState} from 'react';import {Select,Checkbox,Switch,Dialog,RadioGroup,Slider,NumberInput,Combobox,Toggle,Progress,Collapsible} from '../../../packages/react/src/index';import './tailwind.css';import 'destyler.css';const options=${JSON.stringify(options)};function App(){const [filled,setFilled]=useState(true);return <><Select label="Workspace" options={options} defaultValue="studio" size="md" slotProps={{trigger:{className:'rounded-none'}}}/><Checkbox label="Enabled" defaultChecked size="md"/><button onClick={()=>setFilled(v=>!v)}>Change appearance</button><Select label="Filled" options={options} defaultValue="studio" variant={filled?"filled":"outline"} size={filled?"sm":"lg"}/><Checkbox label="Outline" defaultChecked variant="outline"/><Switch label="Notifications" size="lg"/><Dialog trigger="Preferences" title="Preferences" description="Nested control" size="lg"><Select label="Inside" options={options} size="sm" variant="filled"/></Dialog><RadioGroup label="Frequency" items={options} defaultValue="studio" orientation="horizontal" size="lg"/><Slider label="Volume" defaultValue={30} step={10} orientation="vertical" size="lg"/><Slider label="Brightness" defaultValue={30} step={10} size="sm"/><NumberInput label="Quantity" defaultValue="2" min={0} max={10} size="lg"/><Combobox label="Search workspace" options={options} size="sm"/><Toggle label="Bold" size="lg" variant="solid"/><Progress label="Upload progress" value={42} size="sm"/><Collapsible trigger="More settings" size="lg"><Toggle label="Nested toggle" size="sm"/></Collapsible><section data-rd-theme="dark"><Select label="Dark" options={options} size="sm"/><section data-rd-theme="default"><Checkbox label="Nested" defaultChecked size="lg"/></section></section></>}createRoot(document.getElementById("app")).render(<App/>);`,
   },
   vue: {
     ext: "vue",
     plugin: async () => (await import("@vitejs/plugin-vue")).default(),
-    source: `<script setup>import {ref} from "vue";const filled=ref(true);import {Select,Checkbox,Switch,Dialog,RadioGroup,Slider,NumberInput,Combobox} from '../../../packages/vue/src/index';const options=${JSON.stringify(options)}</script><template><Select label="Workspace" :options="options" default-value="studio" size="md" :slot-props="{trigger:{className:'rounded-none'}}"/><Checkbox label="Enabled" :default-checked="true" size="md"/><button @click="filled=!filled">Change appearance</button><Select label="Filled" :options="options" default-value="studio" :variant="filled?'filled':'outline'" :size="filled?'sm':'lg'"/><Checkbox label="Outline" :default-checked="true" variant="outline"/><Switch label="Notifications" size="lg"/><Dialog trigger="Preferences" title="Preferences" description="Nested control" size="lg"><Select label="Inside" :options="options" size="sm" variant="filled"/></Dialog><RadioGroup label="Frequency" :items="options" default-value="studio" orientation="horizontal" size="lg"/><Slider label="Volume" :default-value="30" :step="10" orientation="vertical" size="lg"/><Slider label="Brightness" :default-value="30" :step="10" size="sm"/><NumberInput label="Quantity" default-value="2" :min="0" :max="10" size="lg"/><Combobox label="Search workspace" :options="options" size="sm"/><section data-rd-theme="dark"><Select label="Dark" :options="options" size="sm"/><section data-rd-theme="default"><Checkbox label="Nested" :default-checked="true" size="lg"/></section></section></template>`,
+    source: `<script setup>import {ref} from "vue";const filled=ref(true);import {Select,Checkbox,Switch,Dialog,RadioGroup,Slider,NumberInput,Combobox,Toggle,Progress,Collapsible} from '../../../packages/vue/src/index';const options=${JSON.stringify(options)}</script><template><Select label="Workspace" :options="options" default-value="studio" size="md" :slot-props="{trigger:{className:'rounded-none'}}"/><Checkbox label="Enabled" :default-checked="true" size="md"/><button @click="filled=!filled">Change appearance</button><Select label="Filled" :options="options" default-value="studio" :variant="filled?'filled':'outline'" :size="filled?'sm':'lg'"/><Checkbox label="Outline" :default-checked="true" variant="outline"/><Switch label="Notifications" size="lg"/><Dialog trigger="Preferences" title="Preferences" description="Nested control" size="lg"><Select label="Inside" :options="options" size="sm" variant="filled"/></Dialog><RadioGroup label="Frequency" :items="options" default-value="studio" orientation="horizontal" size="lg"/><Slider label="Volume" :default-value="30" :step="10" orientation="vertical" size="lg"/><Slider label="Brightness" :default-value="30" :step="10" size="sm"/><NumberInput label="Quantity" default-value="2" :min="0" :max="10" size="lg"/><Combobox label="Search workspace" :options="options" size="sm"/><Toggle label="Bold" size="lg" variant="solid"/><Progress label="Upload progress" :value="42" size="sm"/><Collapsible trigger="More settings" size="lg"><Toggle label="Nested toggle" size="sm"/></Collapsible><section data-rd-theme="dark"><Select label="Dark" :options="options" size="sm"/><section data-rd-theme="default"><Checkbox label="Nested" :default-checked="true" size="lg"/></section></section></template>`,
     entry: `import {createApp} from 'vue';import App from './App.vue';import 'destyler.css';import './tailwind.css';createApp(App).mount('#app');`,
   },
   solid: {
     ext: "tsx",
     plugin: async () => (await import("vite-plugin-solid")).default(),
-    source: `import {render} from 'solid-js/web';import {createSignal} from 'solid-js';import {Select,Checkbox,Switch,Dialog,RadioGroup,Slider,NumberInput,Combobox} from '../../../packages/solid/src/index';import './tailwind.css';import 'destyler.css';const options=${JSON.stringify(options)};render(()=>{const [filled,setFilled]=createSignal(true);return <><Select label="Workspace" options={options} defaultValue="studio" size="md" slotProps={{trigger:{className:'rounded-none'}}}/><Checkbox label="Enabled" defaultChecked size="md"/><button onClick={()=>setFilled(v=>!v)}>Change appearance</button><Select label="Filled" options={options} defaultValue="studio" variant={filled()?"filled":"outline"} size={filled()?"sm":"lg"}/><Checkbox label="Outline" defaultChecked variant="outline"/><Switch label="Notifications" size="lg"/><Dialog trigger="Preferences" title="Preferences" description="Nested control" size="lg"><Select label="Inside" options={options} size="sm" variant="filled"/></Dialog><RadioGroup label="Frequency" items={options} defaultValue="studio" orientation="horizontal" size="lg"/><Slider label="Volume" defaultValue={30} step={10} orientation="vertical" size="lg"/><Slider label="Brightness" defaultValue={30} step={10} size="sm"/><NumberInput label="Quantity" defaultValue="2" min={0} max={10} size="lg"/><Combobox label="Search workspace" options={options} size="sm"/><section data-rd-theme="dark"><Select label="Dark" options={options} size="sm"/><section data-rd-theme="default"><Checkbox label="Nested" defaultChecked size="lg"/></section></section></>},document.getElementById('app'));`,
+    source: `import {render} from 'solid-js/web';import {createSignal} from 'solid-js';import {Select,Checkbox,Switch,Dialog,RadioGroup,Slider,NumberInput,Combobox,Toggle,Progress,Collapsible} from '../../../packages/solid/src/index';import './tailwind.css';import 'destyler.css';const options=${JSON.stringify(options)};render(()=>{const [filled,setFilled]=createSignal(true);return <><Select label="Workspace" options={options} defaultValue="studio" size="md" slotProps={{trigger:{className:'rounded-none'}}}/><Checkbox label="Enabled" defaultChecked size="md"/><button onClick={()=>setFilled(v=>!v)}>Change appearance</button><Select label="Filled" options={options} defaultValue="studio" variant={filled()?"filled":"outline"} size={filled()?"sm":"lg"}/><Checkbox label="Outline" defaultChecked variant="outline"/><Switch label="Notifications" size="lg"/><Dialog trigger="Preferences" title="Preferences" description="Nested control" size="lg"><Select label="Inside" options={options} size="sm" variant="filled"/></Dialog><RadioGroup label="Frequency" items={options} defaultValue="studio" orientation="horizontal" size="lg"/><Slider label="Volume" defaultValue={30} step={10} orientation="vertical" size="lg"/><Slider label="Brightness" defaultValue={30} step={10} size="sm"/><NumberInput label="Quantity" defaultValue="2" min={0} max={10} size="lg"/><Combobox label="Search workspace" options={options} size="sm"/><Toggle label="Bold" size="lg" variant="solid"/><Progress label="Upload progress" value={42} size="sm"/><Collapsible trigger="More settings" size="lg"><Toggle label="Nested toggle" size="sm"/></Collapsible><section data-rd-theme="dark"><Select label="Dark" options={options} size="sm"/><section data-rd-theme="default"><Checkbox label="Nested" defaultChecked size="lg"/></section></section></>},document.getElementById('app'));`,
   },
   svelte: {
     ext: "svelte",
     plugin: async () => (await import("@sveltejs/vite-plugin-svelte")).svelte(),
-    source: `<script>let filled=$state(true);import {Select,Checkbox,Switch,Dialog,RadioGroup,Slider,NumberInput,Combobox} from '../../../packages/svelte/src/index';const options=${JSON.stringify(options)}</script><Select label="Workspace" {options} defaultValue="studio" size="md" slotProps={{trigger:{className:'rounded-none'}}}/><Checkbox label="Enabled" defaultChecked size="md"/><button onclick={()=>filled=!filled}>Change appearance</button><Select label="Filled" {options} defaultValue="studio" variant={filled?"filled":"outline"} size={filled?"sm":"lg"}/><Checkbox label="Outline" defaultChecked={true} variant="outline"/><Switch label="Notifications" size="lg"/><Dialog trigger="Preferences" title="Preferences" description="Nested control" size="lg"><Select label="Inside" {options} size="sm" variant="filled"/></Dialog><RadioGroup label="Frequency" items={options} defaultValue="studio" orientation="horizontal" size="lg"/><Slider label="Volume" defaultValue={30} step={10} orientation="vertical" size="lg"/><Slider label="Brightness" defaultValue={30} step={10} size="sm"/><NumberInput label="Quantity" defaultValue="2" min={0} max={10} size="lg"/><Combobox label="Search workspace" {options} size="sm"/><section data-rd-theme="dark"><Select label="Dark" {options} size="sm"/><section data-rd-theme="default"><Checkbox label="Nested" defaultChecked size="lg"/></section></section>`,
+    source: `<script>let filled=$state(true);import {Select,Checkbox,Switch,Dialog,RadioGroup,Slider,NumberInput,Combobox,Toggle,Progress,Collapsible} from '../../../packages/svelte/src/index';const options=${JSON.stringify(options)}</script><Select label="Workspace" {options} defaultValue="studio" size="md" slotProps={{trigger:{className:'rounded-none'}}}/><Checkbox label="Enabled" defaultChecked size="md"/><button onclick={()=>filled=!filled}>Change appearance</button><Select label="Filled" {options} defaultValue="studio" variant={filled?"filled":"outline"} size={filled?"sm":"lg"}/><Checkbox label="Outline" defaultChecked={true} variant="outline"/><Switch label="Notifications" size="lg"/><Dialog trigger="Preferences" title="Preferences" description="Nested control" size="lg"><Select label="Inside" {options} size="sm" variant="filled"/></Dialog><RadioGroup label="Frequency" items={options} defaultValue="studio" orientation="horizontal" size="lg"/><Slider label="Volume" defaultValue={30} step={10} orientation="vertical" size="lg"/><Slider label="Brightness" defaultValue={30} step={10} size="sm"/><NumberInput label="Quantity" defaultValue="2" min={0} max={10} size="lg"/><Combobox label="Search workspace" {options} size="sm"/><Toggle label="Bold" size="lg" variant="solid"/><Progress label="Upload progress" value={42} size="sm"/><Collapsible trigger="More settings" size="lg"><Toggle label="Nested toggle" size="sm"/></Collapsible><section data-rd-theme="dark"><Select label="Dark" {options} size="sm"/><section data-rd-theme="default"><Checkbox label="Nested" defaultChecked size="lg"/></section></section>`,
     entry: `import {mount} from 'svelte';import App from './App.svelte';import 'destyler.css';import './tailwind.css';mount(App,{target:document.getElementById('app')});`,
   },
 }
@@ -415,6 +415,50 @@ try {
       name + " slider forced colors",
     )
     await page.emulateMedia({ forcedColors: "none" })
+    const toggle = page.getByRole("button", { name: "Bold" })
+    assert.equal(
+      await style(toggle, "minHeight"),
+      "40px",
+      name + " toggle size",
+    )
+    await toggle.click()
+    await page.waitForFunction(
+      () =>
+        document
+          .querySelector('[data-rd-recipe="toggle"] [data-part="root"]')
+          .getAttribute("data-state") === "on",
+    )
+    assert.equal(
+      await style(toggle, "backgroundColor"),
+      isStatic ? "rgb(24, 24, 27)" : "rgb(124, 58, 237)",
+      name + " pressed toggle",
+    )
+    const progress = page.locator('[data-rd-recipe="progress"]')
+    assert.equal(
+      await style(progress.locator('[data-part="track"]'), "height"),
+      "6px",
+      name + " progress size",
+    )
+    assert.equal(
+      await progress.getByRole("progressbar").getAttribute("aria-valuenow"),
+      "42",
+    )
+    const disclosure = page.getByRole("button", { name: "More settings" })
+    assert.equal(
+      await style(disclosure, "minHeight"),
+      "40px",
+      name + " collapsible size",
+    )
+    await disclosure.press("Enter")
+    const nestedToggle = page.getByRole("button", { name: "Nested toggle" })
+    await nestedToggle.waitFor()
+    assert.equal(
+      await style(nestedToggle, "minHeight"),
+      "32px",
+      name + " nested recipe isolation",
+    )
+    await disclosure.click()
+    await nestedToggle.waitFor({ state: "hidden" })
     assert.deepEqual(errors, [])
     await page.screenshot({ path: join(root, name + ".png") })
     await page.close()
@@ -422,7 +466,7 @@ try {
       name +
         " passed: " +
         (isStatic ? "static CSS without plugins" : "real Tailwind") +
-        ", size, theme nesting, eight component recipes and native interactions",
+        ", size, theme nesting, eleven component recipes and native interactions",
     )
   }
 } finally {

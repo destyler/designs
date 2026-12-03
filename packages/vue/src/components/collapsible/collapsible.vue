@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { computed } from 'vue';
 import { Collapsible as Primitive } from '@destyler-kit/vue';
 import type { CollapsibleProps } from './types';
@@ -17,7 +17,7 @@ function change({ open }: { open: boolean }) {
 </script>
 
 <template>
-  <div class="rd-component">
+  <div class="rd-component" v-bind="resolveRecipeApi('collapsible', props)">
     <Primitive.Root :class="resolveSlotClass(props.slotProps, 'root')" :open="open" :default-open="defaultOpen" :disabled="disabled" @open-change="change">
       <Primitive.Trigger :class="resolveSlotClass(props.slotProps, 'trigger', 'rd-button')" :disabled="disabled">{{ text }}</Primitive.Trigger>
       <Primitive.Content :class="resolveSlotClass(props.slotProps, 'content')"><slot /></Primitive.Content>
