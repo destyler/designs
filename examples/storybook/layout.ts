@@ -10,7 +10,7 @@ import type { ToggleGroupProps } from '../../packages/shared/ToggleGroup'
 import type { TooltipProps } from '../../packages/shared/Tooltip'
 import type { TourProps } from '../../packages/shared/Tour'
 import type { TreeProps } from '../../packages/shared/Tree'
-import type { SwitchProps } from '../../artifacts/ready-source/types'
+import type { SwitchProps } from '../../packages/shared/types'
 
 export const layout = {
   Signature: { args: { label: 'Signature' } satisfies SignatureProps, wide: true },

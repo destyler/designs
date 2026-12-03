@@ -1,7 +1,7 @@
 import type {
   AspectRatioProps, AvatarProps, BreadcrumbsProps, CarouselProps, CheckboxProps,
   CollapseProps, CollapsibleProps, DialogProps, FieldProps, FieldsetProps,
-} from '../../artifacts/ready-source/types'
+} from '../../packages/shared/types'
 import type { CalendarProps } from '../../packages/shared/Calendar'
 import type { ClipboardProps } from '../../packages/shared/Clipboard'
 import type { ColorPickerProps } from '../../packages/shared/ColorPicker'

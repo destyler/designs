@@ -13,7 +13,7 @@ import type { QRCodeProps } from '../../packages/shared/QRCode'
 import type { RadioGroupProps } from '../../packages/shared/RadioGroup'
 import type { ScrollAreaProps } from '../../packages/shared/ScrollArea'
 import type { SeparatorProps } from '../../packages/shared/Separator'
-import type { SelectProps } from '../../artifacts/ready-source/types'
+import type { SelectProps } from '../../packages/shared/types'
 
 export const interactive = {
   FileUpload: {

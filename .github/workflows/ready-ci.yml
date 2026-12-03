@@ -86,6 +86,9 @@ jobs:
       - name: Verify all four Storybook renderers
         if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
         run: npm run test:storybook
+      - name: Assemble historical browser test fixtures
+        if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
+        run: npm run build:fixture
       - name: Verify Ready Calendar inside Dialog
         if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
         run: node scripts/test-ready-calendar-dialog-browser.ts
