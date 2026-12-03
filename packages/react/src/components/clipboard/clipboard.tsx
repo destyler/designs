@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { useLayoutEffect, useId, useRef, useState, useEffect } from 'react'
 import { Clipboard as Primitive } from '@destyler-kit/react'
@@ -20,7 +20,7 @@ export function Clipboard(props: ClipboardProps) {
   useLayoutEffect(() => { controller.current?.invalidate() }, [props.value])
   const readyRoot=resolveRootApi(props.rootProps,'rd-component rd-clipboard')
   useEffect(()=>attachRootRef(props.rootRef,root.current),[props.rootRef])
-  return <div ref={root} className={readyRoot.className} {...readyRoot.attributes}>
+  return <div ref={root} className={readyRoot.className} {...readyRoot.attributes} {...resolveRecipeApi('clipboard', props)}>
     <Primitive.Root className={resolveSlotClass(props.slotProps, 'root')} ids={{ input: id }} value={state.value}>
       <Primitive.Label className={resolveSlotClass(props.slotProps, 'label')}>{state.label}</Primitive.Label>
       <Primitive.Control className={resolveSlotClass(props.slotProps, 'control')}>

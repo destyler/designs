@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { createMemo } from 'solid-js';
 import { useEdit } from '@destyler-kit/solid/edit';
 import { createEditInput, editNativeHandlers, editOptions, editPresentation } from './model'
@@ -18,7 +18,7 @@ export function Edit(props: EditProps) {
   });
 
   return (
-    <div {...api().getRootProps()} class={resolveSlotClass(props.slotProps, 'root', 'rd-component rd-edit')}>
+    <div {...api().getRootProps()} {...resolveRecipeApi('edit', props)} class={resolveSlotClass(props.slotProps, 'root', 'rd-component rd-edit')}>
       <label class={resolveSlotClass(props.slotProps, 'label')} {...api().getLabelProps()}>{props.label}</label>
       <div class={resolveSlotClass(props.slotProps, 'area')} {...api().getAreaProps()}>
         <span class={resolveSlotClass(props.slotProps, 'preview')} {...editPresentation(api().getPreviewProps())}>{api().valueText}</span>

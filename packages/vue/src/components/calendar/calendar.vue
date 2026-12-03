@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { computed, ref, watch } from 'vue'
 import { Calendar as Primitive, parseDate } from '@destyler-kit/vue'
@@ -26,7 +26,7 @@ watch([()=>props.rootRef,element],([callback,node],_,onCleanup)=>{const cleanup=
 </script>
 
 <template>
-  <div ref="element" :class="readyRoot.className" v-bind="readyRoot.attributes">
+  <div ref="element" :class="readyRoot.className" v-bind="{ ...readyRoot.attributes, ...resolveRecipeApi('calendar', props) }">
     <Primitive.Root :class="resolveSlotClass(props.slotProps, 'root')" inline selection-mode="single" :allow-outside-days="false"
       :locale="locale ?? 'en-US'" time-zone="UTC" :min="config.min" :max="config.max"
       :model-value="valueModel" :default-value="initial" @value-change="change">

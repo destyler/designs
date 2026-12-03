@@ -2,7 +2,7 @@ import test from "node:test"
 import assert from "node:assert/strict"
 import { readFile, readdir } from "node:fs/promises"
 import { execFileSync } from "node:child_process"
-import { dirname, join, relative } from "node:path"
+import { dirname, join, relative, resolve } from "node:path"
 import { presetPackages } from "../scripts/preset-packages.ts"
 
 test("each framework owns an independent private npm workspace and all component sources", async () => {
@@ -97,6 +97,26 @@ test("each framework owns an independent private npm workspace and all component
           /(?:\.\.\/)+shared\//,
           "framework sources must not import another package’s shared source",
         )
+        // Framework code must not traverse another package's private source.
+        // The System contract bridge is the sole deliberate static build-time dependency.
+        const sourceRoot = resolve(dir, "src")
+        for (const match of source.matchAll(
+          /(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s*)(["'])(\.{1,2}\/[^"']+)\1/g,
+        )) {
+          const destination = resolve(dirname(sourcePath), match[2])
+          const outside = relative(sourceRoot, destination).startsWith("..")
+          if (!outside) continue
+          assert.equal(
+            relative(sourceRoot, sourcePath),
+            "styled-system/recipe-contract.ts",
+            sourcePath + " has undeclared cross-package source",
+          )
+          assert.match(
+            match[2],
+            /^\.\.\/\.\.\/\.\.\/system\/src\/recipe-contract(?:\.js)?$/,
+            "only the static System contract bridge may cross package source",
+          )
+        }
         const sharedPath =
           relative(dirname(fixturePath), "artifacts/ready-source")
             .split("\\")

@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { createMemo, For, type JSX, createEffect, onCleanup, untrack } from 'solid-js'
 import { Collapse as Primitive } from '@destyler-kit/solid/collapse'
@@ -12,7 +12,7 @@ export function Collapse(props: CollapseProps & { renderPanel?: (item: CollapseI
   let wrapper: HTMLDivElement | undefined
   const readyRoot = createMemo(() => resolveRootApi(props.rootProps))
   createEffect(() => { const callback = props.rootRef; const cleanup = untrack(() => attachRootRef(callback, wrapper)); if (cleanup) onCleanup(cleanup) })
-  return <div ref={wrapper} class={readyRoot().className} {...readyRoot().attributes}>
+  return <div ref={wrapper} class={readyRoot().className} {...readyRoot().attributes} {...resolveRecipeApi("collapse", props)}>
     <Primitive.Root class={resolveSlotClass(props.slotProps, 'root')} value={collapseValue(known(), props.multiple, props.value)}
       defaultValue={props.value === undefined ? collapseValue(known(), props.multiple, props.defaultValue) : undefined}
       multiple={props.multiple} collapsible={props.collapsible} disabled={props.disabled} orientation={props.orientation ?? 'vertical'}

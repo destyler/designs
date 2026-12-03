@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { computed, ref, watch } from 'vue'
 import { Breadcrumbs as Primitive } from '@destyler-kit/vue'
@@ -15,7 +15,7 @@ watch([() => props.rootRef, element], ([callback, node], _, onCleanup) => { cons
 </script>
 
 <template>
-  <div ref="element" :class="readyRoot.className" v-bind="readyRoot.attributes">
+  <div ref="element" :class="readyRoot.className" v-bind="{ ...readyRoot.attributes, ...resolveRecipeApi('breadcrumbs', props) }">
     <Primitive.Root :class="resolveSlotClass(props.slotProps, 'root')" :items="trail" :aria-label="label">
       <Primitive.List :class="resolveSlotClass(props.slotProps, 'list')">
         <Primitive.Item :class="resolveSlotClass(props.slotProps, 'item')" v-for="(item, index) in trail" :key="item.id" :item="item" :aria-label="undefined">

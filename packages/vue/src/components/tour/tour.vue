@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { useTour } from '@destyler-kit/vue';
@@ -27,7 +27,7 @@ watch([()=>props.rootRef,wrapper],([callback,node],_,onCleanup)=>{const cleanup=
 </script>
 
 <template>
-  <div :class="readyRoot.className" v-bind="readyRoot.attributes" ref="wrapper">
+  <div :class="readyRoot.className" v-bind="{ ...readyRoot.attributes, ...resolveRecipeApi('tour', { size: props.size }) }" ref="wrapper">
     <button type="button" aria-haspopup="dialog" :class="resolveSlotClass(props.slotProps, 'trigger', 'rd-tour-start')" @click="start">{{ tourLabel(label) }}</button>
     <dialog :class="resolveSlotClass(props.slotProps, 'content')" v-bind="tourDialogProps(api.getContentProps())" ref="dialog" @cancel="session.cancel" @close="session.close">
       <header :class="resolveSlotClass(props.slotProps, 'header', 'rd-tour-head')">
@@ -37,8 +37,8 @@ watch([()=>props.rootRef,wrapper],([callback,node],_,onCleanup)=>{const cleanup=
       <h2 :class="resolveSlotClass(props.slotProps, 'title')" v-bind="api.getTitleProps()">{{ step.title }}</h2>
       <p :class="resolveSlotClass(props.slotProps, 'description')" v-bind="api.getDescriptionProps()">{{ step.description }}</p>
       <div :class="resolveSlotClass(props.slotProps, 'actions', 'rd-tour-actions')">
-        <button :class="resolveSlotClass(props.slotProps, 'backTrigger')" v-bind="api.getActionTriggerProps({ action: { label: 'Back', action: 'prev' } })">Back</button>
-        <button :class="resolveSlotClass(props.slotProps, 'nextTrigger')" v-bind="action">{{ api.lastStep ? 'Finish' : 'Next' }}</button>
+        <button data-rd-slot="tour-back" :class="resolveSlotClass(props.slotProps, 'backTrigger')" v-bind="api.getActionTriggerProps({ action: { label: 'Back', action: 'prev' } })">Back</button>
+        <button data-rd-slot="tour-next" :class="resolveSlotClass(props.slotProps, 'nextTrigger')" v-bind="action">{{ api.lastStep ? 'Finish' : 'Next' }}</button>
       </div>
     </dialog>
   </div>

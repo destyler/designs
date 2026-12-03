@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { useEffect, useId, useRef, useState } from 'react'
 import { OtpInput as Primitive } from '@destyler-kit/react'
@@ -7,7 +7,7 @@ import type { OTPInputProps } from './types'
 
 export type { OTPInputProps } from './types'
 
-export function OTPInput({ label, length, name, value, defaultValue, required, disabled, mask, onValueChange, rootProps, rootRef, slotProps }: OTPInputProps) {
+export function OTPInput({ label, length, name, value, defaultValue, required, disabled, mask, onValueChange, rootProps, rootRef, slotProps, size }: OTPInputProps) {
   const count = otpDigitCount(length)
   const checkedLabel = otpLabel(label)
   const id = useId()
@@ -31,7 +31,7 @@ export function OTPInput({ label, length, name, value, defaultValue, required, d
     onValueChange?.([...next])
   }
   const complete = otpComplete(digits)
-  return <div ref={element} className={readyRoot.className} {...readyRoot.attributes}>
+  return <div ref={element} className={readyRoot.className} {...readyRoot.attributes} {...resolveRecipeApi('otp-input', { size })}>
     <Primitive.Root className={resolveSlotClass(slotProps,'root')} value={digits} type="numeric" disabled={Boolean(disabled)} mask={mask}
       role="group" aria-labelledby={id} translations={{ inputLabel: (index, n) => `${checkedLabel} (${index + 1}/${n})` }}
       onValueChange={event => { const next = otpProposedDigits(count, event.value); if (next) change(next) }}>

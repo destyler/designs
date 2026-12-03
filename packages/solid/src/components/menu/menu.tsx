@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { createMemo, createUniqueId, For, onCleanup } from 'solid-js'
 import { Menu as Primitive } from '@destyler-kit/solid/menu'
 import { allowMenuTab, emitMenuSelection, matchMenuClick, menuPosition, prepareMenu, preserveMenuOutsideFocus } from './model'
@@ -10,7 +10,7 @@ export function Menu(props: MenuProps) {
   return <Primitive.Root positioning={menuPosition} closeOnSelect loopFocus
     onSelect={event => emitMenuSelection(entries(), event.value, props.onSelect)}
     onOpenChange={event => props.onOpenChange?.(event.open)} onFocusOutside={preserveMenuOutsideFocus}>
-    <Primitive.Context>{api => <div class={resolveSlotClass(props.slotProps, 'root', 'rd-component rd-menu')} ref={element => {
+    <Primitive.Context>{api => <div class={resolveSlotClass(props.slotProps, 'root', 'rd-component rd-menu')} {...resolveRecipeApi("menu", props)} ref={element => {
       const click = (event: MouseEvent) => matchMenuClick(event, api())
       element.addEventListener('click', click, true)
       element.addEventListener('keydown', allowMenuTab, true)

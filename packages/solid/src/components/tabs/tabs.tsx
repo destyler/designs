@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { createEffect, onCleanup, untrack, createMemo, For, type JSX } from 'solid-js'
 import { Tabs as Primitive } from '@destyler-kit/solid/tabs'
@@ -12,7 +12,7 @@ export function Tabs(props: TabsProps & { renderPanel?: (item: TabsItem) => JSX.
   let wrapper: HTMLDivElement | undefined
   const readyRoot = createMemo(() => resolveRootApi(props.rootProps))
   createEffect(() => { const callback = props.rootRef; const cleanup = untrack(() => attachRootRef(callback, wrapper)); if (cleanup) onCleanup(cleanup) })
-  return <div ref={wrapper} class={readyRoot().className} {...readyRoot().attributes}>
+  return <div ref={wrapper} class={readyRoot().className} {...readyRoot().attributes} {...resolveRecipeApi("tabs", props)}>
     <Primitive.Root class={resolveSlotClass(props.slotProps, 'root')} value={props.value} defaultValue={initial()}
       orientation={props.orientation ?? 'horizontal'} activationMode={props.activationMode ?? 'automatic'} loopFocus composite
       onValueChange={event => { if (event.value !== null) props.onValueChange?.(event.value) }}>

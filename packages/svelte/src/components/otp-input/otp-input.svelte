@@ -1,13 +1,13 @@
 <script lang="ts">
   import { untrack } from 'svelte'
-import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract.js'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref.js'
   import { onMount } from 'svelte'
   import { OtpInput as Primitive } from '@destyler-kit/svelte/otp-input'
   import { otpComplete, otpDigitCount, otpDigits, otpLabel, otpPaste, otpProposedDigits, syncOtpDigits, watchOtpReset } from './model.js'
   import type { OTPInputProps } from './types.js'
 
-  let { label, length, name, value, defaultValue, required, disabled, mask, onValueChange, slotProps, rootProps, rootRef }: OTPInputProps = $props()
+  let { label, length, name, value, defaultValue, required, disabled, mask, onValueChange, slotProps, rootProps, rootRef, size }: OTPInputProps = $props()
   const count = $derived(otpDigitCount(length))
   const text = $derived(otpLabel(label))
   const id = $props.id()
@@ -36,7 +36,7 @@ import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref.js'
   $effect(()=>{const callback=rootRef,node=element;return untrack(()=>attachRootRef(callback,node))})
 </script>
 
-<div bind:this={element} class={readyRoot.className} {...readyRoot.attributes}>
+<div bind:this={element} class={readyRoot.className} {...readyRoot.attributes} {...resolveRecipeApi('otp-input', { size })}>
   <Primitive.Root class={resolveSlotClass(slotProps,'root')} value={digits} type="numeric" disabled={Boolean(disabled)} {mask} role="group" aria-labelledby={id}
     translations={{ inputLabel: (index, n) => `${text} (${index + 1}/${n})` }}
     onValueChange={event => { const next = otpProposedDigits(count, event.value); if (next) change(next) }}>

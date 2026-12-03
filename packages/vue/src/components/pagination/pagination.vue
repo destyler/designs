@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { Pagination as UI } from '@destyler-kit/vue'
 import { computed, ref, watch } from 'vue'
 import { paginationState } from './model'
@@ -22,7 +22,7 @@ function change({ page }: { page: number }) {
 
 <template>
   <UI.Root
-    :class="resolveSlotClass(props.slotProps, 'root', 'rd-component rd-pagination')"
+    :class="resolveSlotClass(props.slotProps, 'root', 'rd-component rd-pagination')" v-bind="resolveRecipeApi('pagination', props)"
     :count="state.count"
     :page-size="state.pageSize"
     :page="state.page"

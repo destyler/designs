@@ -1,0 +1,276 @@
+/** Render the entire real native catalog with ONLY the generated preset CSS. */
+import assert from "node:assert/strict"
+import { mkdir, readFile, writeFile, realpath } from "node:fs/promises"
+import { createServer } from "node:http"
+import { resolve, join, extname, sep } from "node:path"
+import { build } from "vite"
+import { chromium } from "playwright"
+import react from "@vitejs/plugin-react"
+import solid from "vite-plugin-solid"
+import vue from "@vitejs/plugin-vue"
+import { svelte } from "@sveltejs/vite-plugin-svelte"
+import { readyRecipeContracts } from "../packages/system/dist/index.js"
+
+const root = resolve("artifacts/system-catalog")
+await mkdir(root, { recursive: true })
+await writeFile(
+  join(root, "index.html"),
+  '<!doctype html><html><meta name="viewport" content="width=device-width"><body><div id="app"></div><script type="module" src="./entry.ts"></script></body></html>',
+)
+await writeFile(
+  join(root, "entry.ts"),
+  `
+import { catalog } from "../../examples/storybook/catalog"
+import "../../packages/presets/shadcn/dist/styles.css"
+const loaders = {
+  react: () => import("../../examples/storybook/frameworks/react"),
+  solid: () => import("../../examples/storybook/frameworks/solid"),
+  vue: () => import("../../examples/storybook/frameworks/vue"),
+  svelte: () => import("../../examples/storybook/frameworks/svelte")
+}
+const app = document.getElementById("app")!
+let dispose: (() => void) | undefined
+window.catalogNames = Object.keys(catalog)
+window.mountSample = async (framework, name) => {
+  dispose?.()
+  app.replaceChildren()
+  const { mountDemo } = await loaders[framework]()
+  dispose = mountDemo(app, name, catalog[name])
+}
+`,
+)
+await build({
+  root,
+  configFile: false,
+  base: "./",
+  plugins: [
+    solid({
+      include:
+        /(?:\/packages\/solid\/src\/|\/examples\/storybook\/frameworks\/solid\.|\/node_modules\/@destyler-kit\/solid\/)/,
+    }),
+    react({
+      include:
+        /(?:\/packages\/react\/src\/|\/examples\/storybook\/frameworks\/react\.)/,
+    }),
+    vue(),
+    svelte({
+      configFile: resolve("examples/storybook/frameworks/svelte.config.js"),
+    }),
+  ],
+  resolve: { dedupe: ["solid-js", "react", "react-dom", "vue", "svelte"] },
+  build: { outDir: "dist", emptyOutDir: true },
+  logLevel: "warn",
+})
+const dist = await realpath(join(root, "dist"))
+const server = createServer(async (req, res) => {
+  try {
+    const file = await realpath(
+      resolve(dist, "." + (req.url === "/" ? "/index.html" : req.url)),
+    )
+    if (!file.startsWith(dist + sep)) return res.writeHead(404).end()
+    res.setHeader(
+      "Content-Type",
+      { ".html": "text/html", ".js": "text/javascript", ".css": "text/css" }[
+        extname(file)
+      ] ?? "application/octet-stream",
+    )
+    res.end(await readFile(file))
+  } catch {
+    res.writeHead(404).end()
+  }
+})
+await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve))
+const browser = await chromium.launch({
+  executablePath: process.env.CHROMIUM_PATH || undefined,
+})
+try {
+  for (const framework of ["react", "vue", "solid", "svelte"]) {
+    const page = await browser.newPage({
+      viewport: { width: 390, height: 844 },
+    })
+    const errors: string[] = []
+    page.on("pageerror", (error) => errors.push(error.message))
+    await page.goto("http://127.0.0.1:" + server.address().port + "/")
+    await page.waitForFunction(() => Boolean(window.catalogNames))
+    const names = await page.evaluate(() => window.catalogNames)
+    assert.equal(names.length, 45)
+    for (const name of names) {
+      const recipe = name
+        .replace(/([A-Z]+)([A-Z][a-z])/g, "$1-$2")
+        .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
+        .toLowerCase()
+      const contract = readyRecipeContracts[recipe]
+      assert.ok(contract, recipe + " missing contract")
+      // Overlay policies own timers/focus/scroll locks; a fresh document isolates each trial.
+      if (
+        [
+          "FloatingPanel",
+          "HoverCard",
+          "Popover",
+          "Toast",
+          "Tooltip",
+          "Tour",
+          "Dialog",
+          "Menu",
+        ].includes(name)
+      ) {
+        await page.reload()
+        await page.waitForFunction(() => Boolean(window.catalogNames))
+      }
+      await page.mouse.move(0, 0)
+      await page.evaluate(
+        async ({ framework, name }) => window.mountSample(framework, name),
+        { framework, name },
+      )
+      const component = page
+        .locator('#app [data-rd-recipe="' + recipe + '"]')
+        .first()
+      await component.waitFor({ state: "attached" })
+      const style = (slot, property) =>
+        component
+          .locator(slot)
+          .first()
+          .evaluate(
+            (node, property) => getComputedStyle(node)[property],
+            property,
+          )
+      // Open actual overlay content before checking computed styles.
+      const opener = {
+        FloatingPanel: "Open notes",
+        Popover: "Notification settings",
+        Tour: "Start workspace tour",
+        Dialog: "Review settings",
+        Menu: "Document actions",
+      }[name]
+      if (opener)
+        await page.getByRole("button", { name: opener, exact: true }).click()
+      if (name === "HoverCard")
+        await page
+          .getByRole("link", { name: "Studio workspace", exact: true })
+          .hover()
+      if (name === "Tooltip")
+        await page.getByRole("button", { name: "Archive", exact: true }).hover()
+      if (
+        [
+          "FloatingPanel",
+          "Popover",
+          "Tour",
+          "Dialog",
+          "Menu",
+          "HoverCard",
+          "Tooltip",
+        ].includes(name)
+      ) {
+        const popup = component
+          .locator('[data-scope="' + recipe + '"][data-part="content"]')
+          .first()
+        await popup.waitFor()
+        assert.ok(
+          (await popup.boundingBox()).width > 0,
+          framework + "/" + name + " open content geometry",
+        )
+        assert.notEqual(
+          await popup.evaluate(
+            (node) => getComputedStyle(node).backgroundColor,
+          ),
+          "rgba(0, 0, 0, 0)",
+          framework + "/" + name + " visible surface",
+        )
+        if (name === "FloatingPanel")
+          assert.equal(
+            await style('[data-part="content"]', "position"),
+            "relative",
+          )
+        if (name === "Tour")
+          assert.equal(
+            await style('[data-part="content"]', "position"),
+            "fixed",
+          )
+      }
+      if (name === "Toast") {
+        await page.getByRole("button", { name: "Show notification" }).click()
+        await page.getByText("Settings saved", { exact: true }).waitFor()
+      }
+      if (name === "QRCode")
+        assert.equal(
+          await style('[data-part="frame"]', "backgroundColor"),
+          "rgb(255, 255, 255)",
+        )
+      if (name === "Signature")
+        assert.equal(
+          await style('[data-part="control"]', "borderTopWidth"),
+          "1px",
+        )
+      // Compare computed styling WITH and WITHOUT the only stylesheet. This proves real
+      // generated recipe CSS affects the component, rather than merely checking a marker.
+      const result = await component.evaluate(
+        (element, { recipe, contract }) => {
+          const sheets = Array.from(document.styleSheets)
+          const original = sheets.map((sheet) => sheet.disabled)
+          const slots = contract.slots.flatMap((slot) => {
+            const selector =
+              contract.targets[slot] ??
+              '[data-scope="' +
+                recipe +
+                '"][data-part="' +
+                slot.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase()) +
+                '"]'
+            if (selector === ":scope") return [element]
+            const found = Array.from(element.querySelectorAll(selector))
+            if (element.matches(selector)) found.unshift(element)
+            return found.filter(
+              (node) => node.closest("[data-rd-recipe]") === element,
+            )
+          })
+          const visible = slots.filter(
+            (node) =>
+              node.getBoundingClientRect().width > 0 &&
+              node.getBoundingClientRect().height > 0,
+          )
+          const props = visible[0]
+            ? Array.from(getComputedStyle(visible[0])).filter(
+                (prop) => !prop.startsWith("--"),
+              )
+            : []
+          const snapshot = () =>
+            visible.map((node) => {
+              const css = getComputedStyle(node)
+              return props.map((prop) => css.getPropertyValue(prop))
+            })
+          const styled = snapshot()
+          sheets.forEach((sheet) => {
+            sheet.disabled = true
+          })
+          const unstyled = snapshot()
+          sheets.forEach((sheet, i) => {
+            sheet.disabled = original[i]
+          })
+          return {
+            visible: visible.length,
+            influenced: styled.some((values, i) =>
+              values.some((value, j) => value !== unstyled[i][j]),
+            ),
+          }
+        },
+        { recipe, contract },
+      )
+      assert.ok(
+        result.visible > 0,
+        framework + "/" + name + " has no visible recipe slot",
+      )
+      assert.ok(
+        result.influenced,
+        framework + "/" + name + " has no computed style from generated preset",
+      )
+    }
+    assert.deepEqual(errors, [], framework + " unexpected browser errors")
+    console.log(
+      framework +
+        ": all 45 native components rendered and affected by generated preset CSS",
+    )
+    await page.close()
+  }
+} finally {
+  await browser.close()
+  server.close()
+}

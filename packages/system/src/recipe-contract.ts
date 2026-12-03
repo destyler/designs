@@ -1,3 +1,7 @@
+import { overlayContracts } from "./contracts/overlay.js"
+import { collectionContracts } from "./contracts/collection.js"
+import { formContracts } from "./contracts/form.js"
+import { layoutContracts } from "./contracts/layout.js"
 /** Static component anatomy, finite recipe values and class resolution. No DOM or framework dependencies. */
 /** Visual slot overrides are intentionally distinct from behavior and native refs. */
 export type ReadySlotProps<Slot extends string> = Partial<
@@ -24,6 +28,10 @@ export function resolveSlotClass<Slot extends string>(
 
 /** Shared recipe input, separate from field behavior and visual slot classes. */
 export const readyRecipeContracts = {
+  ...layoutContracts,
+  ...formContracts,
+  ...collectionContracts,
+  ...overlayContracts,
   toggle: {
     targets: {},
     slots: ["root"],
@@ -356,7 +364,7 @@ export type ToastSlot =
   | "closeTrigger"
   | "region"
   | "body"
-export type TooltipSlot = "trigger" | "positioner" | "content"
+export type TooltipSlot = "root" | "trigger" | "positioner" | "content"
 export type HoverCardSlot =
   | "root"
   | "trigger"

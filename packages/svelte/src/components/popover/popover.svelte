@@ -1,13 +1,13 @@
 <script lang="ts">
   import { untrack } from 'svelte'
-  import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
+  import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract.js'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref.js'
   import type { Snippet } from 'svelte'
   import { Popover as Primitive } from '@destyler-kit/svelte/popover'
   import { popoverPositioning, popoverText } from './model.js'
   import type { PopoverProps } from './types.js'
 
-  let { trigger, title, description, closeLabel, open, defaultOpen, onOpenChange, children, slotProps, rootProps, rootRef }:
+  let { trigger, title, description, closeLabel, open, defaultOpen, onOpenChange, children, slotProps, rootProps, rootRef, size }:
     PopoverProps & { children?: Snippet } = $props()
   const text = $derived(popoverText(trigger, title, closeLabel, description))
   const id = $props.id()
@@ -17,7 +17,7 @@ import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref.js'
   $effect(()=>{const callback=rootRef,node=wrapper;return untrack(()=>attachRootRef(callback,node))})
 </script>
 
-<div class={readyRoot.className} {...readyRoot.attributes} bind:this={wrapper}>
+<div class={readyRoot.className} {...readyRoot.attributes} {...resolveRecipeApi("popover", { size })} bind:this={wrapper}>
   <Primitive.Root {open} {defaultOpen} modal={false} portalled={false}
     positioning={popoverPositioning} {ids} onOpenChange={event => onOpenChange?.(event.open)}>
     <Primitive.Trigger class={resolveSlotClass(slotProps, 'trigger', 'rd-button')}>{text.trigger}</Primitive.Trigger>

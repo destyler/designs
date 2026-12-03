@@ -1,9 +1,10 @@
 import type {
+  ReadyRecipeOptions,
   ReadySlotProps,
   AvatarSlot,
 } from "../../styled-system/recipe-contract.js"
 
-export type AvatarProps = {
+export type AvatarProps = ReadyRecipeOptions & {
   slotProps?: ReadySlotProps<AvatarSlot>
   /** The accessible label of the avatar; pass "" when decorative. */
   alt: string

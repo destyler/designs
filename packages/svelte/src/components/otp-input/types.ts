@@ -1,11 +1,14 @@
 import type {
   ReadySlotProps,
+  ReadySize,
   OTPInputSlot,
 } from "../../styled-system/recipe-contract.js"
 import type { ReadyRootOptions } from "../../hooks/dom-ref.js"
 
 /** Numeric OTP with positional digit values. Keep length stable during entry. */
 export interface OTPInputProps extends ReadyRootOptions {
+  /** Visual control density. Does not change the native value. */
+  size?: ReadySize
   slotProps?: ReadySlotProps<OTPInputSlot>
   label: string
   length?: number

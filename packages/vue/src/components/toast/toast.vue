@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { ref, watchPostEffect, computed, watch } from 'vue'
 import { Toast as Primitive, Toaster, createToaster } from '@destyler-kit/vue'
@@ -18,12 +18,12 @@ watch([()=>props.rootRef,host],([callback,node],_,onCleanup)=>{const cleanup=att
 </script>
 
 <template>
-  <div :class="readyRoot.className" v-bind="readyRoot.attributes" ref="host">
+  <div :class="readyRoot.className" v-bind="{ ...readyRoot.attributes, ...resolveRecipeApi('toast', { size: props.size }) }" ref="host">
     <Toaster :class="resolveSlotClass(props.slotProps, 'region')" :toaster="toaster" :aria-label="validateAccessibleText(label, 'Toast', 'label')" :aria-atomic="false">
       <template #default="{ id, meta }">
         <Primitive.Root :class="resolveSlotClass(props.slotProps, 'root')" role="group" :aria-atomic="false" :tabindex="-1"
           :aria-labelledby="toastMessageView(id, meta).titleId" :aria-describedby="toastMessageView(id, meta).descriptionId">
-          <div :class="resolveSlotClass(props.slotProps, 'body')">
+          <div data-rd-slot="toast-body" :class="resolveSlotClass(props.slotProps, 'body')">
             <Primitive.Title :class="resolveSlotClass(props.slotProps, 'title')">{{ toastMessageView(id, meta).title }}</Primitive.Title>
             <Primitive.Description :class="resolveSlotClass(props.slotProps, 'description')" v-if="toastMessageView(id, meta).description">{{ toastMessageView(id, meta).description }}</Primitive.Description>
           </div>

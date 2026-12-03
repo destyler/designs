@@ -1,11 +1,11 @@
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { NavigationMenu as Primitive } from '@destyler-kit/react'
 import { navigationEscape, navigationFocusOut, navigationLinkClick, navigationLinkKeys, navigationTriggerDirection, prepareNavigationMenu } from './model'
 import type { NavigationMenuProps } from './types'
 
-export function NavigationMenu({ label, items, onValueChange, slotProps }: NavigationMenuProps) {
+export function NavigationMenu({ label, items, onValueChange, slotProps, size }: NavigationMenuProps) {
   const entries = prepareNavigationMenu(label, items)
-  return <Primitive.Root className={resolveSlotClass(slotProps, 'root', 'rd-component rd-navigation-menu')} aria-label={label}
+  return <Primitive.Root className={resolveSlotClass(slotProps, 'root', 'rd-component rd-navigation-menu')} {...resolveRecipeApi("navigation-menu", { size })} aria-label={label}
     disableHoverTrigger disablePointerLeaveClose onValueChange={event => onValueChange?.(event.value)}>
     <Primitive.Context>{api => <Primitive.List className={resolveSlotClass(slotProps, 'list')} role="list"
       onKeyDownCapture={event => navigationTriggerDirection(event, api)}

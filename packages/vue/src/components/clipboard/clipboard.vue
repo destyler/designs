@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { computed, onMounted, onUnmounted, ref, useId, watch } from 'vue'
 import { Clipboard as Primitive } from '@destyler-kit/vue'
@@ -20,7 +20,7 @@ watch([()=>props.rootRef,root],([callback,node],_,onCleanup)=>{const cleanup=att
 </script>
 
 <template>
-  <div ref="root" :class="readyRoot.className" v-bind="readyRoot.attributes">
+  <div ref="root" :class="readyRoot.className" v-bind="{ ...readyRoot.attributes, ...resolveRecipeApi('clipboard', props) }">
     <Primitive.Root :class="resolveSlotClass(props.slotProps, 'root')" :ids="{ input: id }" :value="state.value">
       <Primitive.Label :class="resolveSlotClass(props.slotProps, 'label')">{{ state.label }}</Primitive.Label>
       <Primitive.Control :class="resolveSlotClass(props.slotProps, 'control')">

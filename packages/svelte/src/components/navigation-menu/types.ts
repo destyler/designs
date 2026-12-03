@@ -1,5 +1,6 @@
 import type {
   ReadySlotProps,
+  ReadyRecipeOptions,
   NavigationMenuSlot,
 } from "../../styled-system/recipe-contract.js"
 
@@ -17,7 +18,7 @@ export interface NavigationMenuGroup {
 }
 export type NavigationMenuItem = NavigationMenuLink | NavigationMenuGroup
 /** One-level disclosure groups and native links; selection uses click or keyboard, not hover. */
-export interface NavigationMenuProps {
+export interface NavigationMenuProps extends ReadyRecipeOptions {
   slotProps?: ReadySlotProps<NavigationMenuSlot>
   label: string
   items: readonly NavigationMenuItem[]

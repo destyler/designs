@@ -1,6 +1,6 @@
 <script lang="ts">
   import { untrack } from 'svelte'
-  import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
+  import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract.js'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref.js'
   import { Splitter as Primitive } from '@destyler-kit/svelte/splitter';
   import type { Snippet } from 'svelte';
@@ -13,11 +13,11 @@ import type { SplitterProps } from './types.js';
     } = $props();
   const layout = $derived(resolveSplitter(props));
   let element: HTMLDivElement
-  const readyRoot=$derived(resolveRootApi(props.rootProps,'rd-splitter'))
+  const readyRoot=$derived(resolveRootApi(props.rootProps,'rd-component rd-splitter'))
   $effect(()=>{const callback=props.rootRef,node=element;return untrack(()=>attachRootRef(callback,node))})
 </script>
 
-<div bind:this={element} class={readyRoot.className} {...readyRoot.attributes} onpointerovercapture={preventSplitterHover} data-orientation={layout.orientation}>
+<div bind:this={element} class={readyRoot.className} {...readyRoot.attributes} {...resolveRecipeApi("splitter", { orientation: layout.orientation })} onpointerovercapture={preventSplitterHover} data-orientation={layout.orientation}>
   <Primitive.Root class={resolveSlotClass(props.slotProps, 'root')} defaultSize={layout.defaultSize} orientation={layout.orientation} onSizeChange={({ size }) => {
     const firstSize = splitterFirstSize(size);
     if (firstSize !== undefined) onSizeChange?.(firstSize);

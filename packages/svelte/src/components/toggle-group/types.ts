@@ -1,5 +1,6 @@
 import type {
   ReadySlotProps,
+  ReadySize,
   ToggleGroupSlot,
 } from "../../styled-system/recipe-contract.js"
 import type { ReadyRootOptions } from "../../hooks/dom-ref.js"
@@ -11,6 +12,8 @@ export interface ToggleGroupItem {
   disabled?: boolean
 }
 export interface ToggleGroupProps extends ReadyRootOptions {
+  /** Visual control density. Does not change the native value. */
+  size?: ReadySize
   slotProps?: ReadySlotProps<ToggleGroupSlot>
   label: string
   items: readonly ToggleGroupItem[]

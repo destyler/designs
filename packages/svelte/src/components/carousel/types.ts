@@ -1,4 +1,5 @@
 import type {
+  ReadyRecipeOptions,
   ReadySlotProps,
   CarouselSlot,
 } from "../../styled-system/recipe-contract.js"
@@ -11,7 +12,7 @@ export interface CarouselItem {
   /** Plain-text rendering when no framework-specific slide renderer is supplied. */
   content?: string
 }
-export interface CarouselProps {
+export interface CarouselProps extends ReadyRecipeOptions {
   slotProps?: ReadySlotProps<CarouselSlot>
   label: string
   items: readonly CarouselItem[]

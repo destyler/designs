@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { computed, onMounted, onUnmounted, ref, useId, watch } from 'vue'
 import { OtpInput as Primitive } from '@destyler-kit/vue'
@@ -45,7 +45,7 @@ watch([()=>props.rootRef,element],([callback,node],_,onCleanup)=>{const cleanup=
 </script>
 
 <template>
-  <div ref="element" :class="readyRoot.className" v-bind="readyRoot.attributes">
+  <div ref="element" :class="readyRoot.className" v-bind="{ ...readyRoot.attributes, ...resolveRecipeApi('otp-input', props) }">
     <Primitive.Root :class="resolveSlotClass(slotProps,'root')" :model-value="digits" type="numeric" :disabled="Boolean(disabled)" :mask="mask"
       role="group" :aria-labelledby="id" :translations="{ inputLabel: (index, n) => `${text} (${index + 1}/${n})` }"
       @value-change="nativeChange">

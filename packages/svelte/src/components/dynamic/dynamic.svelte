@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
+  import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract.js'
   import { Dynamic as Primitive } from '@destyler-kit/svelte/dynamic';
   import { addDynamicTag, dynamicHint, dynamicTranslations, resolveDynamic } from './model.js'
 import type { DynamicProps } from './types.js';
@@ -11,7 +11,7 @@ import type { DynamicProps } from './types.js';
   const config = $derived(resolveDynamic(props));
 </script>
 
-<Primitive.Root class={resolveSlotClass(props.slotProps,'root','rd-component rd-dynamic')} defaultValue={config.defaultValue} disabled={props.disabled}
+<Primitive.Root {...resolveRecipeApi('dynamic', props)} class={resolveSlotClass(props.slotProps,'root','rd-component rd-dynamic')} defaultValue={config.defaultValue} disabled={props.disabled}
   name={props.name} max={config.maxTags} maxLength={config.maxLength} validate={config.validate} delimiter=""
   editable={false} translations={dynamicTranslations} onValueInvalid={() => { rejected = true; }}
   onValueChange={({ value }) => { rejected = false; props.onValueChange?.([...value]); }}>

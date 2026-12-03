@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { createEffect, createMemo, createSignal, createUniqueId, For, Show } from 'solid-js';
 import { useSignature } from '@destyler-kit/solid/signature';
 import { createSignatureSession, signatureClearButton, signatureDrawing, signatureHint, signatureLabels, signatureStatus, signatureSurface } from './model'
@@ -16,7 +16,7 @@ export function Signature(props: SignatureProps) {
   const labelId = () => api().getLabelProps().id;
 
   return (
-    <div {...api().getRootProps()} class={resolveSlotClass(props.slotProps, 'root', 'rd-component rd-signature')} role="group" aria-labelledby={labelId()} aria-describedby={hint}>
+    <div {...api().getRootProps()} class={resolveSlotClass(props.slotProps, 'root', 'rd-component rd-signature')} {...resolveRecipeApi("signature", { size: props.size })} role="group" aria-labelledby={labelId()} aria-describedby={hint}>
       <span class={resolveSlotClass(props.slotProps, 'label')} id={labelId()} data-scope="signature" data-part="label">{props.label}</span>
       <p id={hint} class={resolveSlotClass(props.slotProps, 'hint', 'rd-signature-hint')}>{signatureHint}</p>
       <div class={resolveSlotClass(props.slotProps, 'control')} {...signatureSurface(api().getControlProps())} aria-hidden="true"
@@ -32,7 +32,7 @@ export function Signature(props: SignatureProps) {
         </svg>
       </div>
       <div class={resolveSlotClass(props.slotProps, 'actions', 'rd-signature-actions')}>
-        <p class={resolveSlotClass(props.slotProps, 'status')} role="status">{signatureStatus(paths().length)}</p>
+        <p class={resolveSlotClass(props.slotProps, 'status')} data-rd-slot="signature-status" role="status">{signatureStatus(paths().length)}</p>
         <button class={resolveSlotClass(props.slotProps, 'clearTrigger')} {...signatureClearButton(api().getClearTriggerProps())} onClick={event => session.clear(api().clear, event.currentTarget)}>Clear</button>
       </div>
     </div>

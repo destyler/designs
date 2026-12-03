@@ -1,8 +1,16 @@
+import { overlayRecipes } from "./recipes/overlay.js"
+import { collectionRecipes } from "./recipes/collection.js"
+import { formRecipes } from "./recipes/form.js"
+import { layoutRecipes } from "./recipes/layout.js"
 import type { Preset } from "@destyler-ui/system"
+import { readyRecipeContracts } from "@destyler-ui/system"
 /** New York-inspired shadcn visual recipe. All visual decisions are in the preset, not the adapters. */
 export function presetShadcn(): Preset {
   return {
     name: "destyler-shadcn",
+    recipeContracts: readyRecipeContracts,
+    recipeScope: { root: ".rd-component", boundary: ".rd-component" },
+    behaviorGuards: { ".rd-component [hidden]": { display: "none!important" } },
     theme: {
       tokens: {
         colors: {
@@ -83,6 +91,10 @@ export function presetShadcn(): Preset {
         },
       },
       slotRecipes: {
+        ...layoutRecipes,
+        ...formRecipes,
+        ...overlayRecipes,
+        ...collectionRecipes,
         toggle: {
           slots: ["root"],
           base: {

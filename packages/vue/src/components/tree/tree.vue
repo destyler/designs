@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { computed, defineComponent, h, ref, watch } from 'vue'
 import { Tree as Primitive, createTreeCollection } from '@destyler-kit/vue'
@@ -55,7 +55,7 @@ watch([()=>props.rootRef,element],([callback,node],_,onCleanup)=>{const cleanup=
 </script>
 
 <template>
-  <div ref="element" :class="readyRoot.className" v-bind="readyRoot.attributes">
+  <div ref="element" :class="readyRoot.className" v-bind="{ ...readyRoot.attributes, ...resolveRecipeApi('tree', props) }">
     <Primitive.Root :class="resolveSlotClass(props.slotProps, 'root')" :collection="collection" selection-mode="single" :expand-on-click="false"
       :expanded-value="treeState(expandedValue, model.branches, 'expanded')"
       :default-expanded-value="expandedValue === undefined ? treeState(defaultExpandedValue, model.branches, 'expanded') : undefined"

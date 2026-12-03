@@ -1,9 +1,12 @@
 import type {
   ReadySlotProps,
+  ReadySize,
   EditSlot,
 } from "../../styled-system/recipe-contract"
 
 export type EditProps = {
+  /** Visual control density. Does not change the native value. */
+  size?: ReadySize
   slotProps?: ReadySlotProps<EditSlot>
   /** Visible label and the accessible name of the text input. */
   label: string

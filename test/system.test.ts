@@ -180,6 +180,11 @@ test("compiler anatomy and finite variant contracts match every migrated Ready f
     await import("../artifacts/ready-source/system/src/recipe-contract.ts")
   assert.deepEqual(readyRecipeContracts, adapterContracts)
   const preset = presetShadcn()
+  assert.equal(Object.keys(adapterContracts).length, 45)
+  assert.deepEqual(
+    Object.keys(preset.theme.slotRecipes).sort(),
+    Object.keys(adapterContracts).sort(),
+  )
   for (const [name, contract] of Object.entries(adapterContracts)) {
     assert.deepEqual(preset.theme.slotRecipes[name].slots, contract.slots)
     const attrs = resolveRecipeApi(name, {})
@@ -217,5 +222,30 @@ test("compiler anatomy and finite variant contracts match every migrated Ready f
   assert.equal(
     resolveRecipeApi("select", { variant: "solid" })["data-rd-variant"],
     "outline",
+  )
+})
+
+test("standalone recipes are independent of registered Destyler UI anatomy", () => {
+  const standalone = createSystem({
+    theme: {
+      slotRecipes: {
+        select: {
+          slots: ["control"],
+          base: { control: { color: "red", "&:hover": { color: "blue" } } },
+        },
+      },
+    },
+  })
+  const css = standalone.generateCSS()
+  assert.match(css, /data-rd-recipe="select"/)
+  assert.match(css, /data-part="control"\]:hover\{color:blue/)
+  assert.doesNotMatch(css, /\.rd-component/)
+  assert.throws(
+    () =>
+      createSystem({
+        ...base(),
+        theme: { slotRecipes: { select: { slots: ["control"] } } },
+      }),
+    /anatomy mismatch/,
   )
 })

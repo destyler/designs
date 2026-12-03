@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { computed, useId } from 'vue'
 import { FileUpload as Primitive } from '@destyler-kit/vue'
 import { fileUploadOptions, fileUploadStatus, fileUploadTranslations, returnFileUploadFocus } from './model'
@@ -16,7 +16,7 @@ function change({ acceptedFiles }: { acceptedFiles: File[] }) {
 </script>
 
 <template>
-  <Primitive.Root :class="resolveSlotClass(props.slotProps,'root','rd-component rd-file-upload')" role="group" :aria-label="label" :accept="config.accept" :max-files="config.maxFiles"
+  <Primitive.Root v-bind="resolveRecipeApi('file-upload', props)" :class="resolveSlotClass(props.slotProps,'root','rd-component rd-file-upload')" role="group" :aria-label="label" :accept="config.accept" :max-files="config.maxFiles"
     :max-file-size="config.maxFileSize" :disabled="disabled" :allow-drop="false" :prevent-document-drop="false"
     :translations="fileUploadTranslations" @file-change="change">
     <Primitive.Label :class="resolveSlotClass(props.slotProps,'label')">{{ label }}</Primitive.Label>

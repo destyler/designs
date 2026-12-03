@@ -1,13 +1,13 @@
 <script lang="ts">
   import { untrack } from 'svelte'
-  import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
+  import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract.js'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref.js'
   import { onMount } from 'svelte'
   import { Clipboard as Primitive } from '@destyler-kit/svelte/clipboard'
   import { attachClipboard, clipboardStatus, clipboardText } from './model.js'
 import type { ClipboardPhase, ClipboardProps } from './types.js'
 
-  let { label, value, copyLabel, pendingMessage, copiedMessage, errorMessage, slotProps, rootProps, rootRef }: ClipboardProps = $props()
+  let { label, value, copyLabel, pendingMessage, copiedMessage, errorMessage, slotProps, rootProps, rootRef, size }: ClipboardProps = $props()
   let root: HTMLDivElement
   let controller: ReturnType<typeof attachClipboard> | undefined
   const id = $props.id()
@@ -24,7 +24,7 @@ import type { ClipboardPhase, ClipboardProps } from './types.js'
   $effect(()=>{const callback=rootRef,node=root;return untrack(()=>attachRootRef(callback,node))})
 </script>
 
-<div bind:this={root} class={readyRoot.className} {...readyRoot.attributes}>
+<div bind:this={root} class={readyRoot.className} {...readyRoot.attributes} {...resolveRecipeApi('clipboard', { size })}>
   <Primitive.Root class={resolveSlotClass(slotProps, 'root')} ids={{ input: id }} value={copy.value}>
     <Primitive.Label class={resolveSlotClass(slotProps, 'label')}>{copy.label}</Primitive.Label>
     <Primitive.Control class={resolveSlotClass(slotProps, 'control')}>

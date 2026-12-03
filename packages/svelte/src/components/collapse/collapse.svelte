@@ -1,6 +1,6 @@
 <script lang="ts">
   import { untrack } from 'svelte'
-  import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
+  import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract.js'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref.js'
   import type { Snippet } from 'svelte'
   import { Collapse as Primitive } from '@destyler-kit/svelte/collapse'
@@ -8,14 +8,14 @@ import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref.js'
   import type { CollapseItem, CollapseProps } from './types.js'
 
   let { items, value, defaultValue, multiple, collapsible, disabled, orientation = 'vertical',
-    headingLevel = 3, onValueChange, panel, slotProps, rootProps, rootRef }: CollapseProps & { panel?: Snippet<[CollapseItem]> } = $props()
+    headingLevel = 3, onValueChange, panel, slotProps, rootProps, rootRef, size }: CollapseProps & { panel?: Snippet<[CollapseItem]> } = $props()
   const known = $derived(collapseItems(items))
   let element: HTMLDivElement
   const readyRoot=$derived(resolveRootApi(rootProps))
   $effect(()=>{const callback=rootRef,node=element;return untrack(()=>attachRootRef(callback,node))})
 </script>
 
-<div bind:this={element} class={readyRoot.className} {...readyRoot.attributes}>
+<div bind:this={element} class={readyRoot.className} {...readyRoot.attributes} {...resolveRecipeApi("collapse", { size })}>
   <Primitive.Root class={resolveSlotClass(slotProps, 'root')} value={collapseValue(known, multiple, value)}
     defaultValue={value === undefined ? collapseValue(known, multiple, defaultValue) : undefined}
     {multiple} {collapsible} {disabled} {orientation} onValueChange={event => onValueChange?.([...event.value])}>

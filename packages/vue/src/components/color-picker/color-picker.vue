@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { computed, ref, useId } from 'vue'
 import { ColorPicker as Primitive, parseColor } from '@destyler-kit/vue'
 import { colorPickerModel, commitColorInput, handleColorInputKey, initialColor } from './model'
@@ -28,7 +28,7 @@ function onKeyDown(event: KeyboardEvent) {
 </script>
 
 <template>
-  <Primitive.Root :class="resolveSlotClass(props.slotProps, 'root', 'rd-component rd-color-picker')" :model-value="selected" :disabled="props.disabled"
+  <Primitive.Root v-bind="resolveRecipeApi('color-picker', props)" :class="resolveSlotClass(props.slotProps, 'root', 'rd-component rd-color-picker')" :model-value="selected" :disabled="props.disabled"
     @value-change="({ value }) => change(value.toString('hex'))">
     <label :class="resolveSlotClass(props.slotProps, 'label')" :for="id">{{ model.label }}</label>
     <Primitive.Control :class="resolveSlotClass(props.slotProps, 'control')">

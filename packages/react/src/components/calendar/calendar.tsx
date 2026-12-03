@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { Calendar as Primitive, parseDate } from '@destyler-kit/react'
 import { calendarConstraints, calendarDate, handleCalendarGridKey } from './model'
@@ -14,7 +14,7 @@ export function Calendar({ value, defaultValue, locale = 'en-US', onValueChange,
   const wrapper = useRef<HTMLDivElement>(null)
   const readyRoot = resolveRootApi(rootProps,'rd-component rd-calendar')
   useEffect(() => attachRootRef(rootRef, wrapper.current), [rootRef])
-  return <div ref={wrapper} className={readyRoot.className} {...readyRoot.attributes}>
+  return <div ref={wrapper} className={readyRoot.className} {...readyRoot.attributes} {...resolveRecipeApi("calendar", props)}>
     <Primitive.Root className={resolveSlotClass(slotProps, 'root')} inline selectionMode="single" allowOutsideDays={false}
       locale={locale} timeZone="UTC" min={config.min} max={config.max}
       value={value === undefined ? undefined : value === null ? [] : [calendarDate(parseIsoDate, value)]}

@@ -1,13 +1,13 @@
 <script lang="ts">
   import { untrack } from 'svelte'
-  import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
+  import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract.js'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref.js'
   import { Tree as Primitive, createTreeCollection } from '@destyler-kit/svelte/tree'
   import { treeLabel, treeModel, treeState } from './model.js'
   import type { TreeNode, TreeProps } from './types.js'
 
   let { label, items, expandedValue, defaultExpandedValue, selectedValue, defaultSelectedValue,
-    onExpandedChange, onSelectionChange, slotProps, rootProps, rootRef }: TreeProps = $props()
+    onExpandedChange, onSelectionChange, slotProps, rootProps, rootRef, size }: TreeProps = $props()
   const model = $derived(treeModel(items))
   const collection = $derived(createTreeCollection({ rootNode: model.rootNode }))
   let element: HTMLDivElement
@@ -35,7 +35,7 @@ import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref.js'
   </Primitive.NodeProvider>
 {/snippet}
 
-<div bind:this={element} class={readyRoot.className} {...readyRoot.attributes}>
+<div bind:this={element} class={readyRoot.className} {...readyRoot.attributes} {...resolveRecipeApi("tree", { size })}>
   <Primitive.Root class={resolveSlotClass(slotProps, 'root')} {collection} selectionMode="single" expandOnClick={false}
     expandedValue={treeState(expandedValue, model.branches, 'expanded')}
     defaultExpandedValue={expandedValue === undefined ? treeState(defaultExpandedValue, model.branches, 'expanded') : undefined}

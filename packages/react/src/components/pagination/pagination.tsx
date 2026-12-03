@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { Pagination as UI } from '@destyler-kit/react'
 import { useEffect, useState } from 'react'
 import { paginationState } from './model'
@@ -13,7 +13,7 @@ export function Pagination(props: PaginationProps) {
 
   return (
     <UI.Root
-      className={resolveSlotClass(props.slotProps, 'root', 'rd-component rd-pagination')}
+      className={resolveSlotClass(props.slotProps, 'root', 'rd-component rd-pagination')} {...resolveRecipeApi("pagination", props)}
       count={state.count}
       pageSize={state.pageSize}
       page={state.page}

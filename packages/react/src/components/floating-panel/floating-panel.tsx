@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { FloatingPanel as Primitive } from '@destyler-kit/react'
@@ -7,7 +7,7 @@ import type { FloatingPanelProps } from './types'
 
 export type { FloatingPanelProps } from './types'
 
-export function FloatingPanel({ trigger, title, moveHint, closeLabel, open, defaultOpen, onOpenChange, children, slotProps, rootProps, rootRef }:
+export function FloatingPanel({ trigger, title, moveHint, closeLabel, open, defaultOpen, onOpenChange, children, slotProps, rootProps, rootRef, size: visualSize }:
   FloatingPanelProps & { children?: ReactNode }) {
   const text = floatingPanelText(trigger, title, moveHint, closeLabel)
   const id = useId()
@@ -24,7 +24,7 @@ export function FloatingPanel({ trigger, title, moveHint, closeLabel, open, defa
 
   const readyRoot = resolveRootApi(rootProps,'rd-component rd-floating-panel')
   useEffect(() => attachRootRef(rootRef, root.current), [rootRef])
-  return <div className={readyRoot.className} {...readyRoot.attributes} ref={root}>
+  return <div className={readyRoot.className} {...readyRoot.attributes} {...resolveRecipeApi("floating-panel", { size: visualSize })} ref={root}>
     <Primitive.Root {...floatingPanelGeometry} ids={ids} position={position} size={size} open={expanded} closeOnEscape allowOverflow={false} resizable={false}
       onPositionChange={event => setPosition(event.position)} onSizeChange={event => setSize(event.size)}
       onOpenChange={({ open: next }) => { if (open === undefined) setLocalOpen(next); onOpenChange?.(next) }}>

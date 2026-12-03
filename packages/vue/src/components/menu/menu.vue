@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { computed, useId } from 'vue'
 import { Menu as Primitive } from '@destyler-kit/vue'
 import { allowMenuTab, emitMenuSelection, matchMenuClick, menuPosition, prepareMenu, preserveMenuOutsideFocus } from './model'
@@ -16,7 +16,7 @@ const entries = computed(() => prepareMenu(props.trigger, props.items, id))
     @select="emitMenuSelection(entries, $event.value, value => emit('select', value))"
     @open-change="emit('openChange', $event.open)" @focus-outside="preserveMenuOutsideFocus">
     <Primitive.Context v-slot="api">
-      <div :class="resolveSlotClass(props.slotProps, 'root', 'rd-component rd-menu')" @click.capture="matchMenuClick($event, api)" @keydown.capture="allowMenuTab">
+      <div :class="resolveSlotClass(props.slotProps, 'root', 'rd-component rd-menu')" v-bind="resolveRecipeApi('menu', props)" @click.capture="matchMenuClick($event, api)" @keydown.capture="allowMenuTab">
         <Primitive.Trigger :class="resolveSlotClass(props.slotProps, 'trigger')" :disabled="entries.every(item => item.disabled)">
           {{ trigger }}<span aria-hidden="true">⌄</span>
         </Primitive.Trigger>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { computed, ref, watch } from 'vue'
 import { Tabs as Primitive } from '@destyler-kit/vue'
@@ -21,7 +21,7 @@ watch([() => props.rootRef, element], ([callback, node], _, onCleanup) => { cons
 </script>
 
 <template>
-  <div ref="element" :class="readyRoot.className" v-bind="readyRoot.attributes">
+  <div ref="element" :class="readyRoot.className" v-bind="{ ...readyRoot.attributes, ...resolveRecipeApi('tabs', props) }">
     <Primitive.Root :class="resolveSlotClass(props.slotProps, 'root')" :model-value="value" :default-value="initial"
       :orientation="orientation ?? 'horizontal'" :activation-mode="activationMode ?? 'automatic'"
       loop-focus composite @value-change="change">

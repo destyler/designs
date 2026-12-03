@@ -15,7 +15,11 @@ import type {
   ReactNode,
 } from "react"
 import { createContext } from "../create-context"
-import type { ReadyRecipe, RecipeSlot, RecipeStyleOptions } from "./recipe-contract"
+import type {
+  ReadyRecipe,
+  RecipeSlot,
+  RecipeStyleOptions,
+} from "./recipe-contract"
 import { mergeRecipeDefaults, splitRecipeProps } from "./resolve-props"
 import type { RecipeDefaults } from "./resolve-props"
 import { mergeRefs } from "../merge-refs"
@@ -141,7 +145,8 @@ export function createSlotRecipeContext<R extends ReadyRecipe>({
     slot?: RecipeSlot<R>,
   ) {
     const Root = withProvider(Component, slot, true)
-    return Root as ForwardRefExoticComponent<
+    // Provider owns native orientation; the normal Root type is intentionally narrowed.
+    return Root as unknown as ForwardRefExoticComponent<
       Omit<ComponentPropsWithoutRef<typeof Root>, "orientation"> &
         React.RefAttributes<ComponentRef<C>>
     >

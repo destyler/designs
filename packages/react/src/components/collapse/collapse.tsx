@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import type { ReactNode } from 'react'
 import { Collapse as Primitive } from '@destyler-kit/react'
@@ -10,13 +10,13 @@ export type { CollapseItem, CollapseProps } from './types'
 
 export function Collapse({
   items, value, defaultValue, multiple, collapsible, disabled,
-  orientation = 'vertical', headingLevel = 3, onValueChange, renderPanel, slotProps, rootProps, rootRef,
+  orientation = 'vertical', headingLevel = 3, onValueChange, renderPanel, slotProps, rootProps, rootRef, size,
 }: CollapseProps & { renderPanel?: (item: CollapseItem) => ReactNode }) {
   const known = collapseItems(items)
   const wrapper = useRef<HTMLDivElement>(null)
   const readyRoot = resolveRootApi(rootProps)
   useEffect(() => attachRootRef(rootRef, wrapper.current), [rootRef])
-  return <div ref={wrapper} className={readyRoot.className} {...readyRoot.attributes}>
+  return <div ref={wrapper} className={readyRoot.className} {...readyRoot.attributes} {...resolveRecipeApi("collapse", { size })}>
     <Primitive.Root className={resolveSlotClass(slotProps, 'root')} value={collapseValue(known, multiple, value)}
       defaultValue={value === undefined ? collapseValue(known, multiple, defaultValue) : undefined}
       multiple={multiple} collapsible={collapsible} disabled={disabled} orientation={orientation}

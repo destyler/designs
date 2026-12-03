@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { useId, useLayoutEffect, useRef, useState } from 'react'
 import { ColorPicker as Primitive, parseColor } from '@destyler-kit/react'
 import { colorPickerModel, commitColorInput, handleColorInputKey, initialColor } from './model'
@@ -17,7 +17,7 @@ export function ColorPicker(props: ColorPickerProps) {
     props.onValueChange?.(next)
   }
 
-  return <Primitive.Root className={resolveSlotClass(props.slotProps, 'root', 'rd-component rd-color-picker')} value={parseColor(color)} disabled={props.disabled}
+  return <Primitive.Root {...resolveRecipeApi('color-picker', props)} className={resolveSlotClass(props.slotProps, 'root', 'rd-component rd-color-picker')} value={parseColor(color)} disabled={props.disabled}
     onValueChange={({ value }) => change(value.toString('hex'))}>
     <label className={resolveSlotClass(props.slotProps, 'label')} htmlFor={id}>{label}</label>
     <Primitive.Control className={resolveSlotClass(props.slotProps, 'control')}>

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
+  import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract.js'
   import { Pagination as UI } from '@destyler-kit/svelte'
   import { paginationState } from './model.js'
 import type { PaginationProps } from './types.js'
@@ -19,7 +19,7 @@ import type { PaginationProps } from './types.js'
 </script>
 
 <UI.Root
-  class={resolveSlotClass(props.slotProps, 'root', 'rd-component rd-pagination')}
+  class={resolveSlotClass(props.slotProps, 'root', 'rd-component rd-pagination')} {...resolveRecipeApi("pagination", props)}
   count={view.count}
   pageSize={view.pageSize}
   page={view.page}

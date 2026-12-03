@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { ToggleGroup as Primitive } from '@destyler-kit/react'
 import { toggleGroupModel } from './model'
@@ -12,7 +12,7 @@ export function ToggleGroup(props: ToggleGroupProps) {
   const wrapper=useRef<HTMLDivElement>(null)
   const readyRoot=resolveRootApi(props.rootProps,'rd-component rd-toggle-group')
   useEffect(()=>attachRootRef(props.rootRef,wrapper.current),[props.rootRef])
-  return <div ref={wrapper} className={readyRoot.className} {...readyRoot.attributes}>
+  return <div ref={wrapper} className={readyRoot.className} {...readyRoot.attributes} {...resolveRecipeApi('toggle-group', props)}>
     <Primitive.Root className={resolveSlotClass(props.slotProps,'root')} aria-label={model.label} aria-disabled={model.disabled || undefined}
       {...(model.disabled ? { tabIndex: -1 } : {})} multiple rovingFocus value={model.value}
       defaultValue={model.defaultValue} disabled={model.disabled} orientation={props.orientation}

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
+  import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract.js'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref.js'
   import { onDestroy, untrack } from 'svelte';
   import { useTour } from '@destyler-kit/svelte/tour';
@@ -22,7 +22,7 @@ import type { TourProps } from './types.js';
   $effect(()=>{const callback=props.rootRef,node=wrapper;return untrack(()=>attachRootRef(callback,node))})
 </script>
 
-<div class={readyRoot.className} {...readyRoot.attributes} bind:this={wrapper}>
+<div class={readyRoot.className} {...readyRoot.attributes} {...resolveRecipeApi("tour", { size: props.size })} bind:this={wrapper}>
   <button type="button" aria-haspopup="dialog" class={resolveSlotClass(props.slotProps, 'trigger', 'rd-tour-start')} onclick={event => session.start(dialog, event.currentTarget, api().start)}>
     {tourLabel(props.label)}
   </button>
@@ -34,8 +34,8 @@ import type { TourProps } from './types.js';
     <h2 class={resolveSlotClass(props.slotProps, 'title')} {...api().getTitleProps()}>{step.title}</h2>
     <p class={resolveSlotClass(props.slotProps, 'description')} {...api().getDescriptionProps()}>{step.description}</p>
     <div class={resolveSlotClass(props.slotProps, 'actions', 'rd-tour-actions')}>
-      <button class={resolveSlotClass(props.slotProps, 'backTrigger')} {...api().getActionTriggerProps({ action: { label: 'Back', action: 'prev' } })}>Back</button>
-      <button class={resolveSlotClass(props.slotProps, 'nextTrigger')} {...action}>{api().lastStep ? 'Finish' : 'Next'}</button>
+      <button data-rd-slot="tour-back" class={resolveSlotClass(props.slotProps, 'backTrigger')} {...api().getActionTriggerProps({ action: { label: 'Back', action: 'prev' } })}>Back</button>
+      <button data-rd-slot="tour-next" class={resolveSlotClass(props.slotProps, 'nextTrigger')} {...action}>{api().lastStep ? 'Finish' : 'Next'}</button>
     </div>
   </dialog>
 </div>

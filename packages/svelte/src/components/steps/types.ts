@@ -1,5 +1,6 @@
 import type {
   ReadySlotProps,
+  ReadyRecipeOptions,
   StepsSlot,
 } from "../../styled-system/recipe-contract.js"
 
@@ -9,7 +10,7 @@ export interface StepsItem {
   label: string
   description?: string
 }
-export interface StepsProps {
+export interface StepsProps extends ReadyRecipeOptions {
   slotProps?: ReadySlotProps<StepsSlot>
   label: string
   items: readonly StepsItem[]

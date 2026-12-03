@@ -1,0 +1,359 @@
+import type { Recipe, Style } from "@destyler-ui/system"
+
+const label: Style = { fontWeight: "semibold", overflowWrap: "anywhere" }
+const helper: Style = {
+  margin: 0,
+  color: "secondary",
+  fontSize: "sm",
+  lineHeight: "normal",
+  overflowWrap: "anywhere",
+}
+const focus: Style = {
+  outline: "3px solid {colors.primary}",
+  outlineOffset: "3px",
+}
+const disabled: Style = { opacity: "disabled", cursor: "not-allowed" }
+const control: Style = {
+  boxSizing: "border-box",
+  minWidth: 0,
+  maxWidth: "100%",
+  border: "1px solid {colors.outline}",
+  rounded: "md",
+  bg: "surface",
+  color: "foreground",
+  font: "inherit",
+  px: "sm",
+  _focusVisible: focus,
+  _disabled: disabled,
+}
+const button: Style = {
+  ...control,
+  display: "inline-flex",
+  justifyContent: "center",
+  alignItems: "center",
+  fontWeight: "medium",
+  cursor: "pointer",
+  overflowWrap: "anywhere",
+  _hover: { bg: "highlight" },
+}
+const primaryButton: Style = {
+  ...button,
+  bg: "primary",
+  color: "onPrimary",
+  borderColor: "primary",
+  _hover: { opacity: "muted" },
+}
+const grid: Style = {
+  display: "grid",
+  minWidth: 0,
+  gap: "sm",
+  fontFamily: "{fonts.body}",
+  color: "foreground",
+}
+const flex: Style = {
+  display: "flex",
+  flexWrap: "wrap",
+  gap: "sm",
+  alignItems: "center",
+  minWidth: 0,
+}
+const closeButton: Style = {
+  minWidth: "24px",
+  minHeight: "24px",
+  border: "1px solid transparent",
+  rounded: "sm",
+  bg: "transparent",
+  color: "inherit",
+  font: "inherit",
+  cursor: "pointer",
+  _hover: { borderColor: "outline" },
+  _focusVisible: focus,
+  _disabled: disabled,
+}
+const size = (...slots: string[]) =>
+  Object.fromEntries(
+    (["sm", "md", "lg"] as const).map((t) => [
+      t,
+      Object.fromEntries(
+        slots.map((slot) => [
+          slot,
+          { minHeight: "{sizes.control." + t + "}", fontSize: t },
+        ]),
+      ),
+    ]),
+  )
+const defaultVariants = { size: "md" } as const
+
+export const formRecipes = {
+  clipboard: {
+    slots: ["root", "label", "control", "input", "copyTrigger", "status"],
+    base: {
+      root: grid,
+      label,
+      control: flex,
+      input: { ...control, flex: "1 1 12ch" },
+      copyTrigger: {
+        ...primaryButton,
+        '&[aria-disabled="true"]': { cursor: "wait" },
+      },
+      status: helper,
+    },
+    variants: { size: size("input", "copyTrigger") },
+    defaultVariants,
+  },
+  "color-picker": {
+    slots: [
+      "root",
+      "control",
+      "valueSwatch",
+      "swatchGroup",
+      "swatchTrigger",
+      "label",
+      "input",
+    ],
+    base: {
+      root: { ...grid, justifyItems: "start" },
+      label,
+      control: flex,
+      swatchGroup: flex,
+      input: {
+        ...control,
+        width: "10ch",
+        fontFamily: "ui-monospace,monospace",
+      },
+      valueSwatch: {
+        boxSizing: "border-box",
+        border: "1px solid {colors.outline}",
+        rounded: "md",
+      },
+      swatchTrigger: {
+        boxSizing: "border-box",
+        border: "1px solid {colors.outline}",
+        rounded: "md",
+        background: "var(--color)",
+        cursor: "pointer",
+        padding: 0,
+        '&[aria-pressed="true"]': {
+          outline: "2px solid {colors.primary}",
+          outlineOffset: "1px",
+        },
+        _focusVisible: focus,
+        _disabled: disabled,
+      },
+    },
+    variants: {
+      size: Object.fromEntries(
+        (["sm", "md", "lg"] as const).map((t) => [
+          t,
+          {
+            input: { minHeight: "{sizes.control." + t + "}", fontSize: t },
+            valueSwatch: {
+              width: "{sizes.control." + t + "}",
+              height: "{sizes.control." + t + "}",
+            },
+            swatchTrigger: {
+              width: "{sizes.control." + t + "}",
+              height: "{sizes.control." + t + "}",
+            },
+          },
+        ]),
+      ),
+    },
+    defaultVariants,
+  },
+  dynamic: {
+    slots: [
+      "root",
+      "label",
+      "control",
+      "item",
+      "itemPreview",
+      "itemText",
+      "itemDeleteTrigger",
+      "input",
+      "clearTrigger",
+      "addTrigger",
+      "count",
+      "hint",
+      "error",
+    ],
+    base: {
+      root: grid,
+      label,
+      control: {
+        ...flex,
+        boxSizing: "border-box",
+        p: "xs",
+        border: "1px solid {colors.outline}",
+        rounded: "md",
+        bg: "surface",
+        _focusWithin: { borderColor: "primary" },
+      },
+      item: { maxInlineSize: "100%" },
+      itemPreview: {
+        display: "flex",
+        alignItems: "center",
+        gap: "xs",
+        maxInlineSize: "100%",
+        paddingInlineStart: "6px",
+        border: "1px solid {colors.outline}",
+        rounded: "sm",
+        bg: "highlight",
+        _highlighted: {
+          outline: "2px solid {colors.primary}",
+          outlineOffset: 0,
+          _forcedColors: { outlineColor: "Highlight" },
+        },
+      },
+      itemText: { minWidth: 0, overflowWrap: "anywhere" },
+      itemDeleteTrigger: closeButton,
+      input: {
+        flex: "1 1 8rem",
+        inlineSize: "8rem",
+        minWidth: 0,
+        maxWidth: "100%",
+        padding: "4px 6px",
+        border: 0,
+        bg: "transparent",
+        color: "inherit",
+        font: "inherit",
+        _focusVisible: focus,
+        _disabled: disabled,
+      },
+      clearTrigger: closeButton,
+      addTrigger: closeButton,
+      count: helper,
+      hint: helper,
+      error: {
+        ...helper,
+        "&:not(:empty)": { color: "foreground", fontWeight: "semibold" },
+        _empty: { position: "absolute" },
+      },
+    },
+    variants: { size: size("control", "itemPreview", "input") },
+    defaultVariants,
+  },
+  edit: {
+    slots: [
+      "root",
+      "label",
+      "area",
+      "preview",
+      "input",
+      "control",
+      "editTrigger",
+      "submitTrigger",
+      "cancelTrigger",
+    ],
+    base: {
+      root: grid,
+      label,
+      area: { minWidth: 0 },
+      preview: {
+        overflowWrap: "anywhere",
+        "&[data-placeholder-shown]": { color: "secondary" },
+      },
+      input: { ...control, width: "min(22rem, 100%)" },
+      control: flex,
+      editTrigger: button,
+      submitTrigger: primaryButton,
+      cancelTrigger: button,
+    },
+    variants: {
+      size: size("input", "editTrigger", "submitTrigger", "cancelTrigger"),
+    },
+    defaultVariants,
+  },
+  field: {
+    slots: ["root", "label", "input", "description", "error"],
+    base: {
+      root: grid,
+      label,
+      input: { ...control, width: "100%", _invalid: { borderWidth: "medium" } },
+      description: helper,
+      error: { ...helper, color: "foreground", fontWeight: "medium" },
+    },
+    variants: { size: size("input") },
+    defaultVariants,
+  },
+  "file-upload": {
+    slots: [
+      "root",
+      "label",
+      "trigger",
+      "itemGroup",
+      "item",
+      "itemName",
+      "itemDeleteTrigger",
+      "status",
+    ],
+    base: {
+      root: { ...grid, justifyItems: "start" },
+      label,
+      trigger: primaryButton,
+      itemGroup: {
+        display: "grid",
+        width: "100%",
+        gap: "xs",
+        p: 0,
+        margin: 0,
+        listStyle: "none",
+      },
+      item: { ...flex, justifyContent: "space-between" },
+      itemName: { minWidth: 0, overflowWrap: "anywhere" },
+      itemDeleteTrigger: button,
+      status: { ...helper, minWidth: 0 },
+    },
+    variants: { size: size("trigger", "itemDeleteTrigger") },
+    defaultVariants,
+  },
+  "otp-input": {
+    slots: ["root", "label", "control", "input"],
+    base: {
+      root: grid,
+      label,
+      control: flex,
+      input: {
+        ...control,
+        textAlign: "center",
+        px: "xs",
+        fontVariantNumeric: "tabular-nums",
+      },
+    },
+    variants: {
+      size: Object.fromEntries(
+        (["sm", "md", "lg"] as const).map((t) => [
+          t,
+          {
+            input: {
+              width: "{sizes.control." + t + "}",
+              minHeight: "{sizes.control." + t + "}",
+              fontSize: t,
+            },
+          },
+        ]),
+      ),
+    },
+    defaultVariants,
+  },
+  "toggle-group": {
+    slots: ["root", "item"],
+    base: {
+      root: {
+        ...flex,
+        alignItems: "flex-start",
+        '&[data-orientation="vertical"]': { flexDirection: "column" },
+      },
+      item: {
+        ...button,
+        '&[aria-pressed="true"]': {
+          bg: "primary",
+          color: "onPrimary",
+          borderColor: "primary",
+        },
+      },
+    },
+    variants: { size: size("item") },
+    defaultVariants,
+  },
+} satisfies Record<string, Recipe>

@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { useId, useState } from 'react';
 import { Dynamic as Primitive } from '@destyler-kit/react';
 import { addDynamicTag, dynamicHint, dynamicTranslations, resolveDynamic } from './model'
@@ -10,7 +10,7 @@ export function Dynamic(props: DynamicProps) {
   const [rejected, setRejected] = useState(false);
 
   return (
-    <Primitive.Root className={resolveSlotClass(props.slotProps,'root','rd-component rd-dynamic')} defaultValue={config.defaultValue} disabled={props.disabled}
+    <Primitive.Root {...resolveRecipeApi('dynamic', props)} className={resolveSlotClass(props.slotProps,'root','rd-component rd-dynamic')} defaultValue={config.defaultValue} disabled={props.disabled}
       name={props.name} max={config.maxTags} maxLength={config.maxLength} validate={config.validate} delimiter=""
       editable={false} translations={dynamicTranslations} onValueInvalid={() => setRejected(true)}
       onValueChange={({ value }) => { setRejected(false); props.onValueChange?.([...value]); }}>

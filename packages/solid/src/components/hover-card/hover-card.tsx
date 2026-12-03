@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { createMemo, createSignal, createUniqueId, onCleanup, Show } from 'solid-js';
 import { useHoverCard } from '@destyler-kit/solid/hover-card';
 import { createHoverCardIntent, hoverCardPart, hoverCardPositioning, hoverCardTiming, resolveHoverCard } from './model'
@@ -14,7 +14,7 @@ export function HoverCard(props: HoverCardProps) {
     onOpenChange: ({ open: next }) => { if (!next) intent.dismiss(); } });
 
   return (
-    <span class={resolveSlotClass(props.slotProps, 'root', 'rd-component rd-hover-card')}>
+    <span class={resolveSlotClass(props.slotProps, 'root', 'rd-component rd-hover-card')} {...resolveRecipeApi("hover-card", { size: props.size })}>
       <a class={resolveSlotClass(props.slotProps, 'trigger')} {...hoverCardPart(api().getTriggerProps())} href={config().href} aria-describedby={descriptionId}
         on:pointerenter={event => intent.enter('trigger', event.pointerType)}
         on:pointerleave={event => intent.leave('trigger', event.pointerType)}
@@ -27,8 +27,8 @@ export function HoverCard(props: HoverCardProps) {
         <span {...hoverCardPart(api().getContentProps())} class={resolveSlotClass(props.slotProps, 'content')} aria-hidden="true"
           on:pointerenter={event => intent.enter('card', event.pointerType)}
           on:pointerleave={event => intent.leave('card', event.pointerType)}>
-          <Show when={config().title}>{title => <strong class={resolveSlotClass(props.slotProps, 'title')}>{title()}</strong>}</Show>
-          <span class={resolveSlotClass(props.slotProps, 'description')}>{config().description}</span>
+          <Show when={config().title}>{title => <strong data-rd-slot="hover-title" class={resolveSlotClass(props.slotProps, 'title')}>{title()}</strong>}</Show>
+          <span data-rd-slot="hover-description" class={resolveSlotClass(props.slotProps, 'description')}>{config().description}</span>
         </span>
       </span>
     </span>

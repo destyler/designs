@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
+  import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract.js'
   import { tick, untrack } from 'svelte'
   import type { HTMLInputAttributes } from 'svelte/elements'
   import { Field as UI } from '@destyler-kit/svelte/field'
@@ -19,7 +19,7 @@ import type { FieldProps } from './types.js'
   }
 </script>
 
-<UI.Root class={resolveSlotClass(props.slotProps,'root','rd-component rd-field')} ids={text.ids} disabled={props.disabled} required={props.required}
+<UI.Root {...resolveRecipeApi('field', props)} class={resolveSlotClass(props.slotProps,'root','rd-component rd-field')} ids={text.ids} disabled={props.disabled} required={props.required}
   readOnly={props.readOnly} invalid={Boolean(text.error)}>
   <UI.Label class={resolveSlotClass(props.slotProps,'label')}>{text.label}</UI.Label>
   <UI.Input class={resolveSlotClass(props.slotProps,'input')} value={props.value ?? initial} defaultValue={initial} name={props.name} type={props.type} placeholder={props.placeholder}

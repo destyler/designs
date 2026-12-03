@@ -1,5 +1,6 @@
 import type {
   ReadySlotProps,
+  ReadyRecipeOptions,
   TabsSlot,
 } from "../../styled-system/recipe-contract"
 import type { ReadyRootOptions } from "../../hooks/dom-ref"
@@ -12,7 +13,7 @@ export interface TabsItem {
   /** Plain-text fallback when no framework-specific panel renderer is supplied. */
   content?: string
 }
-export interface TabsProps extends ReadyRootOptions {
+export interface TabsProps extends ReadyRootOptions, ReadyRecipeOptions {
   slotProps?: ReadySlotProps<TabsSlot>
   /** Accessible name of the tab list. */
   label: string

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
 import { FloatingPanel as Primitive } from '@destyler-kit/vue'
@@ -28,7 +28,7 @@ watch([()=>props.rootRef,root],([callback,node],_,onCleanup)=>{const cleanup=att
 </script>
 
 <template>
-  <div ref="root" :class="readyRoot.className" v-bind="readyRoot.attributes">
+  <div ref="root" :class="readyRoot.className" v-bind="{ ...readyRoot.attributes, ...resolveRecipeApi('floating-panel', { size: props.size }) }">
     <Primitive.Root v-bind="floatingPanelGeometry" :ids="ids" :open="expanded" :close-on-escape="true"
       :allow-overflow="false" :resizable="false" @open-change="change">
       <Primitive.Trigger :class="resolveSlotClass(props.slotProps, 'trigger', 'rd-button')" aria-haspopup="dialog" :aria-expanded="expanded">{{ text.trigger }}</Primitive.Trigger>

@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { createMemo, For, Show, createEffect, onCleanup, untrack } from 'solid-js'
 import { Tree as Primitive, createTreeCollection } from '@destyler-kit/solid/tree'
@@ -31,7 +31,7 @@ export function Tree(props: TreeProps) {
   let wrapper: HTMLDivElement | undefined
   const readyRoot = createMemo(() => resolveRootApi(props.rootProps,'rd-component rd-tree'))
   createEffect(() => { const callback = props.rootRef; const cleanup = untrack(() => attachRootRef(callback, wrapper)); if (cleanup) onCleanup(cleanup) })
-  return <div ref={wrapper} class={readyRoot().className} {...readyRoot().attributes}>
+  return <div ref={wrapper} class={readyRoot().className} {...readyRoot().attributes} {...resolveRecipeApi("tree", props)}>
     <Primitive.Root class={resolveSlotClass(props.slotProps, 'root')} collection={collection()} selectionMode="single" expandOnClick={false}
       expandedValue={treeState(props.expandedValue, model().branches, 'expanded')}
       defaultExpandedValue={props.expandedValue === undefined ? treeState(props.defaultExpandedValue, model().branches, 'expanded') : undefined}

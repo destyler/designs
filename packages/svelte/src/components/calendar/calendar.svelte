@@ -1,6 +1,6 @@
 <script lang="ts">
   import { untrack } from 'svelte'
-  import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
+  import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract.js'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref.js'
   import { Calendar as Primitive, parseDate } from '@destyler-kit/svelte/calendar'
   import { calendarConstraints, calendarDate, handleCalendarGridKey } from './model.js'
@@ -8,14 +8,14 @@ import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref.js'
 
   const parseIsoDate = (iso: string) => parseDate(iso)
 
-  let { value, defaultValue, disabledDates, label, min, max, locale = 'en-US', onValueChange, slotProps, rootProps, rootRef }: CalendarProps = $props()
+  let { value, defaultValue, disabledDates, label, min, max, locale = 'en-US', onValueChange, slotProps, rootProps, rootRef, size }: CalendarProps = $props()
   const config = $derived(calendarConstraints(parseIsoDate, { label, min, max, disabledDates }))
   let element: HTMLDivElement
   const readyRoot=$derived(resolveRootApi(rootProps,'rd-component rd-calendar'))
   $effect(()=>{const callback=rootRef,node=element;return untrack(()=>attachRootRef(callback,node))})
 </script>
 
-<div bind:this={element} class={readyRoot.className} {...readyRoot.attributes}>
+<div bind:this={element} class={readyRoot.className} {...readyRoot.attributes} {...resolveRecipeApi("calendar", { size })}>
   <Primitive.Root class={resolveSlotClass(slotProps, 'root')} inline selectionMode="single" allowOutsideDays={false}
     {locale} timeZone="UTC" min={config.min} max={config.max}
     value={value === undefined ? undefined : value === null ? [] : [calendarDate(parseIsoDate, value)]}

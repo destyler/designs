@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import type { ReactNode } from 'react'
 import { Tabs as Primitive } from '@destyler-kit/react'
@@ -11,13 +11,13 @@ export type { TabsItem, TabsProps } from './types'
 export function Tabs({
   label, items, value, defaultValue,
   orientation = 'horizontal', activationMode = 'automatic',
-  onValueChange, renderPanel, slotProps, rootProps, rootRef,
+  onValueChange, renderPanel, slotProps, rootProps, rootRef, size,
 }: TabsProps & { renderPanel?: (item: TabsItem) => ReactNode }) {
   const initial = validateTabs(label, items, value, defaultValue)
   const wrapper = useRef<HTMLDivElement>(null)
   const readyRoot = resolveRootApi(rootProps)
   useEffect(() => attachRootRef(rootRef, wrapper.current), [rootRef])
-  return <div ref={wrapper} className={readyRoot.className} {...readyRoot.attributes}>
+  return <div ref={wrapper} className={readyRoot.className} {...readyRoot.attributes} {...resolveRecipeApi("tabs", { size })}>
     <Primitive.Root className={resolveSlotClass(slotProps, 'root')} {...value === undefined ? {} : { value }} defaultValue={initial}
       orientation={orientation} activationMode={activationMode} loopFocus composite
       onValueChange={event => { if (event.value !== null) onValueChange?.(event.value) }}>

@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { useEffect, useId, useState } from 'react';
 import { useSignature } from '@destyler-kit/react';
 import { createSignatureSession, signatureClearButton, signatureDrawing, signatureHint, signatureLabels, signatureStatus, signatureSurface } from './model'
@@ -15,7 +15,7 @@ export function Signature(props: SignatureProps) {
   const clear = signatureClearButton(api.getClearTriggerProps());
 
   return (
-    <div {...api.getRootProps()} className={resolveSlotClass(props.slotProps, 'root', 'rd-component rd-signature')} role="group" aria-labelledby={labelId} aria-describedby={hint}>
+    <div {...api.getRootProps()} className={resolveSlotClass(props.slotProps, 'root', 'rd-component rd-signature')} {...resolveRecipeApi("signature", { size: props.size })} role="group" aria-labelledby={labelId} aria-describedby={hint}>
       <span className={resolveSlotClass(props.slotProps, 'label')} id={labelId} data-scope="signature" data-part="label">{props.label}</span>
       <p id={hint} className={resolveSlotClass(props.slotProps, 'hint', 'rd-signature-hint')}>{signatureHint}</p>
       <div className={resolveSlotClass(props.slotProps, 'control')} {...signatureSurface(api.getControlProps())} aria-hidden="true"
@@ -31,7 +31,7 @@ export function Signature(props: SignatureProps) {
         </svg>
       </div>
       <div className={resolveSlotClass(props.slotProps, 'actions', 'rd-signature-actions')}>
-        <p className={resolveSlotClass(props.slotProps, 'status')} role="status">{signatureStatus(paths.length)}</p>
+        <p className={resolveSlotClass(props.slotProps, 'status')} data-rd-slot="signature-status" role="status">{signatureStatus(paths.length)}</p>
         <button className={resolveSlotClass(props.slotProps, 'clearTrigger')} {...clear} onClick={event => session.clear(api.clear, event.currentTarget)}>Clear</button>
       </div>
     </div>

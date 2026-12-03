@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
+  import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract.js'
   import { FileUpload as Primitive } from '@destyler-kit/svelte/file-upload'
   import { fileUploadOptions, fileUploadStatus, fileUploadTranslations, returnFileUploadFocus } from './model.js'
 import type { FileUploadProps } from './types.js'
@@ -9,7 +9,7 @@ import type { FileUploadProps } from './types.js'
   const config = $derived(fileUploadOptions(props))
 </script>
 
-<Primitive.Root class={resolveSlotClass(props.slotProps,'root','rd-component rd-file-upload')} role="group" aria-label={props.label} accept={config.accept} maxFiles={config.maxFiles} maxFileSize={config.maxFileSize}
+<Primitive.Root {...resolveRecipeApi('file-upload', props)} class={resolveSlotClass(props.slotProps,'root','rd-component rd-file-upload')} role="group" aria-label={props.label} accept={config.accept} maxFiles={config.maxFiles} maxFileSize={config.maxFileSize}
   disabled={props.disabled} allowDrop={false} preventDocumentDrop={false} translations={fileUploadTranslations}
   onFileChange={({ acceptedFiles }) => props.onFilesChange?.([...acceptedFiles])}>
   <Primitive.Label class={resolveSlotClass(props.slotProps,'label')}>{props.label}</Primitive.Label>

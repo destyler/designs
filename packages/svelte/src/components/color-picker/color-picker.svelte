@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
+  import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract.js'
   import { untrack } from 'svelte'
   import { ColorPicker as Primitive, parseColor } from '@destyler-kit/svelte/color-picker'
   import { colorPickerModel, commitColorInput, handleColorInputKey, initialColor } from './model.js'
@@ -18,7 +18,7 @@ import type { ColorPickerProps } from './types.js'
   }
 </script>
 
-<Primitive.Root class={resolveSlotClass(props.slotProps, 'root', 'rd-component rd-color-picker')} value={selected} disabled={props.disabled}
+<Primitive.Root {...resolveRecipeApi('color-picker', props)} class={resolveSlotClass(props.slotProps, 'root', 'rd-component rd-color-picker')} value={selected} disabled={props.disabled}
   onValueChange={({ value }) => change(value.toString('hex'))}>
   <label class={resolveSlotClass(props.slotProps, 'label')} for={id}>{model.label}</label>
   <Primitive.Control class={resolveSlotClass(props.slotProps, 'control')}>

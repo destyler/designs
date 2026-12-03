@@ -1,4 +1,5 @@
 import type {
+  ReadyRecipeOptions,
   ReadySlotProps,
   BreadcrumbsSlot,
 } from "../../styled-system/recipe-contract.js"
@@ -9,7 +10,7 @@ export interface BreadcrumbsItem {
   /** Required for ancestors; optional for the final/current page. */
   href?: string
 }
-export interface BreadcrumbsProps extends ReadyRootOptions {
+export interface BreadcrumbsProps extends ReadyRootOptions, ReadyRecipeOptions {
   slotProps?: ReadySlotProps<BreadcrumbsSlot>
   /** Ordered from the outermost ancestor to the current page. */
   items: readonly BreadcrumbsItem[]

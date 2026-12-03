@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { createMemo, createSignal, createUniqueId, Index, onCleanup, onMount, Show, createEffect, untrack } from 'solid-js'
 import { OtpInput as Primitive } from '@destyler-kit/solid/otp-input'
@@ -30,7 +30,7 @@ export function OTPInput(props: OTPInputProps) {
   }
   const readyRoot=createMemo(()=>resolveRootApi(props.rootProps))
   createEffect(()=>{const callback=props.rootRef;const cleanup=untrack(()=>attachRootRef(callback,element));if(cleanup)onCleanup(cleanup)})
-  return <div class={readyRoot().className} {...readyRoot().attributes} ref={node => { element = node }}>
+  return <div class={readyRoot().className} {...readyRoot().attributes} {...resolveRecipeApi('otp-input', props)} ref={node => { element = node }}>
     <Primitive.Root class={resolveSlotClass(props.slotProps,'root')} value={digits()} type="numeric" disabled={Boolean(props.disabled)} mask={props.mask}
       role="group" aria-labelledby={id} translations={{ inputLabel: (index, n) => `${label()} (${index + 1}/${n})` }}
       onValueChange={event => { const next = otpProposedDigits(count(), event.value); if (next) change(next) }}>

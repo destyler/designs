@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { computed, ref, watch } from 'vue'
 import { Timer as Primitive } from '@destyler-kit/vue'
@@ -14,13 +14,13 @@ watch([()=>props.rootRef,wrapper],([callback,node],_,onCleanup)=>{const cleanup=
 </script>
 
 <template>
-  <div :class="readyRoot.className" v-bind="readyRoot.attributes" ref="wrapper">
+  <div :class="readyRoot.className" v-bind="{ ...readyRoot.attributes, ...resolveRecipeApi('timer', { size: props.size }) }" ref="wrapper">
     <Primitive.Root :class="resolveSlotClass(props.slotProps, 'root')" role="group" :aria-label="text.label" :interval="readyTimerInterval">
       <Primitive.Context v-slot="timer">
         <Primitive.Area :class="resolveSlotClass(props.slotProps, 'area')" aria-live="off">{{ timerDisplay(timer.formattedTime) }}</Primitive.Area>
         <Primitive.Control :class="resolveSlotClass(props.slotProps, 'control')">
           <Primitive.ActionTrigger :action="timerAction(timer)" :class="resolveSlotClass(props.slotProps, 'actionTrigger', 'rd-button')">{{ timerActionLabel(timer, text) }}</Primitive.ActionTrigger>
-          <button type="button" :class="resolveSlotClass(props.slotProps, 'resetTrigger', 'rd-button')" @click="resetReadyTimer(timer)">{{ text.resetLabel }}</button>
+          <button data-rd-slot="timer-reset" type="button" :class="resolveSlotClass(props.slotProps, 'resetTrigger', 'rd-button')" @click="resetReadyTimer(timer)">{{ text.resetLabel }}</button>
         </Primitive.Control>
       </Primitive.Context>
     </Primitive.Root>

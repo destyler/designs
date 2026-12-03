@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { computed } from 'vue';
 import { useEdit } from '@destyler-kit/vue';
 import { createEditInput, editNativeHandlers, editOptions, editPresentation, isComposingEditInput } from './model'
@@ -31,7 +31,7 @@ function onKey(event: KeyboardEvent) {
 </script>
 
 <template>
-  <div v-bind="api.getRootProps()" :class="resolveSlotClass(props.slotProps, 'root', 'rd-component rd-edit')">
+  <div v-bind="{ ...api.getRootProps(), ...resolveRecipeApi('edit', props) }" :class="resolveSlotClass(props.slotProps, 'root', 'rd-component rd-edit')">
     <label :class="resolveSlotClass(props.slotProps, 'label')" v-bind="api.getLabelProps()">{{ label }}</label>
     <div :class="resolveSlotClass(props.slotProps, 'area')" v-bind="api.getAreaProps()">
       <span :class="resolveSlotClass(props.slotProps, 'preview')" v-bind="editPresentation(api.getPreviewProps())">{{ api.valueText }}</span>

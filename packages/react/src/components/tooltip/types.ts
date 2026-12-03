@@ -1,10 +1,13 @@
 import type {
   ReadySlotProps,
+  ReadySize,
   TooltipSlot,
 } from "../../styled-system/recipe-contract"
 import type { ReadyRootOptions } from "../../hooks/dom-ref"
 
 export interface TooltipProps extends ReadyRootOptions {
+  /** Visual size of the component. */
+  size?: ReadySize
   slotProps?: ReadySlotProps<TooltipSlot>
   /** Visible, accessible button name, distinct from the supplementary text. */
   trigger: string

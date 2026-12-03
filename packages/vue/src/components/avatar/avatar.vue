@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { computed } from 'vue';
 import { Avatar as Primitive } from '@destyler-kit/vue';
 import { resolveAvatar } from './model'
@@ -10,7 +10,7 @@ const resolved = computed(() => resolveAvatar(props));
 </script>
 
 <template>
-  <Primitive.Root :key="resolved.source ?? ''" :class="resolveSlotClass(props.slotProps, 'root', 'rd-component rd-avatar')" :role="resolved.label ? 'img' : undefined" :aria-label="resolved.label" :aria-hidden="resolved.label ? undefined : true">
+  <Primitive.Root v-bind="resolveRecipeApi('avatar', props)" :key="resolved.source ?? ''" :class="resolveSlotClass(props.slotProps, 'root', 'rd-component rd-avatar')" :role="resolved.label ? 'img' : undefined" :aria-label="resolved.label" :aria-hidden="resolved.label ? undefined : true">
     <Primitive.Image :class="resolveSlotClass(props.slotProps, 'image')" v-if="resolved.source" :src="resolved.source" alt="" aria-hidden="true" />
     <Primitive.Fallback :class="resolveSlotClass(props.slotProps, 'fallback')" aria-hidden="true">{{ resolved.text }}</Primitive.Fallback>
   </Primitive.Root>
