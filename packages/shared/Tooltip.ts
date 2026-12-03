@@ -1,5 +1,5 @@
-import type { ReadySlotProps, TooltipSlot, ReadyRootOptions } from './component-api'
-import { validateAccessibleText } from './accessible-text'
+import type { ReadySlotProps, TooltipSlot, ReadyRootOptions } from './component-api.js'
+import { validateAccessibleText } from './accessible-text.js'
 
 export interface TooltipProps extends ReadyRootOptions {
   slotProps?: ReadySlotProps<TooltipSlot>

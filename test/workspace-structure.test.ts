@@ -2,7 +2,7 @@ import test from "node:test"
 import assert from "node:assert/strict"
 import { readFile, readdir } from "node:fs/promises"
 import { execFileSync } from "node:child_process"
-import { join } from "node:path"
+import { dirname, join, relative } from "node:path"
 import { presetPackages } from "../scripts/preset-packages.ts"
 
 test("each framework owns an independent private npm workspace and all component sources", async () => {
@@ -44,18 +44,49 @@ test("each framework owns an independent private npm workspace and all component
       ),
     ].map((match) => match[1] ?? match[2])
     assert.equal(new Set(names).size, 45, framework + " component families")
-    for (const name of await readdir(join(dir, "src"))) {
-      const source = await readFile(join(dir, "src", name), "utf8")
-      const fixture = await readFile(
-        join("artifacts/ready-source", framework, name),
-        "utf8",
-      )
-      assert.equal(
-        fixture,
-        source.replaceAll("../../shared/", "../"),
-        framework + "/" + name + " fixture matches real source",
+    assert.doesNotMatch(barrel, /^export function /m, "entry point is a barrel")
+    const componentRoot = join(dir, "src", "components")
+    const families = (
+      await readdir(componentRoot, { withFileTypes: true })
+    ).filter((item) => item.isDirectory())
+    assert.equal(families.length, 45, framework + " component folders")
+    const componentExt =
+      framework === "react" || framework === "solid" ? "tsx" : framework
+    for (const family of families) {
+      const name = family.name
+      const files = await readdir(join(componentRoot, name))
+      assert.ok(files.includes("index.ts"), framework + "/" + name + " barrel")
+      assert.ok(
+        files.includes(name + "." + componentExt),
+        framework + "/" + name + " implementation",
       )
     }
+    async function verifyFixture(directory: string) {
+      for (const entry of await readdir(directory, { withFileTypes: true })) {
+        const sourcePath = join(directory, entry.name)
+        if (entry.isDirectory()) {
+          await verifyFixture(sourcePath)
+          continue
+        }
+        const source = await readFile(sourcePath, "utf8")
+        const fixturePath = join(
+          "artifacts/ready-source",
+          framework,
+          relative(join(dir, "src"), sourcePath),
+        )
+        const fixture = await readFile(fixturePath, "utf8")
+        const sharedPath =
+          relative(dirname(fixturePath), "artifacts/ready-source")
+            .split("\\")
+            .join("/") + "/"
+        assert.equal(
+          fixture,
+          source.replace(/(?:\.\.\/)+shared\//g, sharedPath),
+          framework + "/" + entry.name + " fixture matches real source",
+        )
+      }
+    }
+    await verifyFixture(join(dir, "src"))
   }
 })
 

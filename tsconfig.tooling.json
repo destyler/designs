@@ -15,12 +15,15 @@
   "include": [
     "scripts/check.ts",
     "scripts/build-system.ts",
+    "scripts/generate-preset-assets.ts",
     "scripts/pack-system.ts",
     "scripts/preset-packages.ts",
     "scripts/prepare-ready-source.ts",
     "scripts/copy-notices.ts",
     "scripts/build-ui-framework.ts",
     "scripts/build-ui-packages.ts",
+    "scripts/prepare-svelte-package.ts",
+    "scripts/copy-svelte-node-types.ts",
     "scripts/ready-type-dependencies.ts",
     "scripts/sync-recipe-contract.ts"
   ]

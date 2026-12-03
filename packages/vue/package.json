@@ -34,6 +34,7 @@
     "vue": "^3.5.22"
   },
   "scripts": {
-    "build": "node ../../scripts/build-ui-packages.ts vue"
+    "build": "tsdown",
+    "dev": "tsdown --watch"
   }
 }

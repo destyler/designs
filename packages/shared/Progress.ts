@@ -1,5 +1,5 @@
-import type { ReadySlotProps, ProgressSlot } from './component-api'
-import { validateAccessibleText } from './accessible-text';
+import type { ReadySlotProps, ProgressSlot } from './component-api.js'
+import { validateAccessibleText } from './accessible-text.js';
 
 export type ProgressProps = {
   slotProps?: ReadySlotProps<ProgressSlot>;

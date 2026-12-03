@@ -10,22 +10,22 @@ const filename = fileURLToPath(import.meta.url)
 const root = fileURLToPath(new URL("../", import.meta.url))
 const ready = join(root, "artifacts/ready-source")
 const fixtures = {
-  react: `import {createRoot} from 'react-dom/client';import {Dynamic} from '${ready}/react/Dynamic';
+  react: `import {createRoot} from 'react-dom/client';import {Dynamic} from '${ready}/react/components/dynamic/dynamic';
     createRoot(document.getElementById('app')).render(<form onSubmit={e=>{e.preventDefault();window.submits++}}>
       <section id="main"><Dynamic label="Project tags" name="tags" defaultValue={['design']} maxTags={2} maxLength={10} onValueChange={window.record}/></section>
       <section id="disabled"><Dynamic label="Disabled tags" name="disabledTags" defaultValue={['draft']} disabled /></section>
     </form>);`,
-  solid: `import {render} from 'solid-js/web';import {Dynamic} from '${ready}/solid/Dynamic';
+  solid: `import {render} from 'solid-js/web';import {Dynamic} from '${ready}/solid/components/dynamic/dynamic';
     render(()=> <form onSubmit={e=>{e.preventDefault();window.submits++}}>
       <section id="main"><Dynamic label="Project tags" name="tags" defaultValue={['design']} maxTags={2} maxLength={10} onValueChange={window.record}/></section>
       <section id="disabled"><Dynamic label="Disabled tags" name="disabledTags" defaultValue={['draft']} disabled /></section>
     </form>,document.getElementById('app'));`,
-  vue: `<script setup>import Dynamic from '${ready}/vue/Dynamic.vue';const record=window.record;const submit=()=>window.submits++;</script>
+  vue: `<script setup>import Dynamic from '${ready}/vue/components/dynamic/dynamic.vue';const record=window.record;const submit=()=>window.submits++;</script>
     <template><form @submit.prevent="submit">
       <section id="main"><Dynamic label="Project tags" name="tags" :default-value="['design']" :max-tags="2" :max-length="10" @value-change="record"/></section>
       <section id="disabled"><Dynamic label="Disabled tags" name="disabledTags" :default-value="['draft']" disabled /></section>
     </form></template>`,
-  svelte: `<script>import Dynamic from '${ready}/svelte/Dynamic.svelte';const record=window.record;</script>
+  svelte: `<script>import Dynamic from '${ready}/svelte/components/dynamic/dynamic.svelte';const record=window.record;</script>
     <form onsubmit={e=>{e.preventDefault();window.submits++}}>
       <section id="main"><Dynamic label="Project tags" name="tags" defaultValue={['design']} maxTags={2} maxLength={10} onValueChange={record}/></section>
       <section id="disabled"><Dynamic label="Disabled tags" name="disabledTags" defaultValue={['draft']} disabled /></section>

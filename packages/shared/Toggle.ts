@@ -1,4 +1,4 @@
-import type { ReadySlotProps, ToggleSlot, ReadyRootOptions } from './component-api'
+import type { ReadySlotProps, ToggleSlot, ReadyRootOptions } from './component-api.js'
 /** A button with a stable visible label and an on/off pressed state. */
 export interface ToggleProps extends ReadyRootOptions {
   slotProps?: ReadySlotProps<ToggleSlot>

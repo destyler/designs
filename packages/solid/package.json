@@ -35,6 +35,7 @@
     "solid-js": "^1.9.17"
   },
   "scripts": {
-    "build": "node ../../scripts/build-ui-packages.ts solid"
+    "build": "tsdown",
+    "dev": "tsdown --watch"
   }
 }

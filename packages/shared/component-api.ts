@@ -112,8 +112,8 @@ const nativeControl = {
   select: 'button[data-scope="select"][data-part="trigger"]',
   dialog: 'button[data-scope="dialog"][data-part="trigger"]',
 } as const
-type NativeControl = keyof typeof nativeControl
-type NativeElement<F extends NativeControl> = F extends 'checkbox' | 'switch' ? HTMLInputElement : HTMLButtonElement
+export type NativeControl = keyof typeof nativeControl
+export type NativeElement<F extends NativeControl> = F extends 'checkbox' | 'switch' ? HTMLInputElement : HTMLButtonElement
 /** The pilot controls have one stable, always-mounted focus target. Never bind a nested Ready component. */
 export function attachNativeRef<F extends NativeControl>(
   family: F,
@@ -159,6 +159,11 @@ export function resolveOrientation(recipe: 'radio-group' | 'slider', value: unkn
 }
 
 export type ReadyRecipe = keyof typeof readyRecipeContracts
+export type RecipeSlot<R extends ReadyRecipe> = (typeof readyRecipeContracts)[R]['slots'][number]
+/** Only visual settings and outer-wrapper options cross the style-adapter boundary. */
+export type RecipeStyleOptions<R extends ReadyRecipe> = RecipeOptions<R> & ReadyRootOptions & {
+  slotProps?: ReadySlotProps<RecipeSlot<R>>
+}
 export type ReadySize = (typeof readyRecipeContracts.checkbox.variants.size)[number]
 type VariantValues<R extends ReadyRecipe> = (typeof readyRecipeContracts)[R]['variants']
 export type RecipeOptions<R extends ReadyRecipe> = {

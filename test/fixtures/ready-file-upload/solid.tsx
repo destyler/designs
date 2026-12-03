@@ -1,5 +1,5 @@
 import { render } from 'solid-js/web'
-import { FileUpload } from '../../../artifacts/ready-source/solid/FileUpload'
+import { FileUpload } from '../../../artifacts/ready-source/solid/components/file-upload/file-upload'
 import { record } from './state'
 
 render(() => <form>

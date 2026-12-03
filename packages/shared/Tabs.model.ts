@@ -1,4 +1,4 @@
-import type { TabsProps } from './Tabs.types'
+import type { TabsProps } from './Tabs.types.js'
 
 export function validateTabs(label: string, items: TabsProps['items'], value?: string, defaultValue?: string) {
   if (typeof label !== 'string' || !label.trim()) throw new Error('Ready Tabs: label must contain non-whitespace text.')

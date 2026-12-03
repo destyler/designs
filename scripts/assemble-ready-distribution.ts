@@ -24,7 +24,7 @@ const evidence = await mkdtemp("/tmp/ready-unified-distribution-")
 const stage = join(evidence, "package")
 await mkdir(join(stage, "dist"), { recursive: true })
 const original = JSON.parse(
-  await readFile(join(root, "artifacts/ready-source/package.json"), "utf8"),
+  await readFile(join(root, "test/fixtures/ready-source-package.json"), "utf8"),
 )
 assert.equal(original.private, true)
 const exports = {}
@@ -58,12 +58,12 @@ exports["./types"] = {
 }
 for (const path of ["./theme.css", "./themes/shadcn.css", "./package.json"])
   exports[path] = original.exports[path]
-for (const name of await readdir(join(root, "artifacts/ready-source")))
+for (const name of await readdir(join(root, "packages/shared")))
   if (
     name.endsWith(".css") ||
     ["README.md", "THEMING.md", "themes"].includes(name)
   )
-    await cp(join(root, "artifacts/ready-source", name), join(stage, name), {
+    await cp(join(root, "packages/shared", name), join(stage, name), {
       recursive: true,
     })
 const manifest = {

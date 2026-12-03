@@ -226,7 +226,7 @@ if (process.argv[2] !== "--worker")
       async () => {
         const folder = await mkdtemp(join(root, "node_modules/.ready-popover-"))
         try {
-          const source = `${root}artifacts/ready-source/${framework}/Popover.${{ react: "tsx", solid: "tsx", vue: "vue", svelte: "svelte" }[framework]}`
+          const source = `${root}artifacts/ready-source/${framework}/components/popover/popover.${{ react: "tsx", solid: "tsx", vue: "vue", svelte: "svelte" }[framework]}`
           let plugin, code
           if (framework === "react") {
             plugin = (await import("@vitejs/plugin-react")).default()

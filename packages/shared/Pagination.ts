@@ -1,5 +1,5 @@
-import type { ReadySlotProps, PaginationSlot } from './component-api'
-import { validateAccessibleText } from './accessible-text'
+import type { ReadySlotProps, PaginationSlot } from './component-api.js'
+import { validateAccessibleText } from './accessible-text.js'
 
 export type PaginationProps = {
   slotProps?: ReadySlotProps<PaginationSlot>;

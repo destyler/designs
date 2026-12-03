@@ -1,4 +1,4 @@
-import type { ReadySlotProps, TabsSlot, ReadyRootOptions } from './component-api'
+import type { ReadySlotProps, TabsSlot, ReadyRootOptions } from './component-api.js'
 export interface TabsItem {
   /** Stable, unique, nonempty value without whitespace. */
   value: string

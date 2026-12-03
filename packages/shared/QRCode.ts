@@ -1,5 +1,5 @@
-import type { ReadySlotProps, QRCodeSlot } from './component-api'
-import { validateAccessibleText } from './accessible-text'
+import type { ReadySlotProps, QRCodeSlot } from './component-api.js'
+import { validateAccessibleText } from './accessible-text.js'
 
 export interface QRCodeProps {
   slotProps?: ReadySlotProps<QRCodeSlot>

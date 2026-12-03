@@ -1,4 +1,4 @@
-import type { ReadySlotProps, ScrollAreaSlot } from './component-api'
+import type { ReadySlotProps, ScrollAreaSlot } from './component-api.js'
 export type ScrollAreaProps = {
   slotProps?: ReadySlotProps<ScrollAreaSlot>;
   /** Accessible name of the focusable scroll region. */

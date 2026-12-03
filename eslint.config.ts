@@ -6,7 +6,8 @@ export default [
     ignores: [
       "**/node_modules/**",
       "**/dist/**",
-      "artifacts/**",
+      "**/artifacts/**",
+      "**/.svelte-kit/**",
       "coverage/**",
       "examples/storybook/stories/**",
     ],

@@ -9,20 +9,16 @@ import {
   readdir,
   rm,
   writeFile,
-  stat,
-  symlink,
 } from "node:fs/promises"
 import { join, dirname, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
-import ts from "typescript"
 
 const root = fileURLToPath(new URL("../", import.meta.url))
-const packageRoot = join(root, "artifacts/ready-source")
 const seed = process.argv[2],
   framework = process.argv[3] ?? "react"
 if (!seed || !["react", "vue", "solid", "svelte"].includes(framework))
   throw Error(
-    "Usage: node scripts/verify-ready-compiled.ts <consumer pnpm-lock.yaml> [react|vue|solid|svelte] [Svelte packager directory]",
+    "Usage: node scripts/verify-ready-compiled.ts <consumer pnpm-lock.yaml> [react|vue|solid|svelte]",
   )
 const evidence = await mkdtemp("/tmp/ready-compiled-" + framework + "-")
 const staging = join(evidence, "package")
@@ -38,11 +34,10 @@ const run = (command, args, cwd = root) =>
     env: { ...process.env, NODE_PATH: "" },
   })
 const { buildFrameworkPackage } = await import("./build-ui-framework.ts")
-const { entry } = await buildFrameworkPackage({
+const { entry, types } = await buildFrameworkPackage({
   framework,
   evidence,
   staging,
-  sveltePackager: process.argv[4],
 })
 const runtime = framework === "solid" ? "solid-js" : framework
 const pack = JSON.parse(
@@ -59,9 +54,7 @@ const pack = JSON.parse(
 )[0]
 await writeFile(join(evidence, "pack.json"), JSON.stringify(pack, null, 2))
 assert.ok(pack.files.some((file) => file.path === entry))
-assert.ok(
-  pack.files.some((file) => file.path === "dist/" + framework + "/index.d.ts"),
-)
+assert.ok(pack.files.some((file) => file.path === types))
 assert.ok(
   pack.files.every(
     (file) =>

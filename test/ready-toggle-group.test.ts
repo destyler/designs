@@ -198,7 +198,7 @@ if (process.argv[2] !== "--worker")
           join(root, "node_modules/.ready-toggle-group-"),
         )
         try {
-          const source = `${root}artifacts/ready-source/${framework}/ToggleGroup.${{ react: "tsx", solid: "tsx", vue: "vue", svelte: "svelte" }[framework]}`
+          const source = `${root}artifacts/ready-source/${framework}/components/toggle-group/toggle-group.${{ react: "tsx", solid: "tsx", vue: "vue", svelte: "svelte" }[framework]}`
           let plugin, code
           if (framework === "react") {
             plugin = (await import("@vitejs/plugin-react")).default()

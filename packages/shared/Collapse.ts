@@ -1,4 +1,4 @@
-import type { ReadySlotProps, CollapseSlot, ReadyRootOptions } from './component-api'
+import type { ReadySlotProps, CollapseSlot, ReadyRootOptions } from './component-api.js'
 export interface CollapseItem {
   /** Stable, unique, nonempty value without whitespace. */
   value: string

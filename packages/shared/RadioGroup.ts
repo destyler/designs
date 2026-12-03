@@ -1,5 +1,5 @@
-import type { ReadyRecipeOptions, ReadySlotProps, RadioGroupSlot } from './component-api'
-import { validateAccessibleText } from './accessible-text'
+import type { ReadyRecipeOptions, ReadySlotProps, RadioGroupSlot } from './component-api.js'
+import { validateAccessibleText } from './accessible-text.js'
 
 export interface RadioGroupItem {
   /** Stable, unique, nonempty value without whitespace. */

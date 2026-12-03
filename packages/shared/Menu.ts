@@ -1,5 +1,5 @@
-import type { ReadySlotProps, MenuSlot } from './component-api'
-import { validateAccessibleText } from './accessible-text'
+import type { ReadySlotProps, MenuSlot } from './component-api.js'
+import { validateAccessibleText } from './accessible-text.js'
 
 export interface MenuItem {
   /** Stable, unique action value within this menu. */

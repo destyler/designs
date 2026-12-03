@@ -1,5 +1,5 @@
-import type { ReadyRecipeOptions, ReadySlotProps, ComboboxSlot, ReadyRootOptions } from './component-api'
-import { validateAccessibleText } from './accessible-text'
+import type { ReadyRecipeOptions, ReadySlotProps, ComboboxSlot, ReadyRootOptions } from './component-api.js'
+import { validateAccessibleText } from './accessible-text.js'
 
 export interface ComboboxOption {
   /** Unique nonempty option key. Empty string represents no selection. */

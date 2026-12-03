@@ -11,3 +11,6 @@ artifacts/
 
 # Generated Storybook CSF files (source: examples/storybook/catalog.ts)
 /examples/storybook/stories/
+
+# Svelte package declaration compiler output
+.svelte-kit/

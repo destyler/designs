@@ -1,5 +1,5 @@
 <script lang="ts">
-  import RadioGroup from '../../../artifacts/ready-source/svelte/RadioGroup.svelte'
+  import RadioGroup from '../../../artifacts/ready-source/svelte/components/radio-group/radio-group.svelte'
   import { items } from './items'
 
   let proposal = $state('')

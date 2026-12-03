@@ -12,7 +12,7 @@ const root = fileURLToPath(new URL("../", import.meta.url))
 const ready = join(root, "artifacts/ready-source")
 const selector = (id) => `#${id} [role=separator]`
 const fixtures = {
-  react: `import {createRoot} from 'react-dom/client';import {Splitter} from '${ready}/react/Splitter';
+  react: `import {createRoot} from 'react-dom/client';import {Splitter} from '${ready}/react/components/splitter/splitter';
     createRoot(document.getElementById('app')).render(<>
       <form id="main" onSubmit={event=>{event.preventDefault();window.submitCount++}}>
         <Splitter label="Files" defaultSize={40} minSize={20} maxSize={65} step={5}
@@ -22,7 +22,7 @@ const fixtures = {
       <div id="vertical"><Splitter label="Timeline" orientation="vertical" /></div>
       <div id="disabled"><Splitter label="Disabled pane" disabled onSizeChange={size=>window.changes.push(size)} /></div>
     </>);`,
-  solid: `import {render} from 'solid-js/web';import {Splitter} from '${ready}/solid/Splitter';
+  solid: `import {render} from 'solid-js/web';import {Splitter} from '${ready}/solid/components/splitter/splitter';
     render(()=> <>
       <form id="main" onSubmit={event=>{event.preventDefault();window.submitCount++}}>
         <Splitter label="Files" defaultSize={40} minSize={20} maxSize={65} step={5}
@@ -33,7 +33,7 @@ const fixtures = {
       <div id="disabled"><Splitter label="Disabled pane" disabled onSizeChange={size=>window.changes.push(size)} /></div>
     </>,document.getElementById('app'));`,
   vue: `<script setup>
-    import Splitter from '${ready}/vue/Splitter.vue';
+    import Splitter from '${ready}/vue/components/splitter/splitter.vue';
     const changed=size=>window.changes.push(size);
     const submit=()=>window.submitCount++;
   </script>
@@ -47,7 +47,7 @@ const fixtures = {
     <div id="vertical"><Splitter label="Timeline" orientation="vertical" /></div>
     <div id="disabled"><Splitter label="Disabled pane" disabled @size-change="changed" /></div>
   </template>`,
-  svelte: `<script>import Splitter from '${ready}/svelte/Splitter.svelte';
+  svelte: `<script>import Splitter from '${ready}/svelte/components/splitter/splitter.svelte';
     const changed=size=>window.changes.push(size);
   </script>
   <form id="main" onsubmit={event=>{event.preventDefault();window.submitCount++}}>

@@ -1,4 +1,4 @@
-import type { ReadySlotProps, BreadcrumbsSlot, ReadyRootOptions } from './component-api'
+import type { ReadySlotProps, BreadcrumbsSlot, ReadyRootOptions } from './component-api.js'
 export interface BreadcrumbsItem {
   label: string
   /** Required for ancestors; optional for the final/current page. */

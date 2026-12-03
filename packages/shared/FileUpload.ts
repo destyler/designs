@@ -1,5 +1,5 @@
-import type { ReadySlotProps, FileUploadSlot } from './component-api'
-import { validateAccessibleText } from './accessible-text'
+import type { ReadySlotProps, FileUploadSlot } from './component-api.js'
+import { validateAccessibleText } from './accessible-text.js'
 
 /**
  * A client-side file picker, not an uploader or a native form field.

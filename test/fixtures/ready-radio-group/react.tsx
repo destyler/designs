@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { RadioGroup } from '../../../artifacts/ready-source/react/RadioGroup'
+import { RadioGroup } from '../../../artifacts/ready-source/react/components/radio-group/radio-group'
 import { items } from './items'
 
 function Fixture() {

@@ -10,12 +10,12 @@ const filename = fileURLToPath(import.meta.url)
 const root = fileURLToPath(new URL("../", import.meta.url))
 const ready = join(root, "artifacts/ready-source")
 const fixtures = {
-  react: `import {useState} from 'react'; import {Avatar} from '${ready}/react/Avatar';
+  react: `import {useState} from 'react'; import {Avatar} from '${ready}/react/components/avatar/avatar';
   export default function App(){const [source,setSource]=useState('/first.png');return <><Avatar alt="Ada Lovelace" src={source}/><Avatar alt="张三" src=" "/><Avatar alt="" fallback="•"/><button id="replace" onClick={()=>setSource('/second.png')}>Replace</button><button id="remove" onClick={()=>setSource('')}>Remove</button></>}`,
-  solid: `import {createSignal} from 'solid-js'; import {Avatar} from '${ready}/solid/Avatar';
+  solid: `import {createSignal} from 'solid-js'; import {Avatar} from '${ready}/solid/components/avatar/avatar';
   export default function App(){const [source,setSource]=createSignal('/first.png');return <><Avatar alt="Ada Lovelace" src={source()}/><Avatar alt="张三" src=" "/><Avatar alt="" fallback="•"/><button id="replace" onClick={()=>setSource('/second.png')}>Replace</button><button id="remove" onClick={()=>setSource('')}>Remove</button></>}`,
-  vue: `<script setup>import {ref} from 'vue';import Avatar from '${ready}/vue/Avatar.vue';const source=ref('/first.png')</script><template><Avatar alt="Ada Lovelace" :src="source"/><Avatar alt="张三" src=" "/><Avatar alt="" fallback="•"/><button id="replace" @click="source='/second.png'">Replace</button><button id="remove" @click="source=''">Remove</button></template>`,
-  svelte: `<script>import Avatar from '${ready}/svelte/Avatar.svelte';let source=$state('/first.png')</script><Avatar alt="Ada Lovelace" src={source}/><Avatar alt="张三" src=" "/><Avatar alt="" fallback="•"/><button id="replace" onclick={()=>source='/second.png'}>Replace</button><button id="remove" onclick={()=>source=''}>Remove</button>`,
+  vue: `<script setup>import {ref} from 'vue';import Avatar from '${ready}/vue/components/avatar/avatar.vue';const source=ref('/first.png')</script><template><Avatar alt="Ada Lovelace" :src="source"/><Avatar alt="张三" src=" "/><Avatar alt="" fallback="•"/><button id="replace" @click="source='/second.png'">Replace</button><button id="remove" @click="source=''">Remove</button></template>`,
+  svelte: `<script>import Avatar from '${ready}/svelte/components/avatar/avatar.svelte';let source=$state('/first.png')</script><Avatar alt="Ada Lovelace" src={source}/><Avatar alt="张三" src=" "/><Avatar alt="" fallback="•"/><button id="replace" onclick={()=>source='/second.png'}>Replace</button><button id="remove" onclick={()=>source=''}>Remove</button>`,
 }
 
 const eventually = async (check) => {

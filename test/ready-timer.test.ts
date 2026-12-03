@@ -11,10 +11,10 @@ const repo = fileURLToPath(new URL("../", import.meta.url))
 const ready = join(repo, "artifacts/ready-source")
 const markup = `<form><Timer label="Elapsed" resetLabel="Zero" /></form>`
 const fixtures = {
-  react: `import {Timer} from '${ready}/react/Timer';export default function App(){return ${markup}}`,
-  solid: `import {Timer} from '${ready}/solid/Timer';export default function App(){return ${markup}}`,
-  vue: `<script setup>import Timer from '${ready}/vue/Timer.vue'</script><template>${markup}</template>`,
-  svelte: `<script>import Timer from '${ready}/svelte/Timer.svelte'</script>${markup}`,
+  react: `import {Timer} from '${ready}/react/components/timer/timer';export default function App(){return ${markup}}`,
+  solid: `import {Timer} from '${ready}/solid/components/timer/timer';export default function App(){return ${markup}}`,
+  vue: `<script setup>import Timer from '${ready}/vue/components/timer/timer.vue'</script><template>${markup}</template>`,
+  svelte: `<script>import Timer from '${ready}/svelte/components/timer/timer.svelte'</script>${markup}`,
 }
 
 const eventually = async (check) => {

@@ -1,0 +1,32 @@
+<script lang="ts">
+  import { untrack } from 'svelte'
+  import { resolveSlotClass, resolveRootApi, attachRootRef } from '../../../../shared/component-api.js'
+  import type { Snippet } from 'svelte'
+  import { Popover as Primitive } from '@destyler-kit/svelte/popover'
+  import { popoverPositioning, popoverText } from '../../../../shared/Popover.js'
+  import type { PopoverProps } from '../../../../shared/Popover.js'
+
+  let { trigger, title, description, closeLabel, open, defaultOpen, onOpenChange, children, slotProps, rootProps, rootRef }:
+    PopoverProps & { children?: Snippet } = $props()
+  const text = $derived(popoverText(trigger, title, closeLabel, description))
+  const id = $props.id()
+  const ids = { title: `${id}-title`, description: `${id}-description` }
+  let wrapper: HTMLDivElement
+  const readyRoot=$derived(resolveRootApi(rootProps,'rd-component rd-popover'))
+  $effect(()=>{const callback=rootRef,node=wrapper;return untrack(()=>attachRootRef(callback,node))})
+</script>
+
+<div class={readyRoot.className} {...readyRoot.attributes} bind:this={wrapper}>
+  <Primitive.Root {open} {defaultOpen} modal={false} portalled={false}
+    positioning={popoverPositioning} {ids} onOpenChange={event => onOpenChange?.(event.open)}>
+    <Primitive.Trigger class={resolveSlotClass(slotProps, 'trigger', 'rd-button')}>{text.trigger}</Primitive.Trigger>
+    <Primitive.Positioner class={resolveSlotClass(slotProps, 'positioner')}>
+      <Primitive.Content class={resolveSlotClass(slotProps, 'content')} aria-labelledby={ids.title} aria-describedby={text.description ? ids.description : undefined}>
+        <Primitive.Title class={resolveSlotClass(slotProps, 'title')}>{text.title}</Primitive.Title>
+        {#if text.description}<Primitive.Description class={resolveSlotClass(slotProps, 'description')}>{text.description}</Primitive.Description>{/if}
+        <div class={resolveSlotClass(slotProps, 'body', 'rd-popover-body')}>{@render children?.()}</div>
+        <Primitive.CloseTrigger class={resolveSlotClass(slotProps, 'closeTrigger', 'rd-button')} aria-label={text.closeLabel}>{text.closeLabel}</Primitive.CloseTrigger>
+      </Primitive.Content>
+    </Primitive.Positioner>
+  </Primitive.Root>
+</div>

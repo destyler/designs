@@ -1,5 +1,5 @@
-import type { ReadyRecipeOptions, ReadySlotProps, SliderSlot } from './component-api'
-import { validateAccessibleText } from './accessible-text';
+import type { ReadyRecipeOptions, ReadySlotProps, SliderSlot } from './component-api.js'
+import { validateAccessibleText } from './accessible-text.js';
 
 export type SliderProps = ReadyRecipeOptions & {
   orientation?: 'horizontal' | 'vertical'

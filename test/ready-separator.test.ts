@@ -14,15 +14,15 @@ const markup = (orientation, change) => `
     <Separator tabindex="0"/><Separator ${orientation}/>
     <button type="button" id="after">After</button></form>`
 const fixtures = {
-  react: `import {createRoot} from 'react-dom/client';import {useState} from 'react';import {Separator} from '${ready}/react/Separator';
+  react: `import {createRoot} from 'react-dom/client';import {useState} from 'react';import {Separator} from '${ready}/react/components/separator/separator';
     function App(){const [orientation,setOrientation]=useState('vertical');return (${markup("orientation={orientation}", "onClick={()=>setOrientation('horizontal')}")})}
     createRoot(document.getElementById('app')).render(<App/>);`,
-  solid: `import {createSignal} from 'solid-js';import {render} from 'solid-js/web';import {Separator} from '${ready}/solid/Separator';
+  solid: `import {createSignal} from 'solid-js';import {render} from 'solid-js/web';import {Separator} from '${ready}/solid/components/separator/separator';
     function App(){const [orientation,setOrientation]=createSignal('vertical');return (${markup("orientation={orientation()}", "onClick={()=>setOrientation('horizontal')}")})}
     render(()=> <App/>,document.getElementById('app'));`,
-  vue: `<script setup>import {ref} from 'vue';import Separator from '${ready}/vue/Separator.vue';
+  vue: `<script setup>import {ref} from 'vue';import Separator from '${ready}/vue/components/separator/separator.vue';
     const orientation=ref('vertical');</script><template>${markup(':orientation="orientation"', `@click="orientation='horizontal'"`)}</template>`,
-  svelte: `<script>import Separator from '${ready}/svelte/Separator.svelte';
+  svelte: `<script>import Separator from '${ready}/svelte/components/separator/separator.svelte';
     let orientation=$state('vertical');</script>${markup("{orientation}", "onclick={()=>orientation='horizontal'}")}`,
 }
 

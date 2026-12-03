@@ -165,7 +165,7 @@ if (process.argv[2] === "--worker") {
           const { build } = await import("vite")
           const path = join(
             root,
-            `artifacts/ready-source/${framework}/Pagination.${{ vue: "vue", svelte: "svelte" }[framework] ?? "tsx"}`,
+            `artifacts/ready-source/${framework}/components/pagination/pagination.${{ vue: "vue", svelte: "svelte" }[framework] ?? "tsx"}`,
           )
           const extension = { vue: "vue", svelte: "svelte" }[framework] ?? "tsx"
           const fixture = join(dir, `Fixture.${extension}`)

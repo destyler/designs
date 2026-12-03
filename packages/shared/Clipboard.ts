@@ -1,5 +1,5 @@
-import type { ReadySlotProps, ClipboardSlot, ReadyRootOptions } from './component-api'
-import { validateAccessibleText } from './accessible-text'
+import type { ReadySlotProps, ClipboardSlot, ReadyRootOptions } from './component-api.js'
+import { validateAccessibleText } from './accessible-text.js'
 
 export interface ClipboardProps extends ReadyRootOptions {
   slotProps?: ReadySlotProps<ClipboardSlot>

@@ -1,4 +1,4 @@
-import type { Option } from './types';
+import type { Option } from './types.js';
 
 /** Values are unique nonempty keys; every option also needs nonblank naming text. */
 export function validateSelectOptions<T extends Option>(options: T[]): T[] {

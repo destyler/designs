@@ -1,5 +1,5 @@
-import type { ReadySlotProps, StepsSlot } from './component-api'
-import { validateAccessibleText } from './accessible-text'
+import type { ReadySlotProps, StepsSlot } from './component-api.js'
+import { validateAccessibleText } from './accessible-text.js'
 
 export interface StepsItem {
   /** Unique stable identifier; the current step is a zero-based position in the list. */

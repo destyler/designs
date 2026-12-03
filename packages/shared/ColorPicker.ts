@@ -1,5 +1,5 @@
-import type { ReadySlotProps, ColorPickerSlot } from './component-api'
-import { validateAccessibleText } from './accessible-text'
+import type { ReadySlotProps, ColorPickerSlot } from './component-api.js'
+import { validateAccessibleText } from './accessible-text.js'
 
 export interface ColorPickerProps {
   slotProps?: ReadySlotProps<ColorPickerSlot>

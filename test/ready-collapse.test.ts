@@ -184,7 +184,7 @@ if (process.argv[2] !== "--worker")
         )
         try {
           const items = `[{value:'first',label:'First'},{value:'off',label:'Off',disabled:true},{value:'last',label:'Last'}]`
-          const source = `${root}artifacts/ready-source/${framework}/Collapse.${{ react: "tsx", solid: "tsx", vue: "vue", svelte: "svelte" }[framework]}`
+          const source = `${root}artifacts/ready-source/${framework}/components/collapse/collapse.${{ react: "tsx", solid: "tsx", vue: "vue", svelte: "svelte" }[framework]}`
           let plugin, code
           if (framework === "react") {
             plugin = (await import("@vitejs/plugin-react")).default()

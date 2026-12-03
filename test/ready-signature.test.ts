@@ -17,14 +17,14 @@ const body = (change, disabled) => `
     <button id="after" type="button">After</button>
   </form>`
 const fixtures = {
-  react: `import {createRoot} from 'react-dom/client';import {useState} from 'react';import {Signature} from '${ready}/react/Signature';
+  react: `import {createRoot} from 'react-dom/client';import {useState} from 'react';import {Signature} from '${ready}/react/components/signature/signature';
     function App(){const [disabled,setDisabled]=useState(false); return (${body("disabled={disabled} onPathsChange={window.record}", "onClick={()=>setDisabled(!disabled)}")})}
     createRoot(document.getElementById('app')).render(<App/>);`,
-  solid: `import {render} from 'solid-js/web';import {createSignal} from 'solid-js';import {Signature} from '${ready}/solid/Signature';
+  solid: `import {render} from 'solid-js/web';import {createSignal} from 'solid-js';import {Signature} from '${ready}/solid/components/signature/signature';
     const [disabled,setDisabled]=createSignal(false);render(()=> (${body("disabled={disabled()} onPathsChange={window.record}", "onClick={()=>setDisabled(!disabled())}")}),document.getElementById('app'));`,
-  vue: `<script setup>import {ref} from 'vue';import Signature from '${ready}/vue/Signature.vue';const disabled=ref(false);const record=window.record;</script>
+  vue: `<script setup>import {ref} from 'vue';import Signature from '${ready}/vue/components/signature/signature.vue';const disabled=ref(false);const record=window.record;</script>
     <template>${body(':disabled="disabled" @paths-change="record"', '@click="disabled=!disabled"')}</template>`,
-  svelte: `<script>import Signature from '${ready}/svelte/Signature.svelte';let disabled=$state(false);const record=window.record;</script>
+  svelte: `<script>import Signature from '${ready}/svelte/components/signature/signature.svelte';let disabled=$state(false);const record=window.record;</script>
     ${body("{disabled} onPathsChange={record}", "onclick={()=>disabled=!disabled}")}`,
 }
 const parts = (name) => `[data-scope="signature"][data-part="${name}"]`

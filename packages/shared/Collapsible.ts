@@ -1,4 +1,4 @@
-import type { ReadySlotProps, CollapsibleSlot } from './component-api'
+import type { ReadySlotProps, CollapsibleSlot } from './component-api.js'
 export type CollapsibleProps = {
   slotProps?: ReadySlotProps<CollapsibleSlot>;
   trigger: string;

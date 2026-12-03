@@ -182,7 +182,7 @@ try {
       .getByRole("link", { name: "View implementation on GitHub" })
       .first()
       .getAttribute("href"),
-    /packages\/react\/src\/index\.tsx$/,
+    /packages\/react\/src\/components\/checkbox\/checkbox\.tsx$/,
   )
   assert.match(
     await docs
@@ -213,7 +213,7 @@ try {
   ]) {
     assert.ok(
       implementations.includes(
-        `https://github.com/destyler/designs/blob/${revision}/packages/${framework}/src/Calendar.${ext}`,
+        `https://github.com/destyler/designs/blob/${revision}/packages/${framework}/src/components/calendar/calendar.${ext}`,
       ),
       `${framework}: Calendar implementation link matches the shared implementation revision`,
     )

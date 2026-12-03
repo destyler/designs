@@ -114,6 +114,47 @@ const invalidSlider: ${typeOf("Slider")} = {label:"Volume",orientation:"diagonal
 const invalidCombo: ${typeOf("Combobox")} = {label:"Search",options:[],size:4}
 `,
   )
+  // Test ordinary NodeNext TypeScript as well as the framework-native checker.
+  await writeFile(
+    join(cwd, "node-next.ts"),
+    `
+import {Checkbox,Select,Dialog} from '${name}'
+import type {CheckboxProps,ReadyTriggerRefOptions} from '${name}/types'
+const check:CheckboxProps={label:'Check',inputRef:node=>node?.focus()}
+const focus:ReadyTriggerRefOptions={triggerRef:node=>node?.focus()}
+${componentProps}
+type C=${typeOf("Checkbox")}
+const component:C={label:'Check',inputRef:node=>{const input:HTMLInputElement|null=node;input?.focus()}}
+// @ts-expect-error wrong native target
+const invalid:C={label:'Check',inputRef:(node:HTMLButtonElement|null)=>{}}
+void [Checkbox,Select,Dialog,check,focus,component,invalid]
+`,
+  )
+  await writeFile(
+    join(cwd, "nodenext.log"),
+    run(
+      process.execPath,
+      [
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--strict",
+        "--skipLibCheck",
+        "--module",
+        "NodeNext",
+        "--moduleResolution",
+        "NodeNext",
+        "--target",
+        "ES2022",
+        "--lib",
+        "ES2022,DOM,DOM.Iterable",
+        ...(framework === "solid"
+          ? ["--jsx", "preserve", "--jsxImportSource", "solid-js"]
+          : []),
+        "node-next.ts",
+      ],
+      cwd,
+    ),
+  )
   await writeFile(join(cwd, "types.log"), run("npm", ["run", "check"], cwd))
   await writeFile(join(cwd, "build.log"), run("npm", ["run", "build"], cwd))
   if (framework === "react" || framework === "vue") {
@@ -148,6 +189,7 @@ const invalidCombo: ${typeOf("Combobox")} = {label:"Search",options:[],size:4}
     install: "pass",
     frozen: "pass",
     types: "pass",
+    nodeNext: "pass",
     build: "pass",
     ssr: "pass",
   })

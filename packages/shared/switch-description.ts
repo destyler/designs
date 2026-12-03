@@ -1,4 +1,4 @@
-import { resolveFieldApi } from './component-api'
+import { resolveFieldApi } from './component-api.js'
 export function describeField(id: string, description?: string, error?: string, inherited?: string) {
   const descriptionId = `${id}-description`
   const errorId = `${id}-error`

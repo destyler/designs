@@ -1,5 +1,5 @@
-import type { ReadySlotProps, ToggleGroupSlot, ReadyRootOptions } from './component-api'
-import { validateAccessibleText } from './accessible-text'
+import type { ReadySlotProps, ToggleGroupSlot, ReadyRootOptions } from './component-api.js'
+import { validateAccessibleText } from './accessible-text.js'
 
 export interface ToggleGroupItem {
   /** Stable, unique, nonempty identifier without whitespace. */

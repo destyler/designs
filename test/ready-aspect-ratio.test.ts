@@ -24,15 +24,15 @@ const app = (ratio, click) => `
     </AspectRatio></div>
   </section>`
 const fixtures = {
-  react: `import {createRoot} from 'react-dom/client';import {useState} from 'react';import {AspectRatio} from '${ready}/react/AspectRatio';
+  react: `import {createRoot} from 'react-dom/client';import {useState} from 'react';import {AspectRatio} from '${ready}/react/components/aspect-ratio/aspect-ratio';
     function App(){const [ratio,setRatio]=useState(16/9);return (${app("ratio={ratio}", "onClick={()=>setRatio(4/5)}").replaceAll('style="width:200px"', "style={{width:200}}").replaceAll('style="width:320px"', "style={{width:320}}")})}
     createRoot(document.getElementById('app')).render(<App/>);`,
-  solid: `import {createSignal} from 'solid-js';import {render} from 'solid-js/web';import {AspectRatio} from '${ready}/solid/AspectRatio';
+  solid: `import {createSignal} from 'solid-js';import {render} from 'solid-js/web';import {AspectRatio} from '${ready}/solid/components/aspect-ratio/aspect-ratio';
     function App(){const [ratio,setRatio]=createSignal(16/9);return (${app("ratio={ratio()}", "onClick={()=>setRatio(4/5)}")})}
     render(()=> <App/>,document.getElementById('app'));`,
-  vue: `<script setup>import {ref} from 'vue';import AspectRatio from '${ready}/vue/AspectRatio.vue';
+  vue: `<script setup>import {ref} from 'vue';import AspectRatio from '${ready}/vue/components/aspect-ratio/aspect-ratio.vue';
     const ratio=ref(16/9);</script><template>${app(':ratio="ratio"', '@click="ratio=4/5"')}</template>`,
-  svelte: `<script>import AspectRatio from '${ready}/svelte/AspectRatio.svelte';
+  svelte: `<script>import AspectRatio from '${ready}/svelte/components/aspect-ratio/aspect-ratio.svelte';
     let ratio=$state(16/9);</script>${app("{ratio}", "onclick={()=>ratio=4/5}")}`,
 }
 

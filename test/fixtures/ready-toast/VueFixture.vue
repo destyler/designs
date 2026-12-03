@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import Toast from '../../../artifacts/ready-source/vue/Toast.vue'
+import Toast from '../../../artifacts/ready-source/vue/components/toast/toast.vue'
 import { controller } from './state'
 </script>
 

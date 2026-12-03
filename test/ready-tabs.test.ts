@@ -156,7 +156,7 @@ if (process.argv[2] !== "--worker")
         const folder = await mkdtemp(join(root, "node_modules/.ready-tabs-"))
         try {
           const items = `[{value:'off',label:'Off',disabled:true},{value:'first',label:'First'},{value:'last',label:'Last'}]`
-          const source = `${root}artifacts/ready-source/${framework}/Tabs.${{ react: "tsx", solid: "tsx", vue: "vue", svelte: "svelte" }[framework]}`
+          const source = `${root}artifacts/ready-source/${framework}/components/tabs/tabs.${{ react: "tsx", solid: "tsx", vue: "vue", svelte: "svelte" }[framework]}`
           let plugin, code
           if (framework === "react") {
             plugin = (await import("@vitejs/plugin-react")).default()

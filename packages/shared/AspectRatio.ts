@@ -1,4 +1,4 @@
-import type { ReadySlotProps, AspectRatioSlot } from './component-api'
+import type { ReadySlotProps, AspectRatioSlot } from './component-api.js'
 export type AspectRatioProps = {
   slotProps?: ReadySlotProps<AspectRatioSlot>;
   /** Width divided by height. Uses a square when omitted. */

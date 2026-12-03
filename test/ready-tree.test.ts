@@ -191,7 +191,7 @@ if (process.argv[2] !== "--worker")
         const folder = await mkdtemp(join(root, "node_modules/.ready-tree-"))
         try {
           const items = `[{value:'folder',label:'Folder',children:[{value:'first',label:'First'},{value:'disabled',label:'Disabled',disabled:true},{value:'nested',label:'Nested',children:[{value:'deep',label:'Deep'}]}]},{value:'readme',label:'Readme'}]`
-          const source = `${root}artifacts/ready-source/${framework}/Tree.${{ react: "tsx", solid: "tsx", vue: "vue", svelte: "svelte" }[framework]}`
+          const source = `${root}artifacts/ready-source/${framework}/components/tree/tree.${{ react: "tsx", solid: "tsx", vue: "vue", svelte: "svelte" }[framework]}`
           let plugin, code
           if (framework === "react") {
             plugin = (await import("@vitejs/plugin-react")).default()

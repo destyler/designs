@@ -1,5 +1,5 @@
-import type { ReadySlotProps, EditSlot } from './component-api'
-import { validateAccessibleText } from './accessible-text';
+import type { ReadySlotProps, EditSlot } from './component-api.js'
+import { validateAccessibleText } from './accessible-text.js';
 
 export type EditProps = {
   slotProps?: ReadySlotProps<EditSlot>;

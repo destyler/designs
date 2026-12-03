@@ -1,5 +1,5 @@
-import type { ReadySlotProps, FloatingPanelSlot, ReadyRootOptions } from './component-api'
-import { validateAccessibleText } from './accessible-text'
+import type { ReadySlotProps, FloatingPanelSlot, ReadyRootOptions } from './component-api.js'
+import { validateAccessibleText } from './accessible-text.js'
 
 export interface FloatingPanelProps extends ReadyRootOptions {
   slotProps?: ReadySlotProps<FloatingPanelSlot>

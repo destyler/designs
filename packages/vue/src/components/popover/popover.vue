@@ -1,0 +1,37 @@
+<script setup lang="ts">
+import { resolveSlotClass, resolveRootApi, attachRootRef } from '../../../../shared/component-api'
+import { computed, useId, ref, watch } from 'vue'
+import { Popover as Primitive } from '@destyler-kit/vue'
+import { popoverPositioning, popoverText } from '../../../../shared/Popover'
+import type { PopoverProps } from '../../../../shared/Popover'
+
+const props = withDefaults(defineProps<Omit<PopoverProps, 'onOpenChange'>>(), { open: undefined, defaultOpen: undefined })
+const emit = defineEmits<{ 'update:open': [open: boolean]; openChange: [open: boolean] }>()
+const text = computed(() => popoverText(props.trigger, props.title, props.closeLabel, props.description))
+const id = useId()
+const ids = { title: `${id}-title`, description: `${id}-description` }
+function change({ open }: { open: boolean }) {
+  emit('update:open', open)
+  emit('openChange', open)
+}
+const wrapper = ref<HTMLDivElement>()
+const readyRoot=computed(()=>resolveRootApi(props.rootProps,'rd-component rd-popover'))
+watch([()=>props.rootRef,wrapper],([callback,node],_,onCleanup)=>{const cleanup=attachRootRef(callback,node);if(cleanup)onCleanup(cleanup)},{flush:'post'})
+</script>
+
+<template>
+  <div :class="readyRoot.className" v-bind="readyRoot.attributes" ref="wrapper">
+    <Primitive.Root :open="open" :default-open="defaultOpen" :modal="false" :portalled="false"
+      :positioning="popoverPositioning" :ids="ids" @open-change="change">
+      <Primitive.Trigger :class="resolveSlotClass(props.slotProps, 'trigger', 'rd-button')">{{ text.trigger }}</Primitive.Trigger>
+      <Primitive.Positioner :class="resolveSlotClass(props.slotProps, 'positioner')">
+        <Primitive.Content :class="resolveSlotClass(props.slotProps, 'content')" :aria-labelledby="ids.title" :aria-describedby="text.description ? ids.description : undefined">
+          <Primitive.Title :class="resolveSlotClass(props.slotProps, 'title')">{{ text.title }}</Primitive.Title>
+          <Primitive.Description :class="resolveSlotClass(props.slotProps, 'description')" v-if="text.description">{{ text.description }}</Primitive.Description>
+          <div :class="resolveSlotClass(props.slotProps, 'body', 'rd-popover-body')"><slot /></div>
+          <Primitive.CloseTrigger :class="resolveSlotClass(props.slotProps, 'closeTrigger', 'rd-button')" :aria-label="text.closeLabel">{{ text.closeLabel }}</Primitive.CloseTrigger>
+        </Primitive.Content>
+      </Primitive.Positioner>
+    </Primitive.Root>
+  </div>
+</template>

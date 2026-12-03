@@ -21,13 +21,13 @@ const body = (attributes) => `
 const shared = `import {editOptions} from '${ready}/Edit';window.editOptions=editOptions;
  const record=value=>window.record(value);`
 const fixtures = {
-  react: `import {createRoot} from 'react-dom/client';import {Edit} from '${ready}/react/Edit';${shared}
+  react: `import {createRoot} from 'react-dom/client';import {Edit} from '${ready}/react/components/edit/edit';${shared}
     createRoot(document.getElementById('app')).render(${body('defaultValue="Draft" maxLength={12} onValueCommit={record}')});`,
-  solid: `import {render} from 'solid-js/web';import {Edit} from '${ready}/solid/Edit';${shared}
+  solid: `import {render} from 'solid-js/web';import {Edit} from '${ready}/solid/components/edit/edit';${shared}
     render(()=> (${body('defaultValue="Draft" maxLength={12} onValueCommit={record}')}),document.getElementById('app'));`,
-  vue: `<script setup>import Edit from '${ready}/vue/Edit.vue';${shared}</script>
+  vue: `<script setup>import Edit from '${ready}/vue/components/edit/edit.vue';${shared}</script>
     <template>${body('default-value="Draft" :max-length="12" @value-commit="record"')}</template>`,
-  svelte: `<script>import Edit from '${ready}/svelte/Edit.svelte';${shared}</script>
+  svelte: `<script>import Edit from '${ready}/svelte/components/edit/edit.svelte';${shared}</script>
     ${body('defaultValue="Draft" maxLength={12} onValueCommit={record}')}`,
 }
 

@@ -15,8 +15,37 @@ accessibility defaults and a pluggable design system.
 | `examples/ready` | Four native consumer examples |
 | `examples/storybook` | Interactive component catalog and explicit usage examples |
 | `examples/ready-docs` | Executable consumer documentation fixtures |
-| `scripts` | Packaging, builds and verification |
+| `scripts` | Build orchestration, artifact assembly and verification |
 | `test` | Component, package, SSR and API regression tests |
+
+## Internal component architecture
+
+The four framework adapters keep the same domain boundaries without forcing a
+React runtime onto Vue, Solid or Svelte:
+
+```text
+packages/react/src/
+  components/
+    select/
+      select.tsx
+      hidden-select.tsx
+      index.ts
+    checkbox/
+    dialog/
+    ...
+  hooks/
+  styled-system/
+  index.tsx
+```
+
+All 45 families have dedicated directories and export-only package entries.
+Keep framework-native state, controls and accessibility behavior in the
+component; keep deterministic API/recipe contracts in `packages/shared`;
+keep native ref and style binding lifecycles in the framework adapter. The
+style engine generates CSS at build time, not each time a component renders.
+The Ready API stays intact; public styled compound components are a separate
+API design and are not yet exposed by this refactor. Kit remains the unstyled
+primitive layer.
 
 ## Use components
 
@@ -76,6 +105,15 @@ npm run test:ci
 npm run test:system:integrations
 npm run test:ui:consumers
 ```
+
+React, Vue, Solid, System and Preset use package-local `tsdown.config.ts`.
+Vue uses its official Vite compiler and declaration support; Solid preserves
+JSX for its own consumer compiler. Svelte uses `@sveltejs/package` with a
+single input root containing its framework source and the shared contracts;
+no source paths or emitted imports are rewritten for production builds.
+`npm run build:ui` orchestrates workspace builds and checks the actual npm
+archives. The separate `build:fixture` source assembly is for legacy regression
+fixtures; production React, Vue and Solid packages do not depend on it.
 
 Storybook is a development and verification surface. Standalone consumer
 installations, native interactions, SSR/hydration, types and package builds

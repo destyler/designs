@@ -1,0 +1,12 @@
+import { resolveSlotClass } from '../../../../shared/component-api'
+import { AspectRatio as Primitive } from '@destyler-kit/react';
+import type { ReactNode } from 'react';
+import { type AspectRatioProps, validateAspectRatio } from '../../../../shared/AspectRatio';
+
+export function AspectRatio({ ratio, children, slotProps }: AspectRatioProps & { children?: ReactNode }) {
+  return (
+    <Primitive.Root className={resolveSlotClass(slotProps, 'root')} ratio={validateAspectRatio(ratio)}>
+      <Primitive.Content className={resolveSlotClass(slotProps, 'content')}>{children}</Primitive.Content>
+    </Primitive.Root>
+  );
+}

@@ -1,5 +1,5 @@
-import type { ReadySlotProps, TourSlot, ReadyRootOptions } from './component-api'
-import { validateAccessibleText } from './accessible-text';
+import type { ReadySlotProps, TourSlot, ReadyRootOptions } from './component-api.js'
+import { validateAccessibleText } from './accessible-text.js';
 
 export type TourStep = { id: string; title: string; description: string };
 export type TourOutcome = 'finished' | 'dismissed';

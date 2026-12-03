@@ -1,5 +1,5 @@
-import type { ReadySlotProps, CarouselSlot } from './component-api'
-import { validateAccessibleText } from './accessible-text'
+import type { ReadySlotProps, CarouselSlot } from './component-api.js'
+import { validateAccessibleText } from './accessible-text.js'
 
 export interface CarouselItem {
   /** Stable unique key across renders. */

@@ -10,17 +10,17 @@ const filename = fileURLToPath(import.meta.url)
 const root = fileURLToPath(new URL("../", import.meta.url))
 const ready = join(root, "artifacts/ready-source")
 const fixtures = {
-  react: `import {createRoot} from 'react-dom/client';import {useState} from 'react';import {Toggle} from '${ready}/react/Toggle';
+  react: `import {createRoot} from 'react-dom/client';import {useState} from 'react';import {Toggle} from '${ready}/react/components/toggle/toggle';
     function App(){const [pressed,setPressed]=useState(false),[events,setEvents]=useState([]);const record=value=>setEvents(e=>[...e,value]);
       return <form onSubmit={event=>{event.preventDefault();record('submit')}}><Toggle label="Bold" defaultPressed onPressedChange={record}/><Toggle label="Fixed" pressed={pressed} onPressedChange={record}/><Toggle label="Disabled" disabled onPressedChange={record}/><button type="button" id="external" onClick={()=>setPressed(p=>!p)}>Update parent</button><output>{JSON.stringify(events)}</output></form>}
     createRoot(document.getElementById('app')).render(<App/>);`,
-  solid: `import {render} from 'solid-js/web';import {createSignal} from 'solid-js';import {Toggle} from '${ready}/solid/Toggle';
+  solid: `import {render} from 'solid-js/web';import {createSignal} from 'solid-js';import {Toggle} from '${ready}/solid/components/toggle/toggle';
     function App(){const [pressed,setPressed]=createSignal(false),[events,setEvents]=createSignal([]);const record=value=>setEvents(e=>[...e,value]);
       return <form onSubmit={event=>{event.preventDefault();record('submit')}}><Toggle label="Bold" defaultPressed onPressedChange={record}/><Toggle label="Fixed" pressed={pressed()} onPressedChange={record}/><Toggle label="Disabled" disabled onPressedChange={record}/><button type="button" id="external" onClick={()=>setPressed(p=>!p)}>Update parent</button><output>{JSON.stringify(events())}</output></form>}
     render(()=> <App/>,document.getElementById('app'));`,
-  vue: `<script setup>import {ref} from 'vue';import Toggle from '${ready}/vue/Toggle.vue';const pressed=ref(false),events=ref([]),bound=ref(false);const record=value=>events.value.push(value)</script>
+  vue: `<script setup>import {ref} from 'vue';import Toggle from '${ready}/vue/components/toggle/toggle.vue';const pressed=ref(false),events=ref([]),bound=ref(false);const record=value=>events.value.push(value)</script>
     <template><form @submit.prevent="record('submit')"><Toggle label="Bold" default-pressed @pressed-change="record"/><Toggle label="Fixed" :pressed="pressed" @pressed-change="record"/><Toggle label="Disabled" disabled @pressed-change="record"/><Toggle label="Model" v-model:pressed="bound"/><button type="button" id="external" @click="pressed=!pressed">Update parent</button><output>{{JSON.stringify(events)}}</output></form></template>`,
-  svelte: `<script>import Toggle from '${ready}/svelte/Toggle.svelte';let pressed=$state(false),events=$state([]);const record=value=>events=[...events,value];</script>
+  svelte: `<script>import Toggle from '${ready}/svelte/components/toggle/toggle.svelte';let pressed=$state(false),events=$state([]);const record=value=>events=[...events,value];</script>
     <form onsubmit={event=>{event.preventDefault();record('submit')}}><Toggle label="Bold" defaultPressed onPressedChange={record}/><Toggle label="Fixed" {pressed} onPressedChange={record}/><Toggle label="Disabled" disabled onPressedChange={record}/><button type="button" id="external" onclick={()=>pressed=!pressed}>Update parent</button><output>{JSON.stringify(events)}</output></form>`,
 }
 

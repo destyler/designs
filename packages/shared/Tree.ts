@@ -1,4 +1,4 @@
-import type { ReadySlotProps, TreeSlot, ReadyRootOptions } from './component-api'
+import type { ReadySlotProps, TreeSlot, ReadyRootOptions } from './component-api.js'
 export interface TreeNode {
   /** Stable, globally unique identifier without whitespace. */
   value: string

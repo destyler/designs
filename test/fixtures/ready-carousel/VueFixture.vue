@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import Carousel from '../../../artifacts/ready-source/vue/Carousel.vue'
+import Carousel from '../../../artifacts/ready-source/vue/components/carousel/carousel.vue'
 import { items, record } from './state'
 </script>
 

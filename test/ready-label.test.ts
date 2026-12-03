@@ -16,14 +16,14 @@ const markup = (association, update) => `<form>
   <button type="button" id="update" ${update}>Change target</button>
 </form>`
 const fixtures = {
-  react: `import {createRoot} from 'react-dom/client';import {useState} from 'react';import {Label} from '${ready}/react/Label.tsx';
+  react: `import {createRoot} from 'react-dom/client';import {useState} from 'react';import {Label} from '${ready}/react/components/label/label.tsx';
     function App(){const [target,setTarget]=useState('email');return (${markup("htmlFor={target}", 'onClick={()=>setTarget("text")}')})}
     createRoot(document.getElementById('app')).render(<App/>)`,
-  solid: `import {createSignal} from 'solid-js';import {render} from 'solid-js/web';import {Label} from '${ready}/solid/Label.tsx';
+  solid: `import {createSignal} from 'solid-js';import {render} from 'solid-js/web';import {Label} from '${ready}/solid/components/label/label.tsx';
     function App(){const [target,setTarget]=createSignal('email');return (${markup("for={target()}", 'onClick={()=>setTarget("text")}')})}
     render(()=> <App/>,document.getElementById('app'))`,
-  vue: `<script setup>import {ref} from 'vue';import Label from '${ready}/vue/Label.vue';const target=ref('email')</script><template>${markup(':for="target"', "@click=\"target='text'\"")}</template>`,
-  svelte: `<script>import Label from '${ready}/svelte/Label.svelte';let target=$state('email')</script>${markup("for={target}", 'onclick={()=>target="text"}')}`,
+  vue: `<script setup>import {ref} from 'vue';import Label from '${ready}/vue/components/label/label.vue';const target=ref('email')</script><template>${markup(':for="target"', "@click=\"target='text'\"")}</template>`,
+  svelte: `<script>import Label from '${ready}/svelte/components/label/label.svelte';let target=$state('email')</script>${markup("for={target}", 'onclick={()=>target="text"}')}`,
 }
 
 if (process.argv[2] === "--ready-fixture") {

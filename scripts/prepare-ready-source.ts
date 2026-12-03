@@ -3,7 +3,7 @@
  */
 import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises"
 import { fileURLToPath } from "node:url"
-import { join } from "node:path"
+import { dirname, join, relative } from "node:path"
 const root = fileURLToPath(new URL("../", import.meta.url))
 const target = join(root, "artifacts/ready-source")
 export async function prepareReadySource() {
@@ -26,14 +26,24 @@ export async function prepareReadySource() {
   for (const framework of ["react", "vue", "solid", "svelte"]) {
     const dir = join(target, framework)
     await cp(join(root, "packages", framework, "src"), dir, { recursive: true })
-    for (const name of await readdir(dir)) {
-      if (!/\.(tsx?|vue|svelte)$/.test(name)) continue
-      const file = join(dir, name)
-      await writeFile(
-        file,
-        (await readFile(file, "utf8")).replaceAll("../../shared/", "../"),
-      )
+    async function rewrite(directory: string) {
+      for (const name of await readdir(directory, { withFileTypes: true })) {
+        const file = join(directory, name.name)
+        if (name.isDirectory()) {
+          await rewrite(file)
+          continue
+        }
+        if (!/\.(tsx?|vue|svelte)$/.test(name.name)) continue
+        const sharedPath =
+          relative(dirname(file), target).split("\\").join("/") + "/"
+        const source = await readFile(file, "utf8")
+        await writeFile(
+          file,
+          source.replace(/(?:\.\.\/)+shared\//g, sharedPath),
+        )
+      }
     }
+    await rewrite(dir)
   }
   return target
 }

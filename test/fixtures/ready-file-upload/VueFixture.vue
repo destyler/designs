@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import FileUpload from '../../../artifacts/ready-source/vue/FileUpload.vue'
+import FileUpload from '../../../artifacts/ready-source/vue/components/file-upload/file-upload.vue'
 import { record } from './state'
 </script>
 

@@ -26,13 +26,13 @@ const shared = `import {prepareTour} from '${ready}/Tour';window.prepareTour=pre
  const steps=${JSON.stringify(steps)};const single=[steps[0]];const record=window.record;
  const recordSingle=value=>record('single:'+value);`
 const fixtures = {
-  react: `import {createRoot} from 'react-dom/client';import {Tour} from '${ready}/react/Tour';${shared}
+  react: `import {createRoot} from 'react-dom/client';import {Tour} from '${ready}/react/components/tour/tour';${shared}
     createRoot(document.getElementById('app')).render(${body("steps={steps}", "steps={single}", "onEnd={record}", "onEnd={recordSingle}")});`,
-  solid: `import {render} from 'solid-js/web';import {Tour} from '${ready}/solid/Tour';${shared}
+  solid: `import {render} from 'solid-js/web';import {Tour} from '${ready}/solid/components/tour/tour';${shared}
     render(()=> (${body("steps={steps}", "steps={single}", "onEnd={record}", "onEnd={recordSingle}")}),document.getElementById('app'));`,
-  vue: `<script setup>import Tour from '${ready}/vue/Tour.vue';${shared}</script>
+  vue: `<script setup>import Tour from '${ready}/vue/components/tour/tour.vue';${shared}</script>
     <template>${body(':steps="steps"', ':steps="single"', '@end="record"', '@end="recordSingle"')}</template>`,
-  svelte: `<script>import Tour from '${ready}/svelte/Tour.svelte';${shared}</script>
+  svelte: `<script>import Tour from '${ready}/svelte/components/tour/tour.svelte';${shared}</script>
     ${body("{steps}", "steps={single}", "onEnd={record}", "onEnd={recordSingle}")}`,
 }
 

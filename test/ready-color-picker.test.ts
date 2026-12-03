@@ -26,20 +26,20 @@ const markup = (bind, event, managed, disabled) => `<main>
 const jsx = (name, code) => `${name}={${code}}`
 const event = (code) => `onValueChange={next=>${code}}`
 const fixtures = {
-  react: `import {createRoot} from 'react-dom/client';import {useState} from 'react';import {ColorPicker} from '${ready}/react/ColorPicker.tsx';
+  react: `import {createRoot} from 'react-dom/client';import {useState} from 'react';import {ColorPicker} from '${ready}/react/components/color-picker/color-picker.tsx';
     ${log} function App(){const [chosen,setChosen]=useState('#123ABC');const accept=next=>{record('managed',next);setChosen(next)};return(${markup(jsx, event, "chosen", "disabled")})}
     createRoot(document.getElementById('app')).render(<App/>)`,
-  solid: `import {createSignal} from 'solid-js';import {render} from 'solid-js/web';import {ColorPicker} from '${ready}/solid/ColorPicker.tsx';
+  solid: `import {createSignal} from 'solid-js';import {render} from 'solid-js/web';import {ColorPicker} from '${ready}/solid/components/color-picker/color-picker.tsx';
     ${log} function App(){const [chosen,setChosen]=createSignal('#123ABC');const accept=next=>{record('managed',next);setChosen(next)};return(${markup(jsx, event, "chosen()", "disabled")})}
     render(()=> <App/>,document.getElementById('app'))`,
-  vue: `<script setup>import {ref} from 'vue';import ColorPicker from '${ready}/vue/ColorPicker.vue';${log}
+  vue: `<script setup>import {ref} from 'vue';import ColorPicker from '${ready}/vue/components/color-picker/color-picker.vue';${log}
     const chosen=ref('#123ABC');const accept=next=>{record('managed',next);chosen.value=next};</script><template>${markup(
       (name, code) => `:${name}="${code}"`,
       (code) => `@value-change='next=>${code}'`,
       "chosen",
       "disabled",
     )}</template>`,
-  svelte: `<script>import ColorPicker from '${ready}/svelte/ColorPicker.svelte';${log}
+  svelte: `<script>import ColorPicker from '${ready}/svelte/components/color-picker/color-picker.svelte';${log}
     let chosen=$state('#123ABC');const accept=next=>{record('managed',next);chosen=next};</script>${markup(jsx, event, "chosen", "disabled")}`,
 }
 

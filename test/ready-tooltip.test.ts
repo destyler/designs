@@ -11,10 +11,10 @@ const repo = fileURLToPath(new URL("../", import.meta.url))
 const ready = join(repo, "artifacts/ready-source")
 const markup = `<form id="test"><button id="outside" type="button">Outside</button><Tooltip trigger="Details" text="Additional context"/></form>`
 const fixtures = {
-  react: `import {Tooltip} from '${ready}/react/Tooltip'; export default function App(){return ${markup}}`,
-  solid: `import {Tooltip} from '${ready}/solid/Tooltip'; export default function App(){return ${markup}}`,
-  vue: `<script setup>import Tooltip from '${ready}/vue/Tooltip.vue'</script><template>${markup}</template>`,
-  svelte: `<script>import Tooltip from '${ready}/svelte/Tooltip.svelte'</script>${markup}`,
+  react: `import {Tooltip} from '${ready}/react/components/tooltip/tooltip'; export default function App(){return ${markup}}`,
+  solid: `import {Tooltip} from '${ready}/solid/components/tooltip/tooltip'; export default function App(){return ${markup}}`,
+  vue: `<script setup>import Tooltip from '${ready}/vue/components/tooltip/tooltip.vue'</script><template>${markup}</template>`,
+  svelte: `<script>import Tooltip from '${ready}/svelte/components/tooltip/tooltip.svelte'</script>${markup}`,
 }
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))

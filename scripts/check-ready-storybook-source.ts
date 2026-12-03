@@ -139,7 +139,7 @@ try {
       const link = getImplementationUrl(component, name)
       const target = new URL(link)
       const path = target.pathname.match(
-        /^\/destyler\/designs\/blob\/[a-f0-9]{40}\/packages\/([a-z]+\/src\/[A-Za-z0-9]+\.[a-z]+)$/,
+        /^\/destyler\/designs\/blob\/[a-f0-9]{40}\/packages\/([a-z]+\/src\/components\/[a-z0-9-]+\/[a-z0-9-]+\.[a-z]+)$/,
       )?.[1]
       assert.equal(target.origin, "https://github.com")
       assert.ok(

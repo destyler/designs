@@ -1,0 +1,20 @@
+import { resolveSlotClass, resolveRootApi, attachRootRef } from '../../../../shared/component-api'
+import { createMemo, createSignal, onCleanup, onMount, createEffect, untrack } from 'solid-js'
+import { Tooltip as Primitive } from '@destyler-kit/solid/tooltip'
+import { attachTooltipPolicy, tooltipPositioning, tooltipText, type TooltipProps } from '../../../../shared/Tooltip'
+
+export function Tooltip(props: TooltipProps) {
+  let root: HTMLDivElement | undefined
+  const [open, setOpen] = createSignal(false)
+  const copy = createMemo(() => tooltipText(props))
+  onMount(() => { if (root) onCleanup(attachTooltipPolicy(root, setOpen)) })
+  const readyRoot = createMemo(() => resolveRootApi(props.rootProps,'rd-component rd-tooltip'))
+  createEffect(() => { const callback=props.rootRef;const cleanup=untrack(()=>attachRootRef(callback,root));if(cleanup)onCleanup(cleanup) })
+  return <div ref={root} class={readyRoot().className} {...readyRoot().attributes}>
+    <Primitive.Root open={open()} interactive closeOnEscape={false} closeOnClick={false} closeOnPointerDown={false} closeOnScroll={false}
+      lazyMount={false} unmountOnExit={false} positioning={tooltipPositioning}>
+      <Primitive.Trigger type="button" class={resolveSlotClass(props.slotProps, 'trigger', 'rd-button')}>{copy().trigger}</Primitive.Trigger>
+      <Primitive.Positioner class={resolveSlotClass(props.slotProps, 'positioner')}><Primitive.Content class={resolveSlotClass(props.slotProps, 'content')}>{copy().text}</Primitive.Content></Primitive.Positioner>
+    </Primitive.Root>
+  </div>
+}

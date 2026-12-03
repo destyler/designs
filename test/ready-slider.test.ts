@@ -25,15 +25,15 @@ const widgets = (markup) =>
     ':$1="$2"',
   )
 const fixtures = {
-  react: `import {createRoot} from 'react-dom/client';import {useState} from 'react';import {Slider} from '${ready}/react/Slider';
+  react: `import {createRoot} from 'react-dom/client';import {useState} from 'react';import {Slider} from '${ready}/react/components/slider/slider';
     function App(){const [value,setValue]=useState(20);const [proposed,setProposed]=useState(null);return (${app("value={value}", "onValueChange={setValue}", "onValueChange={setProposed}", "onClick={()=>setValue(60)}")})}
     createRoot(document.getElementById('app')).render(<App/>);`,
-  solid: `import {createSignal} from 'solid-js';import {render} from 'solid-js/web';import {Slider} from '${ready}/solid/Slider';
+  solid: `import {createSignal} from 'solid-js';import {render} from 'solid-js/web';import {Slider} from '${ready}/solid/components/slider/slider';
     function App(){const [value,setValue]=createSignal(20);const [proposed,setProposed]=createSignal(null);return (${app("value={value()}", "onValueChange={setValue}", "onValueChange={setProposed}", "onClick={()=>setValue(60)}").replace("{proposed}", "{proposed()}")})}
     render(()=> <App/>,document.getElementById('app'));`,
-  vue: `<script setup>import {ref} from 'vue';import Slider from '${ready}/vue/Slider.vue';
+  vue: `<script setup>import {ref} from 'vue';import Slider from '${ready}/vue/components/slider/slider.vue';
     const value=ref(20);const proposed=ref(null);</script><template>${widgets(app('v-model:value="value"', "", '@value-change="proposed=$event"', '@click="value=60"')).replace("{proposed}", "{{ proposed }}")}</template>`,
-  svelte: `<script>import Slider from '${ready}/svelte/Slider.svelte';let value=$state(20);let proposed=$state(null);</script>${app("{value}", "onValueChange={(next)=>value=next}", "onValueChange={(next)=>proposed=next}", "onclick={()=>value=60}")}`,
+  svelte: `<script>import Slider from '${ready}/svelte/components/slider/slider.svelte';let value=$state(20);let proposed=$state(null);</script>${app("{value}", "onValueChange={(next)=>value=next}", "onValueChange={(next)=>proposed=next}", "onclick={()=>value=60}")}`,
 }
 if (process.argv[2] === "--dom") {
   const { Window } = await import("happy-dom")

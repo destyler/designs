@@ -138,7 +138,7 @@ if (process.argv[2] === "--worker") {
           join(root, "node_modules/.ready-breadcrumbs-"),
         )
         try {
-          const source = `${root}artifacts/ready-source/${framework}/Breadcrumbs.${{ react: "tsx", solid: "tsx", vue: "vue", svelte: "svelte" }[framework]}`
+          const source = `${root}artifacts/ready-source/${framework}/components/breadcrumbs/breadcrumbs.${{ react: "tsx", solid: "tsx", vue: "vue", svelte: "svelte" }[framework]}`
           let plugin, code
           if (framework === "react") {
             plugin = (await import("@vitejs/plugin-react")).default()

@@ -1,5 +1,5 @@
-import type { ReadySlotProps, ToastSlot, ReadyRootOptions } from './component-api'
-import { validateAccessibleText } from './accessible-text'
+import type { ReadySlotProps, ToastSlot, ReadyRootOptions } from './component-api.js'
+import { validateAccessibleText } from './accessible-text.js'
 
 export interface ToastMessage {
   title: string

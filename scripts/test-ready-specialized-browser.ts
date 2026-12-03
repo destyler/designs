@@ -35,7 +35,7 @@ const component = {
 function fixture(framework, family) {
   const name = component[family]
   const jsx = framework === "react" || framework === "solid"
-  const source = `../../artifacts/ready-source/${framework}/${name}.${ext[framework]}`
+  const source = `../../artifacts/ready-source/${framework}/components/${family}/${family}.${ext[framework]}`
   const importComponent = `import ${jsx ? `{ ${name} }` : name} from '${source}';`
   const state =
     framework === "react"

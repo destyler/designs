@@ -135,7 +135,7 @@ if (process.argv[2] === "--worker") {
       ext: "tsx",
       plugins: async () => [(await import("@vitejs/plugin-react")).default()],
       entry: `import { useState } from 'react'; import { createRoot } from 'react-dom/client';
-        import { QRCode } from '../../artifacts/ready-source/react/QRCode'; import { initial, changed, max } from './state';
+        import { QRCode } from '../../artifacts/ready-source/react/components/qr-code/qr-code'; import { initial, changed, max } from './state';
         function App() { const [value,setValue] = useState(initial); return <><QRCode value={value} label="Design QR"/>
           <QRCode value={max} label="Limit QR" size={144}/><button onClick={() => setValue(changed)}>Change</button></> }
         createRoot(document.querySelector('#app')!).render(<App/>);`,
@@ -144,7 +144,7 @@ if (process.argv[2] === "--worker") {
       ext: "ts",
       plugins: async () => [(await import("@vitejs/plugin-vue")).default()],
       entry: `import { createApp } from 'vue'; import App from './App.vue'; createApp(App).mount('#app');`,
-      app: `<script setup lang="ts">import { ref } from 'vue'; import QRCode from '../../artifacts/ready-source/vue/QRCode.vue';
+      app: `<script setup lang="ts">import { ref } from 'vue'; import QRCode from '../../artifacts/ready-source/vue/components/qr-code/qr-code.vue';
         import { initial, changed, max } from './state'; const value=ref(initial);</script>
         <template><QRCode :value="value" label="Design QR"/><QRCode :value="max" label="Limit QR" :size="144"/>
           <button @click="value=changed">Change</button></template>`,
@@ -153,7 +153,7 @@ if (process.argv[2] === "--worker") {
       ext: "tsx",
       plugins: async () => [(await import("vite-plugin-solid")).default()],
       entry: `import { createSignal } from 'solid-js'; import { render } from 'solid-js/web';
-        import { QRCode } from '../../artifacts/ready-source/solid/QRCode'; import { initial, changed, max } from './state';
+        import { QRCode } from '../../artifacts/ready-source/solid/components/qr-code/qr-code'; import { initial, changed, max } from './state';
         const [value,setValue] = createSignal(initial); render(() => <><QRCode value={value()} label="Design QR"/>
         <QRCode value={max} label="Limit QR" size={144}/><button onClick={() => setValue(changed)}>Change</button></>,document.querySelector('#app')!);`,
     },
@@ -164,7 +164,7 @@ if (process.argv[2] === "--worker") {
           configFile: false,
         }),
       entry: `import { mount } from 'svelte'; import App from './App.svelte'; mount(App,{target:document.querySelector('#app')!});`,
-      app: `<script lang="ts">import QRCode from '../../artifacts/ready-source/svelte/QRCode.svelte';
+      app: `<script lang="ts">import QRCode from '../../artifacts/ready-source/svelte/components/qr-code/qr-code.svelte';
         import { initial, changed, max } from './state'; let value=$state(initial);</script>
         <QRCode {value} label="Design QR"/><QRCode value={max} label="Limit QR" size={144}/>
         <button onclick={() => value=changed}>Change</button>`,

@@ -139,7 +139,7 @@ if (process.argv[2] === "--worker") {
             plugin = (await import("@sveltejs/vite-plugin-svelte")).svelte()
             await writeFile(
               join(folder, "Fixture.svelte"),
-              `<script>import Select from '${root}artifacts/ready-source/svelte/Select.svelte';let {change}=$props();let value=$state('a');export function set(next){value=next}</script><Select label="Choice" name="choice" {value} options={${options}} onValueChange={change}/>`,
+              `<script>import Select from '${root}artifacts/ready-source/svelte/components/select/select.svelte';let {change}=$props();let value=$state('a');export function set(next){value=next}</script><Select label="Choice" name="choice" {value} options={${options}} onValueChange={change}/>`,
             )
             code = `import {mount,unmount} from 'svelte';import Fixture from './Fixture.svelte';export function run(target,change){const app=mount(Fixture,{target,props:{change}});return{set:app.set,cleanup:()=>unmount(app)}}`
           }

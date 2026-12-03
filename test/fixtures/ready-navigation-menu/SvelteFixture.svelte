@@ -1,5 +1,5 @@
 <script lang="ts">
-  import NavigationMenu from '../../../artifacts/ready-source/svelte/NavigationMenu.svelte'
+  import NavigationMenu from '../../../artifacts/ready-source/svelte/components/navigation-menu/navigation-menu.svelte'
   import { items, record } from './state'
 </script>
 
