@@ -39,13 +39,35 @@ packages/react/src/
 ```
 
 All 45 families have dedicated directories and export-only package entries.
+Each framework exposes all 45 independent component subpaths, for example
+`@destyler-ui/react/select` or `@destyler-ui/vue/select`, as well as its root entry.
 Keep framework-native state, controls and accessibility behavior in the
 component; keep deterministic API/recipe contracts in `packages/shared`;
 keep native ref and style binding lifecycles in the framework adapter. The
 style engine generates CSS at build time, not each time a component renders.
-The Ready API stays intact; public styled compound components are a separate
-API design and are not yet exposed by this refactor. Kit remains the unstyled
-primitive layer.
+The Ready API stays intact. React's eight System-backed families additionally
+expose a styled compound namespace with `Root`, `RootProvider`, typed slot
+parts and `PropsProvider` (visual defaults), backed by the same static style
+factory and recipe context that Ready uses. For example:
+
+```tsx
+<Select.Root collection={collection} size="sm">
+  <Select.Label>Workspace</Select.Label>
+  <Select.Control>
+    <Select.Trigger><Select.ValueText /></Select.Trigger>
+  </Select.Control>
+  <Select.Positioner><Select.Content>{/* Items */}</Select.Content></Select.Positioner>
+  <Select.HiddenSelect />
+</Select.Root>
+```
+
+For React, `styled-system` is not an Emotion implementation: the factory
+selects finite recipe metadata and slot classes, while Kit owns machine state,
+accessibility, polymorphism and native events. The complete runnable example
+is in `examples/compound/react`. The other framework compound APIs and the
+remaining 37 visual recipes are still being migrated. The scoped CSS path
+styles in-tree composition; portalled slot styling requires a separately
+verified scope strategy. Kit remains the unstyled primitive layer.
 
 ## Use components
 

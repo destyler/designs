@@ -1,7 +1,23 @@
+import { readdirSync } from "node:fs"
 import { defineConfig } from "tsdown"
 
+const componentEntries = Object.fromEntries(
+  readdirSync(new URL("./src/components/", import.meta.url), {
+    withFileTypes: true,
+  })
+    .filter((entry) => entry.isDirectory())
+    .map(({ name }) => [
+      `components/${name}/index`,
+      `./src/components/${name}/index.ts`,
+    ]),
+)
+
 export default defineConfig({
-  entry: { "solid/index": "./src/index.tsx", types: "../shared/types.ts" },
+  entry: {
+    "solid/index": "./src/index.tsx",
+    types: "../shared/types.ts",
+    ...componentEntries,
+  },
   platform: "neutral",
   format: ["esm"],
   target: "es2022",

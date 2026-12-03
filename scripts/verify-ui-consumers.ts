@@ -1,4 +1,5 @@
 // Verify actual separately named local archives; never resolve an old public UI package.
+import { readyComponentNames } from "./ready-component-names.ts"
 import assert from "node:assert/strict"
 import { execFileSync } from "node:child_process"
 import {
@@ -97,8 +98,10 @@ for (const pack of packages) {
     join(cwd, "recipe-contract.ts"),
     `
 import {Select,Checkbox,Switch,Dialog,RadioGroup,Slider,NumberInput,Combobox} from '${name}'
+import {Select as SubpathSelect} from '${name}/select'
 ${componentProps}
 const select: ${typeOf("Select")} = {label:"Select",options:[],size:"sm",variant:"filled"}
+const subpath: ${typeOf("SubpathSelect")} = select
 const checkbox: ${typeOf("Checkbox")} = {label:"Check",size:"lg",variant:"outline"}
 const toggle: ${typeOf("Switch")} = {label:"Switch",size:"sm"}
 const dialog: ${typeOf("Dialog")} = {title:"Dialog",trigger:"Open",size:"lg"}
@@ -119,6 +122,7 @@ const invalidCombo: ${typeOf("Combobox")} = {label:"Search",options:[],size:4}
     join(cwd, "node-next.ts"),
     `
 import {Checkbox,Select,Dialog} from '${name}'
+import {Checkbox as SubpathCheckbox} from '${name}/checkbox'
 import type {CheckboxProps,ReadyTriggerRefOptions} from '${name}/types'
 const check:CheckboxProps={label:'Check',inputRef:node=>node?.focus()}
 const focus:ReadyTriggerRefOptions={triggerRef:node=>node?.focus()}
@@ -127,7 +131,8 @@ type C=${typeOf("Checkbox")}
 const component:C={label:'Check',inputRef:node=>{const input:HTMLInputElement|null=node;input?.focus()}}
 // @ts-expect-error wrong native target
 const invalid:C={label:'Check',inputRef:(node:HTMLButtonElement|null)=>{}}
-void [Checkbox,Select,Dialog,check,focus,component,invalid]
+const subpath: ${typeOf("SubpathCheckbox")} = component
+void [Checkbox,Select,Dialog,check,focus,component,invalid,subpath]
 `,
   )
   await writeFile(
@@ -160,8 +165,8 @@ void [Checkbox,Select,Dialog,check,focus,component,invalid]
   if (framework === "react" || framework === "vue") {
     const code =
       framework === "react"
-        ? `import{createElement as h}from'react';import{renderToString}from'react-dom/server';import * as UI from '${name}';import assert from 'node:assert/strict';assert.equal(Object.keys(UI).filter(k=>k!=='createToastController').length,45);assert.match(renderToString(h(UI.Select,{label:'Workspace',options:[{label:'Studio',value:'studio'}],defaultValue:'studio'})),/Studio/);`
-        : `import{h,createSSRApp}from'vue';import{renderToString}from'vue/server-renderer';import * as UI from '${name}';import assert from 'node:assert/strict';assert.equal(Object.keys(UI).filter(k=>k!=='createToastController').length,45);assert.match(await renderToString(createSSRApp({render:()=>h(UI.Select,{label:'Workspace',options:[{label:'Studio',value:'studio'}],defaultValue:'studio'})})),/Studio/);`
+        ? `import{createElement as h}from'react';import{renderToString}from'react-dom/server';import * as UI from '${name}';import {Select as DirectSelect} from '${name}/select';import assert from 'node:assert/strict';assert.equal(${JSON.stringify(readyComponentNames)}.length,45);for(const family of ${JSON.stringify(readyComponentNames)})assert.ok(UI[family],family+" missing");assert.equal(UI.Select,DirectSelect);assert.match(renderToString(h(DirectSelect,{label:'Workspace',options:[{label:'Studio',value:'studio'}],defaultValue:'studio'})),/Studio/);`
+        : `import{h,createSSRApp}from'vue';import{renderToString}from'vue/server-renderer';import * as UI from '${name}';import {Select as DirectSelect} from '${name}/select';import assert from 'node:assert/strict';assert.equal(${JSON.stringify(readyComponentNames)}.length,45);for(const family of ${JSON.stringify(readyComponentNames)})assert.ok(UI[family],family+" missing");assert.equal(UI.Select,DirectSelect);assert.match(await renderToString(createSSRApp({render:()=>h(DirectSelect,{label:'Workspace',options:[{label:'Studio',value:'studio'}],defaultValue:'studio'})})),/Studio/);`
     await writeFile(join(cwd, "ssr.mjs"), code)
     await writeFile(
       join(cwd, "ssr.log"),

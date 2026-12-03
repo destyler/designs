@@ -1,33 +1,68 @@
-import { resolveRecipeStyles } from "../../styled-system/use-slot-recipe"
-import { resolveOrientation } from "../../../../shared/component-api"
-import { Slider as Primitive } from "@destyler-kit/react"
-import { resolveSlider, type SliderProps } from "../../../../shared/Slider"
+"use client"
 
-export function Slider(props: SliderProps) {
-  const { label, ...resolved } = resolveSlider(props)
-  const { attributes, slotClass } = resolveRecipeStyles("slider", props)
-  return (
-    <Primitive.Root
-      className={slotClass("root", "rd-component rd-slider")}
-      {...attributes}
-      {...resolved}
-      orientation={resolveOrientation("slider", props.orientation)}
-      name={props.name}
-      disabled={props.disabled}
-      thumbAlignment="center"
-      onValueChange={(event) => props.onValueChange?.(event.value[0])}
-    >
-      <Primitive.Label className={slotClass("label")}>{label}</Primitive.Label>
-      <div className={slotClass("controlWrap", "rd-slider-control-wrap")}>
-        <Primitive.Control className={slotClass("control")}>
-          <Primitive.Track className={slotClass("track")}>
-            <Primitive.Range className={slotClass("range")} />
-          </Primitive.Track>
-          <Primitive.Thumb className={slotClass("thumb")} index={0}>
-            <Primitive.HiddenInput disabled={props.disabled} />
-          </Primitive.Thumb>
-        </Primitive.Control>
-      </div>
-    </Primitive.Root>
-  )
+import { Slider as Primitive } from "@destyler-kit/react"
+import { createSlotRecipeContext } from "../../styled-system"
+import type { SlotRecipeProps } from "../../styled-system"
+
+const {
+  RecipeProvider: SliderRecipeProvider,
+  PropsProvider: SliderPropsProvider,
+  useRecipeProps: useSliderRecipeProps,
+  withRootProvider,
+  useStyles: useSliderStyles,
+  withProvider,
+  withContext,
+} = /* @__PURE__ */ createSlotRecipeContext({
+  key: "slider",
+  scope: "root",
+  base: "rd-component rd-slider",
+})
+export {
+  SliderRecipeProvider,
+  SliderPropsProvider,
+  useSliderRecipeProps,
+  useSliderStyles,
 }
+export type SliderRootProps = Omit<
+  Primitive.RootProps,
+  keyof SlotRecipeProps<"slider">
+> &
+  SlotRecipeProps<"slider">
+export const SliderRoot = withProvider(Primitive.Root, "root")
+export type SliderRootProviderProps = Omit<
+  Primitive.RootProviderProps,
+  keyof Omit<SlotRecipeProps<"slider">, "orientation">
+> &
+  Omit<SlotRecipeProps<"slider">, "orientation">
+export const SliderRootProvider = withRootProvider(
+  Primitive.RootProvider,
+  "root",
+)
+export const SliderRootSlot = withContext(
+  Primitive.Root,
+  "root",
+  "rd-component rd-slider",
+)
+export type SliderLabelProps = Primitive.LabelProps
+export const SliderLabel = withContext(Primitive.Label, "label")
+export type SliderControlProps = Primitive.ControlProps
+export const SliderControl = withContext(Primitive.Control, "control")
+export type SliderTrackProps = Primitive.TrackProps
+export const SliderTrack = withContext(Primitive.Track, "track")
+export type SliderRangeProps = Primitive.RangeProps
+export const SliderRange = withContext(Primitive.Range, "range")
+export type SliderThumbProps = Primitive.ThumbProps
+export const SliderThumb = withContext(Primitive.Thumb, "thumb")
+export const SliderHiddenInput: typeof Primitive.HiddenInput =
+  Primitive.HiddenInput
+export const SliderContext: typeof Primitive.Context = Primitive.Context
+export const SliderMarker: typeof Primitive.Marker = Primitive.Marker
+export const SliderMarkerGroup: typeof Primitive.MarkerGroup =
+  Primitive.MarkerGroup
+export const SliderDraggingIndicator: typeof Primitive.DraggingIndicator =
+  Primitive.DraggingIndicator
+export const SliderControlWrap = withContext(
+  "div",
+  "controlWrap",
+  "rd-slider-control-wrap",
+)

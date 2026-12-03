@@ -1,0 +1,25 @@
+export {
+  SliderRoot as Root,
+  SliderPropsProvider as PropsProvider,
+  SliderRootProvider as RootProvider,
+  SliderLabel as Label,
+  SliderControl as Control,
+  SliderTrack as Track,
+  SliderRange as Range,
+  SliderThumb as Thumb,
+  SliderHiddenInput as HiddenInput,
+  SliderContext as Context,
+  SliderMarker as Marker,
+  SliderMarkerGroup as MarkerGroup,
+  SliderDraggingIndicator as DraggingIndicator,
+  SliderControlWrap as ControlWrap,
+} from "./slider"
+export type {
+  SliderRootProps as RootProps,
+  SliderRootProviderProps as RootProviderProps,
+  SliderLabelProps as LabelProps,
+  SliderControlProps as ControlProps,
+  SliderTrackProps as TrackProps,
+  SliderRangeProps as RangeProps,
+  SliderThumbProps as ThumbProps,
+} from "./slider"

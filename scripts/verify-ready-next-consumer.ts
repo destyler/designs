@@ -52,7 +52,7 @@ export default function RootLayout({children}){return <html lang="en"><body><mai
 )
 await writeFile(
   join(directory, "app/page.jsx"),
-  `import {Select} from '${entry}'
+  `import {Select} from '${ui ? packageName + "/select" : entry}'
 import Client from './client'
 export default function Page(){return <><h1>Ready App Router</h1><Select label="Server plan" options={[{label:'Starter',value:'starter'},{label:'Studio',value:'studio'}]} defaultValue="studio"/><Client/></>}`,
 )

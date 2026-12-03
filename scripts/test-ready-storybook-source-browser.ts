@@ -182,7 +182,7 @@ try {
       .getByRole("link", { name: "View implementation on GitHub" })
       .first()
       .getAttribute("href"),
-    /packages\/react\/src\/components\/checkbox\/checkbox\.tsx$/,
+    /packages\/react\/src\/components\/checkbox\/checkbox-ready\.tsx$/,
   )
   assert.match(
     await docs

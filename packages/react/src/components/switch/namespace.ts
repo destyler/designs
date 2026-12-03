@@ -1,0 +1,19 @@
+export {
+  SwitchRoot as Root,
+  SwitchPropsProvider as PropsProvider,
+  SwitchRootProvider as RootProvider,
+  SwitchControl as Control,
+  SwitchThumb as Thumb,
+  SwitchLabel as Label,
+  SwitchHiddenInput as HiddenInput,
+  SwitchContext as Context,
+  SwitchDescription as Description,
+  SwitchError as Error,
+} from "./switch"
+export type {
+  SwitchRootProps as RootProps,
+  SwitchRootProviderProps as RootProviderProps,
+  SwitchControlProps as ControlProps,
+  SwitchThumbProps as ThumbProps,
+  SwitchLabelProps as LabelProps,
+} from "./switch"

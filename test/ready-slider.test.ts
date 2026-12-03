@@ -25,7 +25,7 @@ const widgets = (markup) =>
     ':$1="$2"',
   )
 const fixtures = {
-  react: `import {createRoot} from 'react-dom/client';import {useState} from 'react';import {Slider} from '${ready}/react/components/slider/slider';
+  react: `import {createRoot} from 'react-dom/client';import {useState} from 'react';import {Slider} from '${ready}/react/components/slider/index';
     function App(){const [value,setValue]=useState(20);const [proposed,setProposed]=useState(null);return (${app("value={value}", "onValueChange={setValue}", "onValueChange={setProposed}", "onClick={()=>setValue(60)}")})}
     createRoot(document.getElementById('app')).render(<App/>);`,
   solid: `import {createSignal} from 'solid-js';import {render} from 'solid-js/web';import {Slider} from '${ready}/solid/components/slider/slider';

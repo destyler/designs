@@ -1,0 +1,22 @@
+export {
+  NumberInputRoot as Root,
+  NumberInputPropsProvider as PropsProvider,
+  NumberInputRootProvider as RootProvider,
+  NumberInputLabel as Label,
+  NumberInputControl as Control,
+  NumberInputDecrementTrigger as DecrementTrigger,
+  NumberInputInput as Input,
+  NumberInputIncrementTrigger as IncrementTrigger,
+  NumberInputContext as Context,
+  NumberInputDescription as Description,
+  NumberInputError as Error,
+} from "./number-input"
+export type {
+  NumberInputRootProps as RootProps,
+  NumberInputRootProviderProps as RootProviderProps,
+  NumberInputLabelProps as LabelProps,
+  NumberInputControlProps as ControlProps,
+  NumberInputDecrementTriggerProps as DecrementTriggerProps,
+  NumberInputInputProps as InputProps,
+  NumberInputIncrementTriggerProps as IncrementTriggerProps,
+} from "./number-input"

@@ -1,74 +1,55 @@
 "use client"
 
-import { resolveFieldApi } from "../../../../shared/component-api"
-import { validateAccessibleText } from "../../../../shared/accessible-text"
-import type { CheckboxProps } from "../../../../shared/types"
-import { useState, useId, useEffect } from "react"
-import { Checkbox as Primitive, useFieldContext } from "@destyler-kit/react"
-import { useSlotRecipe } from "../../styled-system/use-slot-recipe"
-import { useNativeControlRef } from "../../hooks/use-component-refs"
+import { Checkbox as Primitive } from "@destyler-kit/react"
+import { createSlotRecipeContext } from "../../styled-system"
+import type { SlotRecipeProps } from "../../styled-system"
 
-export function Checkbox(props: CheckboxProps) {
-  validateAccessibleText(props.label, "Checkbox", "label")
-  const [local, setLocal] = useState(props.defaultChecked ?? false)
-  const descriptionId = useId()
-  const errorId = useId(),
-    field = useFieldContext()
-  const {
-    element: container,
-    rootProps,
-    slotClass,
-  } = useSlotRecipe("checkbox", props)
-  useNativeControlRef("checkbox", props.inputRef, container)
-  const api = resolveFieldApi(
-    props,
-    { description: descriptionId, error: errorId },
-    field,
-  )
-  const describedBy = api.accessibility.describedBy
-  useEffect(() => {
-    container.current
-      ?.querySelector("input")
-      ?.setCustomValidity(props.error ?? "")
-  }, [props.error])
-  return (
-    <div ref={container} {...rootProps}>
-      <Primitive.Root
-        className={slotClass("root")}
-        {...api.behavior}
-        checked={props.checked ?? local}
-        onCheckedChange={(d) => {
-          const value = d.checked === true
-          setLocal(value)
-          props.onCheckedChange?.(value)
-        }}
-      >
-        <Primitive.Control
-          className={slotClass("control")}
-          aria-describedby={describedBy}
-        >
-          <Primitive.Indicator className={slotClass("indicator")}>
-            <span aria-hidden="true">✓</span>
-          </Primitive.Indicator>
-        </Primitive.Control>
-        <Primitive.Label className={slotClass("label")}>
-          {props.label}
-        </Primitive.Label>
-        <Primitive.HiddenInput aria-describedby={describedBy} />
-      </Primitive.Root>
-      {api.text.hasDescription && (
-        <p
-          id={descriptionId}
-          className={slotClass("description", "rd-description")}
-        >
-          {props.description}
-        </p>
-      )}
-      {props.error && (
-        <p id={errorId} className={slotClass("error", "rd-error")}>
-          {props.error}
-        </p>
-      )}
-    </div>
-  )
+const {
+  RecipeProvider: CheckboxRecipeProvider,
+  PropsProvider: CheckboxPropsProvider,
+  useRecipeProps: useCheckboxRecipeProps,
+  withRootProvider,
+  useStyles: useCheckboxStyles,
+  withProvider,
+  withContext,
+} = /* @__PURE__ */ createSlotRecipeContext({ key: "checkbox" })
+export {
+  CheckboxRecipeProvider,
+  CheckboxPropsProvider,
+  useCheckboxRecipeProps,
+  useCheckboxStyles,
 }
+export type CheckboxRootProps = Omit<
+  Primitive.RootProps,
+  keyof SlotRecipeProps<"checkbox">
+> &
+  SlotRecipeProps<"checkbox">
+export const CheckboxRoot = withProvider(Primitive.Root, "root")
+export type CheckboxRootProviderProps = Omit<
+  Primitive.RootProviderProps,
+  keyof SlotRecipeProps<"checkbox">
+> &
+  SlotRecipeProps<"checkbox">
+export const CheckboxRootProvider = withRootProvider(
+  Primitive.RootProvider,
+  "root",
+)
+export const CheckboxRootSlot = withContext(Primitive.Root, "root")
+export type CheckboxControlProps = Primitive.ControlProps
+export const CheckboxControl = withContext(Primitive.Control, "control")
+export type CheckboxIndicatorProps = Primitive.IndicatorProps
+export const CheckboxIndicator = withContext(Primitive.Indicator, "indicator")
+export type CheckboxLabelProps = Primitive.LabelProps
+export const CheckboxLabel = withContext(Primitive.Label, "label")
+export const CheckboxHiddenInput: typeof Primitive.HiddenInput =
+  Primitive.HiddenInput
+export const CheckboxGroup: typeof Primitive.Group = Primitive.Group
+export const CheckboxContext: typeof Primitive.Context = Primitive.Context
+
+export const CheckboxDescription = withContext(
+  "p",
+  "description",
+  "rd-description",
+)
+
+export const CheckboxError = withContext("p", "error", "rd-error")

@@ -17,8 +17,9 @@ export function getInstallUrl(): string {
 export function getImplementationUrl(name: string, framework: Framework): string {
   const folder = framework.toLowerCase()
   const family = name.replace(/([A-Z]+)([A-Z][a-z])/g, '$1-$2').replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()
+  const readySuffix = framework === 'React' && ['select', 'checkbox', 'dialog', 'switch', 'number-input', 'combobox', 'radio-group', 'slider'].includes(family) ? '-ready' : ''
   const extension = framework === 'Vue' ? 'vue' : framework === 'Svelte' ? 'svelte' : 'tsx'
-  return `https://github.com/destyler/designs/blob/${implementationRevision}/packages/${folder}/src/components/${family}/${family}.${extension}`
+  return `https://github.com/destyler/designs/blob/${implementationRevision}/packages/${folder}/src/components/${family}/${family}${readySuffix}.${extension}`
 }
 
 export function getUsageSource(name: string, framework: Framework, demo: Demo): string {

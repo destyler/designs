@@ -1,4 +1,5 @@
 // Private four-framework distribution experiment. Does not change the source package or publish.
+import { readyComponentNames } from "./ready-component-names.ts"
 import assert from "node:assert/strict"
 import { execFileSync } from "node:child_process"
 import {
@@ -152,7 +153,7 @@ import * as Ready from '@destyler/ready-prototype/react'
 import {createElement as h} from 'react'
 import {renderToString} from 'react-dom/server'
 const ref=()=>{throw Error('SSR invoked native ref')}
-assert.equal(Object.keys(Ready).filter(x=>x!=='createToastController').length,45)
+assert.equal(${JSON.stringify(readyComponentNames)}.length,45);for(const family of ${JSON.stringify(readyComponentNames)})assert.ok(Ready[family],family+" missing")
 assert.match(import.meta.resolve('@destyler/ready-prototype/react'),/dist\\/react\\/index\\.js$/)
 const html=renderToString(h('main',null,h(Ready.Checkbox,{label:'Agree',defaultChecked:true,inputRef:ref}),h(Ready.Switch,{label:'Switch',inputRef:ref}),h(Ready.Select,{label:'Workspace',options:[{value:'studio',label:'Studio'}],defaultValue:'studio',triggerRef:ref}),h(Ready.Dialog,{title:'Welcome',trigger:'Open',triggerRef:ref})))
 assert.match(html,/checked=""/);assert.match(html,/Studio/);assert.match(html,/Open/)
@@ -162,7 +163,7 @@ import * as Ready from '@destyler/ready-prototype/vue'
 import {h,createSSRApp} from 'vue'
 import {renderToString} from 'vue/server-renderer'
 const ref=()=>{throw Error('SSR invoked native ref')}
-assert.equal(Object.keys(Ready).filter(x=>x!=='createToastController').length,45)
+assert.equal(${JSON.stringify(readyComponentNames)}.length,45);for(const family of ${JSON.stringify(readyComponentNames)})assert.ok(Ready[family],family+" missing")
 assert.match(import.meta.resolve('@destyler/ready-prototype/vue'),/dist\\/vue\\/index\\.js$/)
 const html=await renderToString(createSSRApp({render:()=>h('main',null,[h(Ready.Checkbox,{label:'Agree',defaultChecked:true,inputRef:ref}),h(Ready.Switch,{label:'Switch',inputRef:ref}),h(Ready.Select,{label:'Workspace',options:[{value:'studio',label:'Studio'}],defaultValue:'studio',triggerRef:ref}),h(Ready.Dialog,{title:'Welcome',trigger:'Open',triggerRef:ref})])}))
 assert.match(html,/checked/);assert.match(html,/Studio/);assert.match(html,/Open/)

@@ -1,65 +1,68 @@
-import { resolveRecipeStyles } from "../../styled-system/use-slot-recipe"
-import { resolveOrientation } from "../../../../shared/component-api"
-import { useId, useMemo } from "react"
-import { Radio as Primitive } from "@destyler-kit/react"
-import {
-  radioItemIds,
-  validateRadioGroup,
-  type RadioGroupProps,
-} from "../../../../shared/RadioGroup"
+"use client"
 
-export function RadioGroup({
-  label,
-  items,
-  value,
-  defaultValue,
-  disabled,
-  name,
-  required,
-  orientation,
-  size,
-  slotProps,
-  onValueChange,
-}: RadioGroupProps) {
-  const id = useId()
-  const ids = useMemo(() => radioItemIds(id), [id])
-  const options = validateRadioGroup(label, items)
-  const { attributes, slotClass } = resolveRecipeStyles("radio-group", {
-    size,
-    orientation,
-    slotProps,
-  })
-  return (
-    <Primitive.Root
-      className={slotClass("root", "rd-component rd-radio-group")}
-      {...attributes}
-      ids={ids}
-      value={value}
-      defaultValue={defaultValue}
-      disabled={disabled}
-      name={name}
-      orientation={resolveOrientation("radio-group", orientation)}
-      aria-required={required || undefined}
-      aria-disabled={disabled || undefined}
-      onValueChange={(event) => onValueChange?.(event.value)}
-    >
-      <Primitive.Label className={slotClass("label")}>{label}</Primitive.Label>
-      <div className={slotClass("items", "rd-radio-group-items")}>
-        {options.map((item) => (
-          <Primitive.Item
-            className={slotClass("item")}
-            key={item.value}
-            value={item.value}
-            disabled={item.disabled}
-          >
-            <Primitive.ItemControl className={slotClass("itemControl")} />
-            <Primitive.ItemText className={slotClass("itemText")}>
-              {item.label}
-            </Primitive.ItemText>
-            <Primitive.ItemHiddenInput required={required} />
-          </Primitive.Item>
-        ))}
-      </div>
-    </Primitive.Root>
-  )
+import { Radio as Primitive } from "@destyler-kit/react"
+import { createSlotRecipeContext } from "../../styled-system"
+import type { SlotRecipeProps } from "../../styled-system"
+
+const {
+  RecipeProvider: RadioGroupRecipeProvider,
+  PropsProvider: RadioGroupPropsProvider,
+  useRecipeProps: useRadioGroupRecipeProps,
+  withRootProvider,
+  useStyles: useRadioGroupStyles,
+  withProvider,
+  withContext,
+} = /* @__PURE__ */ createSlotRecipeContext({
+  key: "radio-group",
+  scope: "root",
+  base: "rd-component rd-radio-group",
+})
+export {
+  RadioGroupRecipeProvider,
+  RadioGroupPropsProvider,
+  useRadioGroupRecipeProps,
+  useRadioGroupStyles,
 }
+export type RadioGroupRootProps = Omit<
+  Primitive.RootProps,
+  keyof SlotRecipeProps<"radio-group">
+> &
+  SlotRecipeProps<"radio-group">
+export const RadioGroupRoot = withProvider(Primitive.Root, "root")
+export type RadioGroupRootProviderProps = Omit<
+  Primitive.RootProviderProps,
+  keyof Omit<SlotRecipeProps<"radio-group">, "orientation">
+> &
+  Omit<SlotRecipeProps<"radio-group">, "orientation">
+export const RadioGroupRootProvider = withRootProvider(
+  Primitive.RootProvider,
+  "root",
+)
+export const RadioGroupRootSlot = withContext(
+  Primitive.Root,
+  "root",
+  "rd-component rd-radio-group",
+)
+export type RadioGroupLabelProps = Primitive.LabelProps
+export const RadioGroupLabel = withContext(Primitive.Label, "label")
+export type RadioGroupItemProps = Primitive.ItemProps
+export const RadioGroupItem = withContext(Primitive.Item, "item")
+export type RadioGroupItemControlProps = Primitive.ItemControlProps
+export const RadioGroupItemControl = withContext(
+  Primitive.ItemControl,
+  "itemControl",
+)
+export type RadioGroupItemTextProps = Primitive.ItemTextProps
+export const RadioGroupItemText = withContext(Primitive.ItemText, "itemText")
+export const RadioGroupItemHiddenInput: typeof Primitive.ItemHiddenInput =
+  Primitive.ItemHiddenInput
+export const RadioGroupContext: typeof Primitive.Context = Primitive.Context
+export const RadioGroupItemContext: typeof Primitive.ItemContext =
+  Primitive.ItemContext
+export const RadioGroupIndicator: typeof Primitive.Indicator =
+  Primitive.Indicator
+export const RadioGroupItems = withContext(
+  "div",
+  "items",
+  "rd-radio-group-items",
+)

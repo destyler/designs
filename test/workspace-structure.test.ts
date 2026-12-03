@@ -57,6 +57,10 @@ test("each framework owns an independent private npm workspace and all component
       const files = await readdir(join(componentRoot, name))
       assert.ok(files.includes("index.ts"), framework + "/" + name + " barrel")
       assert.ok(
+        manifest.exports["./" + name],
+        framework + "/" + name + " public subpath",
+      )
+      assert.ok(
         files.includes(name + "." + componentExt),
         framework + "/" + name + " implementation",
       )

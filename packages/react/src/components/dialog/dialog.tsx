@@ -1,65 +1,62 @@
 "use client"
 
-import { validateAccessibleText } from "../../../../shared/accessible-text"
-import type { DialogProps } from "../../../../shared/types"
-import { useState, useId } from "react"
-import type { ReactNode } from "react"
 import { Dialog as Primitive } from "@destyler-kit/react"
-import { useSlotRecipe } from "../../styled-system/use-slot-recipe"
-import { useNativeControlRef } from "../../hooks/use-component-refs"
+import { createSlotRecipeContext } from "../../styled-system"
+import type { SlotRecipeProps } from "../../styled-system"
 
-export function Dialog(props: DialogProps & { children?: ReactNode }) {
-  validateAccessibleText(props.trigger, "Dialog", "trigger")
-  validateAccessibleText(props.title, "Dialog", "title")
-  validateAccessibleText(props.closeLabel ?? "Close", "Dialog", "closeLabel")
-  const [local, setLocal] = useState(props.defaultOpen ?? false)
-  const descriptionId = useId()
-  const {
-    element: container,
-    rootProps,
-    slotClass,
-  } = useSlotRecipe("dialog", props)
-  useNativeControlRef("dialog", props.triggerRef, container)
-  return (
-    <div ref={container} {...rootProps}>
-      <Primitive.Root
-        open={props.open ?? local}
-        onOpenChange={(d) => {
-          setLocal(d.open)
-          props.onOpenChange?.(d.open)
-        }}
-      >
-        <Primitive.Trigger className={slotClass("trigger", "rd-button")}>
-          {props.trigger}
-        </Primitive.Trigger>
-        <Primitive.Backdrop className={slotClass("backdrop")} />
-        <Primitive.Positioner className={slotClass("positioner")}>
-          <Primitive.Content
-            className={slotClass("content")}
-            aria-describedby={props.description ? descriptionId : undefined}
-          >
-            <Primitive.Title className={slotClass("title")}>
-              {props.title}
-            </Primitive.Title>
-            {props.description && (
-              <Primitive.Description
-                className={slotClass("description")}
-                id={descriptionId}
-              >
-                {props.description}
-              </Primitive.Description>
-            )}
-            <div className={slotClass("body", "rd-dialog-body")}>
-              {props.children}
-            </div>
-            <Primitive.CloseTrigger
-              className={slotClass("closeTrigger", "rd-button")}
-            >
-              {props.closeLabel ?? "Close"}
-            </Primitive.CloseTrigger>
-          </Primitive.Content>
-        </Primitive.Positioner>
-      </Primitive.Root>
-    </div>
-  )
+const {
+  RecipeProvider: DialogRecipeProvider,
+  PropsProvider: DialogPropsProvider,
+  useRecipeProps: useDialogRecipeProps,
+  withRootProvider,
+  useStyles: useDialogStyles,
+  withProvider,
+  withContext,
+} = /* @__PURE__ */ createSlotRecipeContext({ key: "dialog" })
+export {
+  DialogRecipeProvider,
+  DialogPropsProvider,
+  useDialogRecipeProps,
+  useDialogStyles,
 }
+export type DialogRootProps = Omit<
+  Primitive.RootProps,
+  keyof SlotRecipeProps<"dialog">
+> &
+  SlotRecipeProps<"dialog">
+export const DialogRoot = withProvider(Primitive.Root)
+export type DialogRootProviderProps = Omit<
+  Primitive.RootProviderProps,
+  keyof SlotRecipeProps<"dialog">
+> &
+  SlotRecipeProps<"dialog">
+export const DialogRootProvider = withRootProvider(Primitive.RootProvider)
+export const DialogRootSlot: typeof Primitive.Root = Primitive.Root
+export type DialogTriggerProps = Primitive.TriggerProps
+export const DialogTrigger = withContext(
+  Primitive.Trigger,
+  "trigger",
+  "rd-button",
+)
+export type DialogBackdropProps = Primitive.BackdropProps
+export const DialogBackdrop = withContext(Primitive.Backdrop, "backdrop")
+export type DialogPositionerProps = Primitive.PositionerProps
+export const DialogPositioner = withContext(Primitive.Positioner, "positioner")
+export type DialogContentProps = Primitive.ContentProps
+export const DialogContent = withContext(Primitive.Content, "content")
+export type DialogTitleProps = Primitive.TitleProps
+export const DialogTitle = withContext(Primitive.Title, "title")
+export type DialogDescriptionProps = Primitive.DescriptionProps
+export const DialogDescription = withContext(
+  Primitive.Description,
+  "description",
+)
+export type DialogCloseTriggerProps = Primitive.CloseTriggerProps
+export const DialogCloseTrigger = withContext(
+  Primitive.CloseTrigger,
+  "closeTrigger",
+  "rd-button",
+)
+export const DialogContext: typeof Primitive.Context = Primitive.Context
+
+export const DialogBody = withContext("div", "body", "rd-dialog-body")

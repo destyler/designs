@@ -1,5 +1,6 @@
 // Verify an installed Solid/Svelte archive with the consumer's compiler, and
 // build a separate real SSR-markup hydration page for browser verification.
+import { readyComponentNames } from "./ready-component-names.ts"
 import assert from "node:assert/strict"
 import { execFileSync } from "node:child_process"
 import { cp, mkdir, readFile, writeFile } from "node:fs/promises"
@@ -36,10 +37,12 @@ if (solid) {
     ssr,
     `import assert from 'node:assert/strict'
 import * as Ready from '${name}'
+${ui ? `import {Select as DirectSelect} from '${name}/select'` : "const DirectSelect = Ready.Select"}
 import {renderToString} from 'solid-js/web'
 const ref=()=>{throw Error('SSR called native ref')}
-assert.equal(Object.keys(Ready).filter(x=>x!=='createToastController').length,45)
-const html=renderToString(()=><main><Ready.Checkbox label="Agree" defaultChecked inputRef={ref}/><Ready.Switch label="Switch" inputRef={ref}/><Ready.Select label="Workspace" options={[{label:'Studio',value:'studio'}]} defaultValue="studio" triggerRef={ref}/><Ready.Dialog title="Welcome" trigger="Open" triggerRef={ref}/></main>)
+assert.equal(${JSON.stringify(readyComponentNames)}.length,45);for(const family of ${JSON.stringify(readyComponentNames)})assert.ok(Ready[family],family+" missing")
+assert.equal(Ready.Select,DirectSelect)
+const html=renderToString(()=><main><Ready.Checkbox label="Agree" defaultChecked inputRef={ref}/><Ready.Switch label="Switch" inputRef={ref}/><DirectSelect label="Workspace" options={[{label:'Studio',value:'studio'}]} defaultValue="studio" triggerRef={ref}/><Ready.Dialog title="Welcome" trigger="Open" triggerRef={ref}/></main>)
 assert.match(html,/checked/);assert.match(html,/Studio/);assert.match(html,/Open/);console.log('PASS Solid installed package compiler SSR')`,
   )
   const app = (await readFile(join(consumer, "main.tsx"), "utf8"))
@@ -67,7 +70,7 @@ console.log(JSON.stringify({body:renderToString(()=> <App/>),head:generateHydrat
   await write(
     "SSR.svelte",
     `<script lang="ts">
-import {Checkbox,Switch,Select,Dialog} from '${name}'
+${ui ? `import {Checkbox,Switch,Dialog} from '${name}'\nimport {Select} from '${name}/select'` : `import {Checkbox,Switch,Select,Dialog} from '${name}'`}
 function ref(){throw Error('SSR invoked ref')}
 </script>
 <main><Checkbox label="Agree" defaultChecked inputRef={ref}/><Switch label="Switch" inputRef={ref}/><Select label="Workspace" options={[{label:'Studio',value:'studio'}]} defaultValue="studio" triggerRef={ref}/><Dialog title="Welcome" trigger="Open" triggerRef={ref}/></main>`,
@@ -78,7 +81,7 @@ function ref(){throw Error('SSR invoked ref')}
 import * as Ready from '${name}'
 import {render} from 'svelte/server'
 import SSR from './SSR.svelte'
-assert.equal(Object.keys(Ready).filter(x=>x!=='createToastController').length,45)
+assert.equal(${JSON.stringify(readyComponentNames)}.length,45);for(const family of ${JSON.stringify(readyComponentNames)})assert.ok(Ready[family],family+" missing")
 const {body}=render(SSR)
 assert.match(body,/checked/);assert.match(body,/Studio/);assert.match(body,/Open/);console.log('PASS Svelte installed package compiler SSR')`,
   )
