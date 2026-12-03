@@ -36,7 +36,9 @@ export default defineConfig({
 ### Override components directly
 
 The public override API uses component names and actual slots, without
-requiring knowledge of the preset's internal recipe schema:
+requiring knowledge of the preset's internal recipe schema. You can omit
+`presets` entirely: System uses the components' structural contracts,
+not a default visual stylesheet.
 
 ```ts
 export default defineConfig({

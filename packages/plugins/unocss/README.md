@@ -52,7 +52,8 @@ export default defineConfig({
 
 `unocssStyles()` loads the native UnoCSS configuration from the project
 root. An explicit native config object or config path is also accepted.
-It invokes UnoCSS's own directive transformer, preserving rules, shortcuts,
+No visual preset is required: remove the `presets: [presetShadcn()]` line
+when styling all desired slots yourself. It invokes UnoCSS's own directive transformer, preserving rules, shortcuts,
 variant groups, variants, themes and native preset postprocessors.
 Extraction-only features such as Attributify and Tagify still work in
 templates; component strings represent utility candidates, not markup.

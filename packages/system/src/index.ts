@@ -1,3 +1,4 @@
+import { readyRecipeContracts } from "./recipe-contract.js"
 export * from "./recipe-contract.js"
 
 /** Build-time design system, independent of rendering frameworks. */
@@ -353,15 +354,43 @@ export function createSystem(config: Config) {
     }
     return out
   }
+  // Components can be styled directly without a visual preset. Only
+  // anatomy and finite adapter variants are registered, never visual CSS.
+  const contracts: Record<string, RecipeContract> = {
+    ...resolved.recipeContracts,
+  }
+  const directReady = new Set<string>()
+  const directRecipes: Record<string, Recipe> = {}
+  for (const name of Object.keys(resolved.components ?? {})) {
+    if (Object.hasOwn(theme.slotRecipes ?? {}, name)) continue
+    const canonical = Object.hasOwn(contracts, name)
+      ? contracts[name]
+      : Object.hasOwn(readyRecipeContracts, name)
+        ? readyRecipeContracts[name as keyof typeof readyRecipeContracts]
+        : undefined
+    if (!canonical) continue
+    if (!Object.hasOwn(contracts, name)) {
+      contracts[name] = canonical
+      directReady.add(name)
+    }
+    directRecipes[name] = {
+      slots: canonical.slots,
+      variants: Object.fromEntries(
+        Object.entries(canonical.variants).map(([axis, values]) => [
+          axis,
+          Object.fromEntries(values.map((value) => [value, {}])),
+        ]),
+      ),
+      defaultVariants: { ...canonical.defaults },
+    }
+  }
   // Validate opt-in selectors and anatomy without hardcoding adapter names.
   const safeSelector = (selector: string) => {
     if (/[{};]/.test(selector) || !selector.trim())
       throw new Error("Invalid recipe selector: " + selector)
     return selector
   }
-  for (const [name, contract] of Object.entries(
-    resolved.recipeContracts ?? {},
-  )) {
+  for (const [name, contract] of Object.entries(contracts)) {
     key(name)
     for (const [slot, target] of Object.entries(contract.targets ?? {})) {
       if (!contract.slots.includes(slot))
@@ -369,26 +398,43 @@ export function createSystem(config: Config) {
       safeSelector(target)
     }
   }
-  const scopePrefix = resolved.recipeScope?.root
-    ? safeSelector(resolved.recipeScope.root)
-    : ""
-  const scopeBoundary = safeSelector(
-    resolved.recipeScope?.boundary ?? "[data-rd-recipe]",
-  )
-  const recipes: Record<string, Recipe> = Object.fromEntries(
-    Object.entries(theme.slotRecipes ?? {}).map(([name, recipe]) => {
-      if (!recipe.slots)
-        throw new Error("Missing slots for new recipe: " + name)
-      return [name, { ...recipe, slots: recipe.slots }]
-    }),
-  )
+  if (resolved.recipeScope?.root) safeSelector(resolved.recipeScope.root)
+  if (resolved.recipeScope?.boundary !== undefined)
+    safeSelector(resolved.recipeScope.boundary)
+  const scopeOpen = (name: string) => {
+    const prefix =
+      resolved.recipeScope?.root ??
+      (directReady.has(name) ? ".rd-component" : "")
+    const boundary =
+      resolved.recipeScope?.boundary ??
+      (directReady.has(name) ? ".rd-component" : "[data-rd-recipe]")
+    return (
+      "@scope (" +
+      prefix +
+      '[data-rd-recipe="' +
+      name +
+      '"]) to (' +
+      boundary +
+      "){\n"
+    )
+  }
+  const recipes: Record<string, Recipe> = {
+    ...directRecipes,
+    ...Object.fromEntries(
+      Object.entries(theme.slotRecipes ?? {}).map(([name, recipe]) => {
+        if (!recipe.slots)
+          throw new Error("Missing slots for new recipe: " + name)
+        return [name, { ...recipe, slots: recipe.slots }]
+      }),
+    ),
+  }
   for (const [name, recipe] of Object.entries(recipes)) {
     key(name)
     const slots = new Set(recipe.slots)
     if (slots.size !== recipe.slots.length || !slots.size)
       throw new Error("Invalid slots: " + name)
     for (const slot of slots) key(slot)
-    const canonical = resolved.recipeContracts?.[name]
+    const canonical = contracts[name]
     if (
       canonical &&
       (canonical.slots.some((slot) => !slots.has(slot)) ||
@@ -445,7 +491,7 @@ export function createSystem(config: Config) {
     }
   }
   function slotSelector(name: string, slot: string) {
-    const contract = resolved.recipeContracts?.[name]
+    const contract = contracts[name]
     const targets = contract?.targets as Record<string, string> | undefined
     if (targets && Object.hasOwn(targets, slot)) return targets[slot]
     return (
@@ -515,14 +561,7 @@ export function createSystem(config: Config) {
     const styles: string[] = []
     for (const [name, override] of Object.entries(overrides)) {
       if (options.components && !options.components.includes(name)) continue
-      const scope =
-        "@scope (" +
-        scopePrefix +
-        '[data-rd-recipe="' +
-        name +
-        '"]) to (' +
-        scopeBoundary +
-        "){\n"
+      const scope = scopeOpen(name)
       let rules = ""
       for (const [when, slots] of overrideStyles(name, override))
         for (const [slot, style] of Object.entries(slots)) {
@@ -577,14 +616,7 @@ export function createSystem(config: Config) {
     for (const name of ordered(recipes))
       if (selected.has(name)) {
         const recipe = recipes[name]
-        css +=
-          "@scope (" +
-          scopePrefix +
-          '[data-rd-recipe="' +
-          name +
-          '"]) to (' +
-          scopeBoundary +
-          "){\n"
+        css += scopeOpen(name)
         const emit = (
           styles: SlotStyles = {},
           when: Record<string, string> = {},
@@ -623,7 +655,12 @@ export function createSystem(config: Config) {
           throw new Error("Invalid CSS plugin output: " + plugin.name)
       }
     // Nonvisual rules cannot be removed by a visual CSS transformer.
-    const guards = Object.entries(resolved.behaviorGuards ?? {})
+    const guards = Object.entries({
+      ...(directReady.size
+        ? { ".rd-component [hidden]": { display: "none!important" } }
+        : {}),
+      ...resolved.behaviorGuards,
+    })
       .map(([selector, style]) => declarations(safeSelector(selector), style))
       .join("")
     // Important declarations reverse layer order. Protect hidden parts even

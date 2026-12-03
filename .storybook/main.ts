@@ -12,9 +12,9 @@ const solidSources = /(?:\/packages\/solid\/src\/|\/examples\/storybook\/framewo
 
 const config: StorybookConfig = {
   framework: { name: '@storybook/html-vite', options: { builder: { viteConfigPath: '.storybook/vite.config.ts' } } },
-  stories: ['../examples/storybook/stories/*.stories.ts'],
+  stories: ['../examples/storybook/stories/*.stories.ts', '../examples/storybook/atomic/*.stories.ts'],
   addons: ['@storybook/addon-docs'],
-  staticDirs: [{ from: '../artifacts/storybook-style', to: '/styles' }],
+  staticDirs: [{ from: '../artifacts/storybook-style', to: '/styles' }, { from: '../artifacts/storybook-atomic', to: '/atomic-engines' }],
   async viteFinal(config) {
     // The HTML renderer houses a native component, rather than making other
     // frameworks pass through React. Keep the JSX compilers mutually exclusive.

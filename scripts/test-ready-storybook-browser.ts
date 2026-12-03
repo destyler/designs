@@ -447,7 +447,7 @@ try {
   assert.ok(index.ok, "Build Storybook before running the browser check.")
   const { entries } = await index.json()
   const stories = Object.values(entries).filter(
-    (entry) => entry.type === "story",
+    (entry) => entry.type === "story" && entry.id.startsWith("ready-"),
   )
   assert.equal(stories.length, 180, "45 Ready components × 4 runtimes")
   const names = [

@@ -61,7 +61,8 @@ export default defineConfig({
 })
 ```
 
-The compiler uses native Tailwind `@reference` and `@apply`, including
+No visual preset is required: remove the `presets: [presetShadcn()]` line
+when styling all desired slots yourself. The compiler uses native Tailwind `@reference` and `@apply`, including
 the stylesheet's `@theme`, `@config`, `@utility` and `@custom-variant`.
 The referenced stylesheet and imported config dependencies are watched
 by the System bundler integration. Import your normal Tailwind stylesheet

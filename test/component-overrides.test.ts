@@ -80,3 +80,32 @@ test("component names, slots, variants, and native compiler selection fail clear
     /did not compile/,
   )
 })
+
+test("direct Ready components use only anatomy, without a visual preset", () => {
+  const system = createSystem({
+    components: {
+      select: {
+        trigger: { borderRadius: "23px" },
+        description: { color: "rebeccapurple" },
+        variants: { size: { sm: { trigger: { height: "31px" } } } },
+      },
+    },
+  })
+  assert.deepEqual(system.getAutocomplete().tokens, [])
+  assert.equal(system.getTokenTheme().colors, undefined)
+  assert.ok(system.getAutocomplete().recipes.select.slots.includes("trigger"))
+  const css = system.generateCSS()
+  assert.match(
+    css,
+    /@scope \(\.rd-component\[data-rd-recipe="select"\]\) to \(\.rd-component\)/,
+  )
+  assert.match(css, /border-radius:23px/)
+  assert.match(css, /\.rd-description\{color:rebeccapurple/)
+  assert.match(css, /data-rd-size="sm"[\s\S]*height:31px/)
+  assert.match(css, /\.rd-component \[hidden\]\{display:none!important/)
+  assert.doesNotMatch(css, /--rd-system-colors|font-family|background-color/)
+  assert.throws(
+    () => createSystem({ components: { select: { invalid: "flex" } } }),
+    /Unknown slot/,
+  )
+})
