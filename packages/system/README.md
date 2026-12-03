@@ -186,3 +186,80 @@ For editor integrations, `createSystem(config).getAutocomplete()` returns
 resolved tokens, references, conditions, utility values, recipes, slots and
 variants. This is an editor-independent foundation, not a VS Code extension
 or class-name scanning engine. No CLI or PostCSS plugin is required.
+
+## Native CSS-engine plugins
+
+Destyler does not replace your atomic CSS engine. Its framework-neutral recipes
+and token variables remain the component style layer. The official optional
+bridges translate resolved System tokens into native engine theme configuration.
+No engine dependency is installed by the System package itself.
+
+```ts
+// destyler.config.ts
+export default defineConfig({
+  presets: [presetShadcn()],
+  theme: {
+    semanticTokens: { colors: { primary: '#7c3aed' } },
+    tokens: { sizes: { control: { md: '44px' } }, radii: { brand: '19px' } },
+    // Merge just the changed slot: inherit anatomy and other style rules.
+    slotRecipes: { select: { base: { trigger: { rounded: 'sm' } } } },
+  },
+})
+```
+
+### UnoCSS
+
+```ts
+// uno.config.ts
+import { defineConfig, presetWind3 } from 'unocss'
+import { presetDestyler } from '@destyler-ui/unocss'
+import design from './destyler.config'
+
+export default defineConfig({
+  presets: [presetWind3(), presetDestyler(design)],
+  rules: [['workspace-padding', { 'padding-inline': '23px' }]],
+  shortcuts: {
+    'workspace-trigger': 'bg-primary rounded-brand workspace-padding',
+  },
+  theme: { colors: { customaccent: '#ac1300' } },
+})
+```
+
+Keep the standard UnoCSS Vite plugin alongside the System plugin. Import
+`virtual:uno.css` in addition to `virtual:destyler.css`. Native rules,
+shortcuts, variants, extraction, user theme, and UnoCSS IntelliSense remain
+owned by UnoCSS. See the [UnoCSS bridge](../plugins/unocss/README.md).
+
+### Tailwind CSS v4
+
+```ts
+// tailwind.config.ts
+import { pluginDestyler } from '@destyler-ui/tailwind'
+import design from './destyler.config'
+
+export default {
+  plugins: [pluginDestyler(design)],
+  theme: { extend: { colors: { customaccent: '#ac1300' } } },
+}
+```
+
+```css
+/* app.css */
+@import "tailwindcss";
+@config "./tailwind.config.ts";
+@utility workspace-padding {
+  padding-inline: 23px;
+}
+```
+
+Keep Tailwind's native bundler plugin and CSS import, plus
+`virtual:destyler.css`. See the [Tailwind bridge](../plugins/tailwind/README.md).
+Both engines share live variable references with the preset, including nested
+`data-rd-theme` modes, and project configuration can override each engine's
+theme independently. Each can be used alone.
+
+Third-party plugins may read `createSystem(config).getTokenTheme()` to get a
+resolved map grouped by token category with hyphenated nested aliases and
+live CSS variable values, plus literal breakpoint values. This is the bridge
+API; the existing `definePlugin` hooks continue to extend the System config
+and transform the generated recipe CSS without modifying component behavior.

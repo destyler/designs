@@ -147,3 +147,48 @@ const bad: RecipeStyle<'select'> = { bogus: {} }
     rmSync(dir, { recursive: true, force: true })
   }
 })
+
+test("external engines get resolved theme aliases with live token references", () => {
+  const system = createSystem(config)
+  const theme = system.getTokenTheme()
+  assert.equal(theme.colors["brand-500"], system.token("colors.brand.500"))
+  assert.equal(theme.colors.primary, system.token("colors.primary"))
+  assert.equal(theme.sizes["control-md"], system.token("sizes.control.md"))
+  assert.equal(theme.breakpoints.desktop, "1200px")
+  assert.match(system.generateCSS(), /--rd-system-colors--brand--500:#abcd12/)
+  assert.throws(
+    () =>
+      createSystem({
+        theme: {
+          tokens: { colors: { "brand-500": "#fff", brand: { 500: "#000" } } },
+        },
+      }).getTokenTheme(),
+    /Token theme alias collision/,
+  )
+})
+
+test("project recipe patches inherit the preset anatomy and validate new recipes", () => {
+  const system = createSystem({
+    ...config,
+    theme: {
+      ...config.theme,
+      slotRecipes: {
+        select: { base: { trigger: { rounded: "lg" } } },
+      },
+    },
+  })
+  assert.match(
+    system.generateCSS(),
+    /border-radius:var\(--rd-system-radii--lg\)/,
+  )
+  assert.ok(system.getAutocomplete().recipes.select.slots.includes("trigger"))
+  assert.throws(
+    () =>
+      createSystem({
+        theme: {
+          slotRecipes: { custom: { base: { root: { display: "grid" } } } },
+        },
+      }),
+    /Missing slots for new recipe: custom/,
+  )
+})

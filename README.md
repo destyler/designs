@@ -12,6 +12,7 @@ accessibility defaults and a pluggable design system.
 | `packages/shared` | Shared documentation; historical styles live only in test fixtures |
 | `packages/system` | Framework-independent styling engine and build tool integrations |
 | `packages/presets/*` | Independent visual presets; currently `shadcn` |
+| `packages/plugins/*` | Optional native atomic-CSS adapters for UnoCSS and Tailwind |
 | `examples/ready` | Four native consumer examples |
 | `examples/storybook` | Interactive component catalog and explicit usage examples |
 | `examples/ready-docs` | Historical private consumer documentation regression fixtures |
@@ -82,7 +83,7 @@ import 'virtual:destyler.css'
 ```
 
 See the [four-framework quickstart](packages/shared/UI-QUICKSTART.md) and
-[System architecture](packages/system/README.md).
+[System architecture](packages/system/README.md). The optional [UnoCSS](packages/plugins/unocss/README.md) and [Tailwind](packages/plugins/tailwind/README.md) bridges reuse the same resolved tokens without replacing either native engine.
 
 ## Styling system
 

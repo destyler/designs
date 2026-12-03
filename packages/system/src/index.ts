@@ -31,6 +31,8 @@ export function defineSlotRecipe<
 >(recipe: R & Recipe<S>): R {
   return recipe
 }
+/** An existing recipe can be extended without redeclaring its anatomy. */
+export type RecipePatch = Omit<Recipe, "slots"> & { slots?: readonly string[] }
 export interface Theme {
   tokens?: TokenTree
   semanticTokens?: TokenTree
@@ -41,7 +43,7 @@ export interface Theme {
   textStyles?: Record<string, Style>
   layerStyles?: Record<string, Style>
   animationStyles?: Record<string, Style>
-  slotRecipes?: Record<string, Recipe>
+  slotRecipes?: Record<string, RecipePatch>
 }
 export interface SystemPlugin {
   name: string
@@ -349,7 +351,13 @@ export function createSystem(config: Config) {
   const scopeBoundary = safeSelector(
     resolved.recipeScope?.boundary ?? "[data-rd-recipe]",
   )
-  const recipes = theme.slotRecipes ?? {}
+  const recipes: Record<string, Recipe> = Object.fromEntries(
+    Object.entries(theme.slotRecipes ?? {}).map(([name, recipe]) => {
+      if (!recipe.slots)
+        throw new Error("Missing slots for new recipe: " + name)
+      return [name, { ...recipe, slots: recipe.slots }]
+    }),
+  )
   for (const [name, recipe] of Object.entries(recipes)) {
     key(name)
     const slots = new Set(recipe.slots)
@@ -511,6 +519,23 @@ export function createSystem(config: Config) {
       css += declarations(safeSelector(selector), style)
     return css
   }
+  /** Theme bridge for external atomic-CSS engines. Values reference the live
+   * System variables, so nested mode overrides remain effective. */
+  function getTokenTheme(): Record<string, Record<string, string>> {
+    const result: Record<string, Record<string, string>> = Object.create(null)
+    for (const path of ordered(tokens)) {
+      const [group, ...segments] = path.split(".")
+      if (!segments.length) continue
+      const alias = segments.join("-")
+      const values = (result[group] ??= Object.create(null))
+      if (Object.hasOwn(values, alias))
+        throw new Error("Token theme alias collision: " + group + "." + alias)
+      values[alias] = token(path)
+    }
+    // Media queries cannot read CSS variables.
+    result.breakpoints = { ...theme.breakpoints }
+    return result
+  }
   /** Editor-independent completion catalog, derived from the resolved config. */
   function getAutocomplete() {
     const tokenKeys = ordered(tokens)
@@ -604,5 +629,5 @@ export function createSystem(config: Config) {
       "export type TypedSystem = Omit<ReturnType<typeof createSystem>, 'token' | 'generateCSS'> & { token(path: TokenKey): string; generateCSS(options?: { components?: readonly RecipeName[] }): string };\n"
     )
   }
-  return { token, generateCSS, generateTypes, getAutocomplete }
+  return { token, generateCSS, generateTypes, getAutocomplete, getTokenTheme }
 }
