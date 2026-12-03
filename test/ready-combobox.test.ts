@@ -222,7 +222,7 @@ if (process.argv[2] === "--dom") {
           await writeFile(
             entry,
             entries[framework] +
-              `\nexport { comboboxOptions } from '${ready}/Combobox'\n`,
+              `\nexport { comboboxOptions } from '${ready}/${framework}/components/combobox/model'\n`,
           )
           const plugin = await {
             react: async () => (await import("@vitejs/plugin-react")).default(),

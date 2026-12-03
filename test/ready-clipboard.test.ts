@@ -190,7 +190,7 @@ if (process.argv[2] === "--dom") {
           await writeFile(
             entry,
             entries[framework] +
-              `\nexport { clipboardText } from '${ready}/Clipboard'\n`,
+              `\nexport { clipboardText } from '${ready}/${framework}/components/clipboard/model'\n`,
           )
           const plugin = await {
             react: async () => (await import("@vitejs/plugin-react")).default(),

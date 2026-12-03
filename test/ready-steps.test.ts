@@ -168,7 +168,7 @@ if (process.argv[2] === "--dom") {
           await writeFile(
             entry,
             entries[framework] +
-              `\nexport { prepareSteps, validateStepsIndex } from '${ready}/Steps'\n`,
+              `\nexport { prepareSteps, validateStepsIndex } from '${ready}/${framework}/components/steps/model'\n`,
           )
           const plugin = await {
             react: async () => (await import("@vitejs/plugin-react")).default(),

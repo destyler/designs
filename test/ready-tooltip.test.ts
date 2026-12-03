@@ -212,7 +212,7 @@ if (process.argv[2] === "--dom") {
           await writeFile(
             entry,
             entries[framework] +
-              `\nexport { tooltipText } from '${ready}/Tooltip'\n`,
+              `\nexport { tooltipText } from '${ready}/${framework}/components/tooltip/model'\n`,
           )
           const plugin = await {
             react: async () => (await import("@vitejs/plugin-react")).default(),

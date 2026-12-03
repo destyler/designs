@@ -17,16 +17,16 @@ const body = `
   </div>`
 const fixtures = {
   react: `import {createRoot} from 'react-dom/client';import {HoverCard} from '${ready}/react/components/hover-card/hover-card';
-    import { resolveHoverCard } from '${ready}/HoverCard';window.resolveHoverCard=resolveHoverCard;
+    import { resolveHoverCard } from '${ready}/react/components/hover-card/model';window.resolveHoverCard=resolveHoverCard;
     createRoot(document.getElementById('app')).render(${body});`,
   solid: `import {render} from 'solid-js/web';import {HoverCard} from '${ready}/solid/components/hover-card/hover-card';
-    import { resolveHoverCard } from '${ready}/HoverCard';window.resolveHoverCard=resolveHoverCard;
+    import { resolveHoverCard } from '${ready}/solid/components/hover-card/model';window.resolveHoverCard=resolveHoverCard;
     render(()=> (${body}),document.getElementById('app'));`,
   vue: `<script setup>import HoverCard from '${ready}/vue/components/hover-card/hover-card.vue';
-    import { resolveHoverCard } from '${ready}/HoverCard';window.resolveHoverCard=resolveHoverCard;
+    import { resolveHoverCard } from '${ready}/vue/components/hover-card/model';window.resolveHoverCard=resolveHoverCard;
     </script><template>${body}</template>`,
   svelte: `<script>import HoverCard from '${ready}/svelte/components/hover-card/hover-card.svelte';
-    import { resolveHoverCard } from '${ready}/HoverCard';window.resolveHoverCard=resolveHoverCard;
+    import { resolveHoverCard } from '${ready}/svelte/components/hover-card/model';window.resolveHoverCard=resolveHoverCard;
     </script>${body}`,
 }
 

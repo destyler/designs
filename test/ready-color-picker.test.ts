@@ -174,7 +174,7 @@ if (process.argv[2] === "--ready-fixture") {
       build: {
         write: false,
         lib: {
-          entry: `${ready}/ColorPicker.ts`,
+          entry: `${ready}/react/components/color-picker/model.ts`,
           formats: ["es"],
           fileName: "color-picker.mjs",
         },

@@ -188,7 +188,8 @@ if (process.argv[2] === "--dom") {
           }
           await writeFile(
             entry,
-            source + `\nexport { resolveSlider } from '${ready}/Slider';`,
+            source +
+              `\nexport { resolveSlider } from '${ready}/${framework}/components/slider/model';`,
           )
           await build({
             root,
