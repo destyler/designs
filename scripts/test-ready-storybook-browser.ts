@@ -94,6 +94,22 @@ const verifiers = {
     const overview = host.getByRole("tab", { name: "Overview", exact: true })
     const members = host.getByRole("tab", { name: "Members", exact: true })
     assert.equal(await overview.getAttribute("aria-selected"), "true")
+    const visual = await host
+      .locator('[data-scope="tabs"][data-part="list"]')
+      .evaluate((node) => ({
+        background: getComputedStyle(node).backgroundColor,
+        padding: getComputedStyle(node).paddingTop,
+      }))
+    assert.equal(visual.padding, "3px")
+    assert.notEqual(visual.background, "rgba(0, 0, 0, 0)")
+    assert.notEqual(
+      await overview.evaluate((node) => getComputedStyle(node).boxShadow),
+      "none",
+    )
+    assert.equal(
+      await members.evaluate((node) => getComputedStyle(node).backgroundColor),
+      "rgba(0, 0, 0, 0)",
+    )
     for (const tab of await host.getByRole("tab").all()) {
       assert.equal(
         await tab.evaluate((node) => getComputedStyle(node).whiteSpace),
@@ -177,6 +193,24 @@ const verifiers = {
       await dialog.evaluate((node) => getComputedStyle(node).paddingTop),
       "24px",
     )
+    const geometry = await dialog.evaluate((node) => ({
+      display: getComputedStyle(node).display,
+      gap: getComputedStyle(node).gap,
+      shadow: getComputedStyle(node).boxShadow,
+    }))
+    assert.equal(geometry.display, "grid")
+    assert.equal(geometry.gap, "16px")
+    assert.notEqual(geometry.shadow, "none")
+    const closer = dialog.locator('[data-part="close-trigger"]')
+    assert.equal(
+      await closer.evaluate((node) => getComputedStyle(node).justifySelf),
+      "end",
+    )
+    assert.equal(
+      await closer.evaluate((node) => getComputedStyle(node).backgroundColor),
+      "rgb(255, 255, 255)",
+      "Storybook helpers must not override the outline close button",
+    )
     await dialog
       .getByText("Only workspace owners can change these settings.", {
         exact: true,
@@ -214,6 +248,20 @@ const verifiers = {
   },
   async Select(page, host) {
     const trigger = host.locator('[data-scope="select"][data-part="trigger"]')
+    const normalBorder = await trigger.evaluate(
+      (node) => getComputedStyle(node).borderTopColor,
+    )
+    assert.match(normalBorder, /oklch\(0\.92 0\.004 286\.32\)/)
+    assert.notEqual(
+      await trigger.evaluate((node) => getComputedStyle(node).boxShadow),
+      "none",
+    )
+    await page.emulateMedia({ contrast: "more" })
+    assert.notEqual(
+      await trigger.evaluate((node) => getComputedStyle(node).borderTopColor),
+      normalBorder,
+    )
+    await page.emulateMedia({ contrast: "no-preference" })
     await trigger.click()
     const studio = host.getByRole("option", { name: "Studio", exact: true })
     await studio.waitFor()

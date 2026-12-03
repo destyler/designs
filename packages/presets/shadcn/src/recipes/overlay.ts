@@ -12,8 +12,9 @@ const button: Style = {
   justifyContent: "center",
   minWidth: 0,
   maxWidth: "100%",
-  border: "1px solid {colors.outline}",
+  border: "1px solid {colors.hairline}",
   borderRadius: "{radii.md}",
+  boxShadow: "{shadows.control}",
   background: "{colors.surface}",
   color: "{colors.foreground}",
   paddingInline: "{spacing.md}",
@@ -33,7 +34,7 @@ const primaryButton: Style = {
 }
 const panel: Style = {
   boxSizing: "border-box",
-  border: "1px solid {colors.outline}",
+  border: "1px solid {colors.hairline}",
   borderRadius: "{radii.lg}",
   background: "{colors.surface}",
   color: "{colors.foreground}",
@@ -43,7 +44,7 @@ const panel: Style = {
 }
 const muted: Style = {
   color: "{colors.secondary}",
-  fontSize: "{fontSizes.sm}",
+  fontSize: "{fontSizes.md}",
   lineHeight: "{lineHeights.normal}",
 }
 const height = (size: "sm" | "md" | "lg"): Style => ({
@@ -168,7 +169,7 @@ export const overlayRecipes = {
       "body",
     ],
     base: {
-      trigger: primaryButton,
+      trigger: button,
       positioner: { zIndex: "{zIndex.overlay}" },
       content: {
         ...panel,
@@ -255,7 +256,7 @@ export const overlayRecipes = {
         boxSizing: "border-box",
         minInlineSize: 0,
         overflow: "hidden",
-        border: "1px solid {colors.outline}",
+        border: "1px solid {colors.hairline}",
         borderRadius: "{radii.md}",
         background: "{colors.surface}",
         color: "{colors.foreground}",
@@ -405,10 +406,14 @@ export const overlayRecipes = {
     slots: ["root", "trigger", "positioner", "content"],
     base: {
       root: { display: "inline-block" },
-      trigger: primaryButton,
+      trigger: button,
       positioner: { zIndex: "calc({zIndex.overlay} + 3)" },
       content: {
         ...panel,
+        background: "{colors.primary}",
+        color: "{colors.onPrimary}",
+        border: "1px solid transparent",
+        boxShadow: "none",
         lineHeight: "{lineHeights.normal}",
         borderRadius: "{radii.md}",
       },
@@ -418,7 +423,8 @@ export const overlayRecipes = {
         sm: {
           trigger: height("sm"),
           content: {
-            ...sizing("sm"),
+            fontSize: "{fontSizes.sm}",
+            padding: "4px 8px",
             maxInlineSize:
               "min(16rem, calc(100vw - 1rem), var(--available-width, 100vw))",
           },
@@ -426,7 +432,8 @@ export const overlayRecipes = {
         md: {
           trigger: height("md"),
           content: {
-            ...sizing("md"),
+            fontSize: "{fontSizes.sm}",
+            padding: "6px 12px",
             maxInlineSize:
               "min(20rem, calc(100vw - 1rem), var(--available-width, 100vw))",
           },
@@ -434,7 +441,8 @@ export const overlayRecipes = {
         lg: {
           trigger: height("lg"),
           content: {
-            ...sizing("lg"),
+            fontSize: "{fontSizes.md}",
+            padding: "8px 16px",
             maxInlineSize:
               "min(24rem, calc(100vw - 1rem), var(--available-width, 100vw))",
           },

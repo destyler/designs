@@ -11,8 +11,9 @@ const carouselButton: Style = {
   justifyContent: "center",
   minWidth: "36px",
   paddingInline: "{spacing.2}",
-  border: "1px solid {colors.outline}",
+  border: "1px solid {colors.hairline}",
   rounded: "md",
+  boxShadow: "{shadows.control}",
   backgroundColor: "{colors.surface}",
   color: "foreground",
   fontWeight: "medium",
@@ -53,7 +54,6 @@ export const layoutRecipes = {
         backgroundColor: "{colors.highlight}",
         color: "foreground",
         fontFamily: "{fonts.body}",
-        border: "1px solid {colors.outline}",
       },
       image: { inlineSize: "100%", blockSize: "100%", objectFit: "cover" },
       fallback: {
@@ -139,7 +139,7 @@ export const layoutRecipes = {
         fontFamily: "{fonts.body}",
         color: "foreground",
       },
-      itemGroup: { border: "1px solid {colors.outline}", rounded: "lg" },
+      itemGroup: { border: "1px solid {colors.hairline}", rounded: "lg" },
       item: { minInlineSize: 0, overflowWrap: "anywhere" },
       control: {
         display: "flex",
@@ -180,7 +180,7 @@ export const layoutRecipes = {
     base: {
       root: {
         minInlineSize: 0,
-        border: "1px solid {colors.outline}",
+        border: "1px solid {colors.hairline}",
         rounded: "lg",
         margin: 0,
         color: "foreground",
@@ -230,7 +230,7 @@ export const layoutRecipes = {
         horizontal: {
           root: {
             display: "block",
-            borderBlockStart: "1px solid {colors.outline}",
+            borderBlockStart: "1px solid {colors.hairline}",
           },
         },
         vertical: {
@@ -238,7 +238,7 @@ export const layoutRecipes = {
             display: "inline-block",
             minBlockSize: "1em",
             alignSelf: "stretch",
-            borderInlineStart: "1px solid {colors.outline}",
+            borderInlineStart: "1px solid {colors.hairline}",
           },
         },
       },
@@ -251,7 +251,7 @@ export const layoutRecipes = {
       root: {
         minInlineSize: 0,
         maxInlineSize: "100%",
-        border: "1px solid {colors.outline}",
+        border: "1px solid {colors.hairline}",
         rounded: "lg",
         bg: "surface",
         color: "foreground",
@@ -269,7 +269,7 @@ export const layoutRecipes = {
       root: {
         minInlineSize: 0,
         fontFamily: "{fonts.body}",
-        border: "1px solid {colors.outline}",
+        border: "1px solid {colors.hairline}",
         rounded: "lg",
         overflow: "hidden",
         bg: "surface",

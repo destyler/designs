@@ -1,10 +1,14 @@
 import type { Recipe, Style } from "@destyler-ui/system"
 
-const label: Style = { fontWeight: "semibold", overflowWrap: "anywhere" }
+const label: Style = {
+  fontWeight: "medium",
+  lineHeight: 1.25,
+  overflowWrap: "anywhere",
+}
 const helper: Style = {
   margin: 0,
   color: "secondary",
-  fontSize: "sm",
+  fontSize: "md",
   lineHeight: "normal",
   overflowWrap: "anywhere",
 }
@@ -17,13 +21,15 @@ const control: Style = {
   boxSizing: "border-box",
   minWidth: 0,
   maxWidth: "100%",
-  border: "1px solid {colors.outline}",
+  border: "1px solid {colors.hairline}",
   rounded: "md",
+  shadow: "control",
   bg: "surface",
   color: "foreground",
   font: "inherit",
   px: "sm",
   _focusVisible: focus,
+  _invalid: { borderColor: "destructive" },
   _disabled: disabled,
 }
 const button: Style = {
@@ -41,7 +47,9 @@ const primaryButton: Style = {
   bg: "primary",
   color: "onPrimary",
   borderColor: "primary",
-  _hover: { opacity: "muted" },
+  "&:not(:disabled,[data-disabled],[aria-disabled=true]):hover": {
+    opacity: 0.9,
+  },
 }
 const grid: Style = {
   display: "grid",
@@ -123,12 +131,12 @@ export const formRecipes = {
       },
       valueSwatch: {
         boxSizing: "border-box",
-        border: "1px solid {colors.outline}",
+        border: "1px solid {colors.hairline}",
         rounded: "md",
       },
       swatchTrigger: {
         boxSizing: "border-box",
-        border: "1px solid {colors.outline}",
+        border: "1px solid {colors.hairline}",
         rounded: "md",
         background: "var(--color)",
         cursor: "pointer",
@@ -184,7 +192,7 @@ export const formRecipes = {
         ...flex,
         boxSizing: "border-box",
         p: "xs",
-        border: "1px solid {colors.outline}",
+        border: "1px solid {colors.hairline}",
         rounded: "md",
         bg: "surface",
         _focusWithin: { borderColor: "primary" },
@@ -196,7 +204,7 @@ export const formRecipes = {
         gap: "xs",
         maxInlineSize: "100%",
         paddingInlineStart: "6px",
-        border: "1px solid {colors.outline}",
+        border: "1px solid {colors.hairline}",
         rounded: "sm",
         bg: "highlight",
         _highlighted: {

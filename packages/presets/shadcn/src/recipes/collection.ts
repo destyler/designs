@@ -5,7 +5,7 @@ const surface = "{colors.surface}"
 const primary = "{colors.primary}"
 const onPrimary = "{colors.onPrimary}"
 const muted = "{colors.secondary}"
-const border = "1px solid {colors.outline}"
+const border = "1px solid {colors.hairline}"
 const radius = "{radii.md}"
 const focus: Style = {
   outline: "2px solid {colors.primary}",
@@ -25,6 +25,7 @@ const button: Style = {
   minHeight: "{sizes.control.md}",
   border,
   borderRadius: radius,
+  boxShadow: "{shadows.control}",
   backgroundColor: surface,
   color: foreground,
   paddingInline: "{spacing.3}",
@@ -90,9 +91,18 @@ const stepButton: Style = {
 }
 const tabsButton: Style = {
   ...button,
+  backgroundColor: "transparent",
+  color: muted,
+  border: "1px solid transparent",
+  boxShadow: "none",
   whiteSpace: "nowrap",
   maxWidth: "100%",
-  _selected: selected,
+  fontWeight: "{fontWeights.medium}",
+  _selected: {
+    backgroundColor: surface,
+    color: foreground,
+    boxShadow: "{shadows.selected}",
+  },
 }
 const paginationItem: Style = {
   ...button,
@@ -464,7 +474,12 @@ export const collectionRecipes = {
       list: {
         display: "flex",
         flexWrap: "wrap",
-        gap: "{spacing.1}",
+        gap: 0,
+        width: "fit-content",
+        maxWidth: "100%",
+        padding: "3px",
+        borderRadius: "{radii.lg}",
+        backgroundColor: "{colors.highlight}",
         "&[data-orientation=vertical]": { flexDirection: "column" },
       },
       trigger: tabsButton,
