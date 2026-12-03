@@ -61,7 +61,7 @@ try {
  assert.throws(()=>import.meta.resolve('@destyler-ui/preset-shadcn/styles.css'),{code:'ERR_PACKAGE_PATH_NOT_EXPORTED'})
  const plugin=destyler(config)
  assert.equal(plugin.resolveId('destyler.css'),undefined)
- assert.equal(plugin.load(plugin.resolveId('virtual:destyler.css')),css)
+ assert.equal(await plugin.load(plugin.resolveId('virtual:destyler.css')),css)
  const webpack=await import('@destyler-ui/system/webpack')
  const rspack=await import('@destyler-ui/system/rspack')
  assert.equal(typeof webpack.default(config).apply,'function')
