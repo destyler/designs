@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { computed, ref, watch } from 'vue'
 import { Collapse as Primitive } from '@destyler-kit/vue'
@@ -20,7 +20,7 @@ watch([()=>props.rootRef,element],([callback,node],_,onCleanup)=>{const cleanup=
 </script>
 
 <template>
-  <div ref="element" :class="readyRoot.className" v-bind="readyRoot.attributes">
+  <div ref="element" :class="readyRoot.className" v-bind="{ ...readyRoot.attributes, ...resolveRecipeApi('collapse', props) }">
     <Primitive.Root :class="resolveSlotClass(props.slotProps, 'root')" :model-value="collapseValue(known, multiple, value)"
       :default-value="value === undefined ? collapseValue(known, multiple, defaultValue) : undefined"
       :multiple="multiple" :collapsible="collapsible" :disabled="disabled" :orientation="orientation ?? 'vertical'"

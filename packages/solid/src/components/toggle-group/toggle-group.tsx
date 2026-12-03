@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { For, createMemo, createEffect, onCleanup, untrack } from 'solid-js'
 import { ToggleGroup as Primitive } from '@destyler-kit/solid/toggle-group'
@@ -12,7 +12,7 @@ export function ToggleGroup(props: ToggleGroupProps) {
   let wrapper:HTMLDivElement|undefined
   const readyRoot=createMemo(()=>resolveRootApi(props.rootProps,'rd-component rd-toggle-group'))
   createEffect(()=>{const callback=props.rootRef;const cleanup=untrack(()=>attachRootRef(callback,wrapper));if(cleanup)onCleanup(cleanup)})
-  return <div ref={wrapper} class={readyRoot().className} {...readyRoot().attributes}>
+  return <div ref={wrapper} class={readyRoot().className} {...readyRoot().attributes} {...resolveRecipeApi('toggle-group', props)}>
     <Primitive.Root class={resolveSlotClass(props.slotProps,'root')} aria-label={model().label} aria-disabled={model().disabled || undefined}
       {...(model().disabled ? { tabIndex: -1 } : {})} multiple rovingFocus value={model().value}
       defaultValue={model().defaultValue} disabled={model().disabled} orientation={props.orientation}

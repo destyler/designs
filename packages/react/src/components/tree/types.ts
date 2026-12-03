@@ -1,5 +1,6 @@
 import type {
   ReadySlotProps,
+  ReadyRecipeOptions,
   TreeSlot,
 } from "../../styled-system/recipe-contract"
 import type { ReadyRootOptions } from "../../hooks/dom-ref"
@@ -11,7 +12,7 @@ export interface TreeNode {
   disabled?: boolean
   children?: readonly TreeNode[]
 }
-export interface TreeProps extends ReadyRootOptions {
+export interface TreeProps extends ReadyRootOptions, ReadyRecipeOptions {
   slotProps?: ReadySlotProps<TreeSlot>
   label: string
   /** Static-shaped tree of at most 250 nodes and eight levels. */

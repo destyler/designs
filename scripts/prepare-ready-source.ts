@@ -27,6 +27,11 @@ export async function prepareReadySource() {
     join(root, "packages/system/src/recipe-contract.ts"),
     join(target, "system/src/recipe-contract.ts"),
   )
+  await cp(
+    join(root, "packages/system/src/contracts"),
+    join(target, "system/src/contracts"),
+    { recursive: true },
+  )
   await writeFile(
     join(target, "types.ts"),
     'export type * from "./react/types.js"\n',

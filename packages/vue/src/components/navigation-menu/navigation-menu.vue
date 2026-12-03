@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { computed } from 'vue'
 import { NavigationMenu as Primitive } from '@destyler-kit/vue'
 import { navigationEscape, navigationFocusOut, navigationLinkClick, navigationLinkKeys, navigationTriggerDirection, prepareNavigationMenu } from './model'
@@ -11,7 +11,7 @@ const entries = computed(() => prepareNavigationMenu(props.label, props.items))
 </script>
 
 <template>
-  <Primitive.Root :class="resolveSlotClass(props.slotProps, 'root', 'rd-component rd-navigation-menu')" :aria-label="label" disable-hover-trigger disable-pointer-leave-close
+  <Primitive.Root :class="resolveSlotClass(props.slotProps, 'root', 'rd-component rd-navigation-menu')" v-bind="resolveRecipeApi('navigation-menu', props)" :aria-label="label" disable-hover-trigger disable-pointer-leave-close
     @value-change="emit('valueChange', $event.value)">
     <Primitive.Context v-slot="api">
       <Primitive.List :class="resolveSlotClass(props.slotProps, 'list')" role="list" @keydown.capture="navigationTriggerDirection($event, api)" @keydown="navigationEscape($event, api)" @focusout="navigationFocusOut($event, api)">

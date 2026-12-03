@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { createSignal, createUniqueId, onCleanup, onMount, type JSX, createMemo, createEffect, untrack } from 'solid-js'
 import { FloatingPanel as Primitive } from '@destyler-kit/solid/floating-panel'
@@ -19,7 +19,7 @@ export function FloatingPanel(props: FloatingPanelProps & { children?: JSX.Eleme
 
   const readyRoot = createMemo(() => resolveRootApi(props.rootProps,'rd-component rd-floating-panel'))
   createEffect(() => { const callback=props.rootRef;const cleanup=untrack(()=>attachRootRef(callback,root));if(cleanup)onCleanup(cleanup) })
-  return <div class={readyRoot().className} {...readyRoot().attributes} ref={root}>
+  return <div class={readyRoot().className} {...readyRoot().attributes} {...resolveRecipeApi("floating-panel", { size: props.size })} ref={root}>
     <Primitive.Root {...floatingPanelGeometry} ids={ids} open={expanded()} closeOnEscape allowOverflow={false} resizable={false}
       onOpenChange={({ open: next }) => { if (props.open === undefined) setLocalOpen(next); props.onOpenChange?.(next) }}>
       <Primitive.Trigger class={resolveSlotClass(props.slotProps, 'trigger', 'rd-button')} aria-haspopup="dialog" aria-expanded={expanded()}>{text().trigger}</Primitive.Trigger>

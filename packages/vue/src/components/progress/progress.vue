@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { computed, useId } from 'vue';
 import { Progress as Primitive } from '@destyler-kit/vue';
 import { resolveProgress } from './model'
@@ -11,7 +11,7 @@ const resolved = computed(() => resolveProgress(props));
 </script>
 
 <template>
-  <div class="rd-component">
+  <div class="rd-component" v-bind="resolveRecipeApi('progress', props)">
     <Primitive.Root :class="resolveSlotClass(props.slotProps, 'root')" :model-value="resolved.value" :min="resolved.min" :max="resolved.max">
       <span :id="labelId" :class="resolveSlotClass(props.slotProps, 'label', 'rd-progress-label')">{{ resolved.label }}</span>
       <Primitive.Track :class="resolveSlotClass(props.slotProps, 'track')" :aria-labelledby="labelId">

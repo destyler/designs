@@ -124,17 +124,14 @@ layers. Resets are opt-in. Do not use a deliberate important override of
 behavior-critical styles.
 
 Recipes have base, variants, defaultVariants and compoundVariants.
-The eight migrated Ready recipes are Select, Checkbox, Switch, Dialog, RadioGroup, Slider, NumberInput and Combobox.
-All support size `sm/md/lg` (default `md`). Select also supports
-`variant="outline" | "filled"` and Checkbox supports
-`variant="solid" | "outline"`. Their visual props are never forwarded to
-Kit behavior or arbitrary DOM attributes. Presets may customize each
-style independently, but unknown axes or unsupported values are rejected
-at generation time. The authoritative schema is in
-`packages/system/src/recipe-contract.ts`; the compiler and native adapters consume this same source.
-This gives independent packages the same typed contract without private
-dependencies. RadioGroup and Slider expose native orientation (vertical/horizontal) to Kit and the same finite visual axis; the defaults remain vertical for RadioGroup and horizontal for Slider. All eight use the same static contract. Explicit slot targets support layout wrappers, helper nodes, and direct primitive roots. Custom app-defined variant axes/module augmentation are
-future work.
+The shadcn preset registers the anatomy and variant contracts for all 45
+Destyler UI families. The generic System accepts unrelated recipe names and
+slot anatomies when no adapter contract has been registered. Most controls
+offer finite size tokens; native geometry props (for example numeric QRCode
+size or an AspectRatio ratio) retain their original meaning. Visual props
+are resolved before forwarding native behavior to Kit. The same static
+contract source is consumed by the compiler and native adapters.
+
 
 The existing adapters use CSS `@scope` boundaries to avoid leaking sizing
 to nested Ready components; this pilot retains that modern-browser

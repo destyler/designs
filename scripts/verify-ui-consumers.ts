@@ -94,10 +94,28 @@ for (const pack of packages) {
     framework === "vue"
       ? `Props<typeof ${component}>`
       : `ComponentProps<typeof ${component}>`
+  // Geometry-only families retain native dimensions; every other family has a finite size axis.
+  const sizedFamilies = readyComponentNames.filter(
+    (name) =>
+      ![
+        "AspectRatio",
+        "QRCode",
+        "ScrollArea",
+        "Separator",
+        "Splitter",
+      ].includes(name),
+  )
+  const sizeContracts = sizedFamilies
+    .map(
+      (name) =>
+        `const size${name}: Pick<${typeOf("UI." + name)}, "size"> = {size:"lg"};\n// @ts-expect-error unsupported size must remain a type error\nconst invalidSize${name}: Pick<${typeOf("UI." + name)}, "size"> = {size:"xl"};`,
+    )
+    .join("\n")
   await writeFile(
     join(cwd, "recipe-contract.ts"),
     `
-import {Select,Checkbox,Switch,Dialog,RadioGroup,Slider,NumberInput,Combobox} from '${name}'
+import {Select,Checkbox,Switch,Dialog,RadioGroup,Slider,NumberInput,Combobox,Toggle,Progress,Collapsible} from '${name}'
+import * as UI from '${name}'
 import {Select as SubpathSelect} from '${name}/select'
 ${componentProps}
 const select: ${typeOf("Select")} = {label:"Select",options:[],size:"sm",variant:"filled"}
@@ -109,12 +127,20 @@ const radio: ${typeOf("RadioGroup")} = {label:"Radio",items:[],orientation:"hori
 const slider: ${typeOf("Slider")} = {label:"Volume",orientation:"vertical",size:"sm"}
 const number: ${typeOf("NumberInput")} = {label:"Quantity",size:"lg"}
 const combo: ${typeOf("Combobox")} = {label:"Search",options:[],size:"sm"}
+const toggleButton: ${typeOf("Toggle")} = {label:"Bold",size:"lg",variant:"solid"}
+const progress: ${typeOf("Progress")} = {label:"Upload",value:40,size:"sm"}
+const disclosure: ${typeOf("Collapsible")} = {trigger:"More",size:"lg"}
+// @ts-expect-error Toggle has a finite variant contract
+const invalidToggle: ${typeOf("Toggle")} = {label:"Bold",variant:"ghost"}
+// @ts-expect-error size is a recipe token, not a native numeric size
+const invalidProgress: ${typeOf("Progress")} = {label:"Upload",value:40,size:4}
 // @ts-expect-error unsupported appearance
 const invalidSelect: ${typeOf("Select")} = {label:"Select",options:[],variant:"solid"}
 // @ts-expect-error unsupported native orientation
 const invalidSlider: ${typeOf("Slider")} = {label:"Volume",orientation:"diagonal"}
 // @ts-expect-error native numeric size is not a recipe size
 const invalidCombo: ${typeOf("Combobox")} = {label:"Search",options:[],size:4}
+${sizeContracts}
 `,
   )
   // Test ordinary NodeNext TypeScript as well as the framework-native checker.

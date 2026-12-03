@@ -1,10 +1,13 @@
 import type {
   ReadySlotProps,
+  ReadySize,
   ClipboardSlot,
 } from "../../styled-system/recipe-contract"
 import type { ReadyRootOptions } from "../../hooks/dom-ref"
 
 export interface ClipboardProps extends ReadyRootOptions {
+  /** Visual control density. Does not change the native value. */
+  size?: ReadySize
   slotProps?: ReadySlotProps<ClipboardSlot>
   label: string
   /** Exact single-line text. An empty string cannot be copied with the button. */

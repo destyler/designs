@@ -15,7 +15,7 @@ import {
 import {
   resolveSlotClass,
   resolveRecipeApi,
-} from "../artifacts/ready-source/system/src/recipe-contract.ts"
+} from "../packages/system/dist/index.js"
 
 test("field API only routes owned behavioral attributes, including explicit false", () => {
   const model = resolveFieldApi(

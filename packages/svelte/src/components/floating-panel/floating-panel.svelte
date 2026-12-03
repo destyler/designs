@@ -1,12 +1,12 @@
 <script lang="ts">
-  import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
+  import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract.js'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref.js'
   import { untrack, type Snippet } from 'svelte'
   import { FloatingPanel as Primitive } from '@destyler-kit/svelte/floating-panel'
   import { connectFloatingPanelFocus, floatingPanelGeometry, floatingPanelText } from './model.js'
 import type { FloatingPanelProps } from './types.js'
 
-  let { trigger, title, moveHint, closeLabel, open, defaultOpen, onOpenChange, children, slotProps, rootProps, rootRef }:
+  let { trigger, title, moveHint, closeLabel, open, defaultOpen, onOpenChange, children, slotProps, rootProps, rootRef, size }:
     FloatingPanelProps & { children?: Snippet } = $props()
   const text = $derived(floatingPanelText(trigger, title, moveHint, closeLabel))
   const id = $props.id()
@@ -24,7 +24,7 @@ import type { FloatingPanelProps } from './types.js'
   $effect(()=>{const callback=rootRef,node=root;return untrack(()=>attachRootRef(callback,node))})
 </script>
 
-<div class={readyRoot.className} {...readyRoot.attributes} bind:this={root}>
+<div class={readyRoot.className} {...readyRoot.attributes} {...resolveRecipeApi("floating-panel", { size })} bind:this={root}>
   <Primitive.Root {...floatingPanelGeometry} {ids} open={expanded} closeOnEscape allowOverflow={false} resizable={false} onOpenChange={change}>
     <Primitive.Trigger class={resolveSlotClass(slotProps, 'trigger', 'rd-button')} aria-haspopup="dialog" aria-expanded={expanded}>{text.trigger}</Primitive.Trigger>
     <Primitive.Positioner class={resolveSlotClass(slotProps, 'positioner')}>

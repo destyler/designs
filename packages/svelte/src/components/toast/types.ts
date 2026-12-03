@@ -1,5 +1,6 @@
 import type {
   ReadySlotProps,
+  ReadySize,
   ToastSlot,
 } from "../../styled-system/recipe-contract.js"
 import type { ReadyRootOptions } from "../../hooks/dom-ref.js"
@@ -17,6 +18,8 @@ export interface ToastController {
   dismiss(id: string): void
 }
 export interface ToastProps extends ReadyRootOptions {
+  /** Visual size of the component. */
+  size?: ReadySize
   slotProps?: ReadySlotProps<ToastSlot>
   controller: ToastController
   label?: string

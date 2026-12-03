@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef } from 'react'
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { Tree as Primitive, createTreeCollection } from '@destyler-kit/react'
 import { treeLabel, treeModel, treeState } from './model'
@@ -30,7 +30,7 @@ export function Tree(props: TreeProps) {
   const wrapper = useRef<HTMLDivElement>(null)
   const readyRoot = resolveRootApi(props.rootProps,'rd-component rd-tree')
   useEffect(() => attachRootRef(props.rootRef, wrapper.current), [props.rootRef])
-  return <div ref={wrapper} className={readyRoot.className} {...readyRoot.attributes}>
+  return <div ref={wrapper} className={readyRoot.className} {...readyRoot.attributes} {...resolveRecipeApi("tree", props)}>
     <Primitive.Root className={resolveSlotClass(props.slotProps, 'root')} collection={collection} selectionMode="single" expandOnClick={false}
       expandedValue={treeState(props.expandedValue, model.branches, 'expanded')}
       defaultExpandedValue={props.expandedValue === undefined ? treeState(props.defaultExpandedValue, model.branches, 'expanded') : undefined}

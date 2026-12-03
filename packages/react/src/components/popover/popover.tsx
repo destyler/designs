@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { useId, type ReactNode, useEffect, useRef } from 'react'
 import { Popover as Primitive } from '@destyler-kit/react'
@@ -7,14 +7,14 @@ import type { PopoverProps } from './types'
 
 export type { PopoverProps } from './types'
 
-export function Popover({ trigger, title, description, closeLabel, open, defaultOpen, onOpenChange, children, slotProps, rootProps, rootRef }: PopoverProps & { children?: ReactNode }) {
+export function Popover({ trigger, title, description, closeLabel, open, defaultOpen, onOpenChange, children, slotProps, rootProps, rootRef, size }: PopoverProps & { children?: ReactNode }) {
   const text = popoverText(trigger, title, closeLabel, description)
   const id = useId()
   const ids = { title: `${id}-title`, description: `${id}-description` }
   const wrapper = useRef<HTMLDivElement>(null)
   const readyRoot = resolveRootApi(rootProps,'rd-component rd-popover')
   useEffect(() => attachRootRef(rootRef, wrapper.current), [rootRef])
-  return <div className={readyRoot.className} {...readyRoot.attributes} ref={wrapper}>
+  return <div className={readyRoot.className} {...readyRoot.attributes} {...resolveRecipeApi("popover", { size })} ref={wrapper}>
     <Primitive.Root open={open} defaultOpen={defaultOpen} modal={false} portalled={false}
       positioning={popoverPositioning} ids={ids} onOpenChange={event => onOpenChange?.(event.open)}>
       <Primitive.Trigger className={resolveSlotClass(slotProps, 'trigger', 'rd-button')}>{text.trigger}</Primitive.Trigger>

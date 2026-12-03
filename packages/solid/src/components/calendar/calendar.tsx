@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { Index, createMemo, createEffect, onCleanup, untrack } from 'solid-js'
 import { Calendar as Primitive, parseDate } from '@destyler-kit/solid/calendar'
@@ -14,7 +14,7 @@ export function Calendar(props: CalendarProps) {
   let wrapper: HTMLDivElement | undefined
   const readyRoot = createMemo(() => resolveRootApi(props.rootProps,'rd-component rd-calendar'))
   createEffect(() => { const callback = props.rootRef; const cleanup = untrack(() => attachRootRef(callback, wrapper)); if (cleanup) onCleanup(cleanup) })
-  return <div ref={wrapper} class={readyRoot().className} {...readyRoot().attributes}>
+  return <div ref={wrapper} class={readyRoot().className} {...readyRoot().attributes} {...resolveRecipeApi("calendar", props)}>
     <Primitive.Root class={resolveSlotClass(props.slotProps, 'root')} inline selectionMode="single" allowOutsideDays={false}
       locale={props.locale ?? 'en-US'} timeZone="UTC" min={config().min} max={config().max}
       value={props.value === undefined ? undefined : props.value === null ? [] : [calendarDate(parseIsoDate, props.value)]}

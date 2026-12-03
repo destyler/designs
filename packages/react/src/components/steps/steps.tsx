@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { useState } from 'react'
 import { Steps as Primitive } from '@destyler-kit/react'
 import { prepareSteps, validateStepsIndex } from './model'
@@ -9,7 +9,7 @@ export function Steps(props: StepsProps) {
   const count = model.items.length
   const [local, setLocal] = useState(() => validateStepsIndex(props.defaultStep ?? 0, count, 'defaultStep'))
   const step = props.step === undefined ? Math.min(local, count) : validateStepsIndex(props.step, count, 'step')
-  return <nav className={resolveSlotClass(props.slotProps, 'root', 'rd-component')} aria-label={model.label}>
+  return <nav className={resolveSlotClass(props.slotProps, 'root', 'rd-component')} {...resolveRecipeApi("steps", props)} aria-label={model.label}>
     <Primitive.Root className={resolveSlotClass(props.slotProps, 'primitiveRoot')} step={step} count={count} onStepChange={({ step: next }) => {
       if (props.step === undefined) setLocal(next)
       props.onStepChange?.(next)

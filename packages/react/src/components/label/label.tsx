@@ -1,8 +1,27 @@
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
-import type { ReactNode } from 'react'
-import { Label as Primitive } from '@destyler-kit/react'
-import type { LabelProps } from './types'
+import {
+  resolveSlotClass,
+  resolveRecipeApi,
+} from "../../styled-system/recipe-contract"
+import type { ReactNode } from "react"
+import { Label as Primitive } from "@destyler-kit/react"
+import type { LabelProps } from "./types"
 
-export function Label({ htmlFor, children, slotProps }: Pick<LabelProps,'slotProps'> & { htmlFor: LabelProps['for']; children?: ReactNode }) {
-  return <Primitive.Root className={resolveSlotClass(slotProps,'root','rd-component')} htmlFor={htmlFor}>{children}</Primitive.Root>
+export function Label({
+  htmlFor,
+  children,
+  slotProps,
+  size,
+}: Pick<LabelProps, "slotProps" | "size"> & {
+  htmlFor: LabelProps["for"]
+  children?: ReactNode
+}) {
+  return (
+    <Primitive.Root
+      {...resolveRecipeApi("label", { size })}
+      className={resolveSlotClass(slotProps, "root", "rd-component")}
+      htmlFor={htmlFor}
+    >
+      {children}
+    </Primitive.Root>
+  )
 }

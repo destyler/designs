@@ -1,5 +1,6 @@
 import type {
   ReadySlotProps,
+  ReadySize,
   TourSlot,
 } from "../../styled-system/recipe-contract"
 import type { ReadyRootOptions } from "../../hooks/dom-ref"
@@ -7,6 +8,8 @@ import type { ReadyRootOptions } from "../../hooks/dom-ref"
 export type TourStep = { id: string; title: string; description: string }
 export type TourOutcome = "finished" | "dismissed"
 export type TourProps = ReadyRootOptions & {
+  /** Visual size of the component. */
+  size?: ReadySize
   slotProps?: ReadySlotProps<TourSlot>
   /** Visible name of the button that starts the tour. */
   label: string

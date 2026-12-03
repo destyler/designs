@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { createEffect, createMemo, createSignal, createUniqueId, on, onCleanup, onMount, untrack } from 'solid-js'
 import { Clipboard as Primitive } from '@destyler-kit/solid/clipboard'
@@ -20,7 +20,7 @@ export function Clipboard(props: ClipboardProps) {
   createEffect(on(() => props.value, () => controller?.invalidate(), { defer: true }))
   const readyRoot=createMemo(()=>resolveRootApi(props.rootProps,'rd-component rd-clipboard'))
   createEffect(()=>{const callback=props.rootRef;const cleanup=untrack(()=>attachRootRef(callback,root));if(cleanup)onCleanup(cleanup)})
-  return <div ref={root} class={readyRoot().className} {...readyRoot().attributes}>
+  return <div ref={root} class={readyRoot().className} {...readyRoot().attributes} {...resolveRecipeApi('clipboard', props)}>
     <Primitive.Root class={resolveSlotClass(props.slotProps, 'root')} ids={{ input: id }} value={state().value}>
       <Primitive.Label class={resolveSlotClass(props.slotProps, 'label')}>{state().label}</Primitive.Label>
       <Primitive.Control class={resolveSlotClass(props.slotProps, 'control')}>

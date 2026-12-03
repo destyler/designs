@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { useId } from 'react'
 import { FileUpload as Primitive } from '@destyler-kit/react'
 import { fileUploadOptions, fileUploadStatus, fileUploadTranslations, returnFileUploadFocus } from './model'
@@ -7,7 +7,7 @@ import type { FileUploadProps } from './types'
 export function FileUpload(props: FileUploadProps) {
   const id = useId()
   const { triggerLabel, accept, maxFiles, maxFileSize } = fileUploadOptions(props)
-  return <Primitive.Root className={resolveSlotClass(props.slotProps,'root','rd-component rd-file-upload')} role="group" aria-label={props.label} accept={accept} maxFiles={maxFiles} maxFileSize={maxFileSize}
+  return <Primitive.Root {...resolveRecipeApi('file-upload', props)} className={resolveSlotClass(props.slotProps,'root','rd-component rd-file-upload')} role="group" aria-label={props.label} accept={accept} maxFiles={maxFiles} maxFileSize={maxFileSize}
     disabled={props.disabled} allowDrop={false} preventDocumentDrop={false} translations={fileUploadTranslations}
     onFileChange={({ acceptedFiles }) => props.onFilesChange?.([...acceptedFiles])}>
     <Primitive.Label className={resolveSlotClass(props.slotProps,'label')}>{props.label}</Primitive.Label>

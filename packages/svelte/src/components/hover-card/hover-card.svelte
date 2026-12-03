@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
+  import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract.js'
   import { onDestroy } from 'svelte';
   import { useHoverCard } from '@destyler-kit/svelte/hover-card';
   import { createHoverCardIntent, hoverCardPart, hoverCardPositioning, hoverCardTiming, resolveHoverCard } from './model.js'
@@ -16,7 +16,7 @@ import type { HoverCardProps } from './types.js';
     onOpenChange: ({ open: next }) => { if (!next) intent.dismiss(); } }));
 </script>
 
-<span class={resolveSlotClass(props.slotProps, 'root', 'rd-component rd-hover-card')}>
+<span class={resolveSlotClass(props.slotProps, 'root', 'rd-component rd-hover-card')} {...resolveRecipeApi("hover-card", { size: props.size })}>
   <a class={resolveSlotClass(props.slotProps, 'trigger')} {...hoverCardPart(api().getTriggerProps())} href={config.href} aria-describedby={descriptionId}
     onpointerenter={event => intent.enter('trigger', event.pointerType)}
     onpointerleave={event => intent.leave('trigger', event.pointerType)}
@@ -29,8 +29,8 @@ import type { HoverCardProps } from './types.js';
     <span {...hoverCardPart(api().getContentProps())} class={resolveSlotClass(props.slotProps, 'content')} aria-hidden="true"
       onpointerenter={event => intent.enter('card', event.pointerType)}
       onpointerleave={event => intent.leave('card', event.pointerType)}>
-      {#if config.title}<strong class={resolveSlotClass(props.slotProps, 'title')}>{config.title}</strong>{/if}
-      <span class={resolveSlotClass(props.slotProps, 'description')}>{config.description}</span>
+      {#if config.title}<strong data-rd-slot="hover-title" class={resolveSlotClass(props.slotProps, 'title')}>{config.title}</strong>{/if}
+      <span data-rd-slot="hover-description" class={resolveSlotClass(props.slotProps, 'description')}>{config.description}</span>
     </span>
   </span>
 </span>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { computed, ref } from 'vue'
 import { Steps as Primitive } from '@destyler-kit/vue'
 import { prepareSteps, validateStepsIndex } from './model'
@@ -19,7 +19,7 @@ function change({ step: next }: { step: number }) {
 </script>
 
 <template>
-  <nav :class="resolveSlotClass(props.slotProps, 'root', 'rd-component')" :aria-label="model.label">
+  <nav :class="resolveSlotClass(props.slotProps, 'root', 'rd-component')" v-bind="resolveRecipeApi('steps', props)" :aria-label="model.label">
     <Primitive.Root :class="resolveSlotClass(props.slotProps, 'primitiveRoot')" :model-value="step" :count="count" @step-change="change">
       <ol :class="resolveSlotClass(props.slotProps, 'list', 'rd-steps-list')" :aria-label="model.label">
         <li :class="resolveSlotClass(props.slotProps, 'item')" v-for="(item, index) in model.items" :key="item.id" :aria-current="index === step ? 'step' : undefined"

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { computed, ref, useId, watch } from 'vue';
 import { useSignature } from '@destyler-kit/vue';
 import { createSignatureSession, signatureClearButton, signatureDrawing, signatureHint, signatureLabels, signatureStatus, signatureSurface } from './model'
@@ -25,7 +25,7 @@ function onDown(event: PointerEvent) {
 </script>
 
 <template>
-  <div v-bind="api.getRootProps()" :class="resolveSlotClass(props.slotProps, 'root', 'rd-component rd-signature')" role="group" :aria-labelledby="labelId" :aria-describedby="hint">
+  <div v-bind="{ ...api.getRootProps(), ...resolveRecipeApi('signature', { size: props.size }) }" :class="resolveSlotClass(props.slotProps, 'root', 'rd-component rd-signature')" role="group" :aria-labelledby="labelId" :aria-describedby="hint">
     <span :class="resolveSlotClass(props.slotProps, 'label')" :id="labelId" data-scope="signature" data-part="label">{{ label }}</span>
     <p :id="hint" :class="resolveSlotClass(props.slotProps, 'hint', 'rd-signature-hint')">{{ signatureHint }}</p>
     <div :class="resolveSlotClass(props.slotProps, 'control')" v-bind="signatureSurface(api.getControlProps())" aria-hidden="true"
@@ -39,7 +39,7 @@ function onDown(event: PointerEvent) {
       </svg>
     </div>
     <div :class="resolveSlotClass(props.slotProps, 'actions', 'rd-signature-actions')">
-      <p :class="resolveSlotClass(props.slotProps, 'status')" role="status">{{ signatureStatus(paths.length) }}</p>
+      <p :class="resolveSlotClass(props.slotProps, 'status')" data-rd-slot="signature-status" role="status">{{ signatureStatus(paths.length) }}</p>
       <button :class="resolveSlotClass(props.slotProps, 'clearTrigger')" v-bind="signatureClearButton(api.getClearTriggerProps())" @click="session.clear(api.clear, $event.currentTarget as HTMLButtonElement)">Clear</button>
     </div>
   </div>

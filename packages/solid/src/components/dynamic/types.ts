@@ -1,9 +1,12 @@
 import type {
   ReadySlotProps,
+  ReadySize,
   DynamicSlot,
 } from "../../styled-system/recipe-contract"
 
 export type DynamicProps = {
+  /** Visual control density. Does not change the native value. */
+  size?: ReadySize
   slotProps?: ReadySlotProps<DynamicSlot>
   /** Visible label for the tag input. */
   label: string

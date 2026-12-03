@@ -1,17 +1,17 @@
 <script lang="ts">
-  import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
+  import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract.js'
   import type { Snippet } from 'svelte'
   import { Carousel as Primitive } from '@destyler-kit/svelte/carousel'
   import { carouselPage, notifyCarouselPage, slideLabel, validateCarousel } from './model.js'
 import type { CarouselItem, CarouselProps } from './types.js'
 
-  let { label, items, onPageChange, slide, slotProps }: CarouselProps & { slide?: Snippet<[CarouselItem, number]> } = $props()
+  let { label, items, onPageChange, slide, slotProps, size }: CarouselProps & { slide?: Snippet<[CarouselItem, number]> } = $props()
   const rootId = $props.id()
   const slides = $derived(validateCarousel(label, items))
 </script>
 
 {#if slides.length}
-  <Primitive.Root class={resolveSlotClass(slotProps, 'root', 'rd-component rd-carousel')} aria-label={label} ids={{ root: rootId }} slideCount={slides.length}
+  <Primitive.Root {...resolveRecipeApi("carousel", { size })} class={resolveSlotClass(slotProps, 'root', 'rd-component rd-carousel')} aria-label={label} ids={{ root: rootId }} slideCount={slides.length}
     autoplay={false} loop={false} slidesPerPage={1}
     onPageChange={({ page }) => notifyCarouselPage(page, slides.length, rootId, onPageChange)}>
     <Primitive.Context>

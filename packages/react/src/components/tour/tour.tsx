@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { useEffect, useRef, useState } from 'react';
 import { useTour } from '@destyler-kit/react';
@@ -20,7 +20,7 @@ export function Tour(props: TourProps) {
   const readyRoot = resolveRootApi(props.rootProps,'rd-component rd-tour')
   useEffect(() => attachRootRef(props.rootRef, wrapper.current), [props.rootRef])
   return (
-    <div className={readyRoot.className} {...readyRoot.attributes} ref={wrapper}>
+    <div className={readyRoot.className} {...readyRoot.attributes} {...resolveRecipeApi("tour", { size: props.size })} ref={wrapper}>
       <button type="button" aria-haspopup="dialog" className={resolveSlotClass(props.slotProps, 'trigger', 'rd-tour-start')} onClick={event => session.start(dialog.current, event.currentTarget, api.start)}>
         {tourLabel(props.label)}
       </button>
@@ -32,8 +32,8 @@ export function Tour(props: TourProps) {
         <h2 className={resolveSlotClass(props.slotProps, 'title')} {...api.getTitleProps()}>{step.title}</h2>
         <p className={resolveSlotClass(props.slotProps, 'description')} {...api.getDescriptionProps()}>{step.description}</p>
         <div className={resolveSlotClass(props.slotProps, 'actions', 'rd-tour-actions')}>
-          <button className={resolveSlotClass(props.slotProps, 'backTrigger')} {...api.getActionTriggerProps({ action: { label: 'Back', action: 'prev' } })}>Back</button>
-          <button className={resolveSlotClass(props.slotProps, 'nextTrigger')} {...action}>{api.lastStep ? 'Finish' : 'Next'}</button>
+          <button data-rd-slot="tour-back" className={resolveSlotClass(props.slotProps, 'backTrigger')} {...api.getActionTriggerProps({ action: { label: 'Back', action: 'prev' } })}>Back</button>
+          <button data-rd-slot="tour-next" className={resolveSlotClass(props.slotProps, 'nextTrigger')} {...action}>{api.lastStep ? 'Finish' : 'Next'}</button>
         </div>
       </dialog>
     </div>

@@ -1,11 +1,11 @@
 <script lang="ts">
-  import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
+  import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract.js'
   import { untrack } from 'svelte'
   import { Steps as Primitive } from '@destyler-kit/svelte/steps'
   import { prepareSteps, validateStepsIndex } from './model.js'
 import type { StepsProps } from './types.js'
 
-  let { label, items, step, defaultStep, previousLabel, nextLabel, finishLabel, completedLabel, onStepChange, slotProps }: StepsProps = $props()
+  let { label, items, step, defaultStep, previousLabel, nextLabel, finishLabel, completedLabel, onStepChange, slotProps, size }: StepsProps = $props()
   const model = $derived(prepareSteps({ label, items, previousLabel, nextLabel, finishLabel, completedLabel }))
   const count = $derived(model.items.length)
   let local = $state(untrack(() => validateStepsIndex(defaultStep ?? 0, count, 'defaultStep')))
@@ -16,7 +16,7 @@ import type { StepsProps } from './types.js'
   }
 </script>
 
-<nav class={resolveSlotClass(slotProps, 'root', 'rd-component')} aria-label={model.label}>
+<nav class={resolveSlotClass(slotProps, 'root', 'rd-component')} {...resolveRecipeApi("steps", { size })} aria-label={model.label}>
   <Primitive.Root class={resolveSlotClass(slotProps, 'primitiveRoot')} step={current} {count} onStepChange={change}>
     <ol class={resolveSlotClass(slotProps, 'list', 'rd-steps-list')} aria-label={model.label}>
       {#each model.items as item, index (item.id)}

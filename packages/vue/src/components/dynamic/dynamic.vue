@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { computed, ref, useId } from 'vue';
 import { Dynamic as Primitive } from '@destyler-kit/vue';
 import { addDynamicTag, dynamicHint, dynamicTranslations, resolveDynamic } from './model'
@@ -18,7 +18,7 @@ function change({ value }: { value: string[] }) {
 </script>
 
 <template>
-  <Primitive.Root :class="resolveSlotClass(props.slotProps,'root','rd-component rd-dynamic')" :default-value="config.defaultValue" :disabled="disabled"
+  <Primitive.Root v-bind="resolveRecipeApi('dynamic', props)" :class="resolveSlotClass(props.slotProps,'root','rd-component rd-dynamic')" :default-value="config.defaultValue" :disabled="disabled"
     :name="name" :max="config.maxTags" :max-length="config.maxLength" :validate="config.validate" delimiter=""
     :editable="false" :translations="dynamicTranslations" @value-invalid="rejected = true" @value-change="change">
     <Primitive.Label :class="resolveSlotClass(props.slotProps,'label')">{{ label }}</Primitive.Label>

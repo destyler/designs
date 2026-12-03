@@ -50,11 +50,15 @@ style engine generates CSS at build time, not each time a component renders.
 The public component API is intentionally closed: consumers pass business
 properties such as options, value, label and slotProps. Internal styled slots
 are not public package exports; Kit already provides composable primitives.
-React's eight System-backed families use private slots and recipe contexts,
-with the component itself coordinating the composition. The other 37 visual
-recipes are still being migrated. The scoped CSS path styles in-tree
-composition; detached portal styling requires a separately verified scope
-strategy. Kit remains the unstyled primitive layer.
+All 45 families have typed recipe anatomy and static shadcn styles for
+React, Vue, Solid and Svelte. Eight React families use internal slot recipe
+contexts; simple and other multi-part components bind the native recipe
+metadata without imposing a new public compound API. The generated CSS is
+scoped to in-tree composition; detached portal styling requires a separately
+verified scope strategy. The historical theme.css assets remain as a
+compatibility path, not an additional style dependency for System consumers.
+Kit remains the unstyled primitive layer.
+
 
 ## Use components
 

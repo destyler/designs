@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { createMemo, For, onCleanup } from 'solid-js'
 import { NavigationMenu as Primitive } from '@destyler-kit/solid/navigation-menu'
 import { navigationEscape, navigationFocusOut, navigationLinkClick, navigationLinkKeys, navigationTriggerDirection, prepareNavigationMenu } from './model'
@@ -6,7 +6,7 @@ import type { NavigationMenuProps } from './types'
 
 export function NavigationMenu(props: NavigationMenuProps) {
   const entries = createMemo(() => prepareNavigationMenu(props.label, props.items))
-  return <Primitive.Root class={resolveSlotClass(props.slotProps, 'root', 'rd-component rd-navigation-menu')} aria-label={props.label}
+  return <Primitive.Root class={resolveSlotClass(props.slotProps, 'root', 'rd-component rd-navigation-menu')} {...resolveRecipeApi("navigation-menu", props)} aria-label={props.label}
     disableHoverTrigger disablePointerLeaveClose onValueChange={event => props.onValueChange?.(event.value)}>
     <Primitive.Context>{api => <Primitive.List class={resolveSlotClass(props.slotProps, 'list')} role="list"
       ref={element => {

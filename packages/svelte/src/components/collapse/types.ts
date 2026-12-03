@@ -1,5 +1,6 @@
 import type {
   ReadySlotProps,
+  ReadyRecipeOptions,
   CollapseSlot,
 } from "../../styled-system/recipe-contract.js"
 import type { ReadyRootOptions } from "../../hooks/dom-ref.js"
@@ -11,7 +12,7 @@ export interface CollapseItem {
   disabled?: boolean
   content?: string
 }
-export interface CollapseProps extends ReadyRootOptions {
+export interface CollapseProps extends ReadyRootOptions, ReadyRecipeOptions {
   slotProps?: ReadySlotProps<CollapseSlot>
   items: readonly CollapseItem[]
   value?: readonly string[]

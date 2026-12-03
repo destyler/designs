@@ -1,14 +1,14 @@
 <script lang="ts">
-  import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
+  import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract.js'
   import { NavigationMenu as Primitive } from '@destyler-kit/svelte/navigation-menu'
   import { navigationEscape, navigationFocusOut, navigationLinkClick, navigationLinkKeys, navigationTriggerDirection, prepareNavigationMenu } from './model.js'
 import type { NavigationMenuProps } from './types.js'
 
-  let { label, items, onValueChange, slotProps }: NavigationMenuProps = $props()
+  let { label, items, onValueChange, slotProps, size }: NavigationMenuProps = $props()
   const entries = $derived(prepareNavigationMenu(label, items))
 </script>
 
-<Primitive.Root class={resolveSlotClass(slotProps, 'root', 'rd-component rd-navigation-menu')} aria-label={label} disableHoverTrigger disablePointerLeaveClose
+<Primitive.Root class={resolveSlotClass(slotProps, 'root', 'rd-component rd-navigation-menu')} {...resolveRecipeApi("navigation-menu", { size })} aria-label={label} disableHoverTrigger disablePointerLeaveClose
   onValueChange={event => onValueChange?.(event.value)}>
   <Primitive.Context>
     {#snippet render(api)}

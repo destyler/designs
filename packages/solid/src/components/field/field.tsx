@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { createMemo, createUniqueId, Show } from 'solid-js'
 import { Field as UI } from '@destyler-kit/solid/field'
 import { fieldText } from './model'
@@ -8,7 +8,7 @@ export function Field(props: FieldProps) {
   const id = createUniqueId()
   const text = createMemo(() => fieldText(id, props.label, props.description, props.error))
   const initial = props.defaultValue
-  return <UI.Root class={resolveSlotClass(props.slotProps,'root','rd-component rd-field')} ids={text().ids} disabled={props.disabled}
+  return <UI.Root {...resolveRecipeApi('field', props)} class={resolveSlotClass(props.slotProps,'root','rd-component rd-field')} ids={text().ids} disabled={props.disabled}
     required={props.required} readOnly={props.readOnly} invalid={Boolean(text().error)}>
     <UI.Label class={resolveSlotClass(props.slotProps,'label')}>{text().label}</UI.Label>
     <UI.Input class={resolveSlotClass(props.slotProps,'input')} name={props.name} type={props.type} placeholder={props.placeholder} autocomplete={props.autoComplete}

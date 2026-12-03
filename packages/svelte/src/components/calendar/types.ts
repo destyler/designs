@@ -1,10 +1,11 @@
 import type {
   ReadySlotProps,
+  ReadyRecipeOptions,
   CalendarSlot,
 } from "../../styled-system/recipe-contract.js"
 import type { ReadyRootOptions } from "../../hooks/dom-ref.js"
 
-export interface CalendarProps extends ReadyRootOptions {
+export interface CalendarProps extends ReadyRootOptions, ReadyRecipeOptions {
   slotProps?: ReadySlotProps<CalendarSlot>
   label: string
   value?: string | null

@@ -1,9 +1,12 @@
 import type {
   ReadySlotProps,
+  ReadySize,
   HoverCardSlot,
 } from "../../styled-system/recipe-contract.js"
 
 export type HoverCardProps = {
+  /** Visual size of the component. */
+  size?: ReadySize
   slotProps?: ReadySlotProps<HoverCardSlot>
   /** Visible native link label. */
   label: string

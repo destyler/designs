@@ -1,5 +1,6 @@
 import type {
   ReadySlotProps,
+  ReadyRecipeOptions,
   MenuSlot,
 } from "../../styled-system/recipe-contract.js"
 
@@ -9,7 +10,7 @@ export interface MenuItem {
   label: string
   disabled?: boolean
 }
-export interface MenuProps {
+export interface MenuProps extends ReadyRecipeOptions {
   slotProps?: ReadySlotProps<MenuSlot>
   /** Visible name of the menu trigger and menu. */
   trigger: string

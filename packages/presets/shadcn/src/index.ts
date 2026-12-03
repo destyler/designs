@@ -1,8 +1,16 @@
+import { overlayRecipes } from "./recipes/overlay.js"
+import { collectionRecipes } from "./recipes/collection.js"
+import { formRecipes } from "./recipes/form.js"
+import { layoutRecipes } from "./recipes/layout.js"
 import type { Preset } from "@destyler-ui/system"
+import { readyRecipeContracts } from "@destyler-ui/system"
 /** New York-inspired shadcn visual recipe. All visual decisions are in the preset, not the adapters. */
 export function presetShadcn(): Preset {
   return {
     name: "destyler-shadcn",
+    recipeContracts: readyRecipeContracts,
+    recipeScope: { root: ".rd-component", boundary: ".rd-component" },
+    behaviorGuards: { ".rd-component [hidden]": { display: "none!important" } },
     theme: {
       tokens: {
         colors: {
@@ -83,6 +91,120 @@ export function presetShadcn(): Preset {
         },
       },
       slotRecipes: {
+        ...layoutRecipes,
+        ...formRecipes,
+        ...overlayRecipes,
+        ...collectionRecipes,
+        toggle: {
+          slots: ["root"],
+          base: {
+            root: {
+              display: "inline-flex",
+              justifyContent: "center",
+              alignItems: "center",
+              maxWidth: "100%",
+              paddingInline: "12px",
+              overflowWrap: "anywhere",
+              border: "1px solid {colors.outline}",
+              rounded: "md",
+              bg: "surface",
+              color: "foreground",
+              fontWeight: "medium",
+              cursor: "pointer",
+              _pressed: { bg: "primary", color: "onPrimary" },
+              _focusVisible: {
+                outline: "3px solid {colors.primary}",
+                outlineOffset: "3px",
+              },
+              _disabled: { opacity: "disabled", cursor: "not-allowed" },
+            },
+          },
+          variants: {
+            size: {
+              sm: { root: { minH: "control.sm", fontSize: "sm" } },
+              md: { root: { minH: "control.md", fontSize: "md" } },
+              lg: { root: { minH: "control.lg", fontSize: "lg" } },
+            },
+            variant: {
+              outline: { root: { borderColor: "outline" } },
+              solid: {
+                root: {
+                  bg: "highlight",
+                  borderColor: "transparent",
+                  _pressed: { bg: "primary", color: "onPrimary" },
+                },
+              },
+            },
+          },
+          defaultVariants: { size: "md", variant: "outline" },
+        },
+        progress: {
+          slots: ["root", "track", "range", "label"],
+          base: {
+            root: {
+              display: "grid",
+              gap: "sm",
+              color: "foreground",
+              fontFamily: "{fonts.body}",
+            },
+            label: { display: "block", fontWeight: "medium" },
+            track: {
+              overflow: "hidden",
+              border: "1px solid {colors.outline}",
+              borderRadius: "999px",
+              bg: "highlight",
+              boxSizing: "border-box",
+            },
+            range: {
+              height: "100%",
+              bg: "primary",
+              _indeterminate: { width: "33.33%" },
+              _forcedColors: { backgroundColor: "Highlight" },
+            },
+          },
+          variants: {
+            size: {
+              sm: { track: { height: "6px" }, label: { fontSize: "sm" } },
+              md: { track: { height: "10px" }, label: { fontSize: "md" } },
+              lg: { track: { height: "14px" }, label: { fontSize: "lg" } },
+            },
+          },
+          defaultVariants: { size: "md" },
+        },
+        collapsible: {
+          slots: ["root", "trigger", "content"],
+          base: {
+            root: { color: "foreground", fontFamily: "{fonts.body}" },
+            trigger: {
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              maxWidth: "100%",
+              paddingInline: "12px",
+              border: "1px solid {colors.outline}",
+              rounded: "md",
+              bg: "surface",
+              color: "foreground",
+              cursor: "pointer",
+              fontWeight: "medium",
+              _open: { bg: "highlight" },
+              _focusVisible: {
+                outline: "3px solid {colors.primary}",
+                outlineOffset: "3px",
+              },
+              _disabled: { opacity: "disabled", cursor: "not-allowed" },
+            },
+            content: { paddingBlockStart: "12px" },
+          },
+          variants: {
+            size: {
+              sm: { trigger: { minH: "control.sm", fontSize: "sm" } },
+              md: { trigger: { minH: "control.md", fontSize: "md" } },
+              lg: { trigger: { minH: "control.lg", fontSize: "lg" } },
+            },
+          },
+          defaultVariants: { size: "md" },
+        },
         "radio-group": {
           slots: ["root", "label", "items", "item", "itemControl", "itemText"],
           base: {
@@ -865,6 +987,8 @@ export function presetShadcn(): Preset {
       ":where([data-rd-theme])": { bg: "surface", color: "foreground" },
     },
     conditions: {
+      pressed: '&[data-state="on"]',
+      indeterminate: '&[data-state="indeterminate"]',
       hover: "&:hover",
       active: "&:active",
       focus: "&:focus",

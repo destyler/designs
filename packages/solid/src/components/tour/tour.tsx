@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { createMemo, onCleanup, createEffect, untrack } from 'solid-js';
 import { useTour } from '@destyler-kit/solid/tour';
@@ -20,7 +20,7 @@ export function Tour(props: TourProps) {
   const readyRoot = createMemo(() => resolveRootApi(props.rootProps,'rd-component rd-tour'))
   createEffect(() => { const callback=props.rootRef;const cleanup=untrack(()=>attachRootRef(callback,wrapper));if(cleanup)onCleanup(cleanup) })
   return (
-    <div class={readyRoot().className} {...readyRoot().attributes} ref={wrapper}>
+    <div class={readyRoot().className} {...readyRoot().attributes} {...resolveRecipeApi("tour", { size: props.size })} ref={wrapper}>
       <button type="button" aria-haspopup="dialog" class={resolveSlotClass(props.slotProps, 'trigger', 'rd-tour-start')} onClick={event => session.start(dialog, event.currentTarget, api().start)}>
         {tourLabel(props.label)}
       </button>
@@ -32,8 +32,8 @@ export function Tour(props: TourProps) {
         <h2 class={resolveSlotClass(props.slotProps, 'title')} {...api().getTitleProps()}>{step().title}</h2>
         <p class={resolveSlotClass(props.slotProps, 'description')} {...api().getDescriptionProps()}>{step().description}</p>
         <div class={resolveSlotClass(props.slotProps, 'actions', 'rd-tour-actions')}>
-          <button class={resolveSlotClass(props.slotProps, 'backTrigger')} {...api().getActionTriggerProps({ action: { label: 'Back', action: 'prev' } })}>Back</button>
-          <button class={resolveSlotClass(props.slotProps, 'nextTrigger')} {...action()}>{api().lastStep ? 'Finish' : 'Next'}</button>
+          <button data-rd-slot="tour-back" class={resolveSlotClass(props.slotProps, 'backTrigger')} {...api().getActionTriggerProps({ action: { label: 'Back', action: 'prev' } })}>Back</button>
+          <button data-rd-slot="tour-next" class={resolveSlotClass(props.slotProps, 'nextTrigger')} {...action()}>{api().lastStep ? 'Finish' : 'Next'}</button>
         </div>
       </dialog>
     </div>

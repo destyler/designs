@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { computed, nextTick, useId } from 'vue'
 import { Field as UI } from '@destyler-kit/vue'
 import { fieldText } from './model'
@@ -23,7 +23,7 @@ async function onInput(event: Event) {
 </script>
 
 <template>
-  <UI.Root :class="resolveSlotClass(props.slotProps,'root','rd-component rd-field')" :ids="text.ids" :disabled="disabled" :required="required"
+  <UI.Root v-bind="resolveRecipeApi('field', props)" :class="resolveSlotClass(props.slotProps,'root','rd-component rd-field')" :ids="text.ids" :disabled="disabled" :required="required"
     :read-only="readOnly" :invalid="Boolean(text.error)">
     <UI.Label :class="resolveSlotClass(props.slotProps,'label')">{{ text.label }}</UI.Label>
     <UI.Input :class="resolveSlotClass(props.slotProps,'input')" :model-value="value ?? initial" :name="name" :type="type" :placeholder="placeholder" :autocomplete="autoComplete"

@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { useId } from 'react'
 import { Field as UI } from '@destyler-kit/react'
 import { fieldText } from './model'
@@ -6,10 +6,10 @@ import type { FieldProps } from './types'
 
 export function Field({
   label, description, error, disabled, required, readOnly, onValueChange,
-  value, defaultValue, slotProps, name, type, placeholder, autoComplete
+  value, defaultValue, slotProps, name, type, placeholder, autoComplete, size
 }: FieldProps) {
   const text = fieldText(useId(), label, description, error)
-  return <UI.Root className={resolveSlotClass(slotProps,'root','rd-component rd-field')} ids={text.ids} disabled={disabled}
+  return <UI.Root {...resolveRecipeApi('field', { size })} className={resolveSlotClass(slotProps,'root','rd-component rd-field')} ids={text.ids} disabled={disabled}
     required={required} readOnly={readOnly} invalid={Boolean(text.error)}>
     <UI.Label className={resolveSlotClass(slotProps,'label')}>{text.label}</UI.Label>
     <UI.Input className={resolveSlotClass(slotProps,'input')} name={name} type={type} placeholder={placeholder} autoComplete={autoComplete} {...value === undefined ? { defaultValue } : { value }}

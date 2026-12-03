@@ -25,6 +25,11 @@ await cp(
   join(root, "system/src/recipe-contract.ts"),
   join(stage, "system/src/recipe-contract.ts"),
 )
+await cp(
+  join(root, "system/src/contracts"),
+  join(stage, "system/src/contracts"),
+  { recursive: true },
+)
 for (const name of await readdir(shared)) {
   if (name.endsWith(".css") || name === "themes")
     await cp(join(shared, name), join(stage, name), { recursive: true })

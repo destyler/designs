@@ -1,9 +1,10 @@
 import type {
   ReadySlotProps,
+  ReadyRecipeOptions,
   PaginationSlot,
 } from "../../styled-system/recipe-contract"
 
-export type PaginationProps = {
+export type PaginationProps = ReadyRecipeOptions & {
   slotProps?: ReadySlotProps<PaginationSlot>
   /** Accessible name of this navigation landmark. */
   label: string

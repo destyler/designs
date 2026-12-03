@@ -8,6 +8,8 @@ import {
 } from "../packages/system/dist/index.js"
 import shadcn, { presetShadcn } from "../packages/presets/shadcn/dist/index.js"
 import { readFileSync } from "node:fs"
+import { build } from "esbuild"
+import { fileURLToPath } from "node:url"
 
 const base = () => ({ presets: [presetShadcn()] })
 test("preset CSS is deterministic and identical to prebuilt artifact", () => {
@@ -176,10 +178,34 @@ test("system itself installs no visual preset", () => {
 })
 
 test("compiler anatomy and finite variant contracts match every migrated Ready family", async () => {
+  // Bundle the actual TypeScript source fixture for Node; preserve normal
+  // .js imports for the independent packed TypeScript consumers.
+  const source = await build({
+    entryPoints: [
+      fileURLToPath(
+        new URL(
+          "../artifacts/ready-source/system/src/recipe-contract.ts",
+          import.meta.url,
+        ),
+      ),
+    ],
+    bundle: true,
+    write: false,
+    format: "esm",
+    platform: "node",
+  })
   const { readyRecipeContracts: adapterContracts, resolveRecipeApi } =
-    await import("../artifacts/ready-source/system/src/recipe-contract.ts")
+    await import(
+      "data:text/javascript;base64," +
+        Buffer.from(source.outputFiles[0].text).toString("base64")
+    )
   assert.deepEqual(readyRecipeContracts, adapterContracts)
   const preset = presetShadcn()
+  assert.equal(Object.keys(adapterContracts).length, 45)
+  assert.deepEqual(
+    Object.keys(preset.theme.slotRecipes).sort(),
+    Object.keys(adapterContracts).sort(),
+  )
   for (const [name, contract] of Object.entries(adapterContracts)) {
     assert.deepEqual(preset.theme.slotRecipes[name].slots, contract.slots)
     const attrs = resolveRecipeApi(name, {})
@@ -217,5 +243,30 @@ test("compiler anatomy and finite variant contracts match every migrated Ready f
   assert.equal(
     resolveRecipeApi("select", { variant: "solid" })["data-rd-variant"],
     "outline",
+  )
+})
+
+test("standalone recipes are independent of registered Destyler UI anatomy", () => {
+  const standalone = createSystem({
+    theme: {
+      slotRecipes: {
+        select: {
+          slots: ["control"],
+          base: { control: { color: "red", "&:hover": { color: "blue" } } },
+        },
+      },
+    },
+  })
+  const css = standalone.generateCSS()
+  assert.match(css, /data-rd-recipe="select"/)
+  assert.match(css, /data-part="control"\]:hover\{color:blue/)
+  assert.doesNotMatch(css, /\.rd-component/)
+  assert.throws(
+    () =>
+      createSystem({
+        ...base(),
+        theme: { slotRecipes: { select: { slots: ["control"] } } },
+      }),
+    /anatomy mismatch/,
   )
 })

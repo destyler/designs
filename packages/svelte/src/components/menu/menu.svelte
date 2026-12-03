@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
+  import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract.js'
   import { Menu as Primitive } from '@destyler-kit/svelte/menu'
   import { allowMenuTab, emitMenuSelection, matchMenuClick, menuPosition, prepareMenu, preserveMenuOutsideFocus } from './model.js'
 import type { MenuProps } from './types.js'
 
-  let { trigger, items, onSelect, onOpenChange, slotProps }: MenuProps = $props()
+  let { trigger, items, onSelect, onOpenChange, slotProps, size }: MenuProps = $props()
   const id = $props.id()
   const entries = $derived(prepareMenu(trigger, items, id))
 </script>
@@ -15,7 +15,7 @@ import type { MenuProps } from './types.js'
   <Primitive.Context>
     {#snippet render(api)}
       <!-- svelte-ignore a11y_no_static_element_interactions (captures bubbled primitive menu events) -->
-      <div class={resolveSlotClass(slotProps, 'root', 'rd-component rd-menu')} onclickcapture={event => matchMenuClick(event, api())} onkeydowncapture={allowMenuTab}>
+      <div class={resolveSlotClass(slotProps, 'root', 'rd-component rd-menu')} {...resolveRecipeApi("menu", { size })} onclickcapture={event => matchMenuClick(event, api())} onkeydowncapture={allowMenuTab}>
         <Primitive.Trigger class={resolveSlotClass(slotProps, 'trigger')} disabled={entries.every(item => item.disabled)}>
           {trigger}<span aria-hidden="true">⌄</span>
         </Primitive.Trigger>

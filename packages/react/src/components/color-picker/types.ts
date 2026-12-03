@@ -1,9 +1,12 @@
 import type {
   ReadySlotProps,
+  ReadySize,
   ColorPickerSlot,
 } from "../../styled-system/recipe-contract"
 
 export interface ColorPickerProps {
+  /** Visual control density. Does not change the native value. */
+  size?: ReadySize
   slotProps?: ReadySlotProps<ColorPickerSlot>
   label: string
   /** An opaque color in #RRGGBB format, when controlled. */

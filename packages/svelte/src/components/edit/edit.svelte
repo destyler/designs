@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { resolveSlotClass } from '../../styled-system/recipe-contract.js'
+  import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract.js'
   import { useEdit } from '@destyler-kit/svelte/edit';
   import { createEditInput, editNativeHandlers, editOptions, editPresentation, isComposingEditInput } from './model.js'
 import type { EditProps } from './types.js';
@@ -11,7 +11,7 @@ import type { EditProps } from './types.js';
     onInteractOutside: input.interactOutside, finalFocusEl: input.finalFocus, onValueCommit: ({ value }) => props.onValueCommit?.(value) }));
 </script>
 
-<div {...api().getRootProps()} class={resolveSlotClass(props.slotProps, 'root', 'rd-component rd-edit')}>
+<div {...api().getRootProps()} {...resolveRecipeApi('edit', props)} class={resolveSlotClass(props.slotProps, 'root', 'rd-component rd-edit')}>
   <label class={resolveSlotClass(props.slotProps, 'label')} {...api().getLabelProps()}>{props.label}</label>
   <div class={resolveSlotClass(props.slotProps, 'area')} {...api().getAreaProps()}>
     <span class={resolveSlotClass(props.slotProps, 'preview')} {...editPresentation(api().getPreviewProps())}>{api().valueText}</span>

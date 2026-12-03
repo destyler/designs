@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { computed, useId, ref, watch } from 'vue'
 import { Popover as Primitive } from '@destyler-kit/vue'
@@ -21,7 +21,7 @@ watch([()=>props.rootRef,wrapper],([callback,node],_,onCleanup)=>{const cleanup=
 </script>
 
 <template>
-  <div :class="readyRoot.className" v-bind="readyRoot.attributes" ref="wrapper">
+  <div :class="readyRoot.className" v-bind="{ ...readyRoot.attributes, ...resolveRecipeApi('popover', { size: props.size }) }" ref="wrapper">
     <Primitive.Root :open="open" :default-open="defaultOpen" :modal="false" :portalled="false"
       :positioning="popoverPositioning" :ids="ids" @open-change="change">
       <Primitive.Trigger :class="resolveSlotClass(props.slotProps, 'trigger', 'rd-button')">{{ text.trigger }}</Primitive.Trigger>

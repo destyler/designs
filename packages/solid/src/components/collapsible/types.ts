@@ -1,9 +1,10 @@
 import type {
   ReadySlotProps,
+  ReadyRecipeOptions,
   CollapsibleSlot,
 } from "../../styled-system/recipe-contract"
 
-export type CollapsibleProps = {
+export type CollapsibleProps = ReadyRecipeOptions & {
   slotProps?: ReadySlotProps<CollapsibleSlot>
   trigger: string
   open?: boolean

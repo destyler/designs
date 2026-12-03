@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { createMemo, createUniqueId, Show, type JSX, createEffect, onCleanup, untrack } from 'solid-js'
 import { Popover as Primitive } from '@destyler-kit/solid/popover'
@@ -14,7 +14,7 @@ export function Popover(props: PopoverProps & { children?: JSX.Element }) {
   let wrapper: HTMLDivElement | undefined
   const readyRoot = createMemo(() => resolveRootApi(props.rootProps,'rd-component rd-popover'))
   createEffect(() => { const callback=props.rootRef;const cleanup=untrack(()=>attachRootRef(callback,wrapper));if(cleanup)onCleanup(cleanup) })
-  return <div class={readyRoot().className} {...readyRoot().attributes} ref={wrapper}>
+  return <div class={readyRoot().className} {...readyRoot().attributes} {...resolveRecipeApi("popover", { size: props.size })} ref={wrapper}>
     <Primitive.Root open={props.open} defaultOpen={props.defaultOpen} modal={false} portalled={false}
       positioning={popoverPositioning} ids={ids} onOpenChange={event => props.onOpenChange?.(event.open)}>
       <Primitive.Trigger class={resolveSlotClass(props.slotProps, 'trigger', 'rd-button')}>{text().trigger}</Primitive.Trigger>

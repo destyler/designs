@@ -1,5 +1,6 @@
 import type {
   ReadySlotProps,
+  ReadySize,
   FileUploadSlot,
 } from "../../styled-system/recipe-contract"
 
@@ -8,6 +9,8 @@ import type {
  * Read accepted files via onFilesChange; there is no name, required, or automatic form reset.
  */
 export interface FileUploadProps {
+  /** Visual control density. Does not change the native value. */
+  size?: ReadySize
   slotProps?: ReadySlotProps<FileUploadSlot>
   label: string
   triggerLabel?: string

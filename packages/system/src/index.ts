@@ -1,4 +1,3 @@
-import { readyRecipeContracts } from "./recipe-contract.js"
 export * from "./recipe-contract.js"
 
 /** Build-time design system, independent of rendering frameworks. */
@@ -56,7 +55,24 @@ export interface SystemPlugin {
 }
 export const definePlugin = <const T extends SystemPlugin>(plugin: T): T =>
   plugin
+/** Optional consumer anatomy contract. The generic engine does not reserve UI component names. */
+export interface RecipeContract {
+  slots: readonly string[]
+  targets?: Readonly<Record<string, string>>
+  variants: Readonly<Record<string, readonly string[]>>
+  defaults: Readonly<Record<string, string>>
+}
+export interface RecipeScope {
+  /** Selector prefix for the component root; empty by default. */
+  root?: string
+  /** Scope boundary for nested component instances. */
+  boundary?: string
+}
 export interface Config {
+  recipeContracts?: Readonly<Record<string, RecipeContract>>
+  recipeScope?: RecipeScope
+  /** Nonvisual safety rules appended after CSS transformers. */
+  behaviorGuards?: Record<string, Style>
   plugins?: readonly SystemPlugin[]
   presets?: readonly Preset[]
   theme?: Theme
@@ -291,15 +307,48 @@ export function createSystem(config: Config) {
     }
     if (body) out += selector + "{" + body + "}\n"
     for (const [name, sub] of nested) {
-      if (!name.startsWith("_") || !Object.hasOwn(conditions, name.slice(1)))
-        throw new Error("Unknown condition: " + name)
-      const c = conditions[name.slice(1)]
+      let c: string
+      if (
+        name.startsWith("&") ||
+        name.startsWith("@media ") ||
+        name.startsWith("@container ")
+      ) {
+        if (/[{};]/.test(name))
+          throw new Error("Invalid nested recipe selector: " + name)
+        c = name
+      } else {
+        if (!name.startsWith("_") || !Object.hasOwn(conditions, name.slice(1)))
+          throw new Error("Unknown condition: " + name)
+        c = conditions[name.slice(1)]
+      }
       out += c.startsWith("@")
         ? c + "{\n" + declarations(selector, sub, stack) + "}\n"
         : declarations(c.replaceAll("&", selector), sub, stack)
     }
     return out
   }
+  // Validate opt-in selectors and anatomy without hardcoding adapter names.
+  const safeSelector = (selector: string) => {
+    if (/[{};]/.test(selector) || !selector.trim())
+      throw new Error("Invalid recipe selector: " + selector)
+    return selector
+  }
+  for (const [name, contract] of Object.entries(
+    resolved.recipeContracts ?? {},
+  )) {
+    key(name)
+    for (const [slot, target] of Object.entries(contract.targets ?? {})) {
+      if (!contract.slots.includes(slot))
+        throw new Error("Unknown contract slot: " + name + "." + slot)
+      safeSelector(target)
+    }
+  }
+  const scopePrefix = resolved.recipeScope?.root
+    ? safeSelector(resolved.recipeScope.root)
+    : ""
+  const scopeBoundary = safeSelector(
+    resolved.recipeScope?.boundary ?? "[data-rd-recipe]",
+  )
   const recipes = theme.slotRecipes ?? {}
   for (const [name, recipe] of Object.entries(recipes)) {
     key(name)
@@ -307,8 +356,7 @@ export function createSystem(config: Config) {
     if (slots.size !== recipe.slots.length || !slots.size)
       throw new Error("Invalid slots: " + name)
     for (const slot of slots) key(slot)
-    const canonical =
-      readyRecipeContracts[name as keyof typeof readyRecipeContracts]
+    const canonical = resolved.recipeContracts?.[name]
     if (
       canonical &&
       (canonical.slots.some((slot) => !slots.has(slot)) ||
@@ -343,8 +391,8 @@ export function createSystem(config: Config) {
       validateStyles(variant.css)
     }
     if (canonical) {
-      const variants = canonical.variants as Record<string, readonly string[]>
-      const defaults = canonical.defaults as Record<string, string>
+      const variants = canonical.variants
+      const defaults = canonical.defaults
       if (
         Object.keys(recipe.variants ?? {}).some(
           (axis) => !Object.hasOwn(variants, axis),
@@ -365,8 +413,7 @@ export function createSystem(config: Config) {
     }
   }
   function slotSelector(name: string, slot: string) {
-    const contract =
-      readyRecipeContracts[name as keyof typeof readyRecipeContracts]
+    const contract = resolved.recipeContracts?.[name]
     const targets = contract?.targets as Record<string, string> | undefined
     if (targets && Object.hasOwn(targets, slot)) return targets[slot]
     return (
@@ -418,9 +465,13 @@ export function createSystem(config: Config) {
       if (selected.has(name)) {
         const recipe = recipes[name]
         css +=
-          '@scope (.rd-component[data-rd-recipe="' +
+          "@scope (" +
+          scopePrefix +
+          '[data-rd-recipe="' +
           name +
-          '"]) to (.rd-component){\n'
+          '"]) to (' +
+          scopeBoundary +
+          "){\n"
         const emit = (
           styles: SlotStyles = {},
           when: Record<string, string> = {},
@@ -453,8 +504,11 @@ export function createSystem(config: Config) {
         if (typeof css !== "string")
           throw new Error("Invalid CSS plugin output: " + plugin.name)
       }
-    // Behavior guard is independent of the chosen preset and stays outside visual layers.
-    css += ".rd-component [hidden]{display:none!important;}\n"
+    // Nonvisual rules cannot be removed by a visual CSS transformer.
+    for (const [selector, style] of Object.entries(
+      resolved.behaviorGuards ?? {},
+    ))
+      css += declarations(safeSelector(selector), style)
     return css
   }
   function generateTypes() {

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { computed, useId } from 'vue'
 import { Carousel as Primitive } from '@destyler-kit/vue'
 import { carouselPage, notifyCarouselPage, slideLabel, validateCarousel } from './model'
@@ -16,7 +16,7 @@ function change({ page }: { page: number }) {
 </script>
 
 <template>
-  <Primitive.Root v-if="slides.length" :class="resolveSlotClass(props.slotProps, 'root', 'rd-component rd-carousel')" :aria-label="label" :ids="{ root: rootId }" :slide-count="slides.length"
+  <Primitive.Root v-bind="resolveRecipeApi('carousel', props)" v-if="slides.length" :class="resolveSlotClass(props.slotProps, 'root', 'rd-component rd-carousel')" :aria-label="label" :ids="{ root: rootId }" :slide-count="slides.length"
     :autoplay="false" :loop="false" :slides-per-page="1" @page-change="change">
     <Primitive.Context v-slot="{ page, canScrollPrev, canScrollNext }">
       <Primitive.ItemGroup :class="resolveSlotClass(props.slotProps, 'itemGroup')" aria-live="off">

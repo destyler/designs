@@ -1,4 +1,4 @@
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { useState } from 'react';
 import { useEdit } from '@destyler-kit/react';
 import { createEditInput, editNativeHandlers, editOptions, editPresentation, isComposingEditInput } from './model'
@@ -11,7 +11,7 @@ export function Edit(props: EditProps) {
   const inputProps = api.getInputProps();
 
   return (
-    <div {...api.getRootProps()} className={resolveSlotClass(props.slotProps, 'root', 'rd-component rd-edit')}>
+    <div {...api.getRootProps()} {...resolveRecipeApi('edit', props)} className={resolveSlotClass(props.slotProps, 'root', 'rd-component rd-edit')}>
       <label className={resolveSlotClass(props.slotProps, 'label')} {...api.getLabelProps()}>{props.label}</label>
       <div className={resolveSlotClass(props.slotProps, 'area')} {...api.getAreaProps()}>
         <span className={resolveSlotClass(props.slotProps, 'preview')} {...editPresentation(api.getPreviewProps())}>{api.valueText}</span>

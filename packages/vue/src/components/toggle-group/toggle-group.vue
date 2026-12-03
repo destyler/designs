@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveSlotClass } from '../../styled-system/recipe-contract'
+import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { computed, ref, watch } from 'vue'
 import { ToggleGroup as Primitive } from '@destyler-kit/vue'
@@ -21,7 +21,7 @@ watch([()=>props.rootRef,element],([callback,node],_,onCleanup)=>{const cleanup=
 </script>
 
 <template>
-  <div ref="element" :class="readyRoot.className" v-bind="readyRoot.attributes">
+  <div ref="element" :class="readyRoot.className" v-bind="{ ...readyRoot.attributes, ...resolveRecipeApi('toggle-group', props) }">
     <Primitive.Root :class="resolveSlotClass(props.slotProps,'root')" :aria-label="model.label" :aria-disabled="model.disabled || undefined"
       v-bind="model.disabled ? { tabindex: -1 } : {}"
       multiple roving-focus :model-value="model.value" :default-value="model.defaultValue"
