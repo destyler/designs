@@ -1,0 +1,1 @@
+{"extends":"../../ready/react/tsconfig.json","include":["*.tsx"]}

@@ -1,0 +1,143 @@
+import test from "node:test"
+import assert from "node:assert/strict"
+import { readFile, readdir } from "node:fs/promises"
+import { execFileSync } from "node:child_process"
+import { dirname, join, relative } from "node:path"
+import { presetPackages } from "../scripts/preset-packages.ts"
+
+test("each framework owns an independent private npm workspace and all component sources", async () => {
+  const files = execFileSync("git", ["ls-files"], { encoding: "utf8" })
+    .trim()
+    .split("\n")
+  for (const retired of [
+    "docs/",
+    "src/",
+    "packages/ready/",
+    "packages/css-only/",
+    "packages/vanilla-extract/",
+    "packages/preset-shadcn/",
+  ]) {
+    assert.ok(
+      !files.some((file) => file.startsWith(retired)),
+      retired + " must not reappear",
+    )
+  }
+  for (const framework of ["react", "vue", "solid", "svelte"]) {
+    const dir = join("packages", framework)
+    const manifest = JSON.parse(
+      await readFile(join(dir, "package.json"), "utf8"),
+    )
+    assert.equal(manifest.name, "@destyler-ui/" + framework)
+    assert.equal(manifest.private, true)
+    assert.ok(manifest.exports["."])
+    assert.deepEqual(
+      Object.keys(manifest.peerDependencies).filter((name) =>
+        name.startsWith("@destyler-kit/"),
+      ),
+      ["@destyler-kit/" + framework],
+    )
+    const ext = framework === "react" || framework === "solid" ? "tsx" : "ts"
+    const barrel = await readFile(join(dir, "src", "index." + ext), "utf8")
+    const names = [
+      ...barrel.matchAll(
+        /^export (?:\{ (?:default as )?([A-Z]\w+) \} from |function ([A-Z]\w+)\()/gm,
+      ),
+    ].map((match) => match[1] ?? match[2])
+    assert.equal(new Set(names).size, 45, framework + " component families")
+    assert.doesNotMatch(barrel, /^export function /m, "entry point is a barrel")
+    const componentRoot = join(dir, "src", "components")
+    const families = (
+      await readdir(componentRoot, { withFileTypes: true })
+    ).filter((item) => item.isDirectory())
+    assert.equal(families.length, 45, framework + " component folders")
+    const componentExt =
+      framework === "react" || framework === "solid" ? "tsx" : framework
+    for (const family of families) {
+      const name = family.name
+      const files = await readdir(join(componentRoot, name))
+      assert.ok(files.includes("index.ts"), framework + "/" + name + " barrel")
+      assert.ok(
+        files.includes("types.ts"),
+        framework + "/" + name + " owns its public Props",
+      )
+      const barrel = await readFile(
+        join(componentRoot, name, "index.ts"),
+        "utf8",
+      )
+      assert.match(
+        barrel,
+        /from ["']\.\/types(?:\.js)?["']/,
+        framework + "/" + name + " exports its local types",
+      )
+      assert.ok(
+        manifest.exports["./" + name],
+        framework + "/" + name + " public subpath",
+      )
+      assert.ok(
+        files.includes(name + "." + componentExt),
+        framework + "/" + name + " implementation",
+      )
+    }
+    async function verifyFixture(directory: string) {
+      for (const entry of await readdir(directory, { withFileTypes: true })) {
+        const sourcePath = join(directory, entry.name)
+        if (entry.isDirectory()) {
+          await verifyFixture(sourcePath)
+          continue
+        }
+        const source = await readFile(sourcePath, "utf8")
+        const fixturePath = join(
+          "artifacts/ready-source",
+          framework,
+          relative(join(dir, "src"), sourcePath),
+        )
+        const fixture = await readFile(fixturePath, "utf8")
+        assert.doesNotMatch(
+          source,
+          /(?:\.\.\/)+shared\//,
+          "framework sources must not import another package’s shared source",
+        )
+        const sharedPath =
+          relative(dirname(fixturePath), "artifacts/ready-source")
+            .split("\\")
+            .join("/") + "/"
+        assert.equal(
+          fixture,
+          source
+            .replace(/(?:\.\.\/)+shared\//g, sharedPath)
+            .replace(/(?:\.\.\/)+system\/src\//g, sharedPath + "system/src/"),
+          framework + "/" + entry.name + " fixture matches real source",
+        )
+      }
+    }
+    await verifyFixture(join(dir, "src"))
+  }
+})
+
+test("presets are grouped as independently named nested workspaces", async () => {
+  const root = JSON.parse(await readFile("package.json", "utf8"))
+  const lock = JSON.parse(await readFile("package-lock.json", "utf8"))
+  const preset = JSON.parse(
+    await readFile("packages/presets/shadcn/package.json", "utf8"),
+  )
+  assert.ok(root.workspaces.includes("packages/presets/*"))
+  assert.ok(presetPackages().includes("presets/shadcn"))
+  assert.equal(preset.name, "@destyler-ui/preset-shadcn")
+  assert.equal(preset.private, true)
+  assert.equal(
+    lock.packages["node_modules/@destyler-ui/preset-shadcn"].resolved,
+    "packages/presets/shadcn",
+  )
+})
+
+test("authored JavaScript is limited to Svelte configuration compatibility", () => {
+  const files = execFileSync("git", ["ls-files"], { encoding: "utf8" })
+    .trim()
+    .split("\n")
+  const javascript = files.filter((file) => /\.(?:mjs|cjs|js)$/.test(file))
+  assert.deepEqual(javascript.sort(), [
+    "examples/ready/svelte/svelte.config.js",
+    "examples/storybook/frameworks/svelte.config.js",
+    "packages/svelte/src/svelte.config.js",
+  ])
+})

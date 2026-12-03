@@ -1,4 +1,4 @@
-import type { ToastMessage } from '../../packages/shared/Toast'
+import type { ToastMessage } from '../../packages/react/src/components/toast/types'
 
 export type Demo = {
   args: object

@@ -1,4 +1,4 @@
-import { mount } from 'svelte'
-import Fixture from './SvelteFixture.svelte'
+import { mount } from "svelte"
+import Fixture from "./SvelteFixture.svelte"
 
-mount(Fixture, { target: document.querySelector('#app')! })
+mount(Fixture, { target: document.querySelector("#app")! })

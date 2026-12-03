@@ -2,8 +2,7 @@ import type { Demo } from './demo-types'
 import type { Framework } from './host'
 
 const packageName = '@destyler-ui'
-const implementationRevision = '49410c2e5b6bf5750bbd44461a216c4daafda964'
-const barrelComponents = new Set(['Checkbox', 'Select', 'Dialog'])
+const implementationRevision = '7cbe3efa305193e1e922648f60cef5bf91bfdf97'
 const indent = (code: string, spaces: number) => code.split('\n').map(line => line ? ' '.repeat(spaces) + line : line).join('\n')
 const literal = (value: unknown) => JSON.stringify(value, null, 2)
 const attrText = (value: string) => text(value).replace(/"/g, '&quot;')
@@ -17,10 +16,9 @@ export function getInstallUrl(): string {
 
 export function getImplementationUrl(name: string, framework: Framework): string {
   const folder = framework.toLowerCase()
-  const file = framework === 'Vue' ? `${name}.vue`
-    : framework === 'Svelte' ? `${name}.svelte`
-      : barrelComponents.has(name) ? 'index.tsx' : `${name}.tsx`
-  return `https://github.com/destyler/designs/blob/${implementationRevision}/packages/${folder}/src/${file}`
+  const family = name.replace(/([A-Z]+)([A-Z][a-z])/g, '$1-$2').replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()
+  const extension = framework === 'Vue' ? 'vue' : framework === 'Svelte' ? 'svelte' : 'tsx'
+  return `https://github.com/destyler/designs/blob/${implementationRevision}/packages/${folder}/src/components/${family}/${family}.${extension}`
 }
 
 export function getUsageSource(name: string, framework: Framework, demo: Demo): string {

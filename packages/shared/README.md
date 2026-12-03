@@ -27,12 +27,11 @@ div also accept `rootProps` and `rootRef` for that wrapper, not the native
 input or trigger. Checkbox and Switch additionally accept `inputRef` (native
 checkbox input); Select and Dialog accept `triggerRef` (native button), both
 with null on callback replacement/unmount. See the [API coverage](https://github.com/destyler/designs/blob/9e24d77df753e0451617b046c2e489c29322c86a/docs/ready-component-coverage.md)
-for the exact family matrix; the four pilot size recipes are Checkbox, Switch,
-Select and Dialog, not every component. QRCode's numeric size is separate.
+for the exact family matrix; the eight size recipes are Checkbox, Switch, Select, Dialog, RadioGroup, Slider, NumberInput and Combobox, not every component. Slider and RadioGroup support horizontal/vertical orientation with native keyboard behavior. Select also supports `variant="outline" | "filled"`, Checkbox `variant="solid" | "outline"`. QRCode's numeric size is separate.
 
 ```tsx
 <Select label="Workspace" options={[{ label: 'Studio', value: 'studio' }]}
-  defaultValue="studio" size="sm"
+  defaultValue="studio" size="sm" variant="filled"
   slotProps={{ trigger: { className: 'workspace-trigger' } }}
   rootProps={{ id: 'workspace' }}
   triggerRef={button => { /* keep native button for focus */ }} />
@@ -142,8 +141,8 @@ Toaster, since the underlying region ID is fixed by placement.
 Nested Escape ownership and browser/screen-reader acceptance are not part of
 this implementation checkpoint.
 
-Run `node scripts/ready.mjs dev react` (or vue, solid, svelte). Open the URL printed
-by Vite. Run `node scripts/ready.mjs build` for four static demos under artifacts/ready.
+Run `node scripts/ready.ts dev react` (or vue, solid, svelte). Open the URL printed
+by Vite. Run `node scripts/ready.ts build` for four static demos under artifacts/ready.
 Serve artifacts/ready with any static server to use the cross-framework links.
 
 ## Consuming the private source package
@@ -240,16 +239,16 @@ Real-browser form reset and full form-library integration still need validation.
 These commands run from a checkout of the **repository root** with its dependencies
 installed (`npm ci`). They are not scripts shipped inside the packed package.
 
-- `node scripts/verify-ready-clean-consumers.mjs --documented` (installs and builds the exact quickstart examples)
+- `node scripts/verify-ready-clean-consumers.ts --documented` (installs and builds the exact quickstart examples)
 
-- `node scripts/verify-ready-clean-consumers.mjs` (opt-in registry access; fresh npm-installed consumers in `/tmp`, four Vite builds and type checks; see [verification report](https://github.com/destyler/designs/blob/9e24d77df753e0451617b046c2e489c29322c86a/docs/ready-clean-consumer-verification.md))
+- `node scripts/verify-ready-clean-consumers.ts` (opt-in registry access; fresh npm-installed consumers in `/tmp`, four Vite builds and type checks; see [verification report](https://github.com/destyler/designs/blob/9e24d77df753e0451617b046c2e489c29322c86a/docs/ready-clean-consumer-verification.md))
 
-- `node --test test/ready-*.test.mjs`
+- `node --test test/ready-*.test.ts`
 - `node node_modules/typescript/bin/tsc -p examples/ready/react/tsconfig.json`
 - `node node_modules/typescript/bin/tsc -p examples/ready/solid/tsconfig.json`
 - `node node_modules/vue-tsc/bin/vue-tsc.js -p examples/ready/vue/tsconfig.json`
 - `node node_modules/svelte-check/bin/svelte-check --tsconfig examples/ready/svelte/tsconfig.json`
-- `node scripts/ready.mjs build`
+- `node scripts/ready.ts build`
 
 The focused tests exercise real compiled components in simulated DOMs and
 check theme contracts. They cover duplicate IDs across scopes, form names,

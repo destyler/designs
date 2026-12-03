@@ -1,5 +1,5 @@
 import { createRoot } from 'react-dom/client'
-import { Toast } from '../../../artifacts/ready-source/react/Toast'
+import { Toast } from '../../../artifacts/ready-source/react/components/toast/toast'
 import { controller, expose } from './state'
 
 const root = createRoot(document.querySelector('#app')!)

@@ -218,3 +218,25 @@
   :scope[data-rd-size="sm"] [data-scope="dialog"][data-part="content"] { width:min(320px,100%); padding:16px; }
   :scope[data-rd-size="lg"] [data-scope="dialog"][data-part="content"] { width:min(640px,100%); padding:32px; }
 }
+
+/* Finite appearance options are also usable with the temporary legacy theme. */
+@scope (.rd-component[data-rd-recipe="select"]) to (.rd-component) {
+  :scope[data-rd-variant="filled"] [data-scope="select"][data-part="trigger"] { background:var(--rd-bg,#f8fafc); border-color:var(--rd-border,#7b8799); }
+}
+@scope (.rd-component[data-rd-recipe="checkbox"]) to (.rd-component) {
+  :scope[data-rd-variant="outline"] [data-scope="checkbox"][data-part="control"][data-state="checked"] { background:var(--rd-surface,#fff); color:var(--rd-accent,#3155d9); border-color:var(--rd-accent,#3155d9); }
+}
+
+/* Legacy bridge for size props while the complete preset is migrated. */
+@scope (.rd-component[data-rd-recipe="number-input"]) to (.rd-component) {
+  :scope[data-rd-size="sm"] :is([data-part="input"],[data-part="increment-trigger"],[data-part="decrement-trigger"]) { min-height:32px; }
+  :scope[data-rd-size="lg"] :is([data-part="input"],[data-part="increment-trigger"],[data-part="decrement-trigger"]) { min-height:52px; }
+}
+@scope (.rd-component[data-rd-recipe="combobox"]) to (.rd-component) {
+  :scope[data-rd-size="sm"] :is([data-part="input"],[data-part="trigger"],[data-part="clear-trigger"]) { min-block-size:32px; }
+  :scope[data-rd-size="lg"] :is([data-part="input"],[data-part="trigger"],[data-part="clear-trigger"]) { min-block-size:52px; }
+}
+@scope (.rd-component[data-rd-recipe="radio-group"]) to (.rd-component) {
+  :scope[data-rd-size="sm"] [data-part="item-control"] { width:16px;height:16px; }
+  :scope[data-rd-size="lg"] [data-part="item-control"] { width:24px;height:24px; }
+}

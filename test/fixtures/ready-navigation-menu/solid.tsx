@@ -1,5 +1,5 @@
 import { render } from 'solid-js/web'
-import { NavigationMenu } from '../../../artifacts/ready-source/solid/NavigationMenu'
+import { NavigationMenu } from '../../../artifacts/ready-source/solid/components/navigation-menu/navigation-menu'
 import { items, record } from './state'
 
 render(() => <main>

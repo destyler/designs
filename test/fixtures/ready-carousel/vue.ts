@@ -1,4 +1,4 @@
-import { createApp } from 'vue'
-import Fixture from './VueFixture.vue'
+import { createApp } from "vue"
+import Fixture from "./VueFixture.vue"
 
-createApp(Fixture).mount('#app')
+createApp(Fixture).mount("#app")

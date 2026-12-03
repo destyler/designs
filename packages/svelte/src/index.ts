@@ -1,66 +1,91 @@
-export { default as Checkbox } from './Checkbox.svelte'
-export { default as Select } from './Select.svelte'
-export { default as Dialog } from './Dialog.svelte'
+export { Checkbox } from "./components/checkbox/index.js"
+export type { CheckboxProps } from "./components/checkbox/index.js"
+export { Select } from "./components/select/index.js"
+export type { SelectProps, Option } from "./components/select/index.js"
+export { Dialog } from "./components/dialog/index.js"
+export type { DialogProps } from "./components/dialog/index.js"
 
-export { default as Switch } from './Switch.svelte'
-export { default as Progress } from './Progress.svelte'
-export { default as Collapsible } from './Collapsible.svelte'
-export { default as Pagination } from './Pagination.svelte'
-export { default as Tabs } from './Tabs.svelte'
-export { default as Toggle } from './Toggle.svelte'
-export { default as Separator } from './Separator.svelte'
-export { default as Fieldset } from './Fieldset.svelte'
-export { default as Avatar } from './Avatar.svelte'
-export { default as AspectRatio } from './AspectRatio.svelte'
-export { default as Breadcrumbs } from './Breadcrumbs.svelte'
-export { default as RadioGroup } from './RadioGroup.svelte'
-export { default as Field } from './Field.svelte'
-export { default as Label } from './Label.svelte'
-export { default as NumberInput } from './NumberInput.svelte'
-export { default as Slider } from './Slider.svelte'
-export { default as FileUpload } from './FileUpload.svelte'
-export { default as OTPInput } from './OTPInput.svelte'
-export { default as ScrollArea } from './ScrollArea.svelte'
-export { default as Collapse } from './Collapse.svelte'
-export { default as Splitter } from './Splitter.svelte'
-export { default as Steps } from './Steps.svelte'
-export { default as Carousel } from './Carousel.svelte'
-export { default as Calendar } from './Calendar.svelte'
-export type { CalendarProps } from '../../shared/Calendar'
-export { default as Combobox } from './Combobox.svelte'
-export type { ComboboxProps, ComboboxOption } from '../../shared/Combobox'
-export { default as Dynamic } from './Dynamic.svelte'
-export type { DynamicProps } from '../../shared/Dynamic'
-export { default as NavigationMenu } from './NavigationMenu.svelte'
-export type { NavigationMenuProps, NavigationMenuItem, NavigationMenuLink, NavigationMenuGroup } from '../../shared/NavigationMenu'
-export { default as Tree } from './Tree.svelte'
-export type { TreeProps, TreeNode } from '../../shared/Tree'
-export { default as Popover } from './Popover.svelte'
-export type { PopoverProps } from '../../shared/Popover'
-export { default as Tooltip } from './Tooltip.svelte'
-export type { TooltipProps } from '../../shared/Tooltip'
-export { default as HoverCard } from './HoverCard.svelte'
-export type { HoverCardProps } from '../../shared/HoverCard'
-export { default as Menu } from './Menu.svelte'
-export type { MenuProps, MenuItem } from '../../shared/Menu'
-export { default as FloatingPanel } from './FloatingPanel.svelte'
-export type { FloatingPanelProps } from '../../shared/FloatingPanel'
-export { default as Toast } from './Toast.svelte'
-export type { ToastProps, ToastController, ToastMessage } from '../../shared/Toast'
-export { default as Tour } from './Tour.svelte'
-export type { TourProps, TourStep, TourOutcome } from '../../shared/Tour'
-export { createToastController } from '../../shared/Toast'
-export { default as Clipboard } from './Clipboard.svelte'
-export type { ClipboardProps } from '../../shared/Clipboard'
-export { default as Edit } from './Edit.svelte'
-export type { EditProps } from '../../shared/Edit'
-export { default as QRCode } from './QRCode.svelte'
-export type { QRCodeProps } from '../../shared/QRCode'
-export { default as ToggleGroup } from './ToggleGroup.svelte'
-export type { ToggleGroupProps, ToggleGroupItem } from '../../shared/ToggleGroup'
-export { default as ColorPicker } from './ColorPicker.svelte'
-export type { ColorPickerProps } from '../../shared/ColorPicker'
-export { default as Signature } from './Signature.svelte'
-export type { SignatureProps } from '../../shared/Signature'
-export { default as Timer } from './Timer.svelte'
-export type { TimerProps } from '../../shared/Timer'
+export { Switch } from "./components/switch/index.js"
+export type { SwitchProps } from "./components/switch/index.js"
+export { Progress } from "./components/progress/index.js"
+export { Collapsible } from "./components/collapsible/index.js"
+export { Pagination } from "./components/pagination/index.js"
+export { Tabs } from "./components/tabs/index.js"
+export { Toggle } from "./components/toggle/index.js"
+export { Separator } from "./components/separator/index.js"
+export { Fieldset } from "./components/fieldset/index.js"
+export { Avatar } from "./components/avatar/index.js"
+export { AspectRatio } from "./components/aspect-ratio/index.js"
+export { Breadcrumbs } from "./components/breadcrumbs/index.js"
+export { RadioGroup } from "./components/radio-group/index.js"
+export { Field } from "./components/field/index.js"
+export { Label } from "./components/label/index.js"
+export { NumberInput } from "./components/number-input/index.js"
+export { Slider } from "./components/slider/index.js"
+export { FileUpload } from "./components/file-upload/index.js"
+export { OTPInput } from "./components/otp-input/index.js"
+export { ScrollArea } from "./components/scroll-area/index.js"
+export { Collapse } from "./components/collapse/index.js"
+export { Splitter } from "./components/splitter/index.js"
+export { Steps } from "./components/steps/index.js"
+export { Carousel } from "./components/carousel/index.js"
+export { Calendar } from "./components/calendar/index.js"
+export type { CalendarProps } from "./components/calendar/index.js"
+export { Combobox } from "./components/combobox/index.js"
+export type {
+  ComboboxProps,
+  ComboboxOption,
+} from "./components/combobox/index.js"
+export { Dynamic } from "./components/dynamic/index.js"
+export type { DynamicProps } from "./components/dynamic/index.js"
+export { NavigationMenu } from "./components/navigation-menu/index.js"
+export type {
+  NavigationMenuProps,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuGroup,
+} from "./components/navigation-menu/index.js"
+export { Tree } from "./components/tree/index.js"
+export type { TreeProps, TreeNode } from "./components/tree/index.js"
+export { Popover } from "./components/popover/index.js"
+export type { PopoverProps } from "./components/popover/index.js"
+export { Tooltip } from "./components/tooltip/index.js"
+export type { TooltipProps } from "./components/tooltip/index.js"
+export { HoverCard } from "./components/hover-card/index.js"
+export type { HoverCardProps } from "./components/hover-card/index.js"
+export { Menu } from "./components/menu/index.js"
+export type { MenuProps, MenuItem } from "./components/menu/index.js"
+export { FloatingPanel } from "./components/floating-panel/index.js"
+export type { FloatingPanelProps } from "./components/floating-panel/index.js"
+export { Toast } from "./components/toast/index.js"
+export type {
+  ToastProps,
+  ToastController,
+  ToastMessage,
+} from "./components/toast/index.js"
+export { Tour } from "./components/tour/index.js"
+export type {
+  TourProps,
+  TourStep,
+  TourOutcome,
+} from "./components/tour/index.js"
+export { createToastController } from "./components/toast/model.js"
+export { Clipboard } from "./components/clipboard/index.js"
+export type { ClipboardProps } from "./components/clipboard/index.js"
+export { Edit } from "./components/edit/index.js"
+export type { EditProps } from "./components/edit/index.js"
+export { QRCode } from "./components/qr-code/index.js"
+export type { QRCodeProps } from "./components/qr-code/index.js"
+export { ToggleGroup } from "./components/toggle-group/index.js"
+export type {
+  ToggleGroupProps,
+  ToggleGroupItem,
+} from "./components/toggle-group/index.js"
+export { ColorPicker } from "./components/color-picker/index.js"
+export type { ColorPickerProps } from "./components/color-picker/index.js"
+export { Signature } from "./components/signature/index.js"
+export type { SignatureProps } from "./components/signature/index.js"
+export { Timer } from "./components/timer/index.js"
+export type { TimerProps } from "./components/timer/index.js"
+
+export type * from "./types.js"

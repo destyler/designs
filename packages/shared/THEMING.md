@@ -186,6 +186,6 @@ The example deliberately prioritizes the later utility layer over the library
 selectors; it does not require Tailwind itself. Preserve the ordering when
 combining it with a Tailwind or another utility compilation pipeline, and don't
 import unlayered copies of Ready CSS as well. The packed Vite browser fixture
-`scripts/test-ready-layered-theme-browser.mjs` verifies the computed override
+`scripts/test-ready-layered-theme-browser.ts` verifies the computed override
 on all four framework adapters and a nested unmodified theme. This does not
 claim unrestricted third-party bundler compatibility.

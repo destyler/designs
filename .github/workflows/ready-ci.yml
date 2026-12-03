@@ -32,6 +32,8 @@ jobs:
           cache-dependency-path: package-lock.json
       - name: Install locked dependencies
         run: npm ci --no-audit --no-fund
+      - name: Check TypeScript tooling, lint and formatting
+        run: npm run build:system && npm run check:tooling && npm run lint && npm run format:check
       - name: Run regressions, including packed four-framework consumers
         run: npm run test:ci
       - name: Verify installable System and Presets
@@ -77,6 +79,8 @@ jobs:
         run: npx --no-install playwright install --with-deps --only-shell chromium
       - name: Verify System presets with real Tailwind and four frameworks
         run: npm run test:system:browser
+      - name: Verify internal React composition and packed public API
+        run: node scripts/test-react-compound-browser.ts
       - name: Verify Vite, Webpack and Rspack integration builds and watch mode
         run: npm run test:system:integrations
       - name: Verify usage code and actual component styles
@@ -84,12 +88,15 @@ jobs:
       - name: Verify all four Storybook renderers
         if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
         run: npm run test:storybook
+      - name: Assemble historical browser test fixtures
+        if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
+        run: npm run build:fixture
       - name: Verify Ready Calendar inside Dialog
         if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
-        run: node scripts/test-ready-calendar-dialog-browser.mjs
+        run: node scripts/test-ready-calendar-dialog-browser.ts
       - name: Verify packed consumer product theme isolation
         if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
-        run: node scripts/test-ready-product-theme-browser.mjs
+        run: node scripts/test-ready-product-theme-browser.ts
 
   ui-packages:
     name: Four named UI package consumers
@@ -115,7 +122,7 @@ jobs:
       - name: Install Chromium for Playwright
         run: npx --no-install playwright install --with-deps --only-shell chromium
       - name: Verify independent consumers in Chromium
-        run: node scripts/test-ready-clean-consumer-browser.mjs "$(cat artifacts/ui-consumer-evidence.txt)"
+        run: node scripts/test-ready-clean-consumer-browser.ts "$(cat artifacts/ui-consumer-evidence.txt)"
       - name: Save the four private preview packages for review
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

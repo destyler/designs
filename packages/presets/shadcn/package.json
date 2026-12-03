@@ -24,5 +24,9 @@
     "type": "git",
     "url": "git+https://github.com/destyler/designs.git",
     "directory": "packages/presets/shadcn"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "postbuild": "node ../../../scripts/generate-preset-assets.ts"
   }
 }

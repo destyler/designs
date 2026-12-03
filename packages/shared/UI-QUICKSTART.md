@@ -11,7 +11,7 @@ npm ci
 npm run build:ui -- vue # or react, solid, svelte
 # The command prints the absolute local tarball path and integrity.
 # Substitute the exact printed archive path below.
-node scripts/create-ready-consumer.mjs vue /tmp/destyler-ui-vue-demo /absolute/destyler-ui-vue-0.0.0.tgz --ui
+node scripts/create-ready-consumer.ts vue /tmp/destyler-ui-vue-demo /absolute/destyler-ui-vue-0.0.0.tgz --ui
 cd /tmp/destyler-ui-vue-demo
 npm install
 npm run check
@@ -24,46 +24,57 @@ The generator creates an independent application using the actual archived packa
 ## Package imports
 
 ```tsx
+import { useState } from 'react'
 import { Select } from '@destyler-ui/react'
 import '@destyler-ui/react/theme.css'
 
-<Select label="Workspace" options={[
+export default function App() {
+  const [workspace, setWorkspace] = useState('studio')
+  return <Select label="Workspace" description="Choose your workspace" options={[
   { label: 'Personal', value: 'personal' },
   { label: 'Studio', value: 'studio' },
-]} defaultValue="studio" size="sm"
+]} value={workspace} onValueChange={setWorkspace} size="sm"
   slotProps={{ trigger: { className: 'workspace-trigger' } }} />
+}
 ```
 
 ```vue
 <script setup lang="ts">
+import { ref } from 'vue'
 import { Select } from '@destyler-ui/vue'
 import '@destyler-ui/vue/theme.css'
+const workspace = ref('studio')
 const options = [{ label: 'Personal', value: 'personal' }, { label: 'Studio', value: 'studio' }]
 </script>
 <template>
-  <Select label="Workspace" :options="options" default-value="studio" size="sm"
+  <Select label="Workspace" description="Choose your workspace" :options="options" v-model:value="workspace" size="sm"
     :slot-props="{ trigger: { class: 'workspace-trigger' } }" />
 </template>
 ```
 
 ```tsx
+import { createSignal } from 'solid-js'
 import { Select } from '@destyler-ui/solid'
 import '@destyler-ui/solid/theme.css'
 
-<Select label="Workspace" options={[
+export default function App() {
+  const [workspace, setWorkspace] = createSignal('studio')
+  return <Select label="Workspace" description="Choose your workspace" options={[
   { label: 'Personal', value: 'personal' },
   { label: 'Studio', value: 'studio' },
-]} defaultValue="studio" size="sm"
+]} value={workspace()} onValueChange={setWorkspace} size="sm"
   slotProps={{ trigger: { class: 'workspace-trigger' } }} />
+}
 ```
 
 ```svelte
 <script lang="ts">
   import { Select } from '@destyler-ui/svelte'
   import '@destyler-ui/svelte/theme.css'
+  let workspace = $state('studio')
   const options = [{ label: 'Personal', value: 'personal' }, { label: 'Studio', value: 'studio' }]
 </script>
-<Select label="Workspace" {options} defaultValue="studio" size="sm"
+<Select label="Workspace" description="Choose your workspace" {options} value={workspace} onValueChange={next => workspace = next} size="sm"
   slotProps={{ trigger: { class: 'workspace-trigger' } }} />
 ```
 

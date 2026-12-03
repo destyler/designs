@@ -1,0 +1,25 @@
+export {
+  DialogRoot as Root,
+  DialogPropsProvider as PropsProvider,
+  DialogRootProvider as RootProvider,
+  DialogTrigger as Trigger,
+  DialogBackdrop as Backdrop,
+  DialogPositioner as Positioner,
+  DialogContent as Content,
+  DialogTitle as Title,
+  DialogDescription as Description,
+  DialogCloseTrigger as CloseTrigger,
+  DialogContext as Context,
+  DialogBody as Body,
+} from "./slots"
+export type {
+  DialogRootProps as RootProps,
+  DialogRootProviderProps as RootProviderProps,
+  DialogTriggerProps as TriggerProps,
+  DialogBackdropProps as BackdropProps,
+  DialogPositionerProps as PositionerProps,
+  DialogContentProps as ContentProps,
+  DialogTitleProps as TitleProps,
+  DialogDescriptionProps as DescriptionProps,
+  DialogCloseTriggerProps as CloseTriggerProps,
+} from "./slots"

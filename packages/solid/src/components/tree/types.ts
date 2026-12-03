@@ -1,0 +1,26 @@
+import type {
+  ReadySlotProps,
+  TreeSlot,
+} from "../../styled-system/recipe-contract"
+import type { ReadyRootOptions } from "../../hooks/dom-ref"
+
+export interface TreeNode {
+  /** Stable, globally unique identifier without whitespace. */
+  value: string
+  label: string
+  disabled?: boolean
+  children?: readonly TreeNode[]
+}
+export interface TreeProps extends ReadyRootOptions {
+  slotProps?: ReadySlotProps<TreeSlot>
+  label: string
+  /** Static-shaped tree of at most 250 nodes and eight levels. */
+  items: readonly TreeNode[]
+  expandedValue?: readonly string[]
+  defaultExpandedValue?: readonly string[]
+  /** Ready Tree supports single selection: provide zero or one value. */
+  selectedValue?: readonly string[]
+  defaultSelectedValue?: readonly string[]
+  onExpandedChange?: (value: string[]) => void
+  onSelectionChange?: (value: string[]) => void
+}

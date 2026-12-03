@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Toast from '../../../artifacts/ready-source/svelte/Toast.svelte'
+  import Toast from '../../../artifacts/ready-source/svelte/components/toast/toast.svelte'
   import { controller } from './state'
 </script>
 

@@ -1,8 +1,8 @@
 # System and installable Presets (experimental)
 
-This is a local, private 0.0.0 prototype for Select and Checkbox. Existing
-four-framework UI packages and their legacy CSS remain unchanged. The
-generated CSS is an **alternative** stylesheet for these two components;
+This is a local, private 0.0.0 prototype covering Select, Checkbox, Switch, Dialog, RadioGroup, Slider, NumberInput and Combobox.
+The four-framework UI packages retain their legacy CSS. The generated CSS
+is an **alternative** stylesheet for these eight components;
 do not import the legacy full theme in the same pilot app.
 
 ## Package boundaries
@@ -12,7 +12,7 @@ do not import the legacy full theme in the same pilot app.
   slot/recipe metadata.
 - `@destyler-ui/system`: framework-independent config resolver, design-token
   dictionary, conditions, utility aliases, slot recipe compiler and type output.
-- `@destyler-ui/preset-shadcn`: New York-inspired shadcn visual recipe for the pilot.
+- `@destyler-ui/preset-shadcn`: New York-inspired shadcn visual recipes for the pilot.
 
 These packages are not published. `npm run pack:system` creates two local
 archives, then verifies they install in an independent consumer.
@@ -124,13 +124,17 @@ layers. Resets are opt-in. Do not use a deliberate important override of
 behavior-critical styles.
 
 Recipes have base, variants, defaultVariants and compoundVariants.
-Current Ready adapters expose **only** `sm/md/lg` and default `md` for the
-two pilot recipes. Presets can set values for each independently; arbitrary
-adapter prop extensions (including new variant axes or size keys) are
-rejected rather than silently defaulted. The generator emits a type
-manifest and the helper supports inferred recipe variant keys, but app
-module augmentation and runtime metadata/typegen integration for custom
-variant props are future work.
+The eight migrated Ready recipes are Select, Checkbox, Switch, Dialog, RadioGroup, Slider, NumberInput and Combobox.
+All support size `sm/md/lg` (default `md`). Select also supports
+`variant="outline" | "filled"` and Checkbox supports
+`variant="solid" | "outline"`. Their visual props are never forwarded to
+Kit behavior or arbitrary DOM attributes. Presets may customize each
+style independently, but unknown axes or unsupported values are rejected
+at generation time. The authoritative schema is in
+`packages/system/src/recipe-contract.ts`; the compiler and native adapters consume this same source.
+This gives independent packages the same typed contract without private
+dependencies. RadioGroup and Slider expose native orientation (vertical/horizontal) to Kit and the same finite visual axis; the defaults remain vertical for RadioGroup and horizontal for Slider. All eight use the same static contract. Explicit slot targets support layout wrappers, helper nodes, and direct primitive roots. Custom app-defined variant axes/module augmentation are
+future work.
 
 The existing adapters use CSS `@scope` boundaries to avoid leaking sizing
 to nested Ready components; this pilot retains that modern-browser

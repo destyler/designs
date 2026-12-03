@@ -1,0 +1,20 @@
+export {
+  CheckboxRoot as Root,
+  CheckboxPropsProvider as PropsProvider,
+  CheckboxRootProvider as RootProvider,
+  CheckboxControl as Control,
+  CheckboxIndicator as Indicator,
+  CheckboxLabel as Label,
+  CheckboxHiddenInput as HiddenInput,
+  CheckboxGroup as Group,
+  CheckboxContext as Context,
+  CheckboxDescription as Description,
+  CheckboxError as Error,
+} from "./slots"
+export type {
+  CheckboxRootProps as RootProps,
+  CheckboxRootProviderProps as RootProviderProps,
+  CheckboxControlProps as ControlProps,
+  CheckboxIndicatorProps as IndicatorProps,
+  CheckboxLabelProps as LabelProps,
+} from "./slots"
