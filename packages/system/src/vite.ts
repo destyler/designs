@@ -2,7 +2,6 @@ import type { Plugin, ViteDevServer } from "vite"
 import type { Config } from "./index.js"
 import {
   styleId,
-  legacyStyleId,
   generateStylesheet,
   resolveIntegrationConfig,
   type IntegrationOptions,
@@ -12,7 +11,7 @@ export function destyler(
   config?: Config,
   options?: IntegrationOptions,
 ): Plugin {
-  const resolved = "\0" + legacyStyleId
+  const resolved = "\0" + styleId
   let root = process.cwd()
   let files: string[] = []
   let server: ViteDevServer | undefined
@@ -25,7 +24,7 @@ export function destyler(
       server = vite
     },
     resolveId(source) {
-      if (source === styleId || source === legacyStyleId) return resolved
+      if (source === styleId) return resolved
     },
     load(source) {
       if (source !== resolved) return

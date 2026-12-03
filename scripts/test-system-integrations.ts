@@ -40,7 +40,7 @@ for (const [name, bundler, plugin] of [
   })
   await writeFile(
     join(dir, "entry.js"),
-    `import 'destyler.css';import React from 'react';import {createRoot} from 'react-dom/client';import {Select,Checkbox} from './ui.mjs';const h=React.createElement;createRoot(document.getElementById('app')).render(h(React.Fragment,null,h(Select,{label:'Workspace',options:[{value:'personal',label:'Personal'},{value:'studio',label:'Studio'}],defaultValue:'studio'}),h(Checkbox,{label:'Enabled',defaultChecked:true})))`,
+    `import 'virtual:destyler.css';import React from 'react';import {createRoot} from 'react-dom/client';import {Select,Checkbox} from './ui.mjs';const h=React.createElement;createRoot(document.getElementById('app')).render(h(React.Fragment,null,h(Select,{label:'Workspace',options:[{value:'personal',label:'Personal'},{value:'studio',label:'Studio'}],defaultValue:'studio'}),h(Checkbox,{label:'Enabled',defaultChecked:true})))`,
   )
   const config = resolveIntegrationConfig(dir)
   assert.equal(config.sources[0], join(dir, "destyler.config.ts"))
@@ -223,7 +223,7 @@ try {
   const devDir = join(root, "vite")
   await mkdir(devDir, { recursive: true })
   await writeFile(join(devDir, "destyler.config.ts"), fixtureConfig)
-  await writeFile(join(devDir, "entry.js"), "import 'destyler.css'")
+  await writeFile(join(devDir, "entry.js"), "import 'virtual:destyler.css'")
   await writeFile(
     join(devDir, "index.html"),
     '<html><body><div class="rd-component" data-rd-recipe="select" data-rd-size="md"><button data-scope="select" data-part="trigger">Select</button></div><script type="module" src="./entry.js"></script></body></html>',

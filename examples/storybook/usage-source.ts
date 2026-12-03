@@ -85,10 +85,7 @@ export function getUsageSource(name: string, framework: Framework, demo: Demo): 
 
   const importsCode = [
     `import { ${[...imports].join(', ')} } from '${packageName}/${framework.toLowerCase()}'`,
-    `import '${packageName}/${framework.toLowerCase()}/theme.css'`,
-    "// For the Shadcn preview, save the downloaded CSS beside this file.",
-    "// Set data-rd-theme=\"shadcn\" on the app's <html> element.",
-    "import './shadcn-ready.css'",
+    "import 'virtual:destyler.css'",
   ]
   if (!vue) {
     const library = framework === 'React' ? 'react' : framework === 'Solid' ? 'solid-js' : 'svelte'

@@ -9,12 +9,12 @@ accessibility defaults and a pluggable design system.
 | Path | Purpose |
 | --- | --- |
 | `packages/react`, `packages/vue`, `packages/solid`, `packages/svelte` | Independent framework packages; each has 45 component families |
-| `packages/shared` | Framework-independent component contracts and temporary legacy CSS bridge |
+| `packages/shared` | Shared documentation; historical styles live only in test fixtures |
 | `packages/system` | Framework-independent styling engine and build tool integrations |
 | `packages/presets/*` | Independent visual presets; currently `shadcn` |
 | `examples/ready` | Four native consumer examples |
 | `examples/storybook` | Interactive component catalog and explicit usage examples |
-| `examples/ready-docs` | Executable consumer documentation fixtures |
+| `examples/ready-docs` | Historical private consumer documentation regression fixtures |
 | `scripts` | Build orchestration, artifact assembly and verification |
 | `test` | Component, package, SSR and API regression tests |
 
@@ -45,7 +45,7 @@ Keep framework-native state, controls and accessibility behavior in the
 component; every component owns its public props in a local `types.ts`.
 Each framework has its own model, utilities, native DOM attributes, refs and
 lifecycle. System owns the static visual recipe contract; shared contains
-only theme assets and documentation. The
+only documentation. The
 style engine generates CSS at build time, not each time a component renders.
 The public component API is intentionally closed: consumers pass business
 properties such as options, value, label and slotProps. Internal styled slots
@@ -55,8 +55,7 @@ React, Vue, Solid and Svelte. Eight React families use internal slot recipe
 contexts; simple and other multi-part components bind the native recipe
 metadata without imposing a new public compound API. The generated CSS is
 scoped to in-tree composition; detached portal styling requires a separately
-verified scope strategy. The historical theme.css assets remain as a
-compatibility path, not an additional style dependency for System consumers.
+verified scope strategy. Historical CSS assets live under test/fixtures/legacy-theme for private regression fixtures, never exported by the UI packages.
 Kit remains the unstyled primitive layer.
 
 
@@ -69,7 +68,7 @@ packages are older headless adapters. The candidate uses published
 
 ```tsx
 import { Select } from '@destyler-ui/react'
-import '@destyler-ui/react/theme.css'
+import 'virtual:destyler.css'
 
 <Select
   label="Workspace"
@@ -83,12 +82,12 @@ import '@destyler-ui/react/theme.css'
 ```
 
 See the [four-framework quickstart](packages/shared/UI-QUICKSTART.md) and
-[component contracts](packages/shared/README.md).
+[System architecture](packages/system/README.md).
 
 ## Styling system
 
 The [System package](packages/system/README.md) supports Vite, Webpack and Rspack
-with the same `destyler.config.ts` and `import 'destyler.css'`.
+with the same `destyler.config.ts` and `import 'virtual:destyler.css'`. The repository itself uses that exact configuration for demos and Storybook.
 
 ```ts
 import { defineConfig } from '@destyler-ui/system'
@@ -99,9 +98,7 @@ export default defineConfig({
 })
 ```
 
-This new CSS path currently covers Select, Checkbox, Switch, Dialog, RadioGroup, Slider, NumberInput and Combobox (8 of 45 families). The existing component
-stylesheet remains available until all recipes have migrated and passed consumer
-tests. System and Preset are private local packages as well.
+All 45 component families use the shadcn preset. System is the only source of component CSS; neither framework packages nor presets export precompiled styles. System and Preset are private local packages as well.
 
 ## Development
 

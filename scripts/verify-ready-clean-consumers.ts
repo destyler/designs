@@ -202,13 +202,22 @@ for (const [framework, config] of Object.entries(configurations)) {
             `../../../packages/${framework}/src`,
             `@destyler/ready-prototype/${framework}`,
           )
-          .replaceAll("../../../packages/shared/", "@destyler/ready-prototype/")
+          .replaceAll(
+            "virtual:destyler.css",
+            "@destyler/ready-prototype/theme.css",
+          )
+          .replaceAll('data-rd-theme="dark"', 'data-rd-theme="midnight"')
+          .replaceAll('id="dark"', 'id="midnight"')
+          .replaceAll("'dark'", "'midnight'")
           .replaceAll("../demo.css", "./demo.css")
         await writeFile(join(cwd, file), source)
       }
       await writeFile(
         join(cwd, "demo.css"),
-        await readFile(join(root, "examples/ready/demo.css")),
+        (await readFile(join(root, "examples/ready/demo.css"), "utf8"))
+          .replaceAll("--rd-system-colors--outline", "--rd-border")
+          .replaceAll("--rd-system-radii--lg", "--rd-radius")
+          .replaceAll("--rd-system-colors--secondary", "--rd-muted"),
       )
       const tsconfig = JSON.parse(
         await readFile(

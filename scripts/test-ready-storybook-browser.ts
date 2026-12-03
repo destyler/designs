@@ -62,7 +62,7 @@ async function assertRendered(canvas, name, framework) {
   assert.equal(await host.count(), 1)
   assert.equal(
     await canvas.locator("html").getAttribute("data-rd-theme"),
-    "shadcn",
+    "default",
   )
   return host
 }
@@ -297,10 +297,10 @@ const verifiers = {
     assert.ok(
       geometry.every(
         (box, i) =>
-          box.height === 40 &&
+          box.height === 36 &&
           (!i || Math.abs(box.x - geometry[i - 1].right) < 1),
       ),
-      "OTPInput slots are a contiguous 40px control",
+      "OTPInput slots are a contiguous 36px medium control",
     )
     assert.equal(geometry[0].radius, "6px")
     assert.equal(geometry[5].borderRight, "1px")

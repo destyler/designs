@@ -1,9 +1,6 @@
 # System and installable Presets (experimental)
 
-This is a local, private 0.0.0 prototype covering Select, Checkbox, Switch, Dialog, RadioGroup, Slider, NumberInput and Combobox.
-The four-framework UI packages retain their legacy CSS. The generated CSS
-is an **alternative** stylesheet for these eight components;
-do not import the legacy full theme in the same pilot app.
+This is a local, private 0.0.0 preview with all 45 component families. System is the only styling entry; the UI packages and preset do not include precompiled CSS.
 
 ## Package boundaries
 
@@ -12,7 +9,7 @@ do not import the legacy full theme in the same pilot app.
   slot/recipe metadata.
 - `@destyler-ui/system`: framework-independent config resolver, design-token
   dictionary, conditions, utility aliases, slot recipe compiler and type output.
-- `@destyler-ui/preset-shadcn`: New York-inspired shadcn visual recipes for the pilot.
+- `@destyler-ui/preset-shadcn`: New York-inspired shadcn visual recipes for all 45 component families.
 
 These packages are not published. `npm run pack:system` creates two local
 archives, then verifies they install in an independent consumer.
@@ -78,7 +75,7 @@ export default {
 All three support the same entry import:
 
 ```tsx
-import 'destyler.css'
+import 'virtual:destyler.css'
 import { Select, Checkbox } from '@destyler-ui/react'
 
 <Select label="Workspace" options={options} size="md" />
@@ -99,9 +96,7 @@ changes trigger a rebuild in watch mode. The integration uses unconfig
 injection. All three have been tested with the versions pinned in the
 repository. Source scanning/auto-extraction are future work.
 
-Alternatively import `@destyler-ui/preset-shadcn/styles.css` for prebuilt
-shadcn CSS, without a build plugin or a Provider. The generator can be called
-directly as `createSystem(config).generateCSS()` in any build tool and writes
+For environments without a supported bundler plugin, the System generator can be called directly as `createSystem(config).generateCSS()` in any build tool and writes
 custom CSS that can be loaded in SSR without executing a style engine.
 
 ## Model and precedence
@@ -136,7 +131,7 @@ contract source is consumed by the compiler and native adapters.
 The existing adapters use CSS `@scope` boundaries to avoid leaking sizing
 to nested Ready components; this pilot retains that modern-browser
 requirement. Legacy browser coverage, auto-extraction/safelist,
-all-component migration, additional token categories, full CSS AST/value
+additional token categories, full CSS AST/value
 validation and public npm release remain follow-up work.
 
 ## Verify

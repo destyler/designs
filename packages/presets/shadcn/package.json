@@ -8,7 +8,6 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
-    "./styles.css": "./dist/styles.css",
     "./generated": {
       "types": "./dist/generated.d.ts"
     }

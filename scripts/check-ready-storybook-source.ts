@@ -4,7 +4,6 @@ import {
   access,
   mkdir,
   mkdtemp,
-  readdir,
   readFile,
   rm,
   symlink,
@@ -54,10 +53,6 @@ async function assertLinkedContents(path) {
   )
 }
 await access(join(readyPackage, "UI-QUICKSTART.md"))
-for (const name of await readdir(readyPackage)) {
-  if (name.endsWith(".css"))
-    await assertLinkedContents(`packages/shared/${name}`)
-}
 assert.equal(entries.length, 45, "Expected the complete Ready catalog")
 await mkdir(artifactDir, { recursive: true })
 const scratch = await mkdtemp(join(artifactDir, "storybook-source-check-"))
@@ -85,10 +80,6 @@ try {
     const framework = name.toLowerCase()
     const dir = join(scratch, framework)
     await mkdir(dir)
-    await writeFile(
-      join(dir, "shadcn-ready.css"),
-      await readFile(join(artifactDir, "storybook-style", "shadcn-ready.css")),
-    )
     for (const [component, demo] of entries) {
       const source = getUsageSource(component, name, demo)
       assert.ok(
@@ -96,13 +87,10 @@ try {
         `${name} ${component}: incorrect package import`,
       )
       assert.ok(
-        source.includes(`import '@destyler-ui/${framework}/theme.css'`),
+        source.includes("import 'virtual:destyler.css'"),
         `${name} ${component}: missing theme import`,
       )
-      assert.ok(
-        source.includes("import './shadcn-ready.css'"),
-        `${name} ${component}: missing actual Shadcn theme import`,
-      )
+      assert.doesNotMatch(source, /theme\.css|shadcn-ready\.css/)
       assert.doesNotMatch(
         source,
         /\bv-bind\s*=|\{\s*\.\.\./,

@@ -276,7 +276,13 @@ export const layoutRecipes = {
         color: "foreground",
       },
       // The Kit sets overflow:hidden inline; this override preserves reachability of clipped pane content.
-      panel: { minBlockSize: 0, minInlineSize: 0, overflow: "auto !important" },
+      panel: {
+        boxSizing: "border-box",
+        minBlockSize: 0,
+        minInlineSize: 0,
+        overflow: "auto !important",
+        padding: "{spacing.4}",
+      },
       resizeTrigger: {
         appearance: "none",
         display: "grid",

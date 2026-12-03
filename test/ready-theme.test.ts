@@ -34,7 +34,7 @@ test("Ready themes share the same semantic contract with distinct geometry and t
       new URL(`../examples/ready/${fw}/index.html`, import.meta.url),
       "utf8",
     )
-    for (const theme of ["default", "midnight"])
+    for (const theme of ["default", "dark"])
       assert.ok(html.includes(`data-rd-theme="${theme}"`))
   }
 })

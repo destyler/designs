@@ -23,8 +23,6 @@
       "types": "./dist/svelte/src/types.d.ts",
       "import": "./dist/svelte/src/types.js"
     },
-    "./theme.css": "./dist/theme.css",
-    "./themes/shadcn.css": "./dist/themes/shadcn.css",
     "./package.json": "./package.json",
     "./aspect-ratio": {
       "types": "./dist/svelte/src/components/aspect-ratio/index.d.ts",
@@ -252,9 +250,7 @@
       "default": "./dist/svelte/src/components/tree/index.js"
     }
   },
-  "sideEffects": [
-    "**/*.css"
-  ],
+  "sideEffects": false,
   "peerDependencies": {
     "@destyler-kit/svelte": "0.0.9",
     "svelte": "^5.57.2"

@@ -9,6 +9,8 @@ import react from "@vitejs/plugin-react"
 import solid from "vite-plugin-solid"
 import vue from "@vitejs/plugin-vue"
 import { svelte } from "@sveltejs/vite-plugin-svelte"
+import Destyler from "../packages/system/dist/vite.js"
+import { presetShadcn } from "../packages/presets/shadcn/dist/index.js"
 import { readyRecipeContracts } from "../packages/system/dist/index.js"
 
 const root = resolve("artifacts/system-catalog")
@@ -21,7 +23,7 @@ await writeFile(
   join(root, "entry.ts"),
   `
 import { catalog } from "../../examples/storybook/catalog"
-import "../../packages/presets/shadcn/dist/styles.css"
+import "virtual:destyler.css"
 const loaders = {
   react: () => import("../../examples/storybook/frameworks/react"),
   solid: () => import("../../examples/storybook/frameworks/solid"),
@@ -44,6 +46,7 @@ await build({
   configFile: false,
   base: "./",
   plugins: [
+    Destyler({ presets: [presetShadcn()] }),
     solid({
       include:
         /(?:\/packages\/solid\/src\/|\/examples\/storybook\/frameworks\/solid\.|\/node_modules\/@destyler-kit\/solid\/)/,

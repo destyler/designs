@@ -312,9 +312,21 @@ export const formRecipes = {
     base: {
       root: grid,
       label,
-      control: flex,
+      control: { ...flex, gap: 0, flexWrap: "nowrap" },
       input: {
         ...control,
+        borderRadius: 0,
+        borderInlineEndWidth: 0,
+        "&:first-of-type": {
+          borderStartStartRadius: "{radii.md}",
+          borderEndStartRadius: "{radii.md}",
+        },
+        "&:last-of-type": {
+          borderStartEndRadius: "{radii.md}",
+          borderEndEndRadius: "{radii.md}",
+          borderInlineEndWidth: "1px",
+        },
+        _focusVisible: { ...focus, position: "relative", zIndex: 1 },
         textAlign: "center",
         px: "xs",
         fontVariantNumeric: "tabular-nums",

@@ -23,8 +23,6 @@
       "types": "./dist/types.d.ts",
       "import": "./dist/types.js"
     },
-    "./theme.css": "./dist/theme.css",
-    "./themes/shadcn.css": "./dist/themes/shadcn.css",
     "./package.json": "./package.json",
     "./aspect-ratio": {
       "types": "./dist/components/aspect-ratio/index.d.ts",
@@ -252,9 +250,7 @@
       "default": "./dist/components/tree/index.jsx"
     }
   },
-  "sideEffects": [
-    "**/*.css"
-  ],
+  "sideEffects": false,
   "peerDependencies": {
     "@destyler-kit/solid": "0.0.9",
     "solid-js": "^1.9.17"

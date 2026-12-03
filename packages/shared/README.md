@@ -1,4 +1,6 @@
-# Ready components (private release candidate)
+# Historical Ready fixture (not the current UI distribution)
+
+For current System-only installation, see [Destyler UI](https://github.com/destyler/designs/blob/main/packages/shared/UI-QUICKSTART.md).
 
 Composed controls for React, Vue, Solid and Svelte over one semantic CSS contract.
 Use the explicit framework package subpath and import theme.css once. Components

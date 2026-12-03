@@ -3,8 +3,7 @@ import { loadConfigSync } from "unconfig"
 import { createSystem, type Config, type GenerateOptions } from "./index.js"
 
 /** The same import and CSS generator are used by every integration. */
-export const styleId = "destyler.css"
-export const legacyStyleId = "virtual:destyler.css"
+export const styleId = "virtual:destyler.css"
 export interface IntegrationOptions extends GenerateOptions {
   /** Relative to the bundler root/context. False explicitly disables discovery. */
   configFile?: string | false

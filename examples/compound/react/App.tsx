@@ -11,7 +11,7 @@ import { SelectTrigger } from "../../../packages/react/src/components/select/slo
 import { Select as InternalSelect } from "../../../packages/react/src/components/select"
 import { Select as PublicSelect } from "@destyler-ui/react/select"
 import { createListCollection, useSelect, useSlider } from "@destyler-kit/react"
-import "@destyler-ui/preset-shadcn/styles.css"
+import "virtual:destyler.css"
 
 const items = [
   { label: "Personal", value: "personal" },

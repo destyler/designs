@@ -84,7 +84,7 @@ try {
   assert.match(await snippet.textContent(), /name="product-updates"/)
   assert.match(
     await snippet.textContent(),
-    /import ['"]\.\/shadcn-ready\.css['"]/,
+    /import ['"]virtual:destyler\.css['"]/,
   )
   assert.doesNotMatch(await snippet.textContent(), /v-bind=|\{\s*\.\.\./)
   assert.equal(
@@ -93,15 +93,16 @@ try {
     "No custom source card in the canvas",
   )
 
-  const downloaded = await context.request.get(
-    `${origin}/styles/shadcn-ready.css`,
+  // The actual iframe must load generated component styles, not a downloadable theme.
+  assert.equal(
+    (await context.request.get(`${origin}/styles/shadcn-ready.css`)).status(),
+    404,
   )
-  assert.equal(downloaded.status(), 200)
-  const css = await downloaded.text()
-  assert.match(css, /data-scope="switch"/)
-  assert.match(css, /height: 1.15rem;/)
-  assert.match(css, /--rd-accent:/)
-  assert.doesNotMatch(css, /@apply|destyler-ready-story/)
+  const control = canvas.locator('[data-scope="checkbox"][data-part="control"]')
+  assert.equal(
+    await control.evaluate((node) => getComputedStyle(node).width),
+    "16px",
+  )
 
   await code.getByRole("button", { name: "Copy", exact: true }).click()
   await code.getByRole("button", { name: "Copied!", exact: true }).waitFor()
@@ -111,19 +112,18 @@ try {
   )
 
   const theme = canvas.locator("html")
-  assert.equal(await theme.getAttribute("data-rd-theme"), "shadcn")
-  assert.match(
-    await theme.evaluate((node) =>
-      getComputedStyle(node).getPropertyValue("--rd-accent").trim(),
-    ),
-    /^oklch\(/,
-  )
-  await manager
-    .getByRole("button", { name: /Destyler Ready theme Shadcn/ })
-    .click()
-  await manager.getByText("Midnight", { exact: true }).click()
-  await canvas.locator('html[data-rd-theme="midnight"]').waitFor()
-  await checked.waitFor({ state: "attached" })
+  assert.equal(await theme.getAttribute("data-rd-theme"), "default")
+  const surface = () =>
+    theme.evaluate((node) =>
+      getComputedStyle(node)
+        .getPropertyValue("--rd-system-colors--surface")
+        .trim(),
+    )
+  assert.ok(await surface())
+  await manager.getByRole("button", { name: /Shadcn color mode Light/ }).click()
+  await manager.getByText("Dark", { exact: true }).click()
+  await canvas.locator('html[data-rd-theme="dark"]').waitFor()
+  assert.equal(await checked.count(), 1)
   await snippet.waitFor()
 
   // The native Code panel must follow the selected story and its syntax.
@@ -220,15 +220,15 @@ try {
   }
   await manager.goto(`${origin}/?path=/docs/ready-checkbox--docs`)
   await docs
-    .getByRole("link", { name: "Download Shadcn CSS" })
+    .getByRole("link", { name: "Configure the Shadcn preset" })
     .first()
     .waitFor()
   assert.match(
     await docs
-      .getByRole("link", { name: "Download Shadcn CSS" })
+      .getByRole("link", { name: "Configure the Shadcn preset" })
       .first()
       .getAttribute("href"),
-    /styles\/shadcn-ready\.css$/,
+    /packages\/system#configuration-and-integration$/,
   )
 
   // Each native Docs example runs in a separate iframe. The default 100px
@@ -263,12 +263,10 @@ try {
       .locator('[data-ready-story="Switch"][data-status="ready"]')
       .waitFor()
     const sw = canvas.locator('[data-scope="switch"][data-part="control"]')
-    if ((await theme.getAttribute("data-rd-theme")) !== "shadcn") {
-      await manager
-        .getByRole("button", { name: /Destyler Ready theme/ })
-        .click()
-      await manager.getByText("Shadcn", { exact: true }).click()
-      await canvas.locator('html[data-rd-theme="shadcn"]').waitFor()
+    if ((await theme.getAttribute("data-rd-theme")) !== "default") {
+      await manager.getByRole("button", { name: /Shadcn color mode/ }).click()
+      await manager.getByText("Light", { exact: true }).click()
+      await canvas.locator('html[data-rd-theme="default"]').waitFor()
     }
     const geometry = await sw.evaluate((node) => {
       const style = getComputedStyle(node)
@@ -299,23 +297,25 @@ try {
     await manager.emulateMedia({ contrast: "no-preference" })
 
     await manager
-      .getByRole("button", { name: /Destyler Ready theme Shadcn/ })
+      .getByRole("button", { name: /Shadcn color mode Light/ })
       .click()
-    await manager.getByText("Default", { exact: true }).click()
-    await canvas.locator('html[data-rd-theme="default"]').waitFor()
-    assert.equal(
-      await sw.evaluate((node) => parseFloat(getComputedStyle(node).width)),
-      42,
+    await manager.getByText("Dark", { exact: true }).click()
+    await canvas.locator('html[data-rd-theme="dark"]').waitFor()
+    assert.notEqual(
+      await trackColor(),
+      normalTrack,
+      "switch track responds to dark mode",
     )
-    await manager
-      .getByRole("button", { name: /Destyler Ready theme Default/ })
-      .click()
-    await manager.getByText("Shadcn", { exact: true }).click()
-    await canvas.locator('html[data-rd-theme="shadcn"]').waitFor()
     assert.equal(
       await sw.evaluate((node) => parseFloat(getComputedStyle(node).width)),
       32,
     )
+    await manager
+      .getByRole("button", { name: /Shadcn color mode Dark/ })
+      .click()
+    await manager.getByText("Light", { exact: true }).click()
+    await canvas.locator('html[data-rd-theme="default"]').waitFor()
+    assert.equal(await trackColor(), normalTrack)
     await manager.emulateMedia({ forcedColors: "active" })
     const input = canvas.locator(
       '[data-scope="switch"][data-part="root"] input',

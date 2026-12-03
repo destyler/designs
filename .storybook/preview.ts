@@ -1,30 +1,29 @@
 import type { Preview } from '@storybook/html-vite'
-import '../packages/shared/theme.css'
+import 'virtual:destyler.css'
 import '../examples/storybook/canvas.css'
 
 const preview: Preview = {
   globalTypes: {
     readyTheme: {
-      description: 'Destyler Ready theme',
+      description: 'Shadcn color mode',
       toolbar: {
-        title: 'Ready theme',
+        title: 'Color mode',
         icon: 'paintbrush',
         dynamicTitle: true,
         items: [
-          { value: 'shadcn', title: 'Shadcn' },
-          { value: 'default', title: 'Default' },
-          { value: 'midnight', title: 'Midnight' },
+          { value: 'default', title: 'Light' },
+          { value: 'dark', title: 'Dark' },
         ],
       },
     },
   },
-  initialGlobals: { readyTheme: 'shadcn' },
+  initialGlobals: { readyTheme: 'default' },
   decorators: [
     (story, context) => {
       // Theme the actual Canvas document, so components portaled to body
       // inherit the same tokens as components mounted in the host.
       const theme = context.globals.readyTheme
-      document.documentElement.dataset.rdTheme = theme === 'default' || theme === 'midnight' ? theme : 'shadcn'
+      document.documentElement.dataset.rdTheme = theme === 'dark' ? 'dark' : 'default'
       return story()
     },
   ],

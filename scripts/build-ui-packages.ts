@@ -62,8 +62,10 @@ for (const framework of requested.length ? requested : frameworks) {
   )[0]
   assert.ok(pack.files.some((file) => file.path === entry.slice(2)))
   assert.ok(pack.files.some((file) => file.path === types.slice(2)))
-  assert.ok(pack.files.some((file) => file.path === "dist/theme.css"))
-  assert.ok(pack.files.some((file) => file.path === "dist/themes/shadcn.css"))
+  assert.ok(
+    pack.files.every((file) => !file.path.endsWith(".css")),
+    "UI archives must contain no stylesheets",
+  )
   for (const path of Object.values(manifest.exports).flatMap((value) =>
     typeof value === "string"
       ? [value]

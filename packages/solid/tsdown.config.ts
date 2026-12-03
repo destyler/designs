@@ -22,7 +22,6 @@ export default defineConfig({
   format: ["esm"],
   target: "es2022",
   dts: true,
-  copy: ["../shared/*.css", "../shared/themes"],
   // Preserve Solid JSX so consumers can compile DOM, SSR and hydration targets.
   inputOptions: { transform: { jsx: "preserve" } },
   outExtensions: () => ({ js: ".jsx" }),

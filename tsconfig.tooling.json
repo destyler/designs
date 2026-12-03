@@ -13,6 +13,7 @@
     ]
   },
   "include": [
+    "destyler.config.ts",
     "scripts/check.ts",
     "scripts/build-system.ts",
     "scripts/generate-preset-assets.ts",

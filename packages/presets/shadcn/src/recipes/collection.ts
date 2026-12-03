@@ -90,6 +90,7 @@ const stepButton: Style = {
 }
 const tabsButton: Style = {
   ...button,
+  whiteSpace: "nowrap",
   maxWidth: "100%",
   _selected: selected,
 }

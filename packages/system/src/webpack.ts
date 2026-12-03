@@ -16,7 +16,7 @@ export function destyler(
         options,
       )
       new compiler.webpack.NormalModuleReplacementPlugin(
-        /^destyler\.css$/,
+        /^virtual:destyler\.css$/,
         file.path,
       ).apply(compiler)
       compiler.hooks.thisCompilation.tap(name, (compilation) => {

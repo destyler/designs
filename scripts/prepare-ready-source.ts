@@ -10,18 +10,14 @@ export async function prepareReadySource() {
   await rm(target, { recursive: true, force: true })
   await mkdir(target, { recursive: true })
   const shared = join(root, "packages/shared")
+  const legacyTheme = join(root, "test/fixtures/legacy-theme")
   await cp(
     join(root, "test/fixtures/ready-source-package.json"),
     join(target, "package.json"),
   )
-  for (const name of await readdir(shared)) {
-    if (
-      name.endsWith(".css") ||
-      ["README.md", "THEMING.md", "themes"].includes(name)
-    ) {
-      await cp(join(shared, name), join(target, name), { recursive: true })
-    }
-  }
+  await cp(legacyTheme, target, { recursive: true })
+  for (const name of ["README.md", "THEMING.md"])
+    await cp(join(shared, name), join(target, name))
   await mkdir(join(target, "system/src"), { recursive: true })
   await cp(
     join(root, "packages/system/src/recipe-contract.ts"),

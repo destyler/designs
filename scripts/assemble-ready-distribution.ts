@@ -2,14 +2,7 @@
 // Never changes the checked-in package or enables npm publication.
 import assert from "node:assert/strict"
 import { execFileSync } from "node:child_process"
-import {
-  cp,
-  mkdir,
-  mkdtemp,
-  readFile,
-  readdir,
-  writeFile,
-} from "node:fs/promises"
+import { cp, mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises"
 import { join, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 const root = fileURLToPath(new URL("../", import.meta.url))
@@ -58,14 +51,9 @@ exports["./types"] = {
 }
 for (const path of ["./theme.css", "./themes/shadcn.css", "./package.json"])
   exports[path] = original.exports[path]
-for (const name of await readdir(join(root, "packages/shared")))
-  if (
-    name.endsWith(".css") ||
-    ["README.md", "THEMING.md", "themes"].includes(name)
-  )
-    await cp(join(root, "packages/shared", name), join(stage, name), {
-      recursive: true,
-    })
+await cp(join(root, "test/fixtures/legacy-theme"), stage, { recursive: true })
+for (const name of ["README.md", "THEMING.md"])
+  await cp(join(root, "packages/shared", name), join(stage, name))
 const manifest = {
   ...original,
   description: "Private unified distribution experiment",

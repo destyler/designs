@@ -7,6 +7,8 @@ import { fileURLToPath } from "node:url"
 import { createServer } from "node:http"
 import { build } from "vite"
 import react from "@vitejs/plugin-react"
+import Destyler from "../packages/system/dist/vite.js"
+import { presetShadcn } from "../packages/presets/shadcn/dist/index.js"
 import { chromium } from "playwright"
 
 const root = fileURLToPath(new URL("../", import.meta.url))
@@ -60,7 +62,7 @@ try {
   await build({
     root: temp,
     configFile: false,
-    plugins: [react()],
+    plugins: [react(), Destyler({ presets: [presetShadcn()] })],
     build: { outDir: "dist" },
   })
   server = createServer(async (req, res) => {

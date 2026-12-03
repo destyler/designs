@@ -1,4 +1,4 @@
-/** Generate the public static CSS and type metadata from a built preset. */
+/** Generate the public type metadata from a built preset. */
 import { writeFile } from "node:fs/promises"
 import { join, relative, resolve } from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
@@ -15,5 +15,4 @@ const { default: createPreset } = await import(
 if (typeof createPreset !== "function")
   throw new Error(project + " must export a preset factory as default")
 const system = createSystem({ presets: [createPreset()] })
-await writeFile(join(dist, "styles.css"), system.generateCSS())
 await writeFile(join(dist, "generated.d.ts"), system.generateTypes())

@@ -22,6 +22,5 @@ export default defineConfig({
   format: ["esm"],
   target: "es2022",
   dts: { vue: true },
-  copy: ["../shared/*.css", "../shared/themes"],
   fromVite: true,
 })

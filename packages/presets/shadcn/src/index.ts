@@ -25,14 +25,16 @@ export function presetShadcn(): Preset {
           darkBorder: "#71717a",
           darkAccent: "#27272a",
           backdrop: "rgb(0 0 0 / 50%)",
+          zincInput: "oklch(0.92 0.004 286.32)",
+          zincOutline: "oklch(0.55 0.016 285.938)",
         },
         sizes: {
           control: { sm: "32px", md: "36px", lg: "40px" },
           indicator: { sm: "14px", md: "16px", lg: "20px" },
           checkRow: { sm: "24px", md: "28px", lg: "36px" },
-          switchTrack: { sm: "28px", md: "36px", lg: "44px" },
-          switchHeight: { sm: "16px", md: "20px", lg: "24px" },
-          switchThumb: { sm: "12px", md: "16px", lg: "20px" },
+          switchTrack: { sm: "28px", md: "32px", lg: "44px" },
+          switchHeight: { sm: "16px", md: "1.15rem", lg: "24px" },
+          switchThumb: { sm: "12px", md: "14px", lg: "20px" },
           dialog: { sm: "320px", md: "440px", lg: "640px" },
         },
         spacing: {
@@ -40,6 +42,7 @@ export function presetShadcn(): Preset {
           2: "8px",
           3: "12px",
           4: "16px",
+          6: "24px",
           xs: "4px",
           sm: "8px",
           md: "12px",
@@ -67,6 +70,7 @@ export function presetShadcn(): Preset {
           primary: "{colors.ink}",
           onPrimary: "{colors.white}",
           highlight: "{colors.accent}",
+          switchOff: "{colors.zincInput}",
         },
       },
       modes: {
@@ -79,6 +83,7 @@ export function presetShadcn(): Preset {
             primary: "{colors.darkText}",
             onPrimary: "{colors.ink}",
             highlight: "{colors.darkAccent}",
+            switchOff: "{colors.darkAccent}",
           },
         },
       },
@@ -412,8 +417,8 @@ export function presetShadcn(): Preset {
             control: {
               display: "flex",
               alignItems: "stretch",
-              gap: "xs",
-              flexWrap: "wrap",
+              gap: 0,
+              flexWrap: "nowrap",
             },
             input: {
               boxSizing: "border-box",
@@ -422,7 +427,8 @@ export function presetShadcn(): Preset {
               paddingInline: "10px",
               font: "inherit",
               border: "1px solid {colors.outline}",
-              rounded: "md",
+              borderInlineWidth: 0,
+              borderRadius: 0,
               bg: "surface",
               color: "foreground",
               _focusVisible: {
@@ -434,7 +440,8 @@ export function presetShadcn(): Preset {
             decrementTrigger: {
               boxSizing: "border-box",
               border: "1px solid {colors.outline}",
-              rounded: "md",
+              borderStartStartRadius: "{radii.md}",
+              borderEndStartRadius: "{radii.md}",
               bg: "surface",
               color: "foreground",
               font: "inherit",
@@ -448,7 +455,8 @@ export function presetShadcn(): Preset {
             incrementTrigger: {
               boxSizing: "border-box",
               border: "1px solid {colors.outline}",
-              rounded: "md",
+              borderStartEndRadius: "{radii.md}",
+              borderEndEndRadius: "{radii.md}",
               bg: "surface",
               color: "foreground",
               font: "inherit",
@@ -508,15 +516,22 @@ export function presetShadcn(): Preset {
               minWidth: 0,
             },
             label: { fontWeight: "medium" },
-            control: { display: "flex", alignItems: "stretch", gap: "xs" },
+            control: {
+              display: "flex",
+              alignItems: "stretch",
+              gap: 0,
+              border: "1px solid {colors.outline}",
+              rounded: "md",
+              bg: "surface",
+            },
             input: {
               boxSizing: "border-box",
               flex: "1 1 auto",
               minWidth: 0,
               font: "inherit",
               paddingInline: "10px",
-              border: "1px solid {colors.outline}",
-              rounded: "md",
+              border: 0,
+              borderRadius: "{radii.md}",
               bg: "surface",
               color: "foreground",
               _disabled: { opacity: "disabled", cursor: "not-allowed" },
@@ -526,8 +541,8 @@ export function presetShadcn(): Preset {
               },
             },
             clearTrigger: {
-              border: "1px solid {colors.outline}",
-              rounded: "md",
+              border: 0,
+              borderRadius: "{radii.md}",
               bg: "surface",
               color: "foreground",
               cursor: "pointer",
@@ -538,8 +553,8 @@ export function presetShadcn(): Preset {
               },
             },
             trigger: {
-              border: "1px solid {colors.outline}",
-              rounded: "md",
+              border: 0,
+              borderRadius: "{radii.md}",
               bg: "surface",
               color: "foreground",
               cursor: "pointer",
@@ -818,6 +833,7 @@ export function presetShadcn(): Preset {
               _inputFocus: {
                 outline: "3px solid {colors.primary}",
                 outlineOffset: "3px",
+                _forcedColors: { outlineColor: "Highlight" },
               },
             },
             control: {
@@ -828,7 +844,9 @@ export function presetShadcn(): Preset {
               border: "1px solid {colors.outline}",
               borderRadius: "999px",
               paddingInline: "1px",
-              bg: "surface",
+              bg: "switchOff",
+              _contrastMore: { backgroundColor: "{colors.zincOutline}" },
+              _forcedColors: { transitionProperty: "none" },
               _checked: {
                 justifyContent: "flex-end",
                 bg: "primary",
@@ -838,7 +856,7 @@ export function presetShadcn(): Preset {
             thumb: {
               flex: "none",
               borderRadius: "50%",
-              bg: "outline",
+              bg: "surface",
               _checked: { bg: "onPrimary" },
               _forcedColors: {
                 forcedColorAdjust: "none",
@@ -968,13 +986,13 @@ export function presetShadcn(): Preset {
               md: {
                 content: {
                   width: "min({sizes.dialog.md},100%)",
-                  padding: "{spacing.4}",
+                  padding: "{spacing.6}",
                 },
               },
               lg: {
                 content: {
                   width: "min({sizes.dialog.lg},100%)",
-                  padding: "24px",
+                  padding: "{spacing.6}",
                 },
               },
             },
@@ -985,6 +1003,12 @@ export function presetShadcn(): Preset {
     },
     globalCss: {
       ":where([data-rd-theme])": { bg: "surface", color: "foreground" },
+      ":where(.rd-component)": {
+        fontFamily: "{fonts.body}",
+        fontSize: "{fontSizes.md}",
+        lineHeight: "{lineHeights.normal}",
+        color: "foreground",
+      },
     },
     conditions: {
       pressed: '&[data-state="on"]',
@@ -999,6 +1023,7 @@ export function presetShadcn(): Preset {
       selected: "&:is([data-selected],[aria-selected=true])",
       reducedMotion: "@media (prefers-reduced-motion: reduce)",
       forcedColors: "@media (forced-colors: active)",
+      contrastMore: "@media (prefers-contrast: more)",
       highlighted: "&[data-highlighted]",
       checked: '&[data-state="checked"]',
       disabled: "&:is([data-disabled],:disabled)",
