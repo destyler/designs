@@ -22,17 +22,25 @@ export default defineConfig({
     slotRecipes: { select: { base: { trigger: { rounded: 'sm' } } } },
   },
 })`
-for (const engine of ["unocss", "tailwind"]) {
+for (const engine of ["unocss", "unocssMini", "unocssWind4", "tailwind"]) {
   const dir = join(root, engine)
+  const isUno = engine.startsWith("unocss")
+  const utilityPreset =
+    engine === "unocssWind4"
+      ? "presetWind4"
+      : engine === "unocssMini"
+        ? "presetMini"
+        : "presetWind3"
   await mkdir(dir, { recursive: true })
   await writeFile(join(dir, "destyler.config.ts"), config)
   await writeFile(
     join(dir, "uno.config.ts"),
-    `import { defineConfig, presetWind3 } from 'unocss'
+    `import { defineConfig, ${utilityPreset} } from 'unocss'
 import { presetDestyler } from '../../../packages/plugins/unocss/dist/index.js'
 import config from './destyler.config'
 export default defineConfig({
-  presets: [presetWind3(), presetDestyler(config)],
+  presets: [${utilityPreset}(), presetDestyler(config)],
+  ${engine === "unocssWind4" ? 'outputToCssLayers: { cssLayerName: (layer) => ["default", "shortcuts"].includes(layer) ? "utilities" : layer },' : ""}
   rules: [['native-padding', { 'padding-inline': '23px' }]],
   shortcuts: { 'workspace-trigger': 'bg-primary rounded-brand native-padding' },
   theme: { colors: { customaccent: '#ac1300' } },
@@ -48,16 +56,15 @@ export default { plugins: [pluginDestyler(config)], theme: { extend: { colors: {
     join(dir, "tailwind.css"),
     '@import "tailwindcss";\n@config "./tailwind.config.ts";\n@utility native-padding { padding-inline: 23px; }\n',
   )
-  const classes =
-    engine === "unocss"
-      ? "workspace-trigger"
-      : "bg-primary rounded-brand native-padding"
+  const classes = isUno
+    ? "workspace-trigger"
+    : "bg-primary rounded-brand native-padding"
   await writeFile(
     join(dir, "App.tsx"),
     `import {createRoot} from 'react-dom/client'
 import {Select} from '../../../packages/react/src/index'
 import 'virtual:destyler.css'
-import '${engine === "unocss" ? "virtual:uno.css" : "./tailwind.css"}'
+import '${isUno ? "virtual:uno.css" : "./tailwind.css"}'
 const options = [{label:'Personal',value:'personal'},{label:'Studio',value:'studio'}]
 function Demo({id}:{id:string}) {return <div id={id}><Select label={id} options={options} defaultValue="studio" slotProps={{trigger:{className:'${classes}'}}}/></div>}
 createRoot(document.querySelector('#app')!).render(<>
@@ -78,9 +85,7 @@ createRoot(document.querySelector('#app')!).render(<>
     plugins: [
       react(),
       destyler(),
-      engine === "unocss"
-        ? unocss({ configFile: join(dir, "uno.config.ts") })
-        : tailwind(),
+      isUno ? unocss({ configFile: join(dir, "uno.config.ts") }) : tailwind(),
     ],
     build: { outDir: "dist", emptyOutDir: true },
     logLevel: "warn",
@@ -112,7 +117,7 @@ const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH || undefined,
 })
 try {
-  for (const engine of ["unocss", "tailwind"]) {
+  for (const engine of ["unocss", "unocssMini", "unocssWind4", "tailwind"]) {
     const page = await browser.newPage()
     await page.goto("http://127.0.0.1:" + address.port + "/" + engine + "/")
     for (const [id, color] of [
@@ -125,7 +130,18 @@ try {
       const computed = await trigger.evaluate((element) => {
         const css = getComputedStyle(element)
         return {
-          bg: css.backgroundColor,
+          bg: (() => {
+            const context = document.createElement("canvas").getContext("2d")!
+            context.fillStyle = css.backgroundColor
+            context.fillRect(0, 0, 1, 1)
+            return (
+              "rgb(" +
+              Array.from(context.getImageData(0, 0, 1, 1).data)
+                .slice(0, 3)
+                .join(", ") +
+              ")"
+            )
+          })(),
           radius: css.borderTopLeftRadius,
           padding: css.paddingInlineStart,
           height: css.minHeight,
@@ -144,9 +160,18 @@ try {
       "6px",
     )
     assert.equal(
-      await page
-        .locator("#local")
-        .evaluate((e) => getComputedStyle(e).backgroundColor),
+      await page.locator("#local").evaluate((e) => {
+        const context = document.createElement("canvas").getContext("2d")!
+        context.fillStyle = getComputedStyle(e).backgroundColor
+        context.fillRect(0, 0, 1, 1)
+        return (
+          "rgb(" +
+          Array.from(context.getImageData(0, 0, 1, 1).data)
+            .slice(0, 3)
+            .join(", ") +
+          ")"
+        )
+      }),
       "rgb(172, 19, 0)",
     )
     await page.locator('#light [data-part="trigger"]').click()

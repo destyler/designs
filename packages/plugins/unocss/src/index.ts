@@ -1,7 +1,17 @@
 import { createSystem, type Config } from "@destyler-ui/system"
-import type { Preset, PresetWind3Theme, Rule } from "unocss"
+import type { Preset, Rule } from "unocss"
 
-type Colors = NonNullable<PresetWind3Theme["colors"]>
+type Colors = { [key: string]: string | Colors }
+
+/** Destyler owns its theme bridge, not the user's utility preset. */
+export interface DestylerUnoTheme {
+  destyler?: Record<string, Record<string, string>>
+  colors?: Colors
+  backgroundColor?: Colors
+  textColor?: Colors
+  borderColor?: Colors
+  [key: string]: unknown
+}
 
 /** Native palette objects preserve the utility preset's existing color scales. */
 function nativeColors(tokens?: Record<string, string>): Colors | undefined {
@@ -65,11 +75,25 @@ function resolveColor(
 }
 
 /** An additive native UnoCSS preset. Keep your preferred utility preset installed. */
-export function presetDestyler(config: Config): Preset<PresetWind3Theme> {
+export function presetDestyler<Theme extends object = object>(
+  config: Config,
+): Preset<Theme> {
   const tokens = createSystem(config).getTokenTheme()
-  const theme: PresetWind3Theme = {
+  const theme: DestylerUnoTheme = {
     colors: nativeColors(tokens.colors),
-    spacing: tokens.spacing,
+    spacing:
+      tokens.spacing || tokens.sizes
+        ? {
+            ...Object.fromEntries(
+              Object.entries(tokens.spacing ?? {}).map(([name, value]) => [
+                "space-" + name,
+                value,
+              ]),
+            ),
+            ...tokens.sizes,
+            ...tokens.spacing,
+          }
+        : undefined,
     borderRadius: tokens.radii,
     width: tokens.sizes,
     height: tokens.sizes,
@@ -94,13 +118,30 @@ export function presetDestyler(config: Config): Preset<PresetWind3Theme> {
     duration: tokens.durations,
     easing: tokens.easings,
     breakpoints: tokens.breakpoints,
+    // Native preset families use different theme namespaces. Supply both
+    // additive forms; the selected preset decides which it consumes.
+    font: tokens.fonts,
+    radius: tokens.radii,
+    leading: tokens.lineHeights,
+    ease: tokens.easings,
+    shadow: tokens.shadows,
+    breakpoint: tokens.breakpoints,
+    text: tokens.fontSizes
+      ? Object.fromEntries(
+          Object.entries(tokens.fontSizes).map(([name, fontSize]) => [
+            name,
+            { fontSize },
+          ]),
+        )
+      : undefined,
+    destyler: tokens,
   }
   return {
     name: "destyler",
     // Do not override any native preset/theme key with undefined if no tokens exist.
     theme: Object.fromEntries(
       Object.entries(theme).filter(([, value]) => value !== undefined),
-    ),
+    ) as Theme,
     // Wind3 does not expose theme keys for these properties. Use ordinary
     // UnoCSS native rules for the finite token aliases (which are also
     // enumerated by its own autocomplete).
@@ -110,7 +151,8 @@ export function presetDestyler(config: Config): Preset<PresetWind3Theme> {
       // Destyler token references, otherwise defer to native UnoCSS.
       [
         /^(bg|text|border)-(.+)\/(\d{1,3})$/,
-        ([, prefix, alias, opacity], { theme }) => {
+        ([, prefix, alias, opacity], { theme: resolvedTheme }) => {
+          const theme = resolvedTheme as DestylerUnoTheme
           const percentage = Number(opacity)
           if (percentage > 100) return
           const namespace =
@@ -142,18 +184,18 @@ export function presetDestyler(config: Config): Preset<PresetWind3Theme> {
         },
       ],
 
-      ...Object.entries(tokens.opacity ?? {}).flatMap<Rule<PresetWind3Theme>>(
+      ...Object.entries(tokens.opacity ?? {}).flatMap<Rule<Theme>>(
         ([name, value]) => [
           [`opacity-${name}`, { opacity: value }],
           [`op-${name}`, { opacity: value }],
         ],
       ),
-      ...Object.entries(tokens.aspectRatios ?? {}).flatMap<
-        Rule<PresetWind3Theme>
-      >(([name, value]) => [
-        [`aspect-${name}`, { "aspect-ratio": value }],
-        [`aspect-ratio-${name}`, { "aspect-ratio": value }],
-      ]),
+      ...Object.entries(tokens.aspectRatios ?? {}).flatMap<Rule<Theme>>(
+        ([name, value]) => [
+          [`aspect-${name}`, { "aspect-ratio": value }],
+          [`aspect-ratio-${name}`, { "aspect-ratio": value }],
+        ],
+      ),
     ],
   }
 }

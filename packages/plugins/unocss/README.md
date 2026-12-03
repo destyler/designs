@@ -8,18 +8,23 @@ same exported config object for both integrations.
 
 ```ts
 // uno.config.ts
-import { defineConfig, presetWind3 } from "unocss"
+import { defineConfig, presetWind4 } from "unocss"
 import { presetDestyler } from "@destyler-ui/unocss"
 import destylerConfig from "./destyler.config"
 
 export default defineConfig({
-  presets: [presetWind3(), presetDestyler(destylerConfig)],
+  // Choose your own presets; Wind4 is only an example.
+  presets: [presetWind4(), presetDestyler(destylerConfig)],
+  outputToCssLayers: {
+    cssLayerName: (layer) =>
+      ["default", "shortcuts"].includes(layer) ? "utilities" : layer,
+  },
   rules: [["my-control", { "letter-spacing": "0.03em" }]],
   shortcuts: {
     "select-trigger": "bg-primary rounded-lg my-control",
   },
   theme: {
-    colors: { local: "#7653df" },
+    colors: { customaccent: "#7653df" },
   },
 })
 ```
@@ -44,7 +49,11 @@ also work on native HTML, Vue, Svelte, React and Solid:
 
 UnoCSS still controls extraction, native static/dynamic rules, shortcuts,
 variants, custom theme entries, presets and autocomplete. Install your
-preferred UnoCSS utility preset separately (verified with Wind3 66.13.0).
+preferred UnoCSS utility preset separately. Mini, Wind3, Wind4 and a custom
+preset without any of those presets are tested with UnoCSS 66.13.0.
+The bridge returns a generic `Preset<Theme>` and never installs a preset.
+A custom engine can choose `presetDestyler<MyTheme>(config)` and access
+the canonical grouped token dictionary as `theme.destyler`.
 Native autocomplete was tested using the real `@unocss/autocomplete`
 engine, not an installed editor extension UI.
 When extending the theme, use the bridge after the utility preset; UnoCSS
@@ -53,7 +62,10 @@ project-level theme values take precedence.
 Destyler token paths are exposed under native theme namespaces using hyphens
 for nested paths, e.g. `colors.brand.500` → `bg-brand-500`,
 `radii.md` → `rounded-md`, `sizes.control.md` → `h-control-md`.
-The resulting utilities refer to System CSS variables; the actual values
+Named spacing aliases such as `gap-space-4` explicitly use the System
+spacing scale in either Wind preset; Wind4's ordinary numeric spacing
+continues to use its native spacing multiplier. The resulting utilities
+refer to System CSS variables; the actual values
 (including nested theme and dark-mode changes) live in
 `virtual:destyler.css`. System breakpoints are mapped to literal values
 because CSS variables cannot be used in media queries. Named colors use
@@ -63,7 +75,30 @@ precedence. The common `bg-primary/50`, `text-primary/50` and
 `border-primary/50` numeric slash syntax uses color mixing for shared
 variable references, while ordinary UnoCSS colors use native behavior.
 
-The bridge creates no resets or duplicate component CSS. UnoCSS's default
-unlayered utilities can override System's component cascade layer; if
-enabling UnoCSS CSS layers yourself, ensure your utility layer comes
-after System's component layer.
+The bridge creates no resets or duplicate component CSS. Wind4 includes
+its own reset by default; configure UnoCSS's native CSS layers (as above)
+so its reset remains below the System component layer and its utility
+and shortcut layers come afterward. The bridge never changes these
+user-owned preset or layer settings.
+
+
+## Compatibility matrix
+
+The native UnoCSS generator tests every official 66.13.0 preset, including
+the two separately installed compatibility presets:
+
+| Preset | Verified feature |
+| --- | --- |
+| Mini, Wind3, Wind4 | Shared colors, radii, dimensions, named spacing, custom rules and shortcuts |
+| Uno, Wind (deprecated aliases) | Same native utility contract |
+| Attributify | Attribute extraction and shared colors and radius |
+| Tagify | Tag extraction with a user-selected prefix |
+| Icons | CSS icon generation from an offline user collection, without a utility preset |
+| Typography | Native prose styles alongside token utilities |
+| Web Fonts | User font theme extension using an offline provider, alongside shared fonts |
+| Rem to px | Native rem-to-px postprocessing with Mini |
+| Legacy Compat | Native comma-style color output with Wind3 |
+
+These are supported combinations, not a claim that arbitrary upstream
+presets are mutually compatible; UnoCSS itself documents that Legacy
+Compat is incompatible with Wind4. The bridge never installs any of them.

@@ -211,12 +211,16 @@ export default defineConfig({
 
 ```ts
 // uno.config.ts
-import { defineConfig, presetWind3 } from 'unocss'
+import { defineConfig, presetWind4 } from 'unocss'
 import { presetDestyler } from '@destyler-ui/unocss'
 import design from './destyler.config'
 
 export default defineConfig({
-  presets: [presetWind3(), presetDestyler(design)],
+  presets: [presetWind4(), presetDestyler(design)], // choose your own utility preset
+  outputToCssLayers: {
+    cssLayerName: (layer) =>
+      ['default', 'shortcuts'].includes(layer) ? 'utilities' : layer,
+  },
   rules: [['workspace-padding', { 'padding-inline': '23px' }]],
   shortcuts: {
     'workspace-trigger': 'bg-primary rounded-brand workspace-padding',
@@ -228,7 +232,7 @@ export default defineConfig({
 Keep the standard UnoCSS Vite plugin alongside the System plugin. Import
 `virtual:uno.css` in addition to `virtual:destyler.css`. Native rules,
 shortcuts, variants, extraction, user theme, and UnoCSS IntelliSense remain
-owned by UnoCSS. See the [UnoCSS bridge](../plugins/unocss/README.md).
+owned by UnoCSS. The bridge does not select Wind3, Wind4 or any other preset. See the [UnoCSS bridge](../plugins/unocss/README.md).
 
 ### Tailwind CSS v4
 

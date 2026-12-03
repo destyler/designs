@@ -68,6 +68,8 @@
     "@typescript-eslint/eslint-plugin": "8.72.1",
     "@typescript-eslint/parser": "8.72.1",
     "@unocss/autocomplete": "66.13.0",
+    "@unocss/preset-legacy-compat": "66.13.0",
+    "@unocss/preset-rem-to-px": "66.13.0",
     "@vitejs/plugin-react": "5.0.4",
     "@vitejs/plugin-vue": "6.0.1",
     "@vue/server-renderer": "3.5.22",

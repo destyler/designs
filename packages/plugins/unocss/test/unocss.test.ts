@@ -1,7 +1,13 @@
 import assert from "node:assert/strict"
 import test from "node:test"
 import { createAutocomplete } from "@unocss/autocomplete"
-import { createGenerator, defineConfig, presetWind3 } from "unocss"
+import {
+  createGenerator,
+  defineConfig,
+  presetWind3,
+  presetWind4,
+  type Preset,
+} from "unocss"
 import {
   createSystem,
   defineConfig as defineDestylerConfig,
@@ -105,7 +111,11 @@ test("UnoCSS resolves shared theme tokens and every native configuration mechani
 test("UnoCSS bridge is preset-neutral and injects no default visual configuration", async () => {
   const preset = presetDestyler({})
   assert.equal(preset.name, "destyler")
-  assert.deepEqual(Object.keys(preset.theme ?? {}), ["breakpoints"])
+  assert.deepEqual(Object.keys(preset.theme ?? {}), [
+    "breakpoints",
+    "breakpoint",
+    "destyler",
+  ])
   const uno = await createGenerator({ presets: [presetWind3(), preset] })
   const { matched } = await uno.generate("flex bg-primary")
   assert.ok(matched.has("flex"))
@@ -121,4 +131,68 @@ test("native palette overrides keep native UnoCSS alpha behavior", async () => {
   assert.ok(matched.has("bg-brand-500/50"))
   assert.match(css, /rgb\(18 52 86 \/ 0\.5\)/)
   assert.doesNotMatch(css, /var\(--rd-system-colors--brand--500\)/)
+})
+
+test("user can choose Wind4 without the bridge installing another preset", async () => {
+  const bridge = presetDestyler(systemConfig)
+  assert.equal(bridge.presets, undefined)
+  const uno = await createGenerator({
+    presets: [presetWind4(), bridge],
+    theme: { colors: { primary: "#456789" }, radius: { custom: "21px" } },
+    rules: [["native-rule", { "text-decoration": "underline" }]],
+    shortcuts: [["custom-select", "bg-brand-500 rounded-md native-rule"]],
+  })
+  const classes = [
+    "bg-brand-500",
+    "bg-brand-500/50",
+    "rounded-md",
+    "h-control-md",
+    "gap-4",
+    "gap-space-4",
+    "desktop:rounded-md",
+    "text-primary",
+    "rounded-custom",
+    "custom-select",
+    "text-red-500",
+    "flex",
+  ]
+  const { css, matched } = await uno.generate(classes.join(" "))
+  for (const token of classes) assert.ok(matched.has(token), token)
+  assert.match(css, /--rd-system-colors--brand--500/)
+  assert.match(css, /--rd-system-radii--md/)
+  assert.match(css, /--rd-system-sizes--control--md/)
+  assert.match(css, /--rd-system-spacing--4/)
+  assert.match(css, /1200px/)
+  assert.match(css, /#456789|69 103 137/)
+  assert.match(css, /21px/)
+  assert.match(css, /text-decoration:underline/)
+  const autocomplete = createAutocomplete(uno)
+  assert.ok((await autocomplete.suggest("bg-brand-")).includes("bg-brand-500"))
+  assert.ok((await autocomplete.suggest("custom-se")).includes("custom-select"))
+})
+test("a user-defined preset can consume the canonical tokens without Wind", async () => {
+  interface CustomTheme {
+    destyler?: Record<string, Record<string, string>>
+  }
+  const custom: Preset<CustomTheme> = {
+    name: "custom",
+    rules: [
+      [
+        /^custom-bg-(.+)$/,
+        ([, alias], { theme }) => {
+          const color = theme.destyler?.colors?.[alias]
+          if (color) return { "background-color": color }
+        },
+      ],
+    ],
+  }
+  const bridge = presetDestyler<CustomTheme>(systemConfig)
+  const uno = await createGenerator<CustomTheme>({
+    presets: [custom, bridge],
+    shortcuts: { "my-trigger": "custom-bg-primary" },
+  })
+  const { css, matched } = await uno.generate("my-trigger flex")
+  assert.ok(matched.has("my-trigger"))
+  assert.ok(!matched.has("flex"))
+  assert.match(css, /--rd-system-colors--primary/)
 })
