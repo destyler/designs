@@ -8,7 +8,7 @@ import tailwindPlugin from "tailwindcss/plugin"
 import { chromium } from "playwright"
 import { createSystem, defineConfig } from "@destyler-ui/system"
 import { presetShadcn } from "@destyler-ui/preset-shadcn"
-import pluginDestyler, { pluginDestyler as named } from "../dist/index.js"
+import Tailwind, { pluginDestyler } from "../dist/index.js"
 
 const config = defineConfig({
   presets: [presetShadcn()],
@@ -72,7 +72,7 @@ async function buildTailwind(
 const source = '@import "tailwindcss";\n@config "./tailwind.config.ts";'
 
 test("Tailwind native compiler uses live System token references", async () => {
-  assert.equal(pluginDestyler, named)
+  assert.equal(Tailwind("./app.css").name, "tailwind-styles")
   const css = await buildTailwind(source, [
     "bg-primary",
     "bg-primary/50",

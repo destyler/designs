@@ -58,11 +58,11 @@ Strings use a **user-selected native CSS engine**, never a System-owned
 utility parser. Install the matching optional plugin:
 
 ```ts
-import { unocssStyles } from '@destyler-ui/unocss'
+import UnoCSS from '@destyler-ui/unocss'
 
 export default defineConfig({
   presets: [presetShadcn()],
-  plugins: [unocssStyles()], // reads your own uno.config.ts
+  plugins: [UnoCSS()], // reads your own uno.config.ts
   components: {
     select: {
       trigger: 'rounded-lg bg-primary px-4 hover:bg-accent md:w-64',
@@ -73,7 +73,7 @@ export default defineConfig({
 })
 ```
 
-For Tailwind, use `tailwindStyles('./src/app.css')` from
+For Tailwind, use `Tailwind('./src/app.css')` from
 `@destyler-ui/tailwind` and your native v4 stylesheet. Do not install both
 compilers in one System configuration. Object and string overrides can
 coexist across slots. User overrides are emitted after all preset variant

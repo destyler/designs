@@ -16,7 +16,7 @@ import {
 } from "unocss"
 import presetRemToPx from "@unocss/preset-rem-to-px"
 import presetLegacyCompat from "@unocss/preset-legacy-compat"
-import { presetDestyler, unocssStyles } from "../dist/index.js"
+import UnoCSS, { presetDestyler } from "../dist/index.js"
 
 const base = { presets: [presetShadcn()] }
 for (const [name, native] of [
@@ -32,7 +32,7 @@ for (const [name, native] of [
       const system = createSystem({
         ...base,
         plugins: [
-          unocssStyles({
+          UnoCSS({
             presets: [native, presetDestyler(base)],
             rules: [["brand-rule", { "letter-spacing": "2px" }]],
             shortcuts: { brand: "bg-primary brand-rule" },
@@ -124,7 +124,7 @@ test("additional native presets retain utilities and postprocessing in component
   for (const { presets, style, pattern } of cases) {
     const css = await createSystem({
       ...base,
-      plugins: [unocssStyles({ presets })],
+      plugins: [UnoCSS({ presets })],
       components: { select: { trigger: style } },
     }).generateCSSAsync({ components: ["select"] })
     assert.match(css, pattern, style)
@@ -135,7 +135,7 @@ test("unknown UnoCSS utilities cannot silently disappear from a component overri
     () =>
       createSystem({
         ...base,
-        plugins: [unocssStyles({ presets: [presetMini()] })],
+        plugins: [UnoCSS({ presets: [presetMini()] })],
         components: { select: { trigger: "flex unknown-destyler-utility" } },
       }).generateCSSAsync(),
     /unknown-destyler-utility/,

@@ -15,7 +15,7 @@ import { createSystem } from "../packages/system/dist/index.js"
 const root = resolve("artifacts/system-integrations")
 await mkdir(root, { recursive: true })
 const fixtureConfig =
-  "import { defineConfig } from '../../../packages/system/dist/index.js';import { presetShadcn } from '../../../packages/presets/shadcn/dist/index.js';import { unocssStyles } from '../../../packages/plugins/unocss/dist/index.js';export default defineConfig({presets:[presetShadcn()],plugins:[unocssStyles()],components:{select:{trigger:'local-trigger'}},theme:{tokens:{sizes:{control:{md:'49px'}}},semanticTokens:{colors:{primary:'#7c3aed'}}}})"
+  "import { defineConfig } from '../../../packages/system/dist/index.js';import { presetShadcn } from '../../../packages/presets/shadcn/dist/index.js';import UnoCSS from '../../../packages/plugins/unocss/dist/index.js';export default defineConfig({presets:[presetShadcn()],plugins:[UnoCSS()],components:{select:{trigger:'local-trigger'}},theme:{tokens:{sizes:{control:{md:'49px'}}},semanticTokens:{colors:{primary:'#7c3aed'}}}})"
 const unoConfig =
   "import { defineConfig } from 'unocss';export default defineConfig({rules:[['brand-tracking',{'letter-spacing':'2px'}]],shortcuts:{'local-trigger':'brand-tracking'}})"
 for (const [name, bundler, plugin] of [

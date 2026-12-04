@@ -210,7 +210,7 @@ export function presetDestyler<Theme extends object = object>(
 }
 
 /** Use the project's own UnoCSS config (or pass one explicitly). */
-export function unocssStyles<Theme extends object = object>(
+export default function UnoCSS<Theme extends object = object>(
   config?: string | UserConfig<Theme>,
 ) {
   return definePlugin({
@@ -254,4 +254,3 @@ export function unocssStyles<Theme extends object = object>(
     },
   })
 }
-export default presetDestyler

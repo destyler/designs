@@ -33,9 +33,9 @@ for (const engine of ["unocss", "unocssMini", "unocssWind4", "tailwind"]) {
         : "presetWind3"
   await mkdir(dir, { recursive: true })
   const engineImport = isUno
-    ? "import { unocssStyles } from '../../../packages/plugins/unocss/dist/index.js'"
-    : "import { tailwindStyles } from '../../../packages/plugins/tailwind/dist/index.js'"
-  const styles = isUno ? "unocssStyles()" : 'tailwindStyles("./tailwind.css")'
+    ? "import UnoCSS from '../../../packages/plugins/unocss/dist/index.js'"
+    : "import Tailwind from '../../../packages/plugins/tailwind/dist/index.js'"
+  const styles = isUno ? "UnoCSS()" : 'Tailwind("./tailwind.css")'
   const trigger = isUno
     ? "workspace-trigger"
     : "bg-primary rounded-brand native-padding"

@@ -1,8 +1,8 @@
 import { defineConfig, type ReadyComponentOverrides } from "@destyler-ui/system"
-import { tailwindStyles } from "@destyler-ui/tailwind"
+import Tailwind from "@destyler-ui/tailwind"
 
 export default defineConfig({
-  plugins: [tailwindStyles("./app.css")],
+  plugins: [Tailwind("./app.css")],
   components: {
     select: {
       root: "grid gap-2",

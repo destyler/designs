@@ -40,7 +40,7 @@ export function pluginDestyler(config: Config) {
 }
 
 /** Reference the user's Tailwind v4 CSS entry (including @config and @utility). */
-export function tailwindStyles(entry: string) {
+export default function Tailwind(entry: string) {
   return definePlugin({
     name: "tailwind-styles",
     async compileAtomicCSS(css, context) {
@@ -57,4 +57,3 @@ export function tailwindStyles(entry: string) {
     },
   })
 }
-export default pluginDestyler

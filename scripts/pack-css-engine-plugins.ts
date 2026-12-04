@@ -58,9 +58,9 @@ for (const [name, engine] of [
       `
 import {defineConfig} from '@destyler-ui/system'
 import presetShadcn from '@destyler-ui/preset-shadcn'
-import bridge, { ${name === "unocss" ? "unocssStyles" : "tailwindStyles"} } from '@destyler-ui/${name}'
+import Styles, { ${name === "unocss" ? "presetDestyler" : "pluginDestyler"} as bridge } from '@destyler-ui/${name}'
 const config=defineConfig({presets:[presetShadcn()],theme:{tokens:{radii:{brand:'19px'}}}})
-export const stylePlugin=${name === "unocss" ? "unocssStyles()" : "tailwindStyles('./app.css')"}
+export const stylePlugin=${name === "unocss" ? "Styles()" : "Styles('./app.css')"}
 export default bridge(config)
 `,
     )
@@ -85,18 +85,18 @@ export default bridge(config)
 const generator=await createGenerator({presets:[presetWind3(),bridge(config)]})
 const {css}=await generator.generate('rounded-brand')
 assert.match(css,/--rd-system-radii--brand/)
-const system=createSystem({...config,plugins:[unocssStyles({presets:[presetWind3(),bridge(config)],shortcuts:{'local-trigger':'rounded-brand'}})],components:{select:{trigger:'local-trigger'}}})
+const system=createSystem({...config,plugins:[Styles({presets:[presetWind3(),bridge(config)],shortcuts:{'local-trigger':'rounded-brand'}})],components:{select:{trigger:'local-trigger'}}})
 assert.match(await system.generateCSSAsync({components:['select']}),/@layer overrides\\{[\\s\\S]*border-radius:var\\(--rd-system-radii--brand\\)/)`
         : `import { compile } from 'tailwindcss'
 const compiler=await compile('@plugin "./bridge"; @tailwind utilities;',{loadModule:async()=>({module:bridge(config),base:process.cwd()})})
 const css=compiler.build(['rounded-brand'])
 assert.match(css,/--rd-system-radii--brand/)
 writeFileSync('app.css','@import "tailwindcss"; @theme { --color-brand: #123456; } @utility local-trigger { border-radius: 19px; }')
-const system=createSystem({...config,plugins:[tailwindStyles('./app.css')],components:{select:{trigger:'local-trigger hover:bg-brand'}}})
+const system=createSystem({...config,plugins:[Styles('./app.css')],components:{select:{trigger:'local-trigger hover:bg-brand'}}})
 const component=await system.generateCSSAsync({components:['select']},{root:process.cwd(),addWatchFile:()=>{}})
 assert.match(component,/@layer overrides\\{[\\s\\S]*border-radius:\\s*19px/)
 assert.match(component,/:hover/)
-await assert.rejects(()=>createSystem({...config,plugins:[tailwindStyles('./app.css')],components:{select:{trigger:'not-a-tailwind-candidate'}}}).generateCSSAsync(),/unknown utility/i)`
+await assert.rejects(()=>createSystem({...config,plugins:[Styles('./app.css')],components:{select:{trigger:'not-a-tailwind-candidate'}}}).generateCSSAsync(),/unknown utility/i)`
     writeFileSync(
       join(dir, "runtime.mjs"),
       `
@@ -104,7 +104,7 @@ import assert from 'node:assert/strict'
 import {writeFileSync} from 'node:fs'
 import presetShadcn from '@destyler-ui/preset-shadcn'
 import {createSystem} from '@destyler-ui/system'
-import bridge, { ${name === "unocss" ? "unocssStyles" : "tailwindStyles"} } from '@destyler-ui/${name}'
+import Styles, { ${name === "unocss" ? "presetDestyler" : "pluginDestyler"} as bridge } from '@destyler-ui/${name}'
 const config={presets:[presetShadcn()],theme:{tokens:{radii:{brand:'19px'}}}}
 assert.match(createSystem(config).generateCSS(),/--rd-system-radii--brand:19px/)
 ${runtime}

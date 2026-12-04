@@ -1,8 +1,8 @@
 import { defineConfig, type ReadyComponentOverrides } from "@destyler-ui/system"
-import { unocssStyles } from "@destyler-ui/unocss"
+import UnoCSS from "@destyler-ui/unocss"
 
 export default defineConfig({
-  plugins: [unocssStyles()],
+  plugins: [UnoCSS()],
   components: {
     select: {
       root: "grid gap-2",

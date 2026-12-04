@@ -36,11 +36,11 @@ compiler in your Destyler configuration:
 // destyler.config.ts
 import { defineConfig } from '@destyler-ui/system'
 import { presetShadcn } from '@destyler-ui/preset-shadcn'
-import { unocssStyles } from '@destyler-ui/unocss'
+import UnoCSS from '@destyler-ui/unocss'
 
 export default defineConfig({
   presets: [presetShadcn()],
-  plugins: [unocssStyles()],
+  plugins: [UnoCSS()],
   components: {
     select: {
       trigger: 'select-trigger hover:bg-customaccent md:w-64',
@@ -50,7 +50,7 @@ export default defineConfig({
 })
 ```
 
-`unocssStyles()` loads the native UnoCSS configuration from the project
+`UnoCSS()` loads the native UnoCSS configuration from the project
 root. An explicit native config object or config path is also accepted.
 No visual preset is required: remove the `presets: [presetShadcn()]` line
 when styling all desired slots yourself. It invokes UnoCSS's own directive transformer, preserving rules, shortcuts,

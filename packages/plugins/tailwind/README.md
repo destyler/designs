@@ -12,7 +12,7 @@ Use the same System configuration as the framework components:
 
 ```ts
 // tailwind.config.ts
-import pluginDestyler from "@destyler-ui/tailwind"
+import { pluginDestyler } from "@destyler-ui/tailwind"
 import destylerConfig from "./destyler.config"
 
 export default {
@@ -47,11 +47,11 @@ actual Tailwind v4 stylesheet:
 // destyler.config.ts
 import { defineConfig } from '@destyler-ui/system'
 import { presetShadcn } from '@destyler-ui/preset-shadcn'
-import { tailwindStyles } from '@destyler-ui/tailwind'
+import Tailwind from '@destyler-ui/tailwind'
 
 export default defineConfig({
   presets: [presetShadcn()],
-  plugins: [tailwindStyles('./app.css')],
+  plugins: [Tailwind('./app.css')],
   components: {
     select: {
       trigger: 'rounded-xl bg-primary px-4 hover:bg-brand md:w-64',
