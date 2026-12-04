@@ -1,14 +1,14 @@
 import type {
   AspectRatioProps, AvatarProps, BreadcrumbsProps, CarouselProps, CheckboxProps,
   CollapseProps, CollapsibleProps, DialogProps, FieldProps, FieldsetProps,
-} from '../../packages/react/src/types'
-import type { CalendarProps } from '../../packages/react/src/components/calendar/types'
-import type { ClipboardProps } from '../../packages/react/src/components/clipboard/types'
-import type { ColorPickerProps } from '../../packages/react/src/components/color-picker/types'
-import type { ComboboxProps } from '../../packages/react/src/components/combobox/types'
-import type { DynamicProps } from '../../packages/react/src/components/dynamic/types'
+} from '../packages/react/src/types'
+import type { CalendarProps } from '../packages/react/src/components/calendar/types'
+import type { ClipboardProps } from '../packages/react/src/components/clipboard/types'
+import type { ColorPickerProps } from '../packages/react/src/components/color-picker/types'
+import type { ComboboxProps } from '../packages/react/src/components/combobox/types'
+import type { DynamicProps } from '../packages/react/src/components/dynamic/types'
 import type { Demo } from './demo-types'
-import type { EditProps } from '../../packages/react/src/components/edit/types'
+import type { EditProps } from '../packages/react/src/components/edit/types'
 
 type Fixture<Props> = { args: Props; child?: Demo['child']; wide?: true }
 

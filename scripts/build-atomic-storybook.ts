@@ -6,7 +6,7 @@ import tailwind from "@tailwindcss/vite"
 import Destyler from "../packages/system/dist/vite.js"
 
 for (const engine of ["unocss", "tailwind"]) {
-  const root = resolve("playgrounds/storybook/atomic", engine)
+  const root = resolve("playground/atomic", engine)
   await build({
     root,
     configFile: false,

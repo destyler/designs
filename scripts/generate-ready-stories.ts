@@ -1,11 +1,9 @@
 import { mkdir, readdir, rm, writeFile } from "node:fs/promises"
 import { fileURLToPath } from "node:url"
 import { join } from "node:path"
-import { catalog } from "../playgrounds/storybook/catalog.ts"
+import { catalog } from "../playground/catalog.ts"
 
-const target = fileURLToPath(
-  new URL("../playgrounds/storybook/stories/", import.meta.url),
-)
+const target = fileURLToPath(new URL("../playground/stories/", import.meta.url))
 await mkdir(target, { recursive: true })
 const expected = new Set()
 await rm(

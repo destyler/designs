@@ -19,6 +19,7 @@ test("each framework owns an independent private npm workspace and all component
     "packages/preset-shadcn/",
     "examples/storybook/",
     ".storybook/",
+    "playgrounds/",
   ]) {
     assert.ok(
       !files.some((file) => file.startsWith(retired)),
@@ -161,7 +162,7 @@ test("authored JavaScript is limited to Svelte configuration compatibility", () 
   assert.deepEqual(javascript.sort(), [
     "examples/ready/svelte/svelte.config.js",
     "packages/svelte/src/svelte.config.js",
-    "playgrounds/storybook/frameworks/svelte.config.js",
+    "playground/frameworks/svelte.config.js",
   ])
 })
 
@@ -191,23 +192,20 @@ test("CSS-engine plugins are isolated nested workspaces with optional engine pee
   }
 })
 
-test("Storybook lives in the root playgrounds workspace", async () => {
+test("Storybook lives in the root playground directory", async () => {
   const files = execFileSync("git", ["ls-files"], { encoding: "utf8" })
     .trim()
     .split("\n")
   const root = JSON.parse(await readFile("package.json", "utf8"))
   for (const path of [
-    "playgrounds/storybook/.storybook/main.ts",
-    "playgrounds/storybook/catalog.ts",
-    "playgrounds/storybook/atomic/unocss/destyler.config.ts",
-    "playgrounds/storybook/atomic/tailwind/destyler.config.ts",
+    "playground/.storybook/main.ts",
+    "playground/catalog.ts",
+    "playground/atomic/unocss/destyler.config.ts",
+    "playground/atomic/tailwind/destyler.config.ts",
   ]) {
     assert.ok(files.includes(path), path)
   }
   for (const script of ["storybook", "build:storybook"]) {
-    assert.match(
-      root.scripts[script],
-      /--config-dir playgrounds\/storybook\/\.storybook/,
-    )
+    assert.match(root.scripts[script], /--config-dir playground\/\.storybook/)
   }
 })

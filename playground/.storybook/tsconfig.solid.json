@@ -1,0 +1,4 @@
+{
+  "extends": "../../examples/ready/solid/tsconfig.json",
+  "include": ["../frameworks/solid.tsx"]
+}

@@ -1,6 +1,6 @@
 import { createElement, type ComponentType } from 'react'
 import { createRoot } from 'react-dom/client'
-import * as components from '../../../packages/react/src'
+import * as components from '../../packages/react/src'
 import { componentFor, type Mount } from '../demo-types'
 
 export const mountDemo: Mount = (target, name, { args, child, slots, action }) => {

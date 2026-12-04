@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { Select } from "../../../packages/react/src/index"
+import { Select } from "../../packages/react/src/index"
 
 export function App({ engine }: { engine: string }) {
   const [value, setValue] = useState("studio")

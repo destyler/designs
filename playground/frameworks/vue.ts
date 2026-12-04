@@ -1,5 +1,5 @@
 import { createApp, h, type VNodeChild, type Component } from 'vue'
-import * as components from '../../../packages/vue/src'
+import * as components from '../../packages/vue/src'
 import { componentFor, type Mount } from '../demo-types'
 
 export const mountDemo: Mount = (target, name, { args, child, slots, action }) => {

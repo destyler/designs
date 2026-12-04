@@ -14,7 +14,7 @@ accessibility defaults and a pluggable design system.
 | `packages/presets/*` | Independent visual presets; currently `shadcn` |
 | `packages/plugins/*` | Optional native atomic-CSS adapters for UnoCSS and Tailwind |
 | `examples/ready` | Four native consumer examples |
-| `playgrounds/storybook` | Interactive component catalog and explicit usage examples |
+| `playground` | Interactive component catalog and explicit usage examples |
 | `examples/ready-docs` | Historical private consumer documentation regression fixtures |
 | `scripts` | Build orchestration, artifact assembly and verification |
 | `test` | Component, package, SSR and API regression tests |

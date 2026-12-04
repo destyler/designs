@@ -9,7 +9,7 @@ export default [
       "**/artifacts/**",
       "**/.svelte-kit/**",
       "coverage/**",
-      "playgrounds/storybook/stories/**",
+      "playground/stories/**",
     ],
   },
   {

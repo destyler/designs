@@ -1,7 +1,7 @@
 /** @jsxImportSource solid-js */
 import { createComponent, type Component } from 'solid-js'
 import { render } from 'solid-js/web'
-import * as components from '../../../packages/solid/src'
+import * as components from '../../packages/solid/src'
 import { componentFor, type Mount } from '../demo-types'
 
 export const mountDemo: Mount = (target, name, { args, child, slots, action }) => {
