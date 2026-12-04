@@ -230,9 +230,24 @@ try {
           .querySelector('[data-scope="switch"][data-part="control"]')
           ?.getAttribute("data-state") === "checked",
     )
+    const switchColor = isStatic
+      ? "oklch(0.21 0.006 285.885)"
+      : "rgb(124, 58, 237)"
+    // The native Shadcn switch now transitions its visual state. Wait for
+    // the actual final semantic color, not just the synchronous data-state.
+    await page.waitForFunction(
+      (expected) => {
+        const node = document.querySelector(
+          '[data-scope="switch"][data-part="control"]',
+        )
+        return node && getComputedStyle(node).backgroundColor === expected
+      },
+      switchColor,
+      { timeout: 2000 },
+    )
     assert.equal(
       await style(switchControl, "backgroundColor"),
-      isStatic ? "oklch(0.21 0.006 285.885)" : "rgb(124, 58, 237)",
+      switchColor,
       name + " switch semantic color",
     )
     await page.getByRole("button", { name: "Preferences" }).click()

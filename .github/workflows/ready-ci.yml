@@ -79,6 +79,8 @@ jobs:
       - name: Install Chromium for Playwright
         id: browser
         run: npx --no-install playwright install --with-deps --only-shell chromium
+      - name: Compare Shadcn preset against pinned upstream class styles
+        run: node scripts/test-shadcn-source-parity.ts
       - name: Verify System presets with real Tailwind and four frameworks
         run: npm run test:system:browser
       - name: Verify native UnoCSS and Tailwind plugins

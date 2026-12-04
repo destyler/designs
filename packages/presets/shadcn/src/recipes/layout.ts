@@ -6,6 +6,7 @@ const focusRing = {
 } satisfies Style
 
 const carouselButton: Style = {
+  boxSizing: "border-box",
   display: "inline-flex",
   alignItems: "center",
   justifyContent: "center",
@@ -44,19 +45,31 @@ export const layoutRecipes = {
     slots: ["root", "image", "fallback"],
     base: {
       root: {
-        display: "inline-grid",
-        placeItems: "center",
+        display: "flex",
+        position: "relative",
+        userSelect: "none",
         aspectRatio: "1",
         overflow: "hidden",
         flexShrink: 0,
         verticalAlign: "middle",
         borderRadius: "50%",
-        backgroundColor: "{colors.highlight}",
-        color: "secondary",
         fontFamily: "{fonts.body}",
       },
-      image: { inlineSize: "100%", blockSize: "100%", objectFit: "cover" },
+      image: {
+        aspectRatio: "1",
+        inlineSize: "100%",
+        blockSize: "100%",
+        objectFit: "cover",
+      },
       fallback: {
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        inlineSize: "100%",
+        blockSize: "100%",
+        borderRadius: "50%",
+        bg: "highlight",
+        color: "secondary",
         minInlineSize: 0,
         maxInlineSize: "100%",
         overflow: "hidden",
@@ -85,28 +98,31 @@ export const layoutRecipes = {
       list: {
         display: "flex",
         flexWrap: "wrap",
-        alignItems: "baseline",
+        alignItems: "center",
         listStyle: "none",
         margin: 0,
         padding: 0,
-        gap: "{spacing.1} {spacing.2}",
+        gap: "6px",
+        "@media (min-width: 640px)": { gap: "10px" },
       },
       item: {
-        display: "flex",
+        display: "inline-flex",
         minInlineSize: 0,
-        alignItems: "baseline",
-        gap: "sm",
+        alignItems: "center",
+        gap: "6px",
       },
       link: {
         overflowWrap: "anywhere",
         textDecoration: "none",
         color: "secondary",
         textUnderlineOffset: "0.15em",
-        _hover: { color: "foreground", textDecoration: "underline" },
+        transitionProperty: "color",
+        transitionDuration: "150ms",
+        _hover: { color: "foreground" },
         _focusVisible: focusRing,
         "&[data-current=page], &[aria-current=page]": {
           color: "foreground",
-          fontWeight: "medium",
+          fontWeight: "normal",
           textDecoration: "none",
         },
       },
@@ -135,11 +151,12 @@ export const layoutRecipes = {
     ],
     base: {
       root: {
+        position: "relative",
         minInlineSize: 0,
         fontFamily: "{fonts.body}",
         color: "foreground",
       },
-      itemGroup: { border: "1px solid {colors.hairline}", rounded: "lg" },
+      itemGroup: {},
       item: { minInlineSize: 0, overflowWrap: "anywhere" },
       control: {
         display: "flex",
@@ -169,7 +186,21 @@ export const layoutRecipes = {
     variants: {
       size: {
         sm: carouselSize("sm"),
-        md: carouselSize("md"),
+        md: {
+          ...carouselSize("md"),
+          prevTrigger: {
+            width: "32px",
+            height: "32px",
+            minHeight: "32px",
+            paddingInline: 0,
+          },
+          nextTrigger: {
+            width: "32px",
+            height: "32px",
+            minHeight: "32px",
+            paddingInline: 0,
+          },
+        },
         lg: carouselSize("lg"),
       },
     },
@@ -180,15 +211,18 @@ export const layoutRecipes = {
     base: {
       root: {
         minInlineSize: 0,
-        border: "1px solid {colors.hairline}",
-        rounded: "lg",
+        display: "flex",
+        flexDirection: "column",
+        gap: "24px",
+        border: 0,
         margin: 0,
         color: "foreground",
         fontFamily: "{fonts.body}",
         _disabled: { opacity: "disabled" },
       },
       legend: {
-        fontWeight: "semibold",
+        fontWeight: "medium",
+        marginBlockEnd: "12px",
         paddingInline: "{spacing.1}",
         overflowWrap: "anywhere",
       },
@@ -207,10 +241,14 @@ export const layoutRecipes = {
     slots: ["root"],
     base: {
       root: {
+        display: "flex",
+        alignItems: "center",
+        gap: "sm",
+        userSelect: "none",
         color: "foreground",
         fontWeight: "medium",
         fontFamily: "{fonts.body}",
-        lineHeight: "tight",
+        lineHeight: 1,
       },
     },
     variants: {
@@ -249,14 +287,19 @@ export const layoutRecipes = {
     slots: ["root", "viewport", "content"],
     base: {
       root: {
+        position: "relative",
         minInlineSize: 0,
         maxInlineSize: "100%",
-        border: "1px solid {colors.hairline}",
-        rounded: "lg",
+        border: 0,
         bg: "surface",
         color: "foreground",
       },
       viewport: {
+        width: "100%",
+        height: "100%",
+        borderRadius: "inherit",
+        transitionProperty: "color,box-shadow",
+        transitionDuration: "150ms",
         overscrollBehavior: "contain",
         _focusVisible: { ...focusRing, outlineOffset: "-3px" },
       },
@@ -267,6 +310,8 @@ export const layoutRecipes = {
     slots: ["root", "panel", "resizeTrigger"],
     base: {
       root: {
+        display: "flex",
+        width: "100%",
         minInlineSize: 0,
         fontFamily: "{fonts.body}",
         border: "1px solid {colors.hairline}",

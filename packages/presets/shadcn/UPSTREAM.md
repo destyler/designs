@@ -30,3 +30,43 @@ scope/portal positioning and accessible hit areas are explicit adaptations. Dial
 Destyler-only components such as Signature, Timer, QRCode, Steps and related
 controls have no one-to-one New York equivalent; they reuse design tokens and
 the closest source-derived visual patterns rather than claiming exact parity.
+
+## Reproducible source baseline
+
+`UPSTREAM.json` is a static snapshot extracted from 38 official registry
+files, the official Zinc theme and global radius definitions. It records the
+immutable revision and each source file's SHA-256, literal class names and
+data-slot mappings. It maps all 45 Destyler component families: 32 have an
+upstream reference and 13 are Destyler-only extensions. Reference does not
+mean every slot is identical; differing primitive anatomy, accessibility,
+public sizes and behavior must remain explicit.
+
+Regenerate from a verified checkout at the stated revision:
+
+```sh
+node scripts/snapshot-shadcn-source.ts <checkout>/apps/v4/registry/new-york-v4/ui <checkout>/apps/v4/registry/themes.ts <checkout>/apps/v4/app/globals.css
+```
+
+The source comparison test compiles the actual extracted classes with
+Tailwind and compares Chromium computed CSS with System's generated styles,
+using equivalent semantic state and slot anatomy. All 32 reference families
+have an explicit baseline: 30 have selected style/geometry comparisons
+(37 slot cases, each exercised in light and dark at 900px and 360px), while
+AspectRatio and Collapsible have no classes in the original primitive
+wrapper. Sonner is checked for its official theme variables rather than its
+external library's DOM/styles. The test enforces complete reference-family
+coverage. It is a visual CSS fixture, not a rendering of Radix/Base UI itself
+or proof of pixel parity for every slot, state, icon and motion;
+real four-framework component behavior is tested separately.
+
+Specific adaptations retained: Kit's Select popper instead of Radix
+item-aligned positioning, trigger-sized content, accessible labels and
+keyboard focus; Switch thumb travel in RTL; Dialog positioner and accessible
+close hit area. Entry animations are adapted to Kit's mounted/hidden
+lifecycle and respect reduced motion. Separator uses a 1px border for the
+same visible line; ScrollArea and Splitter preserve native sizing and
+accessible handle hit targets. Carousel controls remain reachable inside
+the Ready component rather than being positioned outside its bounds.
+Toggle's solid variant is a Destyler extension to the official outline
+source pattern; the group uses contiguous outline items. No Tailwind dependency or bundled
+CSS is installed by this preset for consumers.
