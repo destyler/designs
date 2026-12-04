@@ -279,6 +279,21 @@ const verifiers = {
       normalBorder,
     )
     await page.emulateMedia({ contrast: "no-preference" })
+    const chevron = trigger.locator('[data-part="indicator"]')
+    const icon = await chevron.evaluate((node) => {
+      const box = node.getBoundingClientRect()
+      const iconStyle = getComputedStyle(node, "::after")
+      return {
+        height: box.height,
+        top: parseFloat(iconStyle.top),
+        position: iconStyle.position,
+      }
+    })
+    assert.deepEqual(
+      icon,
+      { height: 16, top: 8, position: "absolute" },
+      "Select chevron stays centered, not below its text",
+    )
     await trigger.click()
     const studio = host.getByRole("option", { name: "Studio", exact: true })
     await studio.waitFor()
@@ -287,6 +302,21 @@ const verifiers = {
     await host
       .locator('[data-scope="select"][data-part="content"]:visible')
       .waitFor({ state: "hidden" })
+    await trigger.click()
+    await studio.waitFor()
+    const selected = studio.locator('[data-part="item-indicator"]')
+    await selected.waitFor()
+    const offset = await selected.evaluate((node) => {
+      const box = node.getBoundingClientRect()
+      const row = node.closest('[data-part="item"]')!.getBoundingClientRect()
+      return Math.abs(box.y + box.height / 2 - row.y - row.height / 2)
+    })
+    assert.ok(offset <= 1, "Selected check indicator is vertically centered")
+    const reopened = host.locator(
+      '[data-scope="select"][data-part="content"]:visible',
+    )
+    await studio.click()
+    await reopened.waitFor({ state: "hidden" })
   },
   async Combobox(page, host) {
     const trigger = host.locator('[data-scope="combobox"][data-part="trigger"]')

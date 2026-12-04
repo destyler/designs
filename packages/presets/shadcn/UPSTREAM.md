@@ -70,3 +70,27 @@ the Ready component rather than being positioned outside its bounds.
 Toggle's solid variant is a Destyler extension to the official outline
 source pattern; the group uses contiguous outline items. No Tailwind dependency or bundled
 CSS is installed by this preset for consumers.
+
+
+## Actual upstream React comparison
+
+The optional reference harness builds the original pinned Select, Checkbox,
+Switch and Dialog (and their Button dependency) without changing those
+TSX sources. It installs their exact test-only dependencies from a separate
+lockfile, compiles the extracted classes and official Zinc theme with Tailwind
+and tw-animate-css, and compares the actual Ready React component alongside.
+It verifies selection, checkbox/switch activation, dialog open and Escape,
+and 24 selected slot/theme/viewport metric groups. It saves paired screenshots
+for visual inspection, including open Select and Dialog. The user application
+layout, Radix/Kit focus placement, approximate CSS icons and untested animation
+states are not assumed identical.
+
+With the pinned checkout available:
+
+```sh
+npm run build:system
+node scripts/test-shadcn-real-reference.ts <checkout>/apps/v4/registry/new-york-v4/ui
+```
+
+The isolated comparison builds are ignored artifacts; they do not change the
+root package lock, consumer dependencies or Storybook CSS-engine demos.

@@ -1,0 +1,14 @@
+import React from "react"
+import { createRoot } from "react-dom/client"
+import { Select, Checkbox, Switch, Dialog } from "../../packages/react/src/index"
+import "./theme.css"
+import "./fixture.css"
+function App() {
+  return <main>
+    <section><Select label="Workspace" defaultValue="studio" options={[{label:"Studio",value:"studio"},{label:"Personal",value:"personal"}]}/></section>
+    <section><Checkbox label="Enabled"/></section>
+    <section><Switch label="Notifications"/></section>
+    <section><Dialog trigger="Preferences" title="Preferences" description="Choose your workspace."><p>Content</p></Dialog></section>
+  </main>
+}
+createRoot(document.getElementById("app")!).render(<App/>)

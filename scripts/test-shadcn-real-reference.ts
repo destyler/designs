@@ -1,0 +1,353 @@
+/** Optional actual upstream React/Radix comparison, separate from offline CI.
+ * Run with a checkout of the official pinned New York v4 registry UI directory.
+ * The dedicated fixture has an independent npm lock and does not change root dependencies.
+ */
+import { compile } from "@tailwindcss/node"
+import { build } from "vite"
+import react from "@vitejs/plugin-react"
+import {
+  readFileSync,
+  writeFileSync,
+  mkdirSync,
+  createReadStream,
+  existsSync,
+  copyFileSync,
+  realpathSync,
+} from "node:fs"
+import { createHash } from "node:crypto"
+import { resolve, extname, join } from "node:path"
+import { createServer } from "node:http"
+import { execFileSync } from "node:child_process"
+import type { AddressInfo } from "node:net"
+import type { Locator } from "playwright"
+import assert from "node:assert/strict"
+import { chromium } from "playwright"
+import { createSystem } from "../packages/system/dist/index.js"
+import { presetShadcn } from "../packages/presets/shadcn/dist/index.js"
+const snapshot = JSON.parse(
+  readFileSync("packages/presets/shadcn/UPSTREAM.json", "utf8"),
+)
+const files = ["select", "checkbox", "switch", "dialog", "button"]
+const upstreamRoot = resolve("artifacts/shadcn-upstream-preview")
+const readyRoot = resolve("artifacts/shadcn-ready-preview")
+const original = process.argv[2]
+if (!original) throw new Error("Pass the pinned upstream registry ui directory")
+const fixture = resolve("test/fixtures/shadcn-reference")
+mkdirSync(join(upstreamRoot, "source"), { recursive: true })
+mkdirSync(readyRoot, { recursive: true })
+for (const file of files)
+  copyFileSync(
+    join(original, file + ".tsx"),
+    join(upstreamRoot, "source", file + ".tsx"),
+  )
+for (const [root, template] of [
+  [upstreamRoot, "upstream.tsx.txt"],
+  [readyRoot, "ready.tsx.txt"],
+]) {
+  copyFileSync(join(fixture, template), join(root, "main.tsx"))
+  for (const file of ["index.html", "fixture.css"])
+    copyFileSync(join(fixture, file), join(root, file))
+}
+const lock = join(fixture, "package-lock.json")
+const installedLock = join(upstreamRoot, "package-lock.json")
+const needsInstall =
+  !existsSync(installedLock) ||
+  !readFileSync(lock).equals(readFileSync(installedLock)) ||
+  !existsSync(join(upstreamRoot, "node_modules/radix-ui/package.json"))
+for (const file of ["package.json", "package-lock.json"])
+  copyFileSync(join(fixture, file), join(upstreamRoot, file))
+if (needsInstall)
+  execFileSync("npm", ["ci", "--ignore-scripts", "--no-audit", "--no-fund"], {
+    cwd: upstreamRoot,
+    stdio: "inherit",
+  })
+for (const file of files)
+  assert.equal(
+    createHash("sha256")
+      .update(readFileSync(join(upstreamRoot, "source", file + ".tsx")))
+      .digest("hex"),
+    snapshot.sources[file].sha256,
+  )
+const variables = (o: Record<string, string>) =>
+  Object.entries(o)
+    .map(([k, v]) => "--" + k + ":" + v + ";")
+    .join("")
+const keys = [
+  "background",
+  "foreground",
+  "input",
+  "border",
+  "popover",
+  "popover-foreground",
+  "muted",
+  "muted-foreground",
+  "primary",
+  "primary-foreground",
+  "accent",
+  "accent-foreground",
+  "ring",
+  "destructive",
+  "secondary",
+  "secondary-foreground",
+]
+const css = await compile(
+  '@import "tailwindcss"; @import "tw-animate-css"; @custom-variant dark (&:is(.dark *)); @theme inline { ' +
+    Object.entries(snapshot.globals.radii)
+      .map(([k, v]) => k + ":" + v + ";")
+      .join("") +
+    keys.map((k) => "--color-" + k + ":var(--" + k + ");").join("") +
+    " } @layer base { * { @apply border-border outline-ring/50; } } :root{" +
+    variables(snapshot.zinc.modes.light) +
+    "} .dark{" +
+    variables(snapshot.zinc.modes.dark) +
+    "}",
+  { base: upstreamRoot, onDependency: () => {} },
+)
+writeFileSync(
+  join(upstreamRoot, "theme.css"),
+  css.build(
+    files.flatMap((f) =>
+      snapshot.sources[f].classes.flatMap((s: string) => s.split(/\s+/)),
+    ),
+  ),
+)
+writeFileSync(
+  join(readyRoot, "theme.css"),
+  createSystem({ presets: [presetShadcn()] }).generateCSS(),
+)
+await build({
+  root: upstreamRoot,
+  configFile: false,
+  base: "./",
+  plugins: [react()],
+  resolve: {
+    alias: {
+      "@/registry/new-york-v4/ui/button": join(
+        upstreamRoot,
+        "source/button.tsx",
+      ),
+    },
+  },
+  build: { outDir: join(upstreamRoot, "dist"), emptyOutDir: true },
+  logLevel: "warn",
+})
+await build({
+  root: readyRoot,
+  configFile: false,
+  base: "./",
+  plugins: [react()],
+  build: { outDir: join(readyRoot, "dist"), emptyOutDir: true },
+  logLevel: "warn",
+})
+const server = createServer((req, res) => {
+  const [mode, ...parts] = new URL(req.url ?? "/", "http://localhost").pathname
+    .split("/")
+    .filter(Boolean)
+  const root = mode === "upstream" ? upstreamRoot : readyRoot
+  const base = realpathSync(join(root, "dist"))
+  const file = resolve(base, parts.join("/") || "index.html")
+  if (!file.startsWith(base + "/") || !existsSync(file)) {
+    res.writeHead(404).end()
+    return
+  }
+  res.setHeader(
+    "Content-Type",
+    (
+      {
+        ".html": "text/html",
+        ".js": "text/javascript",
+        ".css": "text/css",
+      } as Record<string, string>
+    )[extname(file)] || "application/octet-stream",
+  )
+  createReadStream(file).pipe(res)
+})
+await new Promise<void>((r) => server.listen(0, "127.0.0.1", r))
+const origin = "http://127.0.0.1:" + (server.address() as AddressInfo).port
+const browser = await chromium.launch({
+  headless: true,
+  executablePath: process.env.CHROMIUM_PATH,
+})
+const metrics = async (locator: Locator, props: string[]) =>
+  locator.evaluate((node, props) => {
+    const css = getComputedStyle(node)
+    const ctx = document.createElement("canvas").getContext("2d")!
+    return Object.fromEntries(
+      props.map((p) => {
+        if (p === "boxWidth" || p === "boxHeight") {
+          let b = node.getBoundingClientRect()
+          return [
+            p,
+            Math.round((p === "boxWidth" ? b.width : b.height) * 100) / 100,
+          ]
+        }
+        let v = String(css[p as keyof CSSStyleDeclaration])
+        if (p.endsWith("Color") || p === "color") {
+          ctx.clearRect(0, 0, 1, 1)
+          ctx.fillStyle = v
+          ctx.fillRect(0, 0, 1, 1)
+          v = Array.from(ctx.getImageData(0, 0, 1, 1).data).join(",")
+        }
+        return [p, v]
+      }),
+    )
+  }, props)
+const output = resolve("artifacts/shadcn-actual-reference")
+mkdirSync(output, { recursive: true })
+const results: {
+  width: number
+  mode: string
+  upstream: unknown
+  ready: unknown
+}[] = []
+try {
+  for (const width of [900, 360])
+    for (const mode of ["light", "dark"]) {
+      const pages: Record<string, unknown> = {}
+      for (const engine of ["upstream", "ready"]) {
+        const page = await browser.newPage({ viewport: { width, height: 700 } })
+        const errors: string[] = []
+        page.on("pageerror", (e) => errors.push(String(e)))
+        await page.goto(origin + "/" + engine + "/")
+        await page.evaluate(
+          ({ mode, engine }) => {
+            if (mode === "dark") {
+              if (engine === "upstream")
+                document.documentElement.classList.add("dark")
+              else document.documentElement.dataset.rdTheme = "dark"
+            }
+          },
+          { mode, engine },
+        )
+        const trigger = page.getByRole("combobox", { name: "Workspace" })
+        await trigger.waitFor()
+        await page.screenshot({
+          path: join(output, engine + "-" + mode + "-" + width + "-closed.png"),
+        })
+        const metricsBefore = await metrics(trigger, [
+          "boxHeight",
+          "borderRadius",
+          "fontSize",
+          "lineHeight",
+          "paddingLeft",
+          "backgroundColor",
+          "borderTopColor",
+        ])
+        await trigger.click()
+        let menu = page.getByRole("listbox")
+        await menu.waitFor()
+        await page.waitForTimeout(250)
+        const menuStyle = await metrics(menu, [
+          "minWidth",
+          "borderRadius",
+          "backgroundColor",
+          "borderTopColor",
+          "overflowY",
+        ])
+        await page.screenshot({
+          path: join(
+            output,
+            engine + "-" + mode + "-" + width + "-select-open.png",
+          ),
+        })
+        await page.getByRole("option", { name: "Personal" }).click()
+        await menu.waitFor({ state: "hidden" })
+        assert.match(await trigger.innerText(), /Personal/)
+        await (
+          engine === "upstream"
+            ? page.getByRole("checkbox", { name: "Enabled" })
+            : page.locator('[data-scope="checkbox"][data-part="control"]')
+        ).click()
+        const checkbox =
+          engine === "upstream"
+            ? page.locator('[data-slot="checkbox"]')
+            : page.locator('[data-scope="checkbox"][data-part="control"]')
+        const checkStyle = await metrics(checkbox, [
+          "boxWidth",
+          "boxHeight",
+          "borderRadius",
+          "backgroundColor",
+          "borderTopColor",
+        ])
+        await (
+          engine === "upstream"
+            ? page.getByRole("switch", { name: "Notifications" })
+            : page.locator('[data-scope="switch"][data-part="control"]')
+        ).click()
+        await page.waitForTimeout(200)
+        const track =
+          engine === "upstream"
+            ? page.locator('[data-slot="switch"]')
+            : page.locator('[data-scope="switch"][data-part="control"]')
+        const thumb =
+          engine === "upstream"
+            ? page.locator('[data-slot="switch-thumb"]')
+            : page.locator('[data-scope="switch"][data-part="thumb"]')
+        const switchStyle = await metrics(track, [
+          "boxWidth",
+          "boxHeight",
+          "backgroundColor",
+        ])
+        const trackBox = await track.boundingBox(),
+          thumbBox = await thumb.boundingBox()
+        assert.ok(trackBox && thumbBox)
+        const thumbStyle = {
+          width: thumbBox.width,
+          height: thumbBox.height,
+          endGap:
+            Math.round(
+              (trackBox.x + trackBox.width - thumbBox.x - thumbBox.width) * 100,
+            ) / 100,
+        }
+        await page.getByRole("button", { name: "Preferences" }).click()
+        const dialog = page.getByRole("dialog")
+        await dialog.waitFor()
+        await page.waitForTimeout(250)
+        const dialogStyle = await metrics(dialog, [
+          "boxWidth",
+          "borderRadius",
+          "paddingTop",
+          "gap",
+          "backgroundColor",
+          "borderTopColor",
+        ])
+        await page.screenshot({
+          path: join(output, engine + "-" + mode + "-" + width + "-dialog.png"),
+        })
+        await page.keyboard.press("Escape")
+        await dialog.waitFor({ state: "hidden" })
+        assert.deepEqual(errors, [])
+        pages[engine] = {
+          trigger: metricsBefore,
+          menu: menuStyle,
+          checkbox: checkStyle,
+          switch: switchStyle,
+          thumb: thumbStyle,
+          dialog: dialogStyle,
+        }
+        await page.close()
+      }
+      results.push({
+        width,
+        mode,
+        upstream: pages.upstream,
+        ready: pages.ready,
+      })
+    }
+  writeFileSync(join(output, "results.json"), JSON.stringify(results, null, 2))
+  for (const result of results)
+    assert.deepEqual(
+      result.ready,
+      result.upstream,
+      `Actual source discrepancy: ${result.width}px ${result.mode}`,
+    )
+  console.log(
+    "Original source / Ready React: 24 slot/theme/viewport metric groups and real interactions matched. Screenshots in " +
+      output,
+  )
+} finally {
+  await browser.close()
+  await new Promise<void>((r, reject) =>
+    server.close((error) => (error ? reject(error) : r())),
+  )
+}
