@@ -8,14 +8,14 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
-    "./styles.css": "./dist/styles.css",
     "./generated": {
       "types": "./dist/generated.d.ts"
     }
   },
   "files": [
     "dist",
-    "SHADCN-NOTICE.md"
+    "SHADCN-NOTICE.md",
+    "UPSTREAM.md"
   ],
   "peerDependencies": {
     "@destyler-ui/system": "0.0.0"

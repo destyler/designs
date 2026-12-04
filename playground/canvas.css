@@ -1,0 +1,27 @@
+/* Storybook already provides the preview surface. Do not add a decorative
+   card around every component or force a small control to span the canvas. */
+destyler-ready-story { width: min(22rem, calc(100vw - 3rem)); }
+destyler-ready-story[data-wide] { width: min(36rem, calc(100vw - 3rem)); }
+destyler-ready-story[data-ready-story="Calendar"] { width: min(24rem, calc(100vw - 3rem)); }
+destyler-ready-story[data-ready-story="Tabs"] { width: min(24rem, calc(100vw - 3rem)); }
+destyler-ready-story[data-ready-story="Avatar"],
+destyler-ready-story[data-ready-story="Dialog"],
+destyler-ready-story[data-ready-story="FloatingPanel"],
+destyler-ready-story[data-ready-story="HoverCard"],
+destyler-ready-story[data-ready-story="Menu"],
+destyler-ready-story[data-ready-story="Popover"],
+destyler-ready-story[data-ready-story="Toast"],
+destyler-ready-story[data-ready-story="Toggle"],
+destyler-ready-story[data-ready-story="Tooltip"],
+destyler-ready-story[data-ready-story="Tour"] { width: max-content; max-width: calc(100vw - 3rem); }
+
+/* The frame sizes are component-specific, not a giant generic form. */
+destyler-ready-story[data-ready-story="Calendar"] { width: min(17.5rem, calc(100vw - 3rem)); }
+destyler-ready-story:is([data-ready-story="Select"],[data-ready-story="Combobox"],[data-ready-story="NumberInput"],[data-ready-story="OTPInput"],[data-ready-story="Slider"],[data-ready-story="Progress"],[data-ready-story="Field"],[data-ready-story="Fieldset"],[data-ready-story="Label"],[data-ready-story="Tabs"],[data-ready-story="Clipboard"],[data-ready-story="Tree"],[data-ready-story="Carousel"]) { width: min(20rem, calc(100vw - 3rem)); }
+destyler-ready-story:is([data-ready-story="QRCode"],[data-ready-story="Timer"],[data-ready-story="RadioGroup"],[data-ready-story="ColorPicker"],[data-ready-story="Switch"],[data-ready-story="Checkbox"],[data-ready-story="OTPInput"]) { width: max-content; max-width: calc(100vw - 3rem); }
+
+/* Local canvas helpers, not UI component defaults. */
+destyler-ready-story { display: block; }
+destyler-ready-story > div:first-child { min-width: 0; }
+destyler-ready-story .rd-component.rd-button:not([data-scope]) { box-sizing: border-box; height: var(--rd-system-sizes--control--md); padding-inline: 12px; border: 1px solid var(--rd-system-colors--hairline); border-radius: var(--rd-system-radii--md); background: var(--rd-system-colors--primary); color: var(--rd-system-colors--onPrimary); font: inherit; cursor: pointer; }
+destyler-ready-story .rd-component.rd-input:not([data-scope]) { box-sizing: border-box; height: var(--rd-system-sizes--control--md); border: 1px solid var(--rd-system-colors--hairline); border-radius: var(--rd-system-radii--md); background: var(--rd-system-colors--surface); color: var(--rd-system-colors--foreground); }

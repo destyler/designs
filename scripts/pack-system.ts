@@ -12,7 +12,7 @@ import { presetPackages } from "./preset-packages.ts"
 const output = resolve("artifacts/system-packages")
 mkdirSync(output, { recursive: true })
 const packages = ["system", ...presetPackages()]
-const archives = packages.map((name) => {
+const results = packages.map((name) => {
   const info = JSON.parse(
     execFileSync(
       "npm",
@@ -20,8 +20,16 @@ const archives = packages.map((name) => {
       { cwd: resolve("packages", name), encoding: "utf8" },
     ),
   )[0]
-  return join(output, info.filename)
+  if (info.files.some((file: { path: string }) => file.path.endsWith(".css")))
+    throw Error("System and presets must not ship static CSS: " + name)
+  return {
+    name: info.name,
+    archive: join(output, info.filename),
+    integrity: info.integrity,
+  }
 })
+const archives = results.map((result) => result.archive)
+writeFileSync(join(output, "results.json"), JSON.stringify(results, null, 2))
 const dir = mkdtempSync(join(tmpdir(), "destyler-system-consumer-"))
 try {
   writeFileSync(
@@ -45,16 +53,15 @@ try {
     join(dir, "test.mjs"),
     `
  import assert from 'node:assert/strict'
- import { readFileSync } from 'node:fs'
- import { createSystem } from '@destyler-ui/system'
+  import { createSystem } from '@destyler-ui/system'
  import { destyler } from '@destyler-ui/system/vite'
  import { presetShadcn } from '@destyler-ui/preset-shadcn'
- const config={presets:[presetShadcn()]}
+ const config={presets:[presetShadcn()],theme:{tokens:{colors:{brand:{500:"#abcd12"}}}}}
  const css=createSystem(config).generateCSS()
- assert.equal(css,readFileSync(new URL(import.meta.resolve('@destyler-ui/preset-shadcn/styles.css')),'utf8'))
+ assert.throws(()=>import.meta.resolve('@destyler-ui/preset-shadcn/styles.css'),{code:'ERR_PACKAGE_PATH_NOT_EXPORTED'})
  const plugin=destyler(config)
- assert.equal(plugin.load(plugin.resolveId('destyler.css')),css)
- assert.equal(plugin.load(plugin.resolveId('virtual:destyler.css')),css)
+ assert.equal(plugin.resolveId('destyler.css'),undefined)
+ assert.equal(await plugin.load(plugin.resolveId('virtual:destyler.css')),css)
  const webpack=await import('@destyler-ui/system/webpack')
  const rspack=await import('@destyler-ui/system/rspack')
  assert.equal(typeof webpack.default(config).apply,'function')
@@ -66,9 +73,17 @@ try {
     join(dir, "types.ts"),
     `
  /// <reference types="@destyler-ui/system/client" />
- import 'destyler.css'
+ import 'virtual:destyler.css'
  import { defineSlotRecipe, type RecipeVariantProps } from '@destyler-ui/system'
  import type { TokenKey, RecipeVariants } from '@destyler-ui/preset-shadcn/generated'
+ import type { TokenReference, RecipeStyle, TypedSystem } from './.destyler/types.js'
+ import { createSystem } from '@destyler-ui/system'
+ const typed:TypedSystem=createSystem({})
+ const custom=typed.token('colors.brand.500')
+ const ref:TokenReference='{colors.brand.500}'
+ const style:RecipeStyle<'select'>={trigger:{bg:'brand.500'}}
+ // @ts-expect-error invalid token
+ typed.token('colors.nonexistent')
  const recipe=defineSlotRecipe({slots:['root'],variants:{size:{sm:{root:{height:'10px'}},lg:{root:{height:'30px'}}}}})
  const valid:RecipeVariantProps<typeof recipe>={size:'sm'}
  // @ts-expect-error unknown size
@@ -110,7 +125,7 @@ try {
     { cwd: dir, stdio: "inherit" },
   )
   console.log(
-    "Independent install: two local npm archives, static CSS parity, virtual CSS and generated types passed",
+    "Independent install: two local npm archives, no prebuilt CSS export, virtual CSS and generated types passed",
   )
 } finally {
   rmSync(dir, { recursive: true, force: true })

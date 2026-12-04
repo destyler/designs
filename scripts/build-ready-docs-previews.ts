@@ -45,7 +45,7 @@ export async function buildDocsPreviews(root, outDir) {
         }[framework]
         await writeFile(
           join(dir, `${id}-entry.tsx`),
-          `import Example from './${id}.${extension}';import '${resolve(root, "packages/shared/theme.css")}';import '${resolve(root, "examples/ready-docs/frame.css")}';import {connectPreview} from '${resolve(root, "examples/ready-docs/preview-channel.ts")}';${mount}\nconnectPreview('${framework}','${id}');`,
+          `import Example from './${id}.${extension}';import '${resolve(root, "test/fixtures/legacy-theme/theme.css")}';import '${resolve(root, "examples/ready-docs/frame.css")}';import {connectPreview} from '${resolve(root, "examples/ready-docs/preview-channel.ts")}';${mount}\nconnectPreview('${framework}','${id}');`,
         )
         await writeFile(
           input[id],

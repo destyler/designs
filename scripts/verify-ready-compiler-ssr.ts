@@ -10,7 +10,9 @@ const ui = mode === "--ui"
 const name = ui
   ? `@destyler-ui/${framework}`
   : `@destyler/ready-prototype/${framework}`
-const theme = ui ? `${name}/theme.css` : "@destyler/ready-prototype/theme.css"
+const theme = ui
+  ? "virtual:destyler.css"
+  : "@destyler/ready-prototype/theme.css"
 assert.ok(directory && output && ["solid", "svelte"].includes(framework))
 const consumer = resolve(directory),
   evidence = resolve(output),
@@ -119,8 +121,9 @@ await write(
 await write(
   "hydration/vite.client.mjs",
   `${plugin}
+${ui ? "import Destyler from '@destyler-ui/system/vite'" : ""}
 import {fileURLToPath} from 'node:url'
-export default {root:fileURLToPath(new URL('.',import.meta.url)),plugins:[${invoke}],build:{outDir:'../dist-hydrate',emptyOutDir:true}}`,
+export default {root:fileURLToPath(new URL('.',import.meta.url)),plugins:[${invoke}${ui ? ",Destyler(undefined,{configFile:'../destyler.config.ts'})" : ""}],build:{outDir:'../dist-hydrate',emptyOutDir:true}}`,
 )
 await write(
   "hydration/vite.server.mjs",

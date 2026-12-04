@@ -8,6 +8,7 @@ Destyler UI is the styled component library built on Destyler Kit. The four inde
 
 ```sh
 npm ci
+npm run pack:system
 npm run build:ui -- vue # or react, solid, svelte
 # The command prints the absolute local tarball path and integrity.
 # Substitute the exact printed archive path below.
@@ -19,14 +20,25 @@ npm run build
 npm run dev
 ```
 
-The generator creates an independent application using the actual archived package, its selected Kit peer and runtime dependencies. Keep the archive at a versioned relative location for persistent applications and commit the lockfile with the archive. The examples reflect the same 45 component families across the four frameworks.
+The generator creates an independent application using the actual archived package, its selected Kit peer and runtime dependencies. Keep all three local archives at versioned relative locations for persistent applications and commit the lockfile with the archive. The examples reflect the same 45 component families across the four frameworks.
+
+## Configure System
+
+```ts
+// destyler.config.ts
+import { defineConfig } from '@destyler-ui/system'
+import { presetShadcn } from '@destyler-ui/preset-shadcn'
+export default defineConfig({ presets: [presetShadcn()] })
+```
+
+Add the [Vite, Webpack or Rspack plugin](../system/README.md). Import `virtual:destyler.css` once in the entry point.
 
 ## Package imports
 
 ```tsx
 import { useState } from 'react'
 import { Select } from '@destyler-ui/react'
-import '@destyler-ui/react/theme.css'
+import 'virtual:destyler.css'
 
 export default function App() {
   const [workspace, setWorkspace] = useState('studio')
@@ -42,20 +54,20 @@ export default function App() {
 <script setup lang="ts">
 import { ref } from 'vue'
 import { Select } from '@destyler-ui/vue'
-import '@destyler-ui/vue/theme.css'
+import 'virtual:destyler.css'
 const workspace = ref('studio')
 const options = [{ label: 'Personal', value: 'personal' }, { label: 'Studio', value: 'studio' }]
 </script>
 <template>
   <Select label="Workspace" description="Choose your workspace" :options="options" v-model:value="workspace" size="sm"
-    :slot-props="{ trigger: { class: 'workspace-trigger' } }" />
+    :slot-props="{ trigger: { className: 'workspace-trigger' } }" />
 </template>
 ```
 
 ```tsx
 import { createSignal } from 'solid-js'
 import { Select } from '@destyler-ui/solid'
-import '@destyler-ui/solid/theme.css'
+import 'virtual:destyler.css'
 
 export default function App() {
   const [workspace, setWorkspace] = createSignal('studio')
@@ -63,19 +75,19 @@ export default function App() {
   { label: 'Personal', value: 'personal' },
   { label: 'Studio', value: 'studio' },
 ]} value={workspace()} onValueChange={setWorkspace} size="sm"
-  slotProps={{ trigger: { class: 'workspace-trigger' } }} />
+  slotProps={{ trigger: { className: 'workspace-trigger' } }} />
 }
 ```
 
 ```svelte
 <script lang="ts">
   import { Select } from '@destyler-ui/svelte'
-  import '@destyler-ui/svelte/theme.css'
+  import 'virtual:destyler.css'
   let workspace = $state('studio')
   const options = [{ label: 'Personal', value: 'personal' }, { label: 'Studio', value: 'studio' }]
 </script>
 <Select label="Workspace" description="Choose your workspace" {options} value={workspace} onValueChange={next => workspace = next} size="sm"
-  slotProps={{ trigger: { class: 'workspace-trigger' } }} />
+  slotProps={{ trigger: { className: 'workspace-trigger' } }} />
 ```
 
-Each package also exports `./types`, `./theme.css` and `./themes/shadcn.css`. The internal Ready source fixture remains private and is not the consumer entry point for the named distribution.
+Each package also exports `./types` and component subpaths. No package exports CSS. The internal Ready source fixture remains private and is not the consumer entry point for the named distribution.

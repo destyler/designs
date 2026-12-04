@@ -13,7 +13,7 @@ const args = process.argv.slice(2)
 const ui = args.includes("--ui")
 const packageName = ui ? "@destyler-ui/react" : "@destyler/ready-prototype"
 const entry = ui ? packageName : packageName + "/react"
-const theme = packageName + "/theme.css"
+const theme = ui ? "./destyler.generated.css" : packageName + "/theme.css"
 const ready = args[0] && resolve(args[0])
 const dateIndex = args.indexOf("--date-archive")
 const date =
@@ -41,6 +41,15 @@ const manifest = {
   },
 }
 await mkdir(join(directory, "app"))
+if (ui) {
+  const { createSystem } = await import("../packages/system/dist/index.js")
+  const { presetShadcn } =
+    await import("../packages/presets/shadcn/dist/index.js")
+  await writeFile(
+    join(directory, "app/destyler.generated.css"),
+    createSystem({ presets: [presetShadcn()] }).generateCSS(),
+  )
+}
 await writeFile(
   join(directory, "package.json"),
   JSON.stringify(manifest, null, 2),

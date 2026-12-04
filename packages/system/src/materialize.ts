@@ -9,7 +9,7 @@ import {
 import { join } from "node:path"
 import type { Config } from "./index.js"
 import {
-  generateStylesheet,
+  generateIntegrationStylesheetAsync,
   resolveIntegrationConfig,
   type IntegrationOptions,
 } from "./integration.js"
@@ -22,12 +22,11 @@ export function createStylesheetFile(
   options?: IntegrationOptions,
 ) {
   let loaded = resolveIntegrationConfig(context, inline, options)
-  let css = generateStylesheet(loaded.config, options)
   const dir = join(context, "node_modules", ".cache", "destyler")
   mkdirSync(dir, { recursive: true })
   const name =
     createHash("sha256")
-      .update(identity + "\0" + css)
+      .update(identity + "\0" + loaded.sources.join("\0"))
       .digest("hex") + ".css"
   const path = join(dir, name)
   function write(next: string) {
@@ -47,15 +46,19 @@ export function createStylesheetFile(
     }
     return true
   }
-  write(css)
   return {
     path,
     get sources() {
       return loaded.sources
     },
-    refresh() {
+    async refresh() {
       loaded = resolveIntegrationConfig(context, inline, options)
-      css = generateStylesheet(loaded.config, options)
+      const css = await generateIntegrationStylesheetAsync(
+        context,
+        loaded.config,
+        options,
+        (file) => loaded.sources.push(file),
+      )
       return write(css)
     },
   }

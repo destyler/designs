@@ -22,8 +22,6 @@
       "types": "./dist/types.d.ts",
       "import": "./dist/types.js"
     },
-    "./theme.css": "./dist/theme.css",
-    "./themes/shadcn.css": "./dist/themes/shadcn.css",
     "./package.json": "./package.json",
     "./aspect-ratio": {
       "types": "./dist/components/aspect-ratio/index.d.ts",
@@ -206,9 +204,7 @@
       "import": "./dist/components/tree/index.js"
     }
   },
-  "sideEffects": [
-    "**/*.css"
-  ],
+  "sideEffects": false,
   "peerDependencies": {
     "@destyler-kit/vue": "0.0.9",
     "vue": "^3.5.22"

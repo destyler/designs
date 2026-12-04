@@ -1,5 +1,5 @@
 import { mount } from 'svelte'
 import Demo from './Demo.svelte'
-import '../../../packages/shared/theme.css'
+import 'virtual:destyler.css'
 import '../demo.css'
-for (const id of ['default', 'midnight']) mount(Demo, { target: document.getElementById(id)! })
+for (const id of ['default', 'dark']) mount(Demo, { target: document.getElementById(id)! })

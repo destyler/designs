@@ -22,7 +22,6 @@ export default defineConfig({
   format: ["esm"],
   target: "es2022",
   dts: true,
-  copy: ["../shared/*.css", "../shared/themes"],
   // All React wrappers use hooks. Keep their RSC client boundary in the bundle.
   banner: '"use client";',
 })

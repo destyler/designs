@@ -1,29 +1,38 @@
 import type { Recipe, Style } from "@destyler-ui/system"
 
-const label: Style = { fontWeight: "semibold", overflowWrap: "anywhere" }
+const label: Style = {
+  fontWeight: "medium",
+  lineHeight: 1.25,
+  overflowWrap: "anywhere",
+}
 const helper: Style = {
   margin: 0,
   color: "secondary",
-  fontSize: "sm",
+  fontSize: "md",
   lineHeight: "normal",
   overflowWrap: "anywhere",
 }
 const focus: Style = {
-  outline: "3px solid {colors.primary}",
-  outlineOffset: "3px",
+  outline: "2px solid transparent",
+  outlineOffset: "2px",
+  borderColor: "ring",
+  boxShadow: "0 0 0 3px {colors.ringHalf}",
+  _forcedColors: { outline: "2px solid Highlight", boxShadow: "none" },
 }
 const disabled: Style = { opacity: "disabled", cursor: "not-allowed" }
 const control: Style = {
   boxSizing: "border-box",
   minWidth: 0,
   maxWidth: "100%",
-  border: "1px solid {colors.outline}",
+  border: "1px solid {colors.input}",
   rounded: "md",
-  bg: "surface",
+  shadow: "control",
+  bg: "controlSurface",
   color: "foreground",
   font: "inherit",
-  px: "sm",
+  px: "md",
   _focusVisible: focus,
+  _invalid: { borderColor: "destructive" },
   _disabled: disabled,
 }
 const button: Style = {
@@ -41,7 +50,9 @@ const primaryButton: Style = {
   bg: "primary",
   color: "onPrimary",
   borderColor: "primary",
-  _hover: { opacity: "muted" },
+  "&:not(:disabled,[data-disabled],[aria-disabled=true]):hover": {
+    opacity: 0.9,
+  },
 }
 const grid: Style = {
   display: "grid",
@@ -123,12 +134,12 @@ export const formRecipes = {
       },
       valueSwatch: {
         boxSizing: "border-box",
-        border: "1px solid {colors.outline}",
+        border: "1px solid {colors.hairline}",
         rounded: "md",
       },
       swatchTrigger: {
         boxSizing: "border-box",
-        border: "1px solid {colors.outline}",
+        border: "1px solid {colors.hairline}",
         rounded: "md",
         background: "var(--color)",
         cursor: "pointer",
@@ -184,7 +195,7 @@ export const formRecipes = {
         ...flex,
         boxSizing: "border-box",
         p: "xs",
-        border: "1px solid {colors.outline}",
+        border: "1px solid {colors.hairline}",
         rounded: "md",
         bg: "surface",
         _focusWithin: { borderColor: "primary" },
@@ -196,7 +207,7 @@ export const formRecipes = {
         gap: "xs",
         maxInlineSize: "100%",
         paddingInlineStart: "6px",
-        border: "1px solid {colors.outline}",
+        border: "1px solid {colors.hairline}",
         rounded: "sm",
         bg: "highlight",
         _highlighted: {
@@ -312,9 +323,21 @@ export const formRecipes = {
     base: {
       root: grid,
       label,
-      control: flex,
+      control: { ...flex, gap: 0, flexWrap: "nowrap" },
       input: {
         ...control,
+        borderRadius: 0,
+        borderInlineEndWidth: 0,
+        "&:first-of-type": {
+          borderStartStartRadius: "{radii.md}",
+          borderEndStartRadius: "{radii.md}",
+        },
+        "&:last-of-type": {
+          borderStartEndRadius: "{radii.md}",
+          borderEndEndRadius: "{radii.md}",
+          borderInlineEndWidth: "1px",
+        },
+        _focusVisible: { ...focus, position: "relative", zIndex: 1 },
         textAlign: "center",
         px: "xs",
         fontVariantNumeric: "tabular-nums",

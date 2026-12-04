@@ -615,7 +615,8 @@ if (process.argv[2] === "--worker") {
     assert.match(source, /app.config.idPrefix/)
     assert.match(source, /水合前.*丢失或错配/)
     assert.match(source, /Escape[\s\S]*同时关闭两层/)
-    assert.match(source, /packages\/shared\/theme\.css/)
+    assert.match(source, /test\/fixtures\/legacy-theme\/theme\.css/)
+    assert.doesNotMatch(source, /packages\/shared\/theme\.css/)
   })
 
   test("Ready docs URL framework contract preserves route, parameters and fallback", async () => {

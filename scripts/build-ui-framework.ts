@@ -2,7 +2,7 @@
  * The framework's real workspace build is authoritative. */
 import assert from "node:assert/strict"
 import { execFileSync } from "node:child_process"
-import { cp, mkdir, readFile, readdir, writeFile } from "node:fs/promises"
+import { cp, mkdir, readFile, writeFile } from "node:fs/promises"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
 
@@ -58,12 +58,9 @@ export async function buildFrameworkPackage({
     join(staging, "package.json"),
     JSON.stringify(manifest, null, 2),
   )
-  for (const name of await readdir(join(project, "dist"))) {
-    if (name.endsWith(".css") || name === "themes")
-      await cp(join(project, "dist", name), join(staging, name), {
-        recursive: true,
-      })
-  }
+  await cp(join(root, "test/fixtures/legacy-theme"), staging, {
+    recursive: true,
+  })
   const entry = actual.exports["."].import ?? actual.exports["."].default
   return {
     manifest,

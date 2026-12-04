@@ -16,15 +16,18 @@ export function destyler(
         options,
       )
       new compiler.webpack.NormalModuleReplacementPlugin(
-        /^destyler\.css$/,
+        /^virtual:destyler\.css$/,
         file.path,
       ).apply(compiler)
       compiler.hooks.thisCompilation.tap(name, (compilation) => {
         for (const source of file.sources)
           compilation.fileDependencies.add(source)
       })
-      compiler.hooks.watchRun.tap(name, () => {
-        if (file.refresh())
+      compiler.hooks.beforeRun.tapPromise(name, async () => {
+        await file.refresh()
+      })
+      compiler.hooks.watchRun.tapPromise(name, async () => {
+        if (await file.refresh())
           compiler.modifiedFiles = new Set([
             ...(compiler.modifiedFiles ?? []),
             file.path,

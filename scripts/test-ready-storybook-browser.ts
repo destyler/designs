@@ -62,7 +62,7 @@ async function assertRendered(canvas, name, framework) {
   assert.equal(await host.count(), 1)
   assert.equal(
     await canvas.locator("html").getAttribute("data-rd-theme"),
-    "shadcn",
+    "default",
   )
   return host
 }
@@ -94,6 +94,22 @@ const verifiers = {
     const overview = host.getByRole("tab", { name: "Overview", exact: true })
     const members = host.getByRole("tab", { name: "Members", exact: true })
     assert.equal(await overview.getAttribute("aria-selected"), "true")
+    const visual = await host
+      .locator('[data-scope="tabs"][data-part="list"]')
+      .evaluate((node) => ({
+        background: getComputedStyle(node).backgroundColor,
+        padding: getComputedStyle(node).paddingTop,
+      }))
+    assert.equal(visual.padding, "3px")
+    assert.notEqual(visual.background, "rgba(0, 0, 0, 0)")
+    assert.notEqual(
+      await overview.evaluate((node) => getComputedStyle(node).boxShadow),
+      "none",
+    )
+    assert.equal(
+      await members.evaluate((node) => getComputedStyle(node).backgroundColor),
+      "rgba(0, 0, 0, 0)",
+    )
     for (const tab of await host.getByRole("tab").all()) {
       assert.equal(
         await tab.evaluate((node) => getComputedStyle(node).whiteSpace),
@@ -130,6 +146,11 @@ const verifiers = {
         .filter({ hasText: new RegExp(`^${number}$`) })
         .first()
     assert.equal(await selected.innerText(), "15")
+    assert.equal(
+      await day(14).evaluate((node) => getComputedStyle(node).boxShadow),
+      "none",
+      "Calendar dates use the upstream ghost button, not elevated controls",
+    )
     const colors = (node) =>
       node.evaluate((element) => {
         const style = getComputedStyle(element)
@@ -177,6 +198,36 @@ const verifiers = {
       await dialog.evaluate((node) => getComputedStyle(node).paddingTop),
       "24px",
     )
+    const geometry = await dialog.evaluate((node) => ({
+      display: getComputedStyle(node).display,
+      gap: getComputedStyle(node).gap,
+      shadow: getComputedStyle(node).boxShadow,
+    }))
+    assert.equal(geometry.display, "grid")
+    assert.equal(geometry.gap, "16px")
+    assert.notEqual(geometry.shadow, "none")
+    const closer = dialog.locator('[data-part="close-trigger"]')
+    const icon = await closer.evaluate((node) => ({
+      position: getComputedStyle(node).position,
+      top: getComputedStyle(node).top,
+      right: getComputedStyle(node).right,
+      background: getComputedStyle(node).backgroundColor,
+      hitArea: getComputedStyle(node).width,
+      cross: getComputedStyle(node, "::before").width,
+    }))
+    assert.deepEqual(icon, {
+      position: "absolute",
+      top: "8px",
+      right: "8px",
+      background: "rgba(0, 0, 0, 0)",
+      hitArea: "32px",
+      cross: "12px",
+    })
+    assert.equal(
+      await closer.getAttribute("aria-hidden"),
+      null,
+      "Close retains accessible name",
+    )
     await dialog
       .getByText("Only workspace owners can change these settings.", {
         exact: true,
@@ -214,6 +265,20 @@ const verifiers = {
   },
   async Select(page, host) {
     const trigger = host.locator('[data-scope="select"][data-part="trigger"]')
+    const normalBorder = await trigger.evaluate(
+      (node) => getComputedStyle(node).borderTopColor,
+    )
+    assert.match(normalBorder, /oklch\(0\.92 0\.004 286\.32\)/)
+    assert.notEqual(
+      await trigger.evaluate((node) => getComputedStyle(node).boxShadow),
+      "none",
+    )
+    await page.emulateMedia({ contrast: "more" })
+    assert.notEqual(
+      await trigger.evaluate((node) => getComputedStyle(node).borderTopColor),
+      normalBorder,
+    )
+    await page.emulateMedia({ contrast: "no-preference" })
     await trigger.click()
     const studio = host.getByRole("option", { name: "Studio", exact: true })
     await studio.waitFor()
@@ -240,7 +305,7 @@ const verifiers = {
     })
     assert.deepEqual(
       silhouette,
-      { border: "1px", radius: "6px", gap: "0px", inner: ["0px", "0px"] },
+      { border: "1px", radius: "8px", gap: "0px", inner: ["0px", "0px"] },
       "Combobox is one bordered input group, not two unrelated boxes",
     )
     await trigger.click()
@@ -297,12 +362,12 @@ const verifiers = {
     assert.ok(
       geometry.every(
         (box, i) =>
-          box.height === 40 &&
+          box.height === 36 &&
           (!i || Math.abs(box.x - geometry[i - 1].right) < 1),
       ),
-      "OTPInput slots are a contiguous 40px control",
+      "OTPInput slots are a contiguous 36px medium control",
     )
-    assert.equal(geometry[0].radius, "6px")
+    assert.equal(geometry[0].radius, "8px")
     assert.equal(geometry[5].borderRight, "1px")
   },
   async HoverCard(page, host) {
@@ -382,7 +447,7 @@ try {
   assert.ok(index.ok, "Build Storybook before running the browser check.")
   const { entries } = await index.json()
   const stories = Object.values(entries).filter(
-    (entry) => entry.type === "story",
+    (entry) => entry.type === "story" && entry.id.startsWith("ready-"),
   )
   assert.equal(stories.length, 180, "45 Ready components × 4 runtimes")
   const names = [

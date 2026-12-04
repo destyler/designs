@@ -9,8 +9,11 @@ artifacts/
 
 .astro/
 
-# Generated Storybook CSF files (source: examples/storybook/catalog.ts)
-/examples/storybook/stories/
+# Generated Storybook CSF files (source: playground/catalog.ts)
+/playground/stories/
 
 # Svelte package declaration compiler output
 .svelte-kit/
+
+# Generated project-specific System declarations
+.destyler/

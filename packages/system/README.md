@@ -1,9 +1,6 @@
 # System and installable Presets (experimental)
 
-This is a local, private 0.0.0 prototype covering Select, Checkbox, Switch, Dialog, RadioGroup, Slider, NumberInput and Combobox.
-The four-framework UI packages retain their legacy CSS. The generated CSS
-is an **alternative** stylesheet for these eight components;
-do not import the legacy full theme in the same pilot app.
+This is a local, private 0.0.0 preview with all 45 component families. System is the only styling entry; the UI packages and preset do not include precompiled CSS.
 
 ## Package boundaries
 
@@ -12,7 +9,7 @@ do not import the legacy full theme in the same pilot app.
   slot/recipe metadata.
 - `@destyler-ui/system`: framework-independent config resolver, design-token
   dictionary, conditions, utility aliases, slot recipe compiler and type output.
-- `@destyler-ui/preset-shadcn`: New York-inspired shadcn visual recipes for the pilot.
+- `@destyler-ui/preset-shadcn`: New York-inspired shadcn visual recipes for all 45 component families.
 
 These packages are not published. `npm run pack:system` creates two local
 archives, then verifies they install in an independent consumer.
@@ -33,6 +30,78 @@ export default defineConfig({
     semanticTokens: { colors: { primary: '#7c3aed' } },
     tokens: { sizes: { control: { md: '40px' } } },
   },
+})
+```
+
+### Override components directly
+
+The public override API uses component names and actual slots, without
+requiring knowledge of the preset's internal recipe schema. You can omit
+`presets` entirely: System uses the components' structural contracts,
+not a default visual stylesheet.
+
+```ts
+export default defineConfig({
+  presets: [presetShadcn()],
+  components: {
+    select: {
+      trigger: { borderRadius: '16px' },
+      variants: {
+        size: { sm: { trigger: { minHeight: '32px' } } },
+      },
+    },
+  },
+})
+```
+
+Strings use a **user-selected native CSS engine**, never a System-owned
+utility parser. Install the matching optional plugin:
+
+```ts
+import UnoCSS from '@destyler-ui/unocss'
+
+export default defineConfig({
+  presets: [presetShadcn()],
+  plugins: [UnoCSS()], // reads your own uno.config.ts
+  components: {
+    select: {
+      trigger: 'rounded-lg bg-primary px-4 hover:bg-accent md:w-64',
+      variants: { size: { sm: { trigger: 'h-8' } } },
+    },
+    button: { root: 'rounded-full' },
+  },
+})
+```
+
+For Tailwind, use `Tailwind('./src/app.css')` from
+`@destyler-ui/tailwind` and your native v4 stylesheet. Do not install both
+compilers in one System configuration. Object, string and readonly string array overrides can
+coexist across slots and variants. Arrays are joined with spaces in order before
+being passed to the native compiler, with the same behavior as a single string.
+For example, `content: ["grid gap-1", "overflow-y-auto", "rounded-lg bg-white"]`. Blank-only arrays and non-string members are invalid. User overrides are emitted after all preset variant
+rules in the `components.overrides` cascade layer, before the application's
+ordinary utilities. Unmodified slots and preset recipes stay intact;
+unknown names, variants, slots and utility tokens are errors. The engine
+uses native apply compilation rather than adding runtime class names.
+With no atomic strings, the synchronous generator works as before. For
+atomic strings outside a bundler use
+`await createSystem(config).generateCSSAsync(options, { root, addWatchFile })`.
+All supported bundlers handle the async compilation automatically.
+Generated `.destyler/types.d.ts` exports `ComponentOverrides` for
+component, slot and variant completion; use `satisfies ComponentOverrides`.
+Before running a bundler, use the built-in `ReadyComponentOverrides` type
+from `@destyler-ui/system`. Both types suggest all Ready components even
+without a visual preset, including slots and finite variants. Generated
+types additionally include resolved project-specific recipes and tokens. No
+styles or recipes are registered just by importing either type.
+
+```ts
+import { defineConfig, type ReadyComponentOverrides } from '@destyler-ui/system'
+
+export default defineConfig({
+  components: {
+    select: { trigger: { height: '32px' } },
+  } satisfies ReadyComponentOverrides,
 })
 ```
 
@@ -78,7 +147,7 @@ export default {
 All three support the same entry import:
 
 ```tsx
-import 'destyler.css'
+import 'virtual:destyler.css'
 import { Select, Checkbox } from '@destyler-ui/react'
 
 <Select label="Workspace" options={options} size="md" />
@@ -99,16 +168,14 @@ changes trigger a rebuild in watch mode. The integration uses unconfig
 injection. All three have been tested with the versions pinned in the
 repository. Source scanning/auto-extraction are future work.
 
-Alternatively import `@destyler-ui/preset-shadcn/styles.css` for prebuilt
-shadcn CSS, without a build plugin or a Provider. The generator can be called
-directly as `createSystem(config).generateCSS()` in any build tool and writes
+For environments without a supported bundler plugin, the System generator can be called directly as `createSystem(config).generateCSS()` in any build tool and writes
 custom CSS that can be loaded in SSR without executing a style engine.
 
 ## Model and precedence
 
 Presets declare partial configs; nested presets are visited first, then
 presets in list order, then the user's config. Named plugins support
-`config` and `transformCSS` hooks and stable `pre`, normal, `post` order.
+`config`, `transformCSS` and optional async `compileAtomicCSS` hooks and stable `pre`, normal, `post` order.
 The user config wins over plugin defaults. Config/recipe maps merge deeply,
 arrays replace rather than concatenate; plugin/preset names must be unique.
 Invalid anatomy, token cycles, unresolved references, unknown conditions and
@@ -136,7 +203,7 @@ contract source is consumed by the compiler and native adapters.
 The existing adapters use CSS `@scope` boundaries to avoid leaking sizing
 to nested Ready components; this pilot retains that modern-browser
 requirement. Legacy browser coverage, auto-extraction/safelist,
-all-component migration, additional token categories, full CSS AST/value
+additional token categories, full CSS AST/value
 validation and public npm release remain follow-up work.
 
 ## Verify
@@ -153,3 +220,122 @@ Official presets live under `packages/presets/<name>`, with the separate npm
 package name `@destyler-ui/preset-<name>`. A preset exports its factory as the
 default export. The workspace glob and build/pack scripts discover those
 packages automatically; no built-in visual preset is installed by System.
+
+## IntelliSense
+
+Like UnoCSS, suggestions are derived from your actual merged presets and
+project config, not a hardcoded list. Importing `virtual:destyler.css` with
+any of the three bundler plugins generates `.destyler/types.d.ts`; config
+changes regenerate it. Ignore `.destyler/` in version control. Set
+`Destyler(undefined, { types: false })` to opt out.
+
+```ts
+import type { RecipeStyle, RecipeVariants, TypedSystem, TokenReference } from './.destyler/types'
+import { createSystem } from '@destyler-ui/system'
+import config from './destyler.config'
+
+const system: TypedSystem = createSystem(config)
+system.token('colors.primary') // completion for all resolved token paths
+
+const reference: TokenReference = '{sizes.control.md}'
+const variants = { size: 'sm', variant: 'outline' } satisfies RecipeVariants['select']
+const style = {
+  trigger: {
+    bg: 'primary',
+    rounded: 'md',
+    _focusVisible: { borderColor: 'ring' },
+  },
+} satisfies RecipeStyle<'select'>
+```
+
+`SystemStyle` provides utility and condition suggestions and permits raw CSS.
+`RecipeStyle` checks slot names, and `RecipeVariants` checks finite variant
+values. Ready components already have native framework prop types; their
+supported variants are fixed by the adapter contract, not expanded by adding
+a token. All four frameworks can import the generated types.
+
+For editor integrations, `createSystem(config).getAutocomplete()` returns
+resolved tokens, references, conditions, utility values, recipes, slots and
+variants. This is an editor-independent foundation, not a VS Code extension
+or class-name scanning engine. No CLI or PostCSS plugin is required.
+
+## Native CSS-engine plugins
+
+Destyler does not replace your atomic CSS engine. Its framework-neutral recipes
+and token variables remain the component style layer. The official optional
+bridges translate resolved System tokens into native engine theme configuration.
+No engine dependency is installed by the System package itself.
+
+```ts
+// destyler.config.ts
+export default defineConfig({
+  presets: [presetShadcn()],
+  theme: {
+    semanticTokens: { colors: { primary: '#7c3aed' } },
+    tokens: { sizes: { control: { md: '44px' } }, radii: { brand: '19px' } },
+    // Merge just the changed slot: inherit anatomy and other style rules.
+    slotRecipes: { select: { base: { trigger: { rounded: 'sm' } } } },
+  },
+})
+```
+
+### UnoCSS
+
+```ts
+// uno.config.ts
+import { defineConfig, presetWind4 } from 'unocss'
+import { presetDestyler } from '@destyler-ui/unocss'
+import design from './destyler.config'
+
+export default defineConfig({
+  presets: [presetWind4(), presetDestyler(design)], // choose your own utility preset
+  outputToCssLayers: {
+    cssLayerName: (layer) =>
+      ['default', 'shortcuts'].includes(layer) ? 'utilities' : layer,
+  },
+  rules: [['workspace-padding', { 'padding-inline': '23px' }]],
+  shortcuts: {
+    'workspace-trigger': 'bg-primary rounded-brand workspace-padding',
+  },
+  theme: { colors: { customaccent: '#ac1300' } },
+})
+```
+
+Keep the standard UnoCSS Vite plugin alongside the System plugin. Import
+`virtual:uno.css` in addition to `virtual:destyler.css`. Native rules,
+shortcuts, variants, extraction, user theme, and UnoCSS IntelliSense remain
+owned by UnoCSS. The bridge does not select Wind3, Wind4 or any other preset. See the [UnoCSS bridge](../plugins/unocss/README.md).
+
+### Tailwind CSS v4
+
+```ts
+// tailwind.config.ts
+import { pluginDestyler } from '@destyler-ui/tailwind'
+import design from './destyler.config'
+
+export default {
+  plugins: [pluginDestyler(design)],
+  theme: { extend: { colors: { customaccent: '#ac1300' } } },
+}
+```
+
+```css
+/* app.css */
+@import "tailwindcss";
+@config "./tailwind.config.ts";
+@utility workspace-padding {
+  padding-inline: 23px;
+}
+```
+
+Keep Tailwind's native bundler plugin and CSS import, plus
+`virtual:destyler.css`. See the [Tailwind bridge](../plugins/tailwind/README.md).
+Both engines share live variable references with the preset, including nested
+`data-rd-theme` modes, and project configuration can override each engine's
+theme independently. Each can be used alone.
+
+Third-party plugins may read `createSystem(config).getTokenTheme()` to get a
+resolved map grouped by token category with hyphenated nested aliases and
+live CSS variable values, plus literal breakpoint values. This is the bridge
+API; the existing `definePlugin` hooks continue to extend the System config
+and transform the generated recipe CSS without modifying component behavior.

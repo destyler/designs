@@ -38,6 +38,8 @@ jobs:
         run: npm run test:ci
       - name: Verify installable System and Presets
         run: npm run pack:system
+      - name: Verify isolated native CSS engine plugin archives
+        run: npm run pack:css-plugins
       - name: Check Ready types in all four frameworks
         run: npm run check:ready
       - name: Verify packed consumer type contracts and negative cases
@@ -79,6 +81,8 @@ jobs:
         run: npx --no-install playwright install --with-deps --only-shell chromium
       - name: Verify System presets with real Tailwind and four frameworks
         run: npm run test:system:browser
+      - name: Verify native UnoCSS and Tailwind plugins
+        run: npm run test:css-plugins && npm run test:css-plugins:browser
       - name: Verify all 180 native catalog components with generated preset only
         run: node scripts/test-system-catalog-browser.ts
       - name: Verify internal React composition and packed public API

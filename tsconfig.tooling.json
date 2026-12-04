@@ -13,6 +13,7 @@
     ]
   },
   "include": [
+    "destyler.config.ts",
     "scripts/check.ts",
     "scripts/build-system.ts",
     "scripts/generate-preset-assets.ts",
@@ -24,6 +25,8 @@
     "scripts/build-ui-packages.ts",
     "scripts/prepare-svelte-package.ts",
     "scripts/copy-svelte-node-types.ts",
-    "scripts/ready-type-dependencies.ts"
+    "scripts/ready-type-dependencies.ts",
+    "scripts/plugin-packages.ts",
+    "scripts/pack-css-engine-plugins.ts"
   ]
 }

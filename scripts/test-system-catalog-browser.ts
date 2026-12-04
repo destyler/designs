@@ -9,6 +9,8 @@ import react from "@vitejs/plugin-react"
 import solid from "vite-plugin-solid"
 import vue from "@vitejs/plugin-vue"
 import { svelte } from "@sveltejs/vite-plugin-svelte"
+import Destyler from "../packages/system/dist/vite.js"
+import { presetShadcn } from "../packages/presets/shadcn/dist/index.js"
 import { readyRecipeContracts } from "../packages/system/dist/index.js"
 
 const root = resolve("artifacts/system-catalog")
@@ -20,13 +22,13 @@ await writeFile(
 await writeFile(
   join(root, "entry.ts"),
   `
-import { catalog } from "../../examples/storybook/catalog"
-import "../../packages/presets/shadcn/dist/styles.css"
+import { catalog } from "../../playground/catalog"
+import "virtual:destyler.css"
 const loaders = {
-  react: () => import("../../examples/storybook/frameworks/react"),
-  solid: () => import("../../examples/storybook/frameworks/solid"),
-  vue: () => import("../../examples/storybook/frameworks/vue"),
-  svelte: () => import("../../examples/storybook/frameworks/svelte")
+  react: () => import("../../playground/frameworks/react"),
+  solid: () => import("../../playground/frameworks/solid"),
+  vue: () => import("../../playground/frameworks/vue"),
+  svelte: () => import("../../playground/frameworks/svelte")
 }
 const app = document.getElementById("app")!
 let dispose: (() => void) | undefined
@@ -44,17 +46,17 @@ await build({
   configFile: false,
   base: "./",
   plugins: [
+    Destyler({ presets: [presetShadcn()] }),
     solid({
       include:
-        /(?:\/packages\/solid\/src\/|\/examples\/storybook\/frameworks\/solid\.|\/node_modules\/@destyler-kit\/solid\/)/,
+        /(?:\/packages\/solid\/src\/|\/playground\/frameworks\/solid\.|\/node_modules\/@destyler-kit\/solid\/)/,
     }),
     react({
-      include:
-        /(?:\/packages\/react\/src\/|\/examples\/storybook\/frameworks\/react\.)/,
+      include: /(?:\/packages\/react\/src\/|\/playground\/frameworks\/react\.)/,
     }),
     vue(),
     svelte({
-      configFile: resolve("examples/storybook/frameworks/svelte.config.js"),
+      configFile: resolve("playground/frameworks/svelte.config.js"),
     }),
   ],
   resolve: { dedupe: ["solid-js", "react", "react-dom", "vue", "svelte"] },

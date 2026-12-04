@@ -2,7 +2,7 @@ import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { LivePreview } from "./LivePreview";
 import { tokenizeSource } from "./source-view";
-import "../../packages/shared/theme.css";
+import "../../test/fixtures/legacy-theme/theme.css";
 import "@fontsource-variable/geist";
 import "./styles.css";
 import {

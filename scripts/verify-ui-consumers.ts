@@ -16,6 +16,10 @@ const root = fileURLToPath(new URL("../", import.meta.url))
 const packages = JSON.parse(
   await readFile(join(root, "artifacts/ui-packages/results.json"), "utf8"),
 )
+execFileSync("npm", ["run", "pack:system"], { cwd: root, stdio: "inherit" })
+const stylePackages = JSON.parse(
+  await readFile(join(root, "artifacts/system-packages/results.json"), "utf8"),
+)
 const target = await mkdtemp("/tmp/destyler-ui-consumers-")
 console.log("UI consumer evidence:", target)
 await writeFile(join(root, "artifacts/ui-consumer-evidence.txt"), target + "\n")
@@ -51,11 +55,20 @@ for (const pack of packages) {
     assert.equal(pkg.integrity, integrity)
     assert.match(pkg.resolved, /^file:/)
     assert.deepEqual(
-      Object.keys(lock.packages).filter((k) =>
-        k.includes("node_modules/@destyler-ui/"),
-      ),
-      [`node_modules/${name}`],
+      Object.keys(lock.packages)
+        .filter((k) => k.includes("node_modules/@destyler-ui/"))
+        .sort(),
+      [
+        `node_modules/${name}`,
+        "node_modules/@destyler-ui/preset-shadcn",
+        "node_modules/@destyler-ui/system",
+      ].sort(),
     )
+    for (const style of stylePackages) {
+      const installed = lock.packages["node_modules/" + style.name]
+      assert.equal(installed.integrity, style.integrity)
+      assert.match(installed.resolved, /^file:/)
+    }
     const kit = lock.packages[`node_modules/@destyler-kit/${framework}`]
     assert.equal(kit.version, "0.0.9")
     assert.match(kit.resolved, /^https:\/\/registry\.npmjs\.org\//)

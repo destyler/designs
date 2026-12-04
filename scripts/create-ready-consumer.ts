@@ -64,6 +64,24 @@ const dependencies = Object.fromEntries(
 )
 dependencies[ui ? `@destyler-ui/${framework}` : "@destyler/ready-prototype"] =
   `file:${tarball}`
+if (ui) {
+  const styles = JSON.parse(
+    await readFile(
+      join(root, "artifacts/system-packages/results.json"),
+      "utf8",
+    ),
+  )
+  for (const name of ["@destyler-ui/system", "@destyler-ui/preset-shadcn"]) {
+    const entry = styles.find((record) => record.name === name)
+    if (!entry || !(await stat(entry.archive)).isFile())
+      throw Error("Run npm run pack:system first")
+    dependencies[name] = "file:" + entry.archive
+  }
+  await writeFile(
+    join(cwd, "destyler.config.ts"),
+    "import { defineConfig } from '@destyler-ui/system'\nimport { presetShadcn } from '@destyler-ui/preset-shadcn'\nexport default defineConfig({presets:[presetShadcn()]})\n",
+  )
+}
 await writeFile(
   join(cwd, "package.json"),
   JSON.stringify(
@@ -84,7 +102,7 @@ await writeFile(
 )
 await writeFile(
   join(cwd, "vite.config.mjs"),
-  `${config.plugin}\nexport default { plugins: [plugin()] }\n`,
+  `${config.plugin}\n${ui ? "import Destyler from '@destyler-ui/system/vite'" : ""}\nexport default { plugins: [plugin()${ui ? ",Destyler()" : ""}] }\n`,
 )
 await writeFile(
   join(cwd, "tsconfig.json"),
@@ -101,7 +119,7 @@ await writeFile(
         esModuleInterop: true,
         isolatedModules: true,
         allowJs: framework === "svelte",
-        types: ["vite/client"],
+        types: ["vite/client", ...(ui ? ["@destyler-ui/system/client"] : [])],
         ...(config.jsx ? { jsx: config.jsx } : {}),
         ...(config.jsxImportSource
           ? { jsxImportSource: config.jsxImportSource }
@@ -131,7 +149,14 @@ for (const match of markdown.matchAll(
           `@destyler/ready-prototype/${framework}`,
           `@destyler-ui/${framework}`,
         )
+        .replaceAll(
+          "@destyler/ready-prototype/theme.css",
+          "virtual:destyler.css",
+        )
         .replaceAll("@destyler/ready-prototype/", `@destyler-ui/${framework}/`)
+        .replaceAll("--rd-accent:", "--rd-system-colors--primary:")
+        .replaceAll("--rd-on-accent:", "--rd-system-colors--onPrimary:")
+        .replaceAll("--rd-radius:", "--rd-system-radii--md:")
     : match[3]
   await writeFile(join(cwd, match[2]), `${source}\n`)
   files++

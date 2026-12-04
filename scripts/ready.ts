@@ -1,4 +1,5 @@
 import { build, createServer } from "vite"
+import Destyler from "../packages/system/dist/vite.js"
 import { fileURLToPath } from "node:url"
 import { resolve } from "node:path"
 const root = fileURLToPath(new URL("../", import.meta.url))
@@ -15,7 +16,10 @@ export async function readyConfig(framework) {
     configFile: false,
     root: resolve(root, "examples/ready", framework),
     base: "./",
-    plugins: [await plugins[framework]()],
+    plugins: [
+      await plugins[framework](),
+      Destyler(undefined, { configFile: resolve(root, "destyler.config.ts") }),
+    ],
     server: { host: "127.0.0.1", fs: { allow: [root] } },
     build: {
       outDir: resolve(root, "artifacts/ready", framework),

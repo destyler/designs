@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+@theme {
+  --color-workspace: #047857;
+}
+
+@utility workspace-trigger {
+  @apply flex items-center justify-between w-full h-12 gap-3 rounded-full px-5 bg-workspace text-white text-base border-0 font-semibold cursor-pointer tracking-wide hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-emerald-500;
+}
