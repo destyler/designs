@@ -494,7 +494,54 @@ const verifiers = {
       await handle.evaluate((node) => getComputedStyle(node, "::before").width),
       "1px",
     )
+    const initial = Number(await handle.getAttribute("aria-valuenow"))
+    const panel = host
+      .locator('[data-scope="splitter"][data-part="panel"]')
+      .first()
+    const initialWidth = (await panel.boundingBox())!.width
     await handle.press("ArrowRight")
+    assert.equal(
+      Number(await handle.getAttribute("aria-valuenow")),
+      initial + 5,
+    )
+    assert.ok((await panel.boundingBox())!.width > initialWidth)
+    await handle.blur()
+    const box = await handle.boundingBox()
+    assert.ok(box)
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+    await page.mouse.down()
+    const noPointerRing = async () => {
+      await handle.evaluate(
+        () =>
+          new Promise<void>((resolve) =>
+            requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+          ),
+      )
+      assert.equal(
+        await handle.evaluate(
+          (node) => getComputedStyle(node, "::before").boxShadow,
+        ),
+        "none",
+        "pointer-invoked focus must not paint a keyboard ring",
+      )
+    }
+    await noPointerRing()
+    await page.mouse.move(box.x + box.width / 2 + 25, box.y + box.height / 2, {
+      steps: 5,
+    })
+    await noPointerRing()
+    assert.ok(Number(await handle.getAttribute("aria-valuenow")) > initial + 5)
+    await page.mouse.up()
+    await noPointerRing()
+    await page.keyboard.press("Tab")
+    await handle.focus()
+    assert.notEqual(
+      await handle.evaluate(
+        (node) => getComputedStyle(node, "::before").boxShadow,
+      ),
+      "none",
+      "keyboard ring returns after pointer dragging",
+    )
     await handle.blur()
     assert.equal(
       await host

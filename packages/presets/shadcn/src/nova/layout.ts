@@ -60,10 +60,9 @@ export function applyLayout({ set, sized, recipes }: NovaPatch) {
     _focusVisible: {
       outline: "2px solid transparent",
       outlineOffset: "2px",
-      "&::before": { boxShadow: "0 0 0 1px {colors.ring}" },
-      _forcedColors: {
-        outlineColor: "transparent",
-        "&::before": {
+      "&:not([data-rd-pointer-focus])::before": {
+        boxShadow: "0 0 0 1px {colors.ring}",
+        _forcedColors: {
           outline: "1px solid Highlight",
           boxShadow: "none",
         },
