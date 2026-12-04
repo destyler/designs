@@ -1,4 +1,5 @@
 import type { Recipe, Style } from "@destyler-ui/system"
+import { primaryButton, outlineButton } from "./button.js"
 
 const focus: Style = {
   outline: "2px solid transparent",
@@ -28,12 +29,6 @@ const button: Style = {
   overflowWrap: "anywhere",
   _focusVisible: focus,
   _disabled: disabled,
-}
-const primaryButton: Style = {
-  ...button,
-  borderColor: "{colors.primary}",
-  color: "{colors.onPrimary}",
-  background: "{colors.primary}",
 }
 const panel: Style = {
   boxSizing: "border-box",
@@ -178,7 +173,7 @@ export const overlayRecipes = {
       "body",
     ],
     base: {
-      trigger: button,
+      trigger: outlineButton,
       positioner: { zIndex: "{zIndex.modal}" },
       content: {
         ...panel,
@@ -422,7 +417,7 @@ export const overlayRecipes = {
     slots: ["root", "trigger", "positioner", "content"],
     base: {
       root: { display: "inline-block" },
-      trigger: button,
+      trigger: outlineButton,
       positioner: { zIndex: "{zIndex.modal}" },
       content: {
         ...panel,

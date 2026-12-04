@@ -299,7 +299,19 @@ try {
               (trackBox.x + trackBox.width - thumbBox.x - thumbBox.width) * 100,
             ) / 100,
         }
-        await page.getByRole("button", { name: "Preferences" }).click()
+        const dialogTrigger = page.getByRole("button", { name: "Preferences" })
+        const buttonStyle = await metrics(dialogTrigger, [
+          "boxWidth",
+          "boxHeight",
+          "paddingLeft",
+          "paddingRight",
+          "fontSize",
+          "fontWeight",
+          "lineHeight",
+          "borderRadius",
+          "backgroundColor",
+        ])
+        await dialogTrigger.click()
         const dialog = page.getByRole("dialog")
         await dialog.waitFor()
         await page.waitForTimeout(250)
@@ -324,6 +336,7 @@ try {
           switch: switchStyle,
           thumb: thumbStyle,
           dialog: dialogStyle,
+          button: buttonStyle,
         }
         await page.close()
       }
@@ -342,7 +355,7 @@ try {
       `Actual source discrepancy: ${result.width}px ${result.mode}`,
     )
   console.log(
-    "Original source / Ready React: 24 slot/theme/viewport metric groups and real interactions matched. Screenshots in " +
+    "Original source / Ready React: 28 slot/theme/viewport metric groups and real interactions matched. Screenshots in " +
       output,
   )
 } finally {

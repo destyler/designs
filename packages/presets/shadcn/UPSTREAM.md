@@ -1,4 +1,12 @@
-# Upstream New York v4 reference
+# Upstream visual references
+
+## Current target: official docs Base Nova (work in progress)
+
+The current official documentation preview defaults to **base-nova**, not New York v4: see [ComponentPreview at the pinned revision](https://github.com/shadcn-ui/ui/blob/4aaea19d9cff3e0908e12a8c1d504b8c5ec34610/apps/v4/components/component-preview.tsx). The July 2026 [Base UI announcement](https://ui.shadcn.com/docs/changelog/2026-07-base-ui-default) confirms the documentation defaults to Base UI. The modern visual source is [style-nova.css](https://github.com/shadcn-ui/ui/blob/4aaea19d9cff3e0908e12a8c1d504b8c5ec34610/apps/v4/registry/styles/style-nova.css) (SHA-256 `fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e`) and the [Base UI component anatomy](https://github.com/shadcn-ui/ui/tree/4aaea19d9cff3e0908e12a8c1d504b8c5ec34610/apps/v4/registry/bases/base/ui).
+
+The historical New York comparison below is **not** a current-docs acceptance test. For example Nova uses 32px default Select triggers, 28px small triggers, a 384px desktop Dialog limit, 16px Dialog padding, and a subtle ring rather than a traditional border. The next recipe revision must map the modern `cn-*` style definitions and component states to Kit anatomy, preserve the framework-native Ready API, and compare real Base Nova examples alongside real Ready renders with matching content/theme. No component should be declared visually equivalent solely from the older tests.
+
+## Historical New York v4 reference
 
 The visual reference is [shadcn/ui at 4aaea19](https://github.com/shadcn-ui/ui/tree/4aaea19d9cff3e0908e12a8c1d504b8c5ec34610/apps/v4/registry/new-york-v4/ui).
 The [Zinc theme source](https://github.com/shadcn-ui/ui/blob/4aaea19d9cff3e0908e12a8c1d504b8c5ec34610/apps/v4/registry/themes.ts) supplies the light and dark OKLCH values in `src/tokens.ts`. The MIT notice is retained in `SHADCN-NOTICE.md`.
@@ -80,7 +88,7 @@ TSX sources. It installs their exact test-only dependencies from a separate
 lockfile, compiles the extracted classes and official Zinc theme with Tailwind
 and tw-animate-css, and compares the actual Ready React component alongside.
 It verifies selection, checkbox/switch activation, dialog open and Escape,
-and 24 selected slot/theme/viewport metric groups. It saves paired screenshots
+and 28 selected slot/theme/viewport metric groups (including the actual Button). It saves paired screenshots
 for visual inspection, including open Select and Dialog. The user application
 layout, Radix/Kit focus placement, approximate CSS icons and untested animation
 states are not assumed identical.

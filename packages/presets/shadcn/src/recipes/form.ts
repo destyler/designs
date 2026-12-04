@@ -2,7 +2,8 @@ import type { Recipe, Style } from "@destyler-ui/system"
 
 const label: Style = {
   fontWeight: "medium",
-  lineHeight: 1.25,
+  lineHeight: 1,
+  userSelect: "none",
   overflowWrap: "anywhere",
 }
 const helper: Style = {

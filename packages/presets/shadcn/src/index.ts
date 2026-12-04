@@ -1,3 +1,4 @@
+import { primaryButton } from "./recipes/button.js"
 import { overlayRecipes } from "./recipes/overlay.js"
 import { collectionRecipes } from "./recipes/collection.js"
 import { formRecipes } from "./recipes/form.js"
@@ -19,7 +20,7 @@ export function presetShadcn(): Preset {
           control: { sm: "32px", md: "36px", lg: "40px" },
           avatar: { sm: "24px", md: "32px", lg: "40px" },
           indicator: { sm: "14px", md: "16px", lg: "20px" },
-          checkRow: { sm: "24px", md: "28px", lg: "36px" },
+          checkRow: { sm: "16px", md: "20px", lg: "24px" },
           switchTrack: { sm: "24px", md: "32px", lg: "44px" },
           switchHeight: { sm: "14px", md: "1.15rem", lg: "24px" },
           switchThumb: { sm: "12px", md: "16px", lg: "20px" },
@@ -965,7 +966,7 @@ export function presetShadcn(): Preset {
                 borderColor: "{colors.primary}",
               },
             },
-            label: { fontWeight: "medium", lineHeight: 1.25 },
+            label: { fontWeight: "medium", lineHeight: 1, userSelect: "none" },
             indicator: {
               lineHeight: 1,
               display: "grid",
@@ -1106,7 +1107,8 @@ export function presetShadcn(): Preset {
             label: {
               overflowWrap: "anywhere",
               fontWeight: "medium",
-              lineHeight: 1.25,
+              lineHeight: 1,
+              userSelect: "none",
             },
             description: { textStyle: "helper", margin: "4px 0 0" },
             error: {
@@ -1166,32 +1168,7 @@ export function presetShadcn(): Preset {
             "closeTrigger",
           ],
           base: {
-            trigger: {
-              display: "inline-flex",
-              alignItems: "center",
-              justifyContent: "center",
-              font: "inherit",
-              fontWeight: "medium",
-              minH: "control.md",
-              paddingInline: "12px",
-              rounded: "md",
-              border: "1px solid transparent",
-              shadow: "control",
-              bg: "primary",
-              color: "onPrimary",
-              cursor: "pointer",
-              _hover: { opacity: 0.9 },
-              _focusVisible: {
-                outline: "2px solid transparent",
-                outlineOffset: "2px",
-                borderColor: "ring",
-                boxShadow: "0 0 0 3px {colors.ringHalf}",
-                _forcedColors: {
-                  outline: "2px solid Highlight",
-                  boxShadow: "none",
-                },
-              },
-            },
+            trigger: primaryButton,
             backdrop: {
               position: "fixed",
               inset: 0,
@@ -1326,6 +1303,18 @@ export function presetShadcn(): Preset {
         },
       },
       ":where([data-rd-theme])": { bg: "surface", color: "foreground" },
+      ":where(.rd-component, .rd-component *, .rd-component::before, .rd-component::after, .rd-component *::before, .rd-component *::after)":
+        {
+          boxSizing: "border-box",
+          borderColor: "{colors.hairline}",
+          outlineColor: "{colors.ringHalf}",
+        },
+      ":where(.rd-component button, .rd-component input, .rd-component select, .rd-component textarea, button.rd-component, input.rd-component)":
+        {
+          font: "inherit",
+          letterSpacing: "inherit",
+          color: "inherit",
+        },
       ":where(.rd-component)": {
         fontFamily: "{fonts.body}",
         fontSize: "{fontSizes.md}",
