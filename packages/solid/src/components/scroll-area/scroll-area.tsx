@@ -2,7 +2,7 @@ import {
   resolveSlotClass,
   resolveRecipeApi,
 } from "../../styled-system/recipe-contract"
-import { createMemo, type JSX } from "solid-js"
+import { createMemo, Show, type JSX } from "solid-js"
 import { ScrollArea as Primitive } from "@destyler-kit/solid/scroll-area"
 import { scrollAreaOptions } from "./model"
 import type { ScrollAreaProps } from "./types"
@@ -13,6 +13,7 @@ export function ScrollArea(
   const options = createMemo(() => scrollAreaOptions(props))
   return (
     <Primitive.Root
+      type="always"
       {...resolveRecipeApi("scroll-area", {})}
       class={resolveSlotClass(
         props.slotProps,
@@ -37,6 +38,9 @@ export function ScrollArea(
           {props.children}
         </Primitive.Content>
       </Primitive.Viewport>
+      <Show when={options().orientation !== "horizontal"}><Primitive.Scrollbar orientation="vertical" class={resolveSlotClass(props.slotProps,"scrollbar")}><Primitive.Thumb class={resolveSlotClass(props.slotProps,"thumb")}/></Primitive.Scrollbar></Show>
+      <Show when={options().orientation !== "vertical"}><Primitive.Scrollbar orientation="horizontal" class={resolveSlotClass(props.slotProps,"scrollbar")}><Primitive.Thumb class={resolveSlotClass(props.slotProps,"thumb")}/></Primitive.Scrollbar></Show>
+      <Show when={options().orientation === "both"}><Primitive.Corner class={resolveSlotClass(props.slotProps,"corner")}/></Show>
     </Primitive.Root>
   )
 }

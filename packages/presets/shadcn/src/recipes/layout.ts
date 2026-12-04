@@ -284,7 +284,7 @@ export const layoutRecipes = {
     defaultVariants: { orientation: "horizontal" },
   },
   "scroll-area": {
-    slots: ["root", "viewport", "content"],
+    slots: ["root", "viewport", "content", "scrollbar", "thumb", "corner"],
     base: {
       root: {
         position: "relative",
@@ -304,6 +304,9 @@ export const layoutRecipes = {
         _focusVisible: { ...focusRing, outlineOffset: "-3px" },
       },
       content: { p: "md" },
+      scrollbar: { display: "none" },
+      thumb: { display: "none" },
+      corner: { display: "none" },
     },
   },
   splitter: {

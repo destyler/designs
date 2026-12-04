@@ -1,4 +1,4 @@
-import { applyNovaCandidate } from "./nova.js"
+import { applyNovaStyles } from "./nova.js"
 import { primaryButton } from "./recipes/button.js"
 import { overlayRecipes } from "./recipes/overlay.js"
 import { collectionRecipes } from "./recipes/collection.js"
@@ -7,7 +7,7 @@ import { layoutRecipes } from "./recipes/layout.js"
 import { zincTokens, zincSemanticTokens, zincDarkMode } from "./tokens.js"
 import type { Preset } from "@destyler-ui/system"
 import { readyRecipeContracts } from "@destyler-ui/system"
-/** New York-inspired shadcn visual recipe. All visual decisions are in the preset, not the adapters. */
+/** Shadcn Base Nova is the current official documentation style; New York remains opt-in. */
 export function presetShadcn(
   options: { style?: "nova" | "new-york" } = {},
 ): Preset {
@@ -1385,7 +1385,7 @@ export function presetShadcn(
       aspectRatio: { property: "aspectRatio", tokens: "aspectRatios" },
     },
   }
-  return options.style === "nova" ? applyNovaCandidate(preset) : preset
+  return options.style === "new-york" ? preset : applyNovaStyles(preset)
 }
 
 export default presetShadcn

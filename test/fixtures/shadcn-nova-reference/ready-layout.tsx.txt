@@ -1,0 +1,21 @@
+import React,{useState} from "react"
+import { createRoot } from "react-dom/client"
+import { Calendar, Carousel, OTPInput, ScrollArea, Splitter, NavigationMenu, Label, Field, Collapsible, AspectRatio, Toast, createToastController } from "../../packages/react/src/index"
+import "./theme.css"
+import "./fixture.css"
+function App() {
+  const [controller]=useState(()=>createToastController())
+  return <main className="layout-samples">
+    <section><Calendar label="Release date" defaultValue="2026-05-15" locale="en-US"/></section>
+    <section className="stretch"><OTPInput label="Verification code" length={6} defaultValue={["1","2","3","","",""]}/></section>
+    <section className="stretch"><div className="carousel-box"><Carousel label="Slides" items={[{id:"first",label:"First slide"},{id:"second",label:"Second slide"}]}/></div></section>
+    <section className="stretch"><ScrollArea maxHeight={120} label="Items"><div className="scroll-content">{Array.from({length:12},(_,i)=><p key={i}>Item {i+1}</p>)}</div></ScrollArea></section>
+    <section className="stretch"><Splitter label="Resize files" defaultSize={50} first="Files" second="Details"/></section>
+    <section><NavigationMenu label="Navigation" items={[{id:"workspace",label:"Workspace",links:[{id:"settings",label:"Settings",href:"#settings"}]}]}/></section>
+    <section className="stretch"><Label htmlFor="standalone">Standalone label</Label><input id="standalone" className="layout-input"/></section>
+    <section><Collapsible trigger="Advanced settings">Advanced content</Collapsible></section>
+    <section className="stretch"><AspectRatio ratio={16/9}><div className="aspect-content">16:9</div></AspectRatio></section>
+    <section><button className="layout-toast-button" onClick={()=>controller.show({title:"Settings saved",description:"Your workspace is ready.",duration:30000})}>Show notification</button><Toast controller={controller}/></section>
+  </main>
+}
+createRoot(document.getElementById("app")!).render(<App/>)

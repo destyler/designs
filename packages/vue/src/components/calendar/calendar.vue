@@ -8,7 +8,7 @@ import type { CalendarProps } from './types'
 
 const parseIsoDate = (iso: string) => parseDate(iso)
 
-const props = defineProps<Omit<CalendarProps, 'onValueChange'>>()
+const props = withDefaults(defineProps<Omit<CalendarProps, 'onValueChange'>>(), { showOutsideDays: true })
 const emit = defineEmits<{ 'update:value': [value: string]; valueChange: [value: string] }>()
 const config = computed(() => calendarConstraints(parseIsoDate, props))
 const valueModel = computed(() => props.value === undefined ? undefined : props.value === null ? [] : [calendarDate(parseIsoDate, props.value)])
@@ -40,12 +40,12 @@ watch([()=>props.rootRef,element],([callback,node],_,onCleanup)=>{const cleanup=
           <div @keydown.capture="event => handleCalendarGridKey(event, config.blocks(calendar.focusedValue.toString()))">
             <Primitive.Table :class="resolveSlotClass(props.slotProps, 'table')" :aria-label="config.label">
               <Primitive.TableHead :class="resolveSlotClass(props.slotProps, 'tableHead')"><Primitive.TableRow :class="resolveSlotClass(props.slotProps, 'tableRow')">
-                <Primitive.TableHeader :class="resolveSlotClass(props.slotProps, 'tableHeader')" v-for="(day, i) in calendar.weekDays" :key="i" :title="day.long">{{ day.short }}</Primitive.TableHeader>
+                <Primitive.TableHeader :class="resolveSlotClass(props.slotProps, 'tableHeader')" v-for="(day, i) in calendar.weekDays" :key="i" :title="day.long">{{ Array.from(day.short).slice(0, 2).join('') }}</Primitive.TableHeader>
               </Primitive.TableRow></Primitive.TableHead>
               <Primitive.TableBody :class="resolveSlotClass(props.slotProps, 'tableBody')">
                 <Primitive.TableRow :class="resolveSlotClass(props.slotProps, 'tableRow')" v-for="(week, i) in calendar.weeks" :key="i">
                   <Primitive.TableCell :class="resolveSlotClass(props.slotProps, 'tableCell')" v-for="day in week" :key="day.toString()" :value="day" :disabled="config.disabledDates.has(day.toString())">
-                    <Primitive.TableCellTrigger :class="resolveSlotClass(props.slotProps, 'tableCellTrigger')" as-child><button type="button">{{ day.compare(calendar.visibleRange.start) < 0 || day.compare(calendar.visibleRange.end) > 0 ? '' : day.day }}</button></Primitive.TableCellTrigger>
+                    <Primitive.TableCellTrigger :class="resolveSlotClass(props.slotProps, 'tableCellTrigger')" as-child><button type="button">{{ (day.compare(calendar.visibleRange.start) < 0 || day.compare(calendar.visibleRange.end) > 0) && props.showOutsideDays === false ? '' : day.day }}</button></Primitive.TableCellTrigger>
                   </Primitive.TableCell>
                 </Primitive.TableRow>
               </Primitive.TableBody>

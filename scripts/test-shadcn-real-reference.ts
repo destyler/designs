@@ -26,6 +26,8 @@ import { createSystem } from "../packages/system/dist/index.js"
 import { presetShadcn } from "../packages/presets/shadcn/dist/index.js"
 const nova = process.argv.includes("--nova")
 const extended = nova && process.argv.includes("--extended")
+const overlays = nova && process.argv.includes("--overlays")
+const layout = nova && process.argv.includes("--layout")
 const snapshot = JSON.parse(
   readFileSync(
     nova
@@ -41,6 +43,38 @@ const files = [
   "dialog",
   "button",
   ...(nova ? ["label"] : []),
+  ...(layout
+    ? [
+        "calendar",
+        "carousel",
+        "input-otp",
+        "scroll-area",
+        "resizable",
+        "navigation-menu",
+        "sonner",
+        "collapsible",
+        "aspect-ratio",
+        "input",
+      ]
+    : []),
+  ...(overlays
+    ? [
+        "popover",
+        "hover-card",
+        "tooltip",
+        "dropdown-menu",
+        "combobox",
+        "input-group",
+        "input",
+        "textarea",
+        "toggle",
+        "toggle-group",
+        "field",
+        "separator",
+        "breadcrumb",
+        "pagination",
+      ]
+    : []),
   ...(extended
     ? [
         "input",
@@ -91,8 +125,26 @@ if (nova)
     join(upstreamRoot, "source", "icon-placeholder.tsx"),
   )
 for (const [root, template] of [
-  [upstreamRoot, extended ? "upstream-extended.tsx.txt" : "upstream.tsx.txt"],
-  [readyRoot, extended ? "ready-extended.tsx.txt" : "ready.tsx.txt"],
+  [
+    upstreamRoot,
+    layout
+      ? "upstream-layout.tsx.txt"
+      : overlays
+        ? "upstream-overlays.tsx.txt"
+        : extended
+          ? "upstream-extended.tsx.txt"
+          : "upstream.tsx.txt",
+  ],
+  [
+    readyRoot,
+    layout
+      ? "ready-layout.tsx.txt"
+      : overlays
+        ? "ready-overlays.tsx.txt"
+        : extended
+          ? "ready-extended.tsx.txt"
+          : "ready.tsx.txt",
+  ],
 ]) {
   copyFileSync(join(fixture, template), join(root, "main.tsx"))
   for (const file of ["index.html", "fixture.css"])
@@ -173,7 +225,7 @@ writeFileSync(
 writeFileSync(
   join(readyRoot, "theme.css"),
   createSystem({
-    presets: [presetShadcn(nova ? { style: "nova" } : {})],
+    presets: [presetShadcn({ style: nova ? "nova" : "new-york" })],
   }).generateCSS(),
 )
 await build({
@@ -191,6 +243,12 @@ await build({
       ),
       ...(nova
         ? {
+            ...Object.fromEntries(
+              files.map((file) => [
+                "@/registry/base-nova/ui/" + file,
+                join(upstreamRoot, "source", file + ".tsx"),
+              ]),
+            ),
             "@/app/(create)/components/icon-placeholder": join(
               upstreamRoot,
               "source/icon-placeholder.tsx",
@@ -278,9 +336,13 @@ const metrics = async (locator: Locator, props: string[]) =>
   }, props)
 const output = resolve(
   nova
-    ? extended
-      ? "artifacts/shadcn-nova-extended-reference"
-      : "artifacts/shadcn-nova-actual-reference"
+    ? layout
+      ? "artifacts/shadcn-nova-layout-reference"
+      : overlays
+        ? "artifacts/shadcn-nova-overlay-reference"
+        : extended
+          ? "artifacts/shadcn-nova-extended-reference"
+          : "artifacts/shadcn-nova-actual-reference"
     : "artifacts/shadcn-actual-reference",
 )
 mkdirSync(output, { recursive: true })
@@ -295,7 +357,10 @@ try {
     for (const mode of ["light", "dark"]) {
       const pages: Record<string, unknown> = {}
       for (const engine of ["upstream", "ready"]) {
-        const page = await browser.newPage({ viewport: { width, height: 700 } })
+        const page = await browser.newPage({
+          viewport: { width, height: 700 },
+          colorScheme: mode === "dark" ? "dark" : "light",
+        })
         const errors: string[] = []
         page.on("pageerror", (e) => errors.push(String(e)))
         await page.goto(origin + "/" + engine + "/")
@@ -309,6 +374,410 @@ try {
           },
           { mode, engine },
         )
+        if (layout) {
+          const side = (source: string, family: string, part: string) =>
+            engine === "upstream"
+              ? page.locator('[data-slot="' + source + '"]').first()
+              : page
+                  .locator(
+                    '[data-scope="' + family + '"][data-part="' + part + '"]',
+                  )
+                  .first()
+          const styles: Record<string, unknown> = {}
+          await page.getByText("May 2026", { exact: true }).waitFor()
+          await page.evaluate(async () => {
+            await document.fonts.ready
+          })
+          await page.waitForTimeout(300)
+          await page.screenshot({
+            path: join(
+              output,
+              engine + "-" + mode + "-" + width + "-closed.png",
+            ),
+            fullPage: true,
+          })
+          const day =
+            engine === "upstream"
+              ? page
+                  .locator(".rdp-day_button")
+                  .filter({ hasText: /^15$/ })
+                  .first()
+              : page
+                  .locator('[data-part="table-cell-trigger"]')
+                  .filter({ hasText: /^15$/ })
+                  .first()
+          styles.calendar = await metrics(day, [
+            "boxWidth",
+            "boxHeight",
+            "borderRadius",
+            "backgroundColor",
+            "color",
+          ])
+          const next =
+            engine === "upstream"
+              ? page.locator(".rdp-button_next")
+              : page.locator(
+                  '[data-scope="calendar"][data-part="next-trigger"]',
+                )
+          styles.calendarNext = await metrics(next, ["boxWidth", "boxHeight"])
+          await next.click()
+          await page.getByText("June 2026", { exact: true }).waitFor()
+          const otp = side("input-otp-slot", "otp-input", "input")
+          styles.otp = await metrics(otp, [
+            "boxWidth",
+            "boxHeight",
+            "borderTopColor",
+            "fontSize",
+          ])
+          if (engine === "upstream") {
+            const input = page.locator("[data-input-otp]")
+            await input.focus()
+            await input.press("End")
+            await input.pressSequentially("456")
+            assert.equal(
+              await page.locator("[data-input-otp]").inputValue(),
+              "123456",
+            )
+          } else {
+            const inputs = page.locator(
+              '[data-scope="otp-input"][data-part="input"]',
+            )
+            await inputs.nth(3).fill("4")
+            await inputs.nth(4).fill("5")
+            await inputs.nth(5).fill("6")
+          }
+          const carouselNext =
+            engine === "upstream"
+              ? page.locator('[data-slot="carousel-next"]')
+              : page.locator(
+                  '[data-scope="carousel"][data-part="next-trigger"]',
+                )
+          styles.carousel = await metrics(carouselNext, [
+            "boxWidth",
+            "boxHeight",
+            "borderRadius",
+          ])
+          await carouselNext.click()
+          if (engine === "ready")
+            await page.getByText("Slide 2 of 2", { exact: true }).waitFor()
+          else await page.waitForTimeout(350)
+          const viewport = side(
+            "scroll-area-viewport",
+            "scroll-area",
+            "viewport",
+          )
+          styles.scroll = await metrics(viewport, ["boxHeight"])
+          if (nova && engine === "ready") {
+            const bar = page.locator(
+              '[data-scope="scroll-area"][data-part="scrollbar"][data-orientation="vertical"]',
+            )
+            await bar.waitFor()
+            const thumb = bar.locator('[data-part="thumb"]')
+            assert.notEqual(
+              await thumb.evaluate((e) => getComputedStyle(e).backgroundColor),
+              "rgba(0, 0, 0, 0)",
+            )
+            assert.equal(
+              await viewport.evaluate(
+                (e) => getComputedStyle(e).scrollbarWidth,
+              ),
+              "none",
+            )
+          }
+          await viewport.evaluate((e) => (e.scrollTop = 60))
+          assert.ok((await viewport.evaluate((e) => e.scrollTop)) > 0)
+          const split =
+            engine === "upstream"
+              ? page.locator('[data-slot="resizable-panel-group"]')
+              : page.locator('[data-scope="splitter"][data-part="root"]')
+          styles.splitter = await metrics(split, ["display", "flexDirection"])
+          const nav =
+            engine === "upstream"
+              ? page.locator('[data-slot="navigation-menu-trigger"]')
+              : page.locator(
+                  '[data-scope="navigation-menu"][data-part="trigger"]',
+                )
+          styles.navigation = await metrics(nav, [
+            "fontSize",
+            "paddingLeft",
+            "borderRadius",
+          ])
+          await nav.click()
+          await page.getByRole("link", { name: "Settings" }).waitFor()
+          await page.keyboard.press("Escape")
+          const label = page.getByText("Standalone label", { exact: true })
+          styles.label = await metrics(label, [
+            "fontSize",
+            "lineHeight",
+            "fontWeight",
+            "gap",
+          ])
+          const collapsible = page.getByRole("button", {
+            name: "Advanced settings",
+          })
+          styles.collapsible = await metrics(collapsible, [
+            "boxHeight",
+            "paddingLeft",
+            "borderRadius",
+            "backgroundColor",
+          ])
+          await collapsible.click()
+          await page.getByText("Advanced content", { exact: true }).waitFor()
+          const aspect =
+            engine === "upstream"
+              ? page.locator('[data-slot="aspect-ratio"]')
+              : page.locator('[data-rd-recipe="aspect-ratio"]')
+          const rect = await aspect.boundingBox()
+          assert.ok(rect)
+          assert.ok(Math.abs(rect.width / rect.height - 16 / 9) < 0.02)
+          styles.aspect = { ratio: 16 / 9 }
+          await page.getByRole("button", { name: "Show notification" }).click()
+          const toast =
+            engine === "upstream"
+              ? page.locator("[data-sonner-toast]")
+              : page.locator('[data-scope="toast"][data-part="root"]')
+          await toast.waitFor()
+          await page.waitForTimeout(350)
+          styles.toast = await metrics(toast, [
+            "boxWidth",
+            "paddingTop",
+            "borderRadius",
+            "backgroundColor",
+            "borderTopColor",
+          ])
+          await page.screenshot({
+            path: join(
+              output,
+              engine + "-" + mode + "-" + width + "-toast.png",
+            ),
+            fullPage: true,
+          })
+          assert.deepEqual(errors, [])
+          pages[engine] = styles
+          await page.close()
+          continue
+        }
+        if (overlays) {
+          const find = (source: string, family: string, part: string) =>
+            engine === "upstream"
+              ? page.locator('[data-slot="' + source + '"]').first()
+              : page
+                  .locator(
+                    '[data-rd-recipe="' +
+                      family +
+                      '"] [data-scope="' +
+                      family +
+                      '"][data-part="' +
+                      part +
+                      '"],[data-rd-recipe="' +
+                      family +
+                      '"][data-scope="' +
+                      family +
+                      '"][data-part="' +
+                      part +
+                      '"]',
+                  )
+                  .first()
+          const styles: Record<string, unknown> = {}
+          await page
+            .getByRole("button", { name: "Preferences", exact: true })
+            .waitFor()
+          await page.evaluate(async () => {
+            await document.fonts.ready
+          })
+          await page.waitForTimeout(300)
+          await page.screenshot({
+            path: join(
+              output,
+              engine + "-" + mode + "-" + width + "-closed.png",
+            ),
+            fullPage: true,
+          })
+          const trigger = page.getByRole("button", {
+            name: "Preferences",
+            exact: true,
+          })
+          styles.popoverTrigger = await metrics(trigger, [
+            "boxHeight",
+            "paddingLeft",
+            "borderRadius",
+            "backgroundColor",
+            "borderTopColor",
+          ])
+          await trigger.click()
+          const pop =
+            engine === "upstream"
+              ? page.locator('[data-slot="popover-content"]')
+              : page.locator('[data-scope="popover"][data-part="content"]')
+          await pop.waitFor()
+          await page.waitForTimeout(300)
+          styles.popover = await metrics(pop, [
+            "boxWidth",
+            "boxHeight",
+            "paddingTop",
+            "borderRadius",
+            "backgroundColor",
+            "borderTopWidth",
+          ])
+          await page.screenshot({
+            path: join(
+              output,
+              engine + "-" + mode + "-" + width + "-popover.png",
+            ),
+            fullPage: true,
+          })
+          await page.keyboard.press("Escape")
+          await pop.waitFor({ state: "hidden" })
+          await page.getByRole("link", { name: "Studio workspace" }).hover()
+          const hover =
+            engine === "upstream"
+              ? page.locator('[data-slot="hover-card-content"]')
+              : page.locator('[data-scope="hover-card"][data-part="content"]')
+          await hover.waitFor()
+          await page.waitForTimeout(300)
+          styles.hover = await metrics(hover, [
+            "boxWidth",
+            "boxHeight",
+            "paddingTop",
+            "borderRadius",
+            "backgroundColor",
+            "borderTopWidth",
+          ])
+          await page.mouse.move(0, 0)
+          await hover.waitFor({ state: "hidden" })
+          await page
+            .getByRole("button", { name: "Archive", exact: true })
+            .hover()
+          const tip =
+            engine === "upstream"
+              ? page.locator('[data-slot="tooltip-content"]')
+              : page.locator('[data-scope="tooltip"][data-part="content"]')
+          await tip.waitFor()
+          await page.waitForTimeout(300)
+          styles.tooltip = await metrics(tip, [
+            "paddingTop",
+            "paddingLeft",
+            "borderRadius",
+            "backgroundColor",
+            "color",
+            "fontSize",
+          ])
+          await page.screenshot({
+            path: join(
+              output,
+              engine + "-" + mode + "-" + width + "-tooltip.png",
+            ),
+            fullPage: true,
+          })
+          await page.mouse.move(0, 0)
+          await tip.waitFor({ state: "hidden" })
+          await page.getByRole("button", { name: "Document actions" }).click()
+          const menu =
+            engine === "upstream"
+              ? page.locator('[data-slot="dropdown-menu-content"]')
+              : page.locator('[data-scope="menu"][data-part="content"]')
+          await menu.waitFor()
+          await page.waitForTimeout(300)
+          styles.menu = await metrics(menu, [
+            "minWidth",
+            "paddingTop",
+            "borderRadius",
+            "backgroundColor",
+            "borderTopWidth",
+          ])
+          const rename = page.getByRole("menuitem", { name: "Rename" })
+          styles.menuItem = await metrics(rename, [
+            "boxHeight",
+            "paddingLeft",
+            "borderRadius",
+            "fontSize",
+          ])
+          await page.screenshot({
+            path: join(output, engine + "-" + mode + "-" + width + "-menu.png"),
+            fullPage: true,
+          })
+          await rename.click()
+          await menu.waitFor({ state: "hidden" })
+          const combo = page.getByRole("combobox", { name: "Assignee" })
+          await combo.fill("Grace")
+          const option = page.getByRole("option", { name: "Grace Hopper" })
+          await option.waitFor()
+          await page.waitForTimeout(300)
+          styles.combobox = {
+            ...(await metrics(combo, ["fontSize", "lineHeight"])),
+            control: await metrics(
+              engine === "upstream"
+                ? page.locator('[data-slot="input-group"]').first()
+                : page
+                    .locator('[data-scope="combobox"][data-part="control"]')
+                    .first(),
+              ["boxHeight", "borderRadius"],
+            ),
+          }
+          styles.comboboxItem = await metrics(option, [
+            "boxHeight",
+            "paddingLeft",
+            "borderRadius",
+            "fontSize",
+          ])
+          await option.click()
+          assert.match(await combo.inputValue(), /Grace/)
+          const toggle = page
+            .getByRole("button", { name: "Bold", exact: true })
+            .first()
+          styles.toggle = await metrics(toggle, [
+            "boxHeight",
+            "paddingLeft",
+            "backgroundColor",
+            "borderRadius",
+            "color",
+          ])
+          await toggle.click()
+          assert.equal(await toggle.getAttribute("aria-pressed"), "false")
+          const group = page.getByRole("group", { name: "Text formatting" })
+          const italic = group.getByRole("button", { name: "Italic" })
+          styles.toggleGroup = await metrics(italic, [
+            "boxHeight",
+            "paddingLeft",
+            "fontSize",
+          ])
+          await italic.click()
+          assert.equal(await italic.getAttribute("aria-pressed"), "true")
+          const fs =
+            engine === "upstream"
+              ? page.locator('[data-slot="field-set"]')
+              : page.locator('[data-rd-recipe="fieldset"]')
+          styles.fieldset = await metrics(fs, ["gap", "paddingTop"])
+          const sep =
+            engine === "upstream"
+              ? page.locator('[data-slot="separator"]').first()
+              : page.locator('[data-rd-recipe="separator"]').first()
+          styles.separator = await metrics(sep, ["boxHeight", "boxWidth"])
+          const crumbs =
+            engine === "upstream"
+              ? page.locator('[data-slot="breadcrumb-list"]')
+              : page.locator('[data-scope="breadcrumbs"][data-part="list"]')
+          styles.breadcrumbs = await metrics(crumbs, ["gap", "fontSize"])
+          const active = page.locator('[aria-current="page"]').last()
+          styles.pagination = await metrics(active, [
+            "boxHeight",
+            "boxWidth",
+            "borderRadius",
+            "backgroundColor",
+            "borderTopColor",
+          ])
+          assert.deepEqual(errors, [])
+          pages[engine] = styles
+          await page.screenshot({
+            path: join(
+              output,
+              engine + "-" + mode + "-" + width + "-interacted.png",
+            ),
+            fullPage: true,
+          })
+          await page.close()
+          continue
+        }
         if (extended) {
           const find = (source: string, family: string, part: string) =>
             engine === "upstream"
@@ -588,7 +1057,7 @@ try {
     )
   console.log(
     "Original source / Ready React: " +
-      (extended ? 32 : 28) +
+      (layout ? 44 : overlays ? 56 : extended ? 32 : 28) +
       " slot/theme/viewport metric groups and real interactions matched. Screenshots in " +
       output,
   )

@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react"
-import { CheckIcon, ChevronDownIcon, ChevronUpIcon, XIcon, ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
-const icons = { CheckIcon, ChevronDownIcon, ChevronUpIcon, XIcon, ChevronRightIcon, MoreHorizontalIcon }
+import { CheckIcon, ChevronDownIcon, ChevronUpIcon, XIcon, ChevronRightIcon, ChevronLeftIcon, MoreHorizontalIcon, MinusIcon, CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon } from "lucide-react"
+const icons = { CheckIcon, ChevronDownIcon, ChevronUpIcon, XIcon, ChevronRightIcon, ChevronLeftIcon, MoreHorizontalIcon, MinusIcon, CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon }
 type Props = ComponentProps<typeof CheckIcon> & { lucide: keyof typeof icons; tabler?: string; hugeicons?: string; phosphor?: string; remixicon?: string }
 export function IconPlaceholder({ lucide, tabler, hugeicons, phosphor, remixicon, ...props }: Props) {
   const Icon = icons[lucide]

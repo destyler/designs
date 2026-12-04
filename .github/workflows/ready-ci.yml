@@ -85,6 +85,8 @@ jobs:
         run: |
           node scripts/test-shadcn-real-reference.ts test/fixtures/shadcn-nova-reference/registry --nova
           node scripts/test-shadcn-real-reference.ts test/fixtures/shadcn-nova-reference/registry --nova --extended
+          node scripts/test-shadcn-real-reference.ts test/fixtures/shadcn-nova-reference/registry --nova --overlays
+          node scripts/test-shadcn-real-reference.ts test/fixtures/shadcn-nova-reference/registry --nova --layout
       - name: Verify System presets with real Tailwind and four frameworks
         run: npm run test:system:browser
       - name: Verify native UnoCSS and Tailwind plugins

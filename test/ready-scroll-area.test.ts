@@ -48,11 +48,26 @@ if (process.argv[2] === "--ready-fixture") {
       activity.querySelector("[data-part=content] a").getAttribute("href"),
       "#details",
     )
+    const bars = () => [
+      ...document.querySelectorAll('[data-part="scrollbar"][role="scrollbar"]'),
+    ]
     assert.equal(
-      document.querySelector("[role=scrollbar]"),
-      null,
-      "native scrollbars, not imitation ARIA controls",
+      bars().length,
+      3,
+      "Kit supplies actual vertical and horizontal scrollbar parts",
     )
+    assert.deepEqual(
+      bars()
+        .filter((bar) => bar.getAttribute("aria-controls") === activity.id)
+        .map((bar) => bar.getAttribute("aria-orientation"))
+        .sort(),
+      ["horizontal", "vertical"],
+    )
+    assert.ok(
+      bars().every((bar) => bar.hidden),
+      "non-overflowing unstyled fixture does not expose decorative controls",
+    )
+    assert.equal(document.querySelectorAll('[data-part="corner"]').length, 1)
     activity.focus()
     assert.equal(document.activeElement, activity)
     document.querySelector("#switch-axis").click()
@@ -62,6 +77,12 @@ if (process.argv[2] === "--ready-fixture") {
         activity.style.maxHeight === "200px",
     )
     assert.equal(activity.style.overflowX, "auto")
+    assert.deepEqual(
+      bars()
+        .filter((bar) => bar.getAttribute("aria-controls") === activity.id)
+        .map((bar) => bar.getAttribute("aria-orientation")),
+      ["horizontal"],
+    )
     assert.equal(
       regions()[0],
       activity,

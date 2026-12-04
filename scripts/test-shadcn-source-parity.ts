@@ -37,7 +37,7 @@ const classes = (file: string, slot: string) => {
     return [
       ...v.base.map((value: string) => value.replace(/\brounded-lg\b/g, "")),
       ...v.variants.variant.outline,
-      ...v.variants.size.icon,
+      ...v.variants.size["icon-sm"],
       source.slots[slot][0],
     ].join(" ")
   }
@@ -617,7 +617,7 @@ const native = sourceCSS.build(
   cases.flatMap((c) => classes(c.file, c.slot).split(/\s+/)),
 )
 const system = createSystem({
-  presets: [presetShadcn(nova ? { style: "nova" } : {})],
+  presets: [presetShadcn({ style: nova ? "nova" : "new-york" })],
 }).generateCSS()
 const browser = await chromium.launch({
   headless: true,

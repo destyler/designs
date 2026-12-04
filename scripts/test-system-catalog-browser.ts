@@ -49,7 +49,9 @@ await build({
   configFile: false,
   base: "./",
   plugins: [
-    Destyler({ presets: [presetShadcn(nova ? { style: "nova" } : {})] }),
+    Destyler({
+      presets: [presetShadcn({ style: nova ? "nova" : "new-york" })],
+    }),
     solid({
       include:
         /(?:\/packages\/solid\/src\/|\/playground\/frameworks\/solid\.|\/node_modules\/@destyler-kit\/solid\/)/,

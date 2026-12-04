@@ -64,7 +64,11 @@ test("current official docs Base Nova source inventory covers every Ready family
     Object.keys(nova.components).sort(),
     Object.keys(readyRecipeContracts).sort(),
   )
-  assert.equal(Object.keys(nova.sources).length, 38)
+  assert.equal(Object.keys(nova.sources).length, 39)
+  assert.ok(
+    nova.sources.textarea,
+    "Combobox dependencies include the original textarea source",
+  )
   for (const source of Object.values(nova.sources) as {
     sha256: string
     classes: string[]

@@ -88,6 +88,7 @@ const files = [
   ...new Set([
     ...Object.values(direct).flat(),
     ...Object.values(extensions).flat(),
+    ...(nova ? ["textarea"] : []),
   ]),
 ].sort()
 const snapshot = Object.fromEntries(

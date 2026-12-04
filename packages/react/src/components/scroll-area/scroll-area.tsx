@@ -11,6 +11,7 @@ export function ScrollArea(props: ScrollAreaProps & { children?: ReactNode }) {
   const { label, orientation, style } = scrollAreaOptions(props)
   return (
     <Primitive.Root
+      type="always"
       {...resolveRecipeApi("scroll-area", {})}
       className={resolveSlotClass(
         props.slotProps,
@@ -31,6 +32,9 @@ export function ScrollArea(props: ScrollAreaProps & { children?: ReactNode }) {
           {props.children}
         </Primitive.Content>
       </Primitive.Viewport>
+      {orientation !== "horizontal" && <Primitive.Scrollbar orientation="vertical" className={resolveSlotClass(props.slotProps,"scrollbar")}><Primitive.Thumb className={resolveSlotClass(props.slotProps,"thumb")}/></Primitive.Scrollbar>}
+      {orientation !== "vertical" && <Primitive.Scrollbar orientation="horizontal" className={resolveSlotClass(props.slotProps,"scrollbar")}><Primitive.Thumb className={resolveSlotClass(props.slotProps,"thumb")}/></Primitive.Scrollbar>}
+      {orientation === "both" && <Primitive.Corner className={resolveSlotClass(props.slotProps,"corner")}/>}
     </Primitive.Root>
   )
 }
