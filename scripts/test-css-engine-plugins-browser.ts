@@ -210,6 +210,24 @@ try {
     )
     const trigger = page.locator('#light [data-part="trigger"]')
     await trigger.hover()
+    // Nova transitions background colors. Wait for the actual native hover
+    // utility to reach its final color rather than sampling mid-transition.
+    await page.waitForFunction(
+      () => {
+        const element = document.querySelector('#light [data-part="trigger"]')
+        if (!element || !element.matches(":hover")) return false
+        const canvas = document.createElement("canvas").getContext("2d")!
+        canvas.fillStyle = getComputedStyle(element).backgroundColor
+        canvas.fillRect(0, 0, 1, 1)
+        return (
+          Array.from(canvas.getImageData(0, 0, 1, 1).data)
+            .slice(0, 3)
+            .join(",") === "172,19,0"
+        )
+      },
+      undefined,
+      { timeout: 3000 },
+    )
     assert.equal(
       await trigger.evaluate((e) => {
         const canvas = document.createElement("canvas").getContext("2d")!
