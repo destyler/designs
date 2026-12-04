@@ -58,6 +58,15 @@ export function applyExtensions({ set, sized }: NovaPatch) {
     gap: "4px",
     bg: "controlSurface",
     padding: "4px 8px",
+    _focusWithin: {
+      borderColor: "ring",
+      boxShadow: "0 0 0 3px {colors.ringHalf}",
+      _forcedColors: { outline: "2px solid Highlight", boxShadow: "none" },
+    },
+  })
+  set("dynamic", "input", {
+    outline: "none",
+    _focusVisible: { outline: "none", boxShadow: "none" },
   })
   set("dynamic", "itemPreview", {
     rounded: "sm",
@@ -76,11 +85,19 @@ export function applyExtensions({ set, sized }: NovaPatch) {
     rounded: "lg",
     bg: "controlSurface",
     boxShadow: "none",
+    "&:has([data-part=input]:focus-visible)": {
+      borderColor: "ring",
+      boxShadow: "0 0 0 3px {colors.ringHalf}",
+      _forcedColors: { outline: "2px solid Highlight", boxShadow: "none" },
+    },
   })
+  set("number-input", "description", { margin: "6px 0 0", textAlign: "start" })
   set("number-input", "input", {
     border: 0,
     bg: "transparent",
     lineHeight: "20px",
+    outline: "none",
+    _focusVisible: { outline: "none", boxShadow: "none" },
   })
   for (const slot of ["decrementTrigger", "incrementTrigger"])
     set("number-input", slot, {
@@ -88,6 +105,12 @@ export function applyExtensions({ set, sized }: NovaPatch) {
       bg: "transparent",
       borderRadius: "{radii.md}",
       _hover: { bg: "mutedSurface" },
+      _focusVisible: {
+        outline: "2px solid transparent",
+        outlineOffset: 0,
+        boxShadow: "inset 0 0 0 2px {colors.ringHalf}",
+        _forcedColors: { outlineColor: "Highlight", boxShadow: "none" },
+      },
     })
   for (const size of controlSizes)
     sized("number-input", size, "input", {

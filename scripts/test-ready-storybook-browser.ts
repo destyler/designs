@@ -345,6 +345,18 @@ const verifiers = {
       { border: "1px", radius: "10px", gap: "0px", inner: ["0px", "0px"] },
       "Combobox is one bordered input group, not two unrelated boxes",
     )
+    await page.keyboard.press("Tab")
+    const input = host.getByRole("combobox")
+    await input.focus()
+    assert.equal(
+      await input.evaluate((e) => getComputedStyle(e).outlineStyle),
+      "none",
+    )
+    assert.notEqual(
+      await group.evaluate((e) => getComputedStyle(e).boxShadow),
+      "none",
+      "focus ring surrounds entire input group",
+    )
     await trigger.click()
     const option = host.getByRole("option", {
       name: "Grace Hopper",
@@ -355,7 +367,85 @@ const verifiers = {
     await host.getByRole("combobox").filter({ visible: true }).waitFor()
     assert.equal(await host.getByRole("combobox").inputValue(), "Grace Hopper")
   },
-  async NumberInput(_page, host) {
+  async Popover(page, host) {
+    await host
+      .getByRole("button", { name: "Notification settings", exact: true })
+      .click()
+    const title = host.getByText("Notifications", { exact: true })
+    await title.waitFor()
+    const css = await title.evaluate((e) => {
+      const s = getComputedStyle(e)
+      return {
+        fontSize: s.fontSize,
+        lineHeight: s.lineHeight,
+        margin: s.margin,
+      }
+    })
+    assert.deepEqual(css, {
+      fontSize: "14px",
+      lineHeight: "20px",
+      margin: "0px",
+    })
+    await page.keyboard.press("Escape")
+  },
+  async Progress(_page, host) {
+    const root = host.locator('[data-scope="progress"][data-part="root"]')
+    const track = root.locator('[data-part="track"]')
+    const range = track.locator('[data-part="range"]')
+    assert.ok(
+      Math.abs(
+        (await track.boundingBox())!.width - (await host.boundingBox())!.width,
+      ) < 1,
+    )
+    assert.equal((await track.boundingBox())!.height, 4)
+    assert.ok(
+      Math.abs(
+        (await range.boundingBox())!.width /
+          (await track.boundingBox())!.width -
+          0.64,
+      ) < 0.01,
+    )
+  },
+  async NavigationMenu(page, host) {
+    const trigger = host.locator(
+      '[data-scope="navigation-menu"][data-part="trigger"]',
+    )
+    const link = host.getByRole("link", { name: "Overview", exact: true })
+    const before = await link.boundingBox()
+    const triggerBefore = await trigger.boundingBox()
+    await trigger.click()
+    await host.getByRole("link", { name: "Design", exact: true }).waitFor()
+    const after = await link.boundingBox(),
+      triggerAfter = await trigger.boundingBox()
+    assert.ok(before && after && triggerBefore && triggerAfter)
+    assert.ok(
+      Math.abs(before.y - after.y) < 1 &&
+        Math.abs(triggerBefore.y - triggerAfter.y) < 1,
+      "opening does not shift sibling navigation controls",
+    )
+    await page.keyboard.press("Escape")
+  },
+  async ScrollArea(page, host) {
+    const viewport = host.locator(
+      '[data-scope="scroll-area"][data-part="viewport"]',
+    )
+    await page.keyboard.press("Tab")
+    await viewport.focus()
+    const root = host.locator('[data-scope="scroll-area"][data-part="root"]')
+    assert.equal(
+      await viewport.evaluate((e) => e.matches(":focus-visible")),
+      true,
+    )
+    assert.equal(
+      await root.evaluate((e) => getComputedStyle(e).outlineWidth),
+      "1px",
+    )
+    assert.notEqual(
+      await root.evaluate((e) => getComputedStyle(e).boxShadow),
+      "none",
+    )
+  },
+  async NumberInput(page, host) {
     const control = host.locator(
       '[data-scope="number-input"][data-part="control"]',
     )
@@ -378,6 +468,26 @@ const verifiers = {
       boxes.length >= 3 &&
         boxes.every((box, i) => !i || Math.abs(box.x - boxes[i - 1].right) < 1),
       "NumberInput segments visually touch",
+    )
+    const description = host.getByText("Choose between one and ten tickets.", {
+      exact: true,
+    })
+    const groupBox = await control.boundingBox(),
+      descBox = await description.boundingBox()
+    assert.ok(
+      groupBox && descBox && descBox.y >= groupBox.y + groupBox.height + 3,
+      "description does not collide with control",
+    )
+    await page.keyboard.press("Tab")
+    const input = control.locator("input:visible")
+    await input.focus()
+    assert.equal(
+      await input.evaluate((e) => getComputedStyle(e).outlineStyle),
+      "none",
+    )
+    assert.notEqual(
+      await control.evaluate((e) => getComputedStyle(e).boxShadow),
+      "none",
     )
   },
   async OTPInput(_page, host) {
@@ -432,6 +542,15 @@ const verifiers = {
       .waitFor({ state: "hidden" })
   },
   async Tree(_page, host) {
+    const heading = host.locator('[data-scope="tree-view"][data-part="label"]')
+    assert.equal(
+      await heading.evaluate((e) => getComputedStyle(e).fontSize),
+      "14px",
+    )
+    assert.equal(
+      await heading.evaluate((e) => getComputedStyle(e).lineHeight),
+      "21px",
+    )
     const branch = host
       .locator('[data-scope="tree-view"][data-part="branch-control"]')
       .first()
@@ -687,7 +806,7 @@ try {
     "Unexpected errors in the real Storybook and its canvases",
   )
   console.log(
-    "Storybook: 180 native Ready stories rendered; thirteen interaction and geometry samples passed in all four runtimes; manager remount passed.",
+    `Storybook: 180 native Ready stories rendered; ${Object.keys(verifiers).length} interaction and geometry samples passed in all four runtimes; manager remount passed.`,
   )
 } finally {
   await browser?.close()

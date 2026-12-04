@@ -109,11 +109,18 @@ export function applyOverlays({ set, sized }: NovaPatch) {
     rounded: "lg",
     boxShadow: "none",
     bg: "controlSurface",
+    "&:has([data-part=input]:focus-visible)": {
+      borderColor: "ring",
+      boxShadow: "0 0 0 3px {colors.ringHalf}",
+      _forcedColors: { outline: "2px solid Highlight", boxShadow: "none" },
+    },
   })
   set("combobox", "label", { lineHeight: 1 })
   set("combobox", "input", {
     bg: "transparent",
     paddingInline: "10px",
+    outline: "none",
+    _focusVisible: { outline: "none", boxShadow: "none" },
     "&::placeholder": { color: "{colors.secondary}", opacity: 1 },
   })
   for (const [slot, path] of [
@@ -147,10 +154,15 @@ export function applyOverlays({ set, sized }: NovaPatch) {
     gap: "10px",
     lineHeight: "20px",
   })
-  set("popover", "title", { fontWeight: "medium", lineHeight: "20px" })
+  set("popover", "title", {
+    fontWeight: "medium",
+    fontSize: "md",
+    lineHeight: "20px",
+    margin: 0,
+  })
   set("hover-card", "content", { gap: 0, lineHeight: "20px" })
   set("popover", "description", {
-    marginBlockStart: "-8px",
+    margin: "-8px 0 0",
     lineHeight: "20px",
   })
   set("popover", "body", { marginBlock: 0 })

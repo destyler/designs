@@ -28,7 +28,26 @@ export function applyLayout({ set, sized, recipes }: NovaPatch) {
     minWidth: "{sizes.control.sm}",
   })
   set("scroll-area", "content", { p: 0 })
+  set("breadcrumbs", "link", {
+    _focusVisible: {
+      outline: "1px solid {colors.ringHalf}",
+      outlineOffset: "2px",
+      _forcedColors: { outlineColor: "Highlight" },
+    },
+  })
+  // Kit clips its viewport's outer shadow. Paint the same focus indicator
+  // on the enclosing root so the ring is visible rather than just computed.
+  set("scroll-area", "root", {
+    "&:has([data-part=viewport]:focus-visible)": {
+      outline: "1px solid {colors.ringHalf}",
+      outlineOffset: 0,
+      boxShadow: "0 0 0 3px {colors.ringHalf}",
+      _forcedColors: { outlineColor: "Highlight", boxShadow: "none" },
+    },
+  })
   set("scroll-area", "viewport", {
+    outline: "none",
+    _focusVisible: { outline: "none", boxShadow: "none" },
     scrollbarWidth: "none !important",
     "&::-webkit-scrollbar": { display: "none" },
   })
@@ -94,6 +113,18 @@ export function applyLayout({ set, sized, recipes }: NovaPatch) {
     },
   })
   set("navigation-menu", "link", { boxShadow: "none" })
+  // A disclosure must not reflow or vertically displace sibling triggers.
+  set("navigation-menu", "content", {
+    position: "absolute",
+    insetBlockStart: "100%",
+    insetInlineStart: 0,
+    width: "max-content",
+    maxInlineSize: "min(24rem,calc(100vw - 24px))",
+    zIndex: "{zIndex.modal}",
+    border: 0,
+    boxShadow:
+      "0 0 0 1px color-mix(in oklch,{colors.foreground} 10%,transparent), {shadows.overlay}",
+  })
   set("toast", "root", {
     position: "relative",
     gridTemplateColumns: "minmax(0,1fr)",

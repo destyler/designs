@@ -601,6 +601,7 @@ export const collectionRecipes = {
       label: {
         display: "block",
         margin: "0 0 6px",
+        fontSize: "{fontSizes.md}",
         lineHeight: "{lineHeights.normal}",
         fontWeight: "{fontWeights.semibold}",
       },
