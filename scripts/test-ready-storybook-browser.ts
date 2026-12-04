@@ -143,6 +143,14 @@ const verifiers = {
     await host
       .getByRole("checkbox", { ...label, checked: false })
       .waitFor({ state: "attached" })
+    await control.click()
+    await host
+      .getByRole("checkbox", { ...label, checked: true })
+      .waitFor({ state: "attached" })
+    await control.click()
+    await host
+      .getByRole("checkbox", { ...label, checked: false })
+      .waitFor({ state: "attached" })
     await checkbox.focus()
     assert.ok(await active(checkbox), "Checkbox has keyboard focus")
     await page.keyboard.press("Space")

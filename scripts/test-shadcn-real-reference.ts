@@ -978,26 +978,29 @@ try {
         await page.getByRole("option", { name: "Personal" }).click()
         await menu.waitFor({ state: "hidden" })
         assert.match(await trigger.innerText(), /Personal/)
-        await (
-          engine === "upstream"
-            ? page.getByRole("checkbox", { name: "Enabled" })
-            : page.locator('[data-scope="checkbox"][data-part="control"]')
-        ).click()
+        const nativeCheckbox = page.getByRole("checkbox", { name: "Enabled" })
         const checkbox =
           engine === "upstream"
             ? page.locator('[data-slot="checkbox"]')
             : page.locator('[data-scope="checkbox"][data-part="control"]')
         if (nova) {
-          const nativeCheckbox = page.getByRole("checkbox", { name: "Enabled" })
-          // Base UI uses a button, Kit a native input; both expose checked state.
-          await page.waitForTimeout(150)
-          if (
-            (await nativeCheckbox.getAttribute("aria-checked")) !== "true" &&
-            !(await nativeCheckbox.isChecked())
-          )
-            await nativeCheckbox.press("Space")
-          assert.ok(await nativeCheckbox.isChecked())
+          const checked = (value: boolean) =>
+            page
+              .getByRole("checkbox", { name: "Enabled", checked: value })
+              .waitFor({ state: "attached" })
+          await checked(false)
+          // Pointer and keyboard transitions must each succeed independently.
+          await checkbox.click()
+          await checked(true)
+          await nativeCheckbox.focus()
+          await page.keyboard.press("Space")
+          await checked(false)
+          await page.keyboard.press("Space")
+          await checked(true)
+          await nativeCheckbox.blur()
           await page.waitForTimeout(300)
+        } else {
+          await checkbox.click()
         }
         const checkStyle = await metrics(checkbox, [
           "boxWidth",

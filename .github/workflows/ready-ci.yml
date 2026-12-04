@@ -87,6 +87,14 @@ jobs:
           node scripts/test-shadcn-real-reference.ts test/fixtures/shadcn-nova-reference/registry --nova --extended
           node scripts/test-shadcn-real-reference.ts test/fixtures/shadcn-nova-reference/registry --nova --overlays
           node scripts/test-shadcn-real-reference.ts test/fixtures/shadcn-nova-reference/registry --nova --layout
+      - name: Save actual Base Nova comparison evidence
+        if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: shadcn-nova-reference-evidence
+          path: artifacts/shadcn-nova-*-reference/
+          if-no-files-found: warn
+          retention-days: 7
       - name: Verify System presets with real Tailwind and four frameworks
         run: npm run test:system:browser
       - name: Verify native UnoCSS and Tailwind plugins
