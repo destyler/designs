@@ -13,12 +13,34 @@ import {
 } from "../packages/system/dist/index.js"
 import { presetShadcn } from "../packages/presets/shadcn/dist/index.js"
 
+const nova = process.argv.includes("--nova")
 const snapshot = JSON.parse(
-  readFileSync("packages/presets/shadcn/UPSTREAM.json", "utf8"),
+  readFileSync(
+    nova
+      ? "packages/presets/shadcn/UPSTREAM-NOVA.json"
+      : "packages/presets/shadcn/UPSTREAM.json",
+    "utf8",
+  ),
 )
 const classes = (file: string, slot: string) => {
   const source = snapshot.sources[file]
-  if (slot === "@sonner-theme") return source.classes[0]
+  if (slot === "@sonner-theme") return source.classes[0] ?? ""
+  if (nova && file === "progress" && slot === "progress")
+    slot = "progress-track"
+  if (nova && file === "combobox" && slot === "combobox-content")
+    return source.slots[slot][0].replace(
+      "max-h-(--available-height)",
+      "max-h-[min(252px,var(--available-height))]",
+    )
+  if (nova && file === "carousel" && slot === "carousel-previous") {
+    const v = snapshot.sources.button.variantClasses.buttonVariants
+    return [
+      ...v.base.map((value: string) => value.replace(/\brounded-lg\b/g, "")),
+      ...v.variants.variant.outline,
+      ...v.variants.size.icon,
+      source.slots[slot][0],
+    ].join(" ")
+  }
   if (slot === "@toggle-outline") {
     const v = source.variantClasses.toggleVariants
     return [
@@ -559,7 +581,7 @@ const variables = (obj: Record<string, string>) =>
   Object.entries(obj)
     .map(([name, value]) => "--" + name + ":" + value + ";")
     .join("")
-const { light, dark } = snapshot.zinc.modes
+const { light, dark } = nova ? snapshot.siteTheme : snapshot.zinc.modes
 const colorKeys = [
   "background",
   "foreground",
@@ -586,6 +608,7 @@ const sourceCSS = await compile(
   ${radiusTheme}
   ${colorKeys.map((name) => "--color-" + name + ":var(--" + name + ");").join("")}
 }
+${nova ? readFileSync("test/fixtures/shadcn-nova-reference/upstream-tailwind.css", "utf8") + "@layer base { * { @apply border-border outline-ring/50; } body { @apply bg-background text-foreground; } }" : ""}
 :root {${variables(light)}}
 .dark {${variables(dark)}}`,
   { base: process.cwd(), onDependency: () => {} },
@@ -593,7 +616,9 @@ const sourceCSS = await compile(
 const native = sourceCSS.build(
   cases.flatMap((c) => classes(c.file, c.slot).split(/\s+/)),
 )
-const system = createSystem({ presets: [presetShadcn()] }).generateCSS()
+const system = createSystem({
+  presets: [presetShadcn(nova ? { style: "nova" } : {})],
+}).generateCSS()
 const browser = await chromium.launch({
   headless: true,
   executablePath: process.env.CHROMIUM_PATH,
@@ -619,7 +644,19 @@ try {
                 .join(";") +
               '; background-color:var(--normal-bg);color:var(--normal-text);border:1px solid var(--normal-border);border-radius:var(--border-radius)"'
             : ""
-        const upstream = `<html class="${mode === "dark" ? "dark" : ""}"><style>${native}</style><div id="target" class="${classes(c.file, c.slot).replaceAll('"', "&quot;")}" ${c.attrs} ${sonnerStyle}>${c.body}</div></html>`
+        const sourceState = nova
+          ? [
+              c.attrs.includes('data-state="checked"') ? "data-checked" : "",
+              c.attrs.includes('data-state="open"') ? "data-open" : "",
+              c.attrs.includes('data-state="active"') ? "data-active" : "",
+              c.attrs.includes('data-state="on"') ? "data-pressed" : "",
+              c.attrs.includes('data-orientation="horizontal"')
+                ? "data-horizontal"
+                : "",
+              c.file === "toggle-group" ? 'data-size="default"' : "",
+            ].join(" ")
+          : ""
+        const upstream = `<html class="${mode === "dark" ? "dark" : ""}"><style>${native}</style><div id="target" class="${classes(c.file, c.slot).replaceAll('"', "&quot;")}" ${c.attrs} ${sourceState} ${sonnerStyle}>${c.body}</div></html>`
         const recipe = recipeFor(c.file)
         const wrappers =
           c.file === "dialog"
@@ -705,7 +742,9 @@ try {
   }
   assert.deepEqual(failures, [], failures.join("\n"))
   console.log(
-    "Pinned source style fixture: " +
+    (nova
+      ? "Official Base Nova source style fixture: "
+      : "Pinned New York source style fixture: ") +
       cases.length * 4 +
       " slot/mode/viewport comparisons passed",
   )

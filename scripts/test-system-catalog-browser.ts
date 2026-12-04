@@ -13,7 +13,10 @@ import Destyler from "../packages/system/dist/vite.js"
 import { presetShadcn } from "../packages/presets/shadcn/dist/index.js"
 import { readyRecipeContracts } from "../packages/system/dist/index.js"
 
-const root = resolve("artifacts/system-catalog")
+const nova = process.argv.includes("--nova")
+const root = resolve(
+  nova ? "artifacts/system-catalog-nova" : "artifacts/system-catalog",
+)
 await mkdir(root, { recursive: true })
 await writeFile(
   join(root, "index.html"),
@@ -46,7 +49,7 @@ await build({
   configFile: false,
   base: "./",
   plugins: [
-    Destyler({ presets: [presetShadcn()] }),
+    Destyler({ presets: [presetShadcn(nova ? { style: "nova" } : {})] }),
     solid({
       include:
         /(?:\/packages\/solid\/src\/|\/playground\/frameworks\/solid\.|\/node_modules\/@destyler-kit\/solid\/)/,

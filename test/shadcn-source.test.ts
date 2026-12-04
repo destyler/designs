@@ -1,5 +1,6 @@
 import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
+import { createHash } from "node:crypto"
 import test from "node:test"
 import { readyRecipeContracts } from "../packages/system/dist/index.js"
 
@@ -77,4 +78,21 @@ test("current official docs Base Nova source inventory covers every Ready family
   )
   assert.match(nova.sources.dialog.slots["dialog-content"][0], /sm:max-w-sm/)
   assert.equal(nova.siteTheme.light.primary, "oklch(0% 0 0)")
+})
+
+test("official Base Nova Tailwind state variants are pinned for real render comparisons", () => {
+  const css = readFileSync(
+    new URL(
+      "./fixtures/shadcn-nova-reference/upstream-tailwind.css",
+      import.meta.url,
+    ),
+  )
+  assert.equal(
+    createHash("sha256").update(css).digest("hex"),
+    "4c371f7a1ff5d219ae2f7ff28bd256b4346fd546fe46fbae22092e57db2f0fae",
+  )
+  assert.match(
+    css.toString(),
+    /@custom-variant data-horizontal[\s\S]*?\[data-orientation="horizontal"\]/,
+  )
 })

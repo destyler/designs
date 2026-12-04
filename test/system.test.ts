@@ -55,6 +55,25 @@ test("New York v4 uses the pinned upstream Zinc theme and control geometry", () 
     /--rd-system-colors--controlSurface:color-mix\(in oklch,var\(--rd-system-colors--input\) 30%,transparent\)/,
   )
 })
+test("Nova candidate preserves theme overrides and does not mutate New York", () => {
+  const legacy = createSystem({ presets: [presetShadcn()] }).generateCSS()
+  const nova = presetShadcn({ style: "nova" })
+  const css = createSystem({
+    presets: [nova],
+    theme: { tokens: { sizes: { control: { md: "46px" } } } },
+  }).generateCSS()
+  assert.match(css, /--rd-system-sizes--control--md:46px/)
+  assert.match(css, /--rd-system-sizes--sliderThumb--md:12px/)
+  assert.match(css, /--rd-system-colors--primary:oklch\(0% 0 0\)/)
+  assert.equal(
+    createSystem({ presets: [presetShadcn()] }).generateCSS(),
+    legacy,
+  )
+  assert.equal(
+    createSystem({ presets: [presetShadcn({ style: "nova" })] }).generateCSS(),
+    createSystem({ presets: [nova] }).generateCSS(),
+  )
+})
 test("preset layering and project overrides, without mutation", () => {
   const preset = presetShadcn()
   const config = defineConfig({

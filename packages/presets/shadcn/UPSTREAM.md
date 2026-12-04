@@ -8,16 +8,20 @@ The historical New York comparison below is **not** a current-docs acceptance te
 
 ### Base Nova candidate and reproducible evidence
 
-The draft candidate is opt-in via `presetShadcn({ style: "nova" })` while the remaining component mapping is being completed. It currently adapts Select, Checkbox, Switch and Dialog (including its button and source Lucide glyphs). This is not a finished 45-family preset. The 38 generated, live registry source files are mapped in `UPSTREAM-NOVA.json` with each source file content hash; the separate immutable revision supplies site preview configuration, style-nova.css and site theme values. The snapshot does not claim that the live registry files have the same revision as the pinned GitHub files.
+The draft candidate is opt-in via `presetShadcn({ style: "nova" })` while the remaining full visual comparisons are being completed. The Storybook playground explicitly uses this candidate and loads the official site’s [Geist typeface](https://github.com/shadcn-ui/ui/blob/4aaea19d9cff3e0908e12a8c1d504b8c5ec34610/apps/v4/lib/fonts.ts) from its existing Fontsource dependency, while the old default remains available for legacy regression. The modern source style fixture covers 37 slot cases in light/dark at 900px and 360px (148 property groups), spanning all 32 officially referenced families, including 2 unstyled wrappers and the Sonner theme variables. All 45 × 4 real framework components are rendered separately with only the generated Nova stylesheet. These are not claims of complete pixel/behavior parity.
 
-The independent fixture uses the pinned Base UI 1.6.0 and official registry-generated TSX unchanged (a Lucide icon placeholder resolver selects the declared icon). It compares real interactive React renderings, the same site theme variables, and mobile/desktop in light/dark. Select alignment is explicitly start/popper mode to match Kit; the remaining popup placement gap and differences in focus/dismissal implementation are not claimed identical. 28 selected geometry/color groups and interactions are tested, not full screenshot pixel equality.
+The 38 generated, live registry source files are mapped in `UPSTREAM-NOVA.json` with each source file content hash; the separate immutable revision supplies site preview configuration, style-nova.css and site theme values. The snapshot does not claim that the live registry files have the same revision as the pinned GitHub files. The actual rendered reference test uses the vendored official registry JSONs under `test/fixtures/shadcn-nova-reference/registry` and the pinned `shadcn/tailwind.css` source (SHA-256 `4c371f7a1ff5d219ae2f7ff28bd256b4346fd546fe46fbae22092e57db2f0fae`). The state aliases in the latter are essential for native Base UI Slider and Tabs orientation.
+
+The independent fixture uses pinned Base UI 1.6.0 and official registry-generated TSX unchanged (a Lucide icon placeholder resolver selects the declared icon and forwards its SVG props). Eleven actual Ready component families are compared with the corresponding official renders: Select, Checkbox, Switch, Dialog/Button, Field/Input, RadioGroup, Progress, Slider, Tabs, Accordion/Collapse and Avatar. Together they compare 60 selected geometry/color groups, desktop/mobile and light/dark, and real interactions. Select alignment is explicitly start/popper mode to match Kit; remaining popup gap, slider end geometry and differences in focus/dismissal implementation are not claimed identical. The consumer font token remains overridable; loading Geist is the application’s choice, not a forced CSS or font runtime. Some of the other families are source-style-only checks, not complete rendered comparisons.
 
 ```sh
 node scripts/snapshot-shadcn-source.ts <registry-json-dir> <checkout>/apps/v4/registry/themes.ts <checkout>/apps/v4/app/globals.css <checkout>/apps/v4/registry/styles/style-nova.css <checkout>/apps/v4/components/component-preview.tsx
 npm run build:system
-node scripts/test-shadcn-real-reference.ts <registry-json-dir> --nova
+node scripts/test-shadcn-source-parity.ts --nova
+node scripts/test-shadcn-real-reference.ts test/fixtures/shadcn-nova-reference/registry --nova
+node scripts/test-shadcn-real-reference.ts test/fixtures/shadcn-nova-reference/registry --nova --extended
+node scripts/test-system-catalog-browser.ts --nova
 ```
-
 
 ## Historical New York v4 reference
 

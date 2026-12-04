@@ -133,7 +133,7 @@ const verifiers = {
         .locator(`[data-scope="calendar"][data-part="${part}"]`)
         .boundingBox()
       assert.ok(
-        bounds && bounds.width >= 32 && bounds.height >= 32,
+        bounds && bounds.width >= 28 && bounds.height >= 28,
         "Calendar navigation must be a usable square control",
       )
     }
@@ -196,7 +196,7 @@ const verifiers = {
     await dialog.waitFor()
     assert.equal(
       await dialog.evaluate((node) => getComputedStyle(node).paddingTop),
-      "24px",
+      "16px",
     )
     const geometry = await dialog.evaluate((node) => ({
       display: getComputedStyle(node).display,
@@ -213,16 +213,22 @@ const verifiers = {
       right: getComputedStyle(node).right,
       background: getComputedStyle(node).backgroundColor,
       hitArea: getComputedStyle(node).width,
-      cross: getComputedStyle(node, "::before").width,
+      cross: getComputedStyle(node, "::after").width,
+      mask: getComputedStyle(node, "::after").maskImage,
     }))
-    assert.deepEqual(icon, {
-      position: "absolute",
-      top: "8px",
-      right: "8px",
-      background: "rgba(0, 0, 0, 0)",
-      hitArea: "32px",
-      cross: "12px",
-    })
+    assert.match(icon.mask, /data:image\/svg\+xml/)
+    assert.deepEqual(
+      { ...icon, mask: undefined },
+      {
+        mask: undefined,
+        position: "absolute",
+        top: "8px",
+        right: "8px",
+        background: "rgba(0, 0, 0, 0)",
+        hitArea: "28px",
+        cross: "16px",
+      },
+    )
     assert.equal(
       await closer.getAttribute("aria-hidden"),
       null,
@@ -253,7 +259,7 @@ const verifiers = {
     })
     assert.equal(
       await button.evaluate((node) => getComputedStyle(node).height),
-      "36px",
+      "32px",
       "Toast demo must not render a browser-default button",
     )
     await button.click()
@@ -268,10 +274,11 @@ const verifiers = {
     const normalBorder = await trigger.evaluate(
       (node) => getComputedStyle(node).borderTopColor,
     )
-    assert.match(normalBorder, /oklch\(0\.92 0\.004 286\.32\)/)
-    assert.notEqual(
+    assert.match(normalBorder, /oklch\(0\.922 0 0\)/)
+    assert.equal(
       await trigger.evaluate((node) => getComputedStyle(node).boxShadow),
       "none",
+      "Nova Select does not add the legacy shadow",
     )
     await page.emulateMedia({ contrast: "more" })
     assert.notEqual(
@@ -335,7 +342,7 @@ const verifiers = {
     })
     assert.deepEqual(
       silhouette,
-      { border: "1px", radius: "8px", gap: "0px", inner: ["0px", "0px"] },
+      { border: "1px", radius: "10px", gap: "0px", inner: ["0px", "0px"] },
       "Combobox is one bordered input group, not two unrelated boxes",
     )
     await trigger.click()
@@ -392,12 +399,12 @@ const verifiers = {
     assert.ok(
       geometry.every(
         (box, i) =>
-          box.height === 36 &&
+          box.height === 32 &&
           (!i || Math.abs(box.x - geometry[i - 1].right) < 1),
       ),
-      "OTPInput slots are a contiguous 36px medium control",
+      "OTPInput slots are a contiguous 32px medium control",
     )
-    assert.equal(geometry[0].radius, "8px")
+    assert.equal(geometry[0].radius, "10px")
     assert.equal(geometry[5].borderRight, "1px")
   },
   async HoverCard(page, host) {

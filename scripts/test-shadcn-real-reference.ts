@@ -25,6 +25,7 @@ import { chromium } from "playwright"
 import { createSystem } from "../packages/system/dist/index.js"
 import { presetShadcn } from "../packages/presets/shadcn/dist/index.js"
 const nova = process.argv.includes("--nova")
+const extended = nova && process.argv.includes("--extended")
 const snapshot = JSON.parse(
   readFileSync(
     nova
@@ -40,6 +41,17 @@ const files = [
   "dialog",
   "button",
   ...(nova ? ["label"] : []),
+  ...(extended
+    ? [
+        "input",
+        "radio-group",
+        "progress",
+        "slider",
+        "tabs",
+        "accordion",
+        "avatar",
+      ]
+    : []),
 ]
 const upstreamRoot = resolve(
   nova
@@ -79,8 +91,8 @@ if (nova)
     join(upstreamRoot, "source", "icon-placeholder.tsx"),
   )
 for (const [root, template] of [
-  [upstreamRoot, "upstream.tsx.txt"],
-  [readyRoot, "ready.tsx.txt"],
+  [upstreamRoot, extended ? "upstream-extended.tsx.txt" : "upstream.tsx.txt"],
+  [readyRoot, extended ? "ready-extended.tsx.txt" : "ready.tsx.txt"],
 ]) {
   copyFileSync(join(fixture, template), join(root, "main.tsx"))
   for (const file of ["index.html", "fixture.css"])
@@ -141,7 +153,9 @@ const css = await compile(
       .map(([k, v]) => k + ":" + v + ";")
       .join("") +
     keys.map((k) => "--color-" + k + ":var(--" + k + ");").join("") +
-    " } @layer base { * { @apply border-border outline-ring/50; } } :root{" +
+    " } " +
+    (nova ? readFileSync(join(fixture, "upstream-tailwind.css"), "utf8") : "") +
+    " @layer base { * { @apply border-border outline-ring/50; } } :root{" +
     variables(nova ? snapshot.siteTheme.light : snapshot.zinc.modes.light) +
     "} .dark{" +
     variables(nova ? snapshot.siteTheme.dark : snapshot.zinc.modes.dark) +
@@ -239,6 +253,19 @@ const metrics = async (locator: Locator, props: string[]) =>
           ]
         }
         let v = String(css[p as keyof CSSStyleDeclaration])
+        if (
+          p === "borderRadius" &&
+          /^(?:\d+(?:\.\d+)?(?:e\+\d+)?)(?:px|%)$/i.test(v)
+        ) {
+          const box = node.getBoundingClientRect()
+          const side = Math.min(box.width, box.height)
+          v = String(
+            Math.min(
+              side / 2,
+              v.endsWith("%") ? (parseFloat(v) * side) / 100 : parseFloat(v),
+            ),
+          )
+        }
         if (p.endsWith("Color") || p === "color") {
           ctx.clearRect(0, 0, 1, 1)
           ctx.fillStyle = v
@@ -251,7 +278,9 @@ const metrics = async (locator: Locator, props: string[]) =>
   }, props)
 const output = resolve(
   nova
-    ? "artifacts/shadcn-nova-actual-reference"
+    ? extended
+      ? "artifacts/shadcn-nova-extended-reference"
+      : "artifacts/shadcn-nova-actual-reference"
     : "artifacts/shadcn-actual-reference",
 )
 mkdirSync(output, { recursive: true })
@@ -280,9 +309,123 @@ try {
           },
           { mode, engine },
         )
+        if (extended) {
+          const find = (source: string, family: string, part: string) =>
+            engine === "upstream"
+              ? page.locator('[data-slot="' + source + '"]').first()
+              : page
+                  .locator(
+                    '[data-scope="' + family + '"][data-part="' + part + '"]',
+                  )
+                  .first()
+          await find("input", "field", "input").waitFor()
+          await page.evaluate(async () => {
+            await document.fonts.ready
+          })
+          await page.waitForTimeout(300)
+          await page.screenshot({
+            path: join(
+              output,
+              engine + "-" + mode + "-" + width + "-closed.png",
+            ),
+            fullPage: true,
+          })
+          const styles: Record<string, unknown> = {}
+          const field = find("input", "field", "input")
+          styles.field = await metrics(field, [
+            "boxHeight",
+            "borderRadius",
+            "paddingLeft",
+            "fontSize",
+            "backgroundColor",
+            "borderTopColor",
+          ])
+          await field.fill("team@example.com")
+          assert.equal(await field.inputValue(), "team@example.com")
+          const radio = find("radio-group-item", "radio-group", "item-control")
+          styles.radio = await metrics(radio, [
+            "boxWidth",
+            "boxHeight",
+            "backgroundColor",
+            "borderTopColor",
+          ])
+          const weekly = page.getByRole("radio", { name: "Weekly" })
+          if (engine === "upstream") await weekly.click()
+          else
+            await page
+              .locator('[data-scope="radio-group"][data-part="item-control"]')
+              .nth(1)
+              .click()
+          assert.ok(await weekly.isChecked())
+          styles.progress = await metrics(
+            find("progress-track", "progress", "track"),
+            ["boxHeight", "backgroundColor", "overflowX", "overflowY"],
+          )
+          styles.slider = await metrics(
+            find("slider-thumb", "slider", "thumb"),
+            ["boxWidth", "boxHeight", "backgroundColor", "borderTopColor"],
+          )
+          styles.sliderTrack = await metrics(
+            find("slider-track", "slider", "track"),
+            ["boxHeight", "backgroundColor"],
+          )
+          await page.getByRole("slider").press("ArrowRight")
+          assert.equal(
+            await page.getByRole("slider").getAttribute("aria-valuenow"),
+            "40",
+          )
+          const tabs = find("tabs-trigger", "tabs", "trigger")
+          styles.tabs = await metrics(tabs, [
+            "boxHeight",
+            "paddingTop",
+            "paddingLeft",
+            "borderRadius",
+            "backgroundColor",
+            "color",
+          ])
+          await page.getByRole("tab", { name: "Details" }).click()
+          await page.getByText("More details", { exact: true }).waitFor()
+          styles.accordion = await metrics(
+            find("accordion-trigger", "collapse", "item-trigger"),
+            [
+              "boxHeight",
+              "paddingTop",
+              "paddingBottom",
+              "fontSize",
+              "borderRadius",
+            ],
+          )
+          await page.getByRole("button", { name: "Setup" }).click()
+          await page.getByText("Install the package", { exact: true }).waitFor()
+          const avatar =
+            engine === "upstream"
+              ? page.locator('[data-slot="avatar"]')
+              : page.locator('[data-rd-recipe="avatar"]')
+          styles.avatar = await metrics(avatar, [
+            "boxWidth",
+            "boxHeight",
+            "borderRadius",
+          ])
+          assert.deepEqual(errors, [])
+          pages[engine] = styles
+          await page.screenshot({
+            path: join(
+              output,
+              engine + "-" + mode + "-" + width + "-interacted.png",
+            ),
+            fullPage: true,
+          })
+          await page.close()
+          continue
+        }
         const trigger = page.getByRole("combobox", { name: "Workspace" })
         await trigger.waitFor()
-        if (nova) await page.waitForTimeout(300)
+        if (nova) {
+          await page.evaluate(async () => {
+            await document.fonts.ready
+          })
+          await page.waitForTimeout(300)
+        }
         await page.screenshot({
           path: join(output, engine + "-" + mode + "-" + width + "-closed.png"),
         })
@@ -346,6 +489,14 @@ try {
           "backgroundColor",
           "borderTopColor",
         ])
+        const switchBefore = nova
+          ? await metrics(
+              engine === "upstream"
+                ? page.locator('[data-slot="switch"]')
+                : page.locator('[data-scope="switch"][data-part="control"]'),
+              ["backgroundColor"],
+            )
+          : undefined
         await (
           engine === "upstream"
             ? page.getByRole("switch", { name: "Notifications" })
@@ -371,6 +522,7 @@ try {
         const thumbStyle = {
           width: thumbBox.width,
           height: thumbBox.height,
+          ...(nova ? await metrics(thumb, ["backgroundColor"]) : {}),
           endGap:
             Math.round(
               (trackBox.x + trackBox.width - thumbBox.x - thumbBox.width) * 100,
@@ -410,7 +562,10 @@ try {
           trigger: metricsBefore,
           menu: menuStyle,
           checkbox: checkStyle,
-          switch: switchStyle,
+          switch: {
+            ...switchStyle,
+            ...(nova ? { unchecked: switchBefore } : {}),
+          },
           thumb: thumbStyle,
           dialog: dialogStyle,
           button: buttonStyle,
@@ -432,7 +587,9 @@ try {
       `Actual source discrepancy: ${result.width}px ${result.mode}`,
     )
   console.log(
-    "Original source / Ready React: 28 slot/theme/viewport metric groups and real interactions matched. Screenshots in " +
+    "Original source / Ready React: " +
+      (extended ? 32 : 28) +
+      " slot/theme/viewport metric groups and real interactions matched. Screenshots in " +
       output,
   )
 } finally {

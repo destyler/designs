@@ -1,5 +1,9 @@
-body { margin:0; font-family:ui-sans-serif,system-ui,sans-serif; background:var(--background,#fff); color:var(--foreground,#111); font-size:14px; line-height:1.5; }
+@import "@fontsource-variable/geist";
+body { margin:0; font-family:"Geist Variable",Geist,ui-sans-serif,system-ui,sans-serif; background:var(--background,#fff); color:var(--foreground,#111); font-size:14px; line-height:1.5; }
 html[data-rd-theme=dark] body {background:oklch(0.145 0 0);color:oklch(0.985 0 0)}
 main { width:min(100%,420px); box-sizing:border-box; padding:24px; display:grid; gap:24px; }
 section { display:grid; gap:8px; justify-items:start; }
 label { font-weight:500; display:flex; align-items:center; gap:8px; line-height:1; }
+
+.extended section { justify-items:stretch; }
+.extended section:last-child { justify-items:start; }

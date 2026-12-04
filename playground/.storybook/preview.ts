@@ -1,4 +1,5 @@
 import type { Preview } from '@storybook/html-vite'
+import '@fontsource-variable/geist'
 import 'virtual:destyler.css'
 import '../canvas.css'
 

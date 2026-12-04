@@ -1,0 +1,24 @@
+import React from "react"
+import { createRoot } from "react-dom/client"
+import { Label } from "./source/label"
+import { Input } from "./source/input"
+import { RadioGroup, RadioGroupItem } from "./source/radio-group"
+import { Progress, ProgressLabel } from "./source/progress"
+import { Slider } from "./source/slider"
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "./source/tabs"
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "./source/accordion"
+import { Avatar, AvatarFallback } from "./source/avatar"
+import "./theme.css"
+import "./fixture.css"
+function App() {
+  return <main className="extended">
+    <section><Label htmlFor="email">Work email</Label><Input id="email" placeholder="name@example.com" /></section>
+    <section><Label>Frequency</Label><RadioGroup aria-label="Frequency" defaultValue="daily"><label><RadioGroupItem value="daily" aria-label="Daily"/> Daily</label><label><RadioGroupItem value="weekly" aria-label="Weekly"/> Weekly</label></RadioGroup></section>
+    <section><Progress value={42}><ProgressLabel>Upload progress</ProgressLabel></Progress></section>
+    <section><Label>Brightness</Label><Slider aria-label="Brightness" defaultValue={[30]} step={10}/></section>
+    <section><Tabs defaultValue="overview" aria-label="Project tabs"><TabsList><TabsTrigger value="overview">Overview</TabsTrigger><TabsTrigger value="details">Details</TabsTrigger></TabsList><TabsContent value="overview">Project overview</TabsContent><TabsContent value="details">More details</TabsContent></Tabs></section>
+    <section><Accordion defaultValue={["intro"]}><AccordionItem value="intro"><AccordionTrigger>Introduction</AccordionTrigger><AccordionContent>Get started</AccordionContent></AccordionItem><AccordionItem value="setup"><AccordionTrigger>Setup</AccordionTrigger><AccordionContent>Install the package</AccordionContent></AccordionItem></Accordion></section>
+    <section><Avatar><AvatarFallback>AL</AvatarFallback></Avatar></section>
+  </main>
+}
+createRoot(document.getElementById("app")!).render(<App/>)
