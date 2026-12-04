@@ -75,8 +75,10 @@ export default defineConfig({
 
 For Tailwind, use `Tailwind('./src/app.css')` from
 `@destyler-ui/tailwind` and your native v4 stylesheet. Do not install both
-compilers in one System configuration. Object and string overrides can
-coexist across slots. User overrides are emitted after all preset variant
+compilers in one System configuration. Object, string and readonly string array overrides can
+coexist across slots and variants. Arrays are joined with spaces in order before
+being passed to the native compiler, with the same behavior as a single string.
+For example, `content: ["grid gap-1", "overflow-y-auto", "rounded-lg bg-white"]`. Blank-only arrays and non-string members are invalid. User overrides are emitted after all preset variant
 rules in the `components.overrides` cascade layer, before the application's
 ordinary utilities. Unmodified slots and preset recipes stay intact;
 unknown names, variants, slots and utility tokens are errors. The engine

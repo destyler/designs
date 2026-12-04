@@ -62,7 +62,7 @@ const system: TypedSystem = createSystem({})
 system.token('colors.brand.500')
 const ref: TokenReference = '{colors.brandAccent}'
 const variants: RecipeVariants['select'] = { size: 'sm', variant: 'outline' }
-const components: ComponentOverrides = { select: { trigger: 'rounded-lg', variants: { size: { sm: { trigger: 'h-8' } } } } }
+const components: ComponentOverrides = { select: { trigger: ['rounded-lg', 'bg-blue'], variants: { size: { sm: { trigger: ['h-8'] } } } } }
 // @ts-expect-error unknown component
 const badComponent: ComponentOverrides = { bogus: {} }
 // @ts-expect-error unknown slot
@@ -216,17 +216,21 @@ test("Ready component completion works before generation and without a visual pr
     assert.doesNotMatch(system.generateCSS(), /data-rd-recipe="checkbox"/)
     const first = `
 import type { ReadyComponentOverrides } from '@destyler-ui/system'
-const first: ReadyComponentOverrides = { checkbox: { control: 'rounded' } }
+const first: ReadyComponentOverrides = { checkbox: { control: 'rounded' }, select: { trigger: ['flex', 'gap-2'] as const, variants: { size: { sm: { trigger: ['h-8'] } } } } }
 // @ts-expect-error unknown component
 const invalid: ReadyComponentOverrides = { bogus: {} }
 // @ts-expect-error unknown slot
 const badSlot: ReadyComponentOverrides = { checkbox: { bogus: '' } }
+// @ts-expect-error arrays must contain strings
+const invalidArray: ReadyComponentOverrides = { select: { trigger: [1] } }
 // @ts-expect-error unknown variant value
 const badVariant: ReadyComponentOverrides = { select: { variants: { size: { tiny: { trigger: '' } } } } }
 `
     const generated = `
 import type { ComponentOverrides, RecipeName } from './.destyler/types.js'
-const next: ComponentOverrides = { checkbox: { control: 'rounded' }, select: { trigger: 'h-8' } }
+const next: ComponentOverrides = { checkbox: { control: 'rounded' }, select: { trigger: ['h-8'] } }
+// @ts-expect-error arrays must contain strings
+const invalidNextArray: ComponentOverrides = { select: { trigger: [false] } }
 const active: RecipeName = 'select'
 // @ts-expect-error checkbox is not a configured CSS recipe
 const inactive: RecipeName = 'checkbox'

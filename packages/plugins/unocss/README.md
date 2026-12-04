@@ -43,7 +43,7 @@ export default defineConfig({
   plugins: [UnoCSS()],
   components: {
     select: {
-      trigger: 'select-trigger hover:bg-customaccent md:w-64',
+      trigger: ['select-trigger', 'hover:bg-customaccent md:w-64'],
       variants: { size: { sm: { trigger: 'h-8' } } },
     },
   },

@@ -109,3 +109,57 @@ test("direct Ready components use only anatomy, without a visual preset", () => 
     /Unknown slot/,
   )
 })
+
+test("atomic style arrays normalize to one native expression, preserving order and variants", async () => {
+  const compiler = definePlugin({
+    name: "atomic-test",
+    async compileAtomicCSS(css, context) {
+      assert.deepEqual(context.styles, [
+        "flex gap-2 hover:bg-brand",
+        "h-8 rounded-none",
+      ])
+      return css.replaceAll(/@apply [^;]+;/g, "display:flex;")
+    },
+  })
+  const system = (
+    trigger: string | readonly string[],
+    variant: string | readonly string[],
+  ) =>
+    createSystem({
+      plugins: [compiler],
+      components: {
+        select: {
+          trigger,
+          description: { color: "red" },
+          variants: { size: { sm: { trigger: variant } } },
+        },
+      },
+    })
+  const grouped = system(["flex gap-2", "hover:bg-brand"] as const, [
+    "h-8",
+    "rounded-none",
+  ])
+  assert.throws(() => grouped.generateCSS(), /generateCSSAsync/)
+  assert.equal(
+    await grouped.generateCSSAsync(),
+    await system(
+      "flex gap-2 hover:bg-brand",
+      "h-8 rounded-none",
+    ).generateCSSAsync(),
+  )
+  for (const invalid of [
+    [],
+    ["   "],
+    ["flex", 1],
+    ["flex", {}],
+    ["flex", "bad;token"],
+  ]) {
+    assert.throws(
+      () =>
+        createSystem({
+          components: { select: { trigger: invalid as string[] } },
+        }),
+      /Invalid atomic style: select.trigger/,
+    )
+  }
+})

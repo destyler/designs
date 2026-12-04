@@ -54,7 +54,7 @@ export default defineConfig({
   plugins: [Tailwind('./app.css')],
   components: {
     select: {
-      trigger: 'rounded-xl bg-primary px-4 hover:bg-brand md:w-64',
+      trigger: ['rounded-xl bg-primary px-4', 'hover:bg-brand md:w-64'],
       variants: { size: { sm: { trigger: 'h-8' } } },
     },
   },

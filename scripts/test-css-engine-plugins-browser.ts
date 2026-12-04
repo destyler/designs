@@ -47,7 +47,7 @@ for (const engine of ["unocss", "unocssMini", "unocssWind4", "tailwind"]) {
         "presets: [presetShadcn()],",
         `presets: [presetShadcn()],
     plugins: [${styles}],
-    components: { select: { trigger: "${trigger} hover:bg-customaccent md:w-64 dark:opacity-70", content: "${isUno ? "!flex" : "flex!"}", variants: { size: { sm: { trigger: "rounded-none" } } } } },`,
+    components: { select: { trigger: ["${trigger}", "hover:bg-customaccent md:w-64", "dark:opacity-70"], content: "${isUno ? "!flex" : "flex!"}", variants: { size: { sm: { trigger: ["rounded-none"] } } } } },`,
       ),
   )
   await writeFile(
