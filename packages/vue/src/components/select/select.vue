@@ -93,6 +93,7 @@ function validateText() {
       :required="required"
       :invalid="api.behavior.invalid"
       :collection="collection"
+      :positioning="{ gutter: 4 }"
       :model-value="selection.primitiveValue"
       :name="name"
       :disabled="disabled"

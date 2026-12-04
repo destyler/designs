@@ -1,5 +1,35 @@
-import { glyph, outlineButton, type NovaPatch } from "./shared.js"
+import { controlSizes, glyph, outlineButton, type NovaPatch } from "./shared.js"
 export function applyLayout({ set, sized, recipes }: NovaPatch) {
+  // Nova places only the previous/next arrows alongside the slide.
+  // Reserve their 48px gutters inside the available width so mobile consumers
+  // do not need additional wrapper CSS or incur horizontal overflow.
+  set("carousel", "root", {
+    "&:has([data-part=control])": { marginInline: "48px" },
+  })
+  set("carousel", "control", {
+    position: "absolute",
+    insetInline: "-48px",
+    insetBlockStart: "50%",
+    transform: "translateY(-50%)",
+    justifyContent: "space-between",
+    flexWrap: "nowrap",
+    margin: 0,
+    pointerEvents: "none",
+  })
+  set("carousel", "indicatorGroup", { display: "none" })
+  // Keep the native status live region present for assistive technology.
+  set("carousel", "status", {
+    position: "absolute",
+    width: "1px",
+    height: "1px",
+    margin: "-1px",
+    padding: 0,
+    overflow: "hidden",
+    clipPath: "inset(50%)",
+    whiteSpace: "nowrap",
+    borderWidth: 0,
+  })
+  for (const size of controlSizes) sized("carousel", size, "item", { p: 0 })
   // Actual source CarouselPrevious/Next use icon-sm, not icon.
   for (const [slot, path] of [
     ["prevTrigger", "m15 18-6-6 6-6"],
@@ -11,6 +41,7 @@ export function applyLayout({ set, sized, recipes }: NovaPatch) {
       fontSize: 0,
       lineHeight: 0,
       padding: 0,
+      pointerEvents: "auto",
       "&::after": glyph(path),
     })
     sized("carousel", "md", slot, {
@@ -72,6 +103,7 @@ export function applyLayout({ set, sized, recipes }: NovaPatch) {
   })
   set("splitter", "resizeTrigger", {
     color: "{colors.hairline}",
+    zIndex: 1,
     outline: "none",
     "&:is(:hover, :focus-visible):not([data-disabled])": {
       color: "{colors.hairline}",
@@ -97,8 +129,18 @@ export function applyLayout({ set, sized, recipes }: NovaPatch) {
       _forcedColors: { backgroundColor: "ButtonText" },
     },
   })
-  recipes.splitter.variants!.orientation!.vertical.resizeTrigger!["&::after"] =
-    { width: "24px", height: "4px" }
+  // Only the one-pixel divider consumes layout space. Keep the full 24px
+  // pointer target by overlapping half of it into each adjacent pane.
+  const splitterOrientation = recipes.splitter.variants!.orientation!
+  splitterOrientation.horizontal.resizeTrigger!.marginInline = "-11.5px"
+  splitterOrientation.vertical.resizeTrigger!.marginBlock = "-11.5px"
+  splitterOrientation.horizontal.root![
+    '& [data-scope="splitter"][data-part="root"]'
+  ] = { minBlockSize: "calc(8rem - 2px)" }
+  splitterOrientation.vertical.resizeTrigger!["&::after"] = {
+    width: "24px",
+    height: "4px",
+  }
   set("navigation-menu", "trigger", {
     boxShadow: "none",
     backgroundColor: "transparent",

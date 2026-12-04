@@ -53,6 +53,30 @@ const active = (locator) =>
   locator.evaluate((node) => node === node.ownerDocument.activeElement)
 const notice = (canvas) => canvas.getByText("Settings saved", { exact: true })
 
+// Compare painted panel geometry after the floating engine has positioned it.
+async function assertPopupGap(anchor, panel, expected) {
+  await panel.waitFor()
+  const deadline = Date.now() + 2000
+  let gap = NaN
+  while (Date.now() < deadline) {
+    const [a, b] = await Promise.all([
+      anchor.boundingBox(),
+      panel.boundingBox(),
+    ])
+    if (a && b) {
+      gap = b.y >= a.y ? b.y - a.y - a.height : a.y - b.y - b.height
+      if (Math.abs(gap - expected) <= 1) return
+    }
+    await panel.evaluate(
+      () => new Promise<void>((r) => requestAnimationFrame(() => r())),
+    )
+  }
+  assert.ok(
+    Math.abs(gap - expected) <= 1,
+    `Expected popup gap ${expected}px; actual ${gap}px`,
+  )
+}
+
 async function assertRendered(canvas, name, framework) {
   const host = hostFor(canvas, name, framework)
   // A connected host only guarantees the native mount call ran. React, for
@@ -68,6 +92,46 @@ async function assertRendered(canvas, name, framework) {
 }
 
 const verifiers = {
+  async Carousel(page, host) {
+    const group = host.locator(
+      '[data-scope="carousel"][data-part="item-group"]',
+    )
+    const prev = host.getByRole("button", { name: /previous slide/i })
+    const next = host.getByRole("button", { name: /next slide/i })
+    const [g, a, b] = await Promise.all([
+      group.boundingBox(),
+      prev.boundingBox(),
+      next.boundingBox(),
+    ])
+    assert.ok(g && a && b)
+    assert.ok(
+      a.x + a.width <= g.x && b.x >= g.x + g.width,
+      "arrows flank the slide, not a footer row",
+    )
+    assert.ok(
+      Math.abs(a.y + a.height / 2 - g.y - g.height / 2) < 1 &&
+        Math.abs(b.y + b.height / 2 - g.y - g.height / 2) < 1,
+    )
+    assert.equal(
+      await host.locator('[data-part="indicator-group"]').isVisible(),
+      false,
+    )
+    await next.click()
+    await host
+      .getByRole("status")
+      .getByText("Slide 2 of 3", { exact: true })
+      .waitFor({ state: "attached" })
+    await prev.click()
+    await host
+      .getByRole("status")
+      .getByText("Slide 1 of 3", { exact: true })
+      .waitFor({ state: "attached" })
+    assert.ok(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    )
+  },
   async Checkbox(page, host) {
     const label = { name: "Email me product updates", exact: true }
     const checkbox = host.getByRole("checkbox", label)
@@ -304,6 +368,11 @@ const verifiers = {
     await trigger.click()
     const studio = host.getByRole("option", { name: "Studio", exact: true })
     await studio.waitFor()
+    await assertPopupGap(
+      trigger,
+      host.locator('[data-scope="select"][data-part="content"]:visible'),
+      4,
+    )
     await studio.click()
     await trigger.getByText("Studio", { exact: true }).waitFor()
     await host
@@ -363,14 +432,26 @@ const verifiers = {
       exact: true,
     })
     await option.waitFor()
+    await assertPopupGap(
+      group,
+      host.locator('[data-scope="combobox"][data-part="content"]:visible'),
+      6,
+    )
     await option.click()
     await host.getByRole("combobox").filter({ visible: true }).waitFor()
     assert.equal(await host.getByRole("combobox").inputValue(), "Grace Hopper")
   },
   async Popover(page, host) {
-    await host
-      .getByRole("button", { name: "Notification settings", exact: true })
-      .click()
+    const trigger = host.getByRole("button", {
+      name: "Notification settings",
+      exact: true,
+    })
+    await trigger.click()
+    await assertPopupGap(
+      trigger,
+      host.locator('[data-scope="popover"][data-part="content"]:visible'),
+      4,
+    )
     const title = host.getByText("Notifications", { exact: true })
     await title.waitFor()
     const css = await title.evaluate((e) => {
@@ -525,6 +606,7 @@ const verifiers = {
     await page.mouse.move(0, 0)
     await trigger.hover()
     await content.waitFor({ state: "visible" })
+    await assertPopupGap(trigger, content, 4)
     await trigger.focus()
     await page.keyboard.press("Escape")
     await content.waitFor({ state: "hidden" })
@@ -533,6 +615,11 @@ const verifiers = {
     const trigger = host.locator('[data-scope="menu"][data-part="trigger"]')
     await trigger.click()
     await host.getByRole("menuitem", { name: "Rename" }).waitFor()
+    await assertPopupGap(
+      trigger,
+      host.locator('[data-scope="menu"][data-part="content"]:visible'),
+      4,
+    )
     await host
       .locator('[data-scope="menu"][data-part="content"]:focus')
       .waitFor()
@@ -584,6 +671,16 @@ const verifiers = {
       '[data-scope="splitter"][data-part="resize-trigger"]',
     )
     await handle.waitFor()
+    const panels = host.locator('[data-scope="splitter"][data-part="panel"]')
+    const left = await panels.nth(0).boundingBox(),
+      right = await panels.nth(1).boundingBox(),
+      target = await handle.boundingBox()
+    assert.ok(left && right && target)
+    assert.ok(
+      Math.abs(right.x - (left.x + left.width) - 1) < 1,
+      "only the 1px divider consumes pane layout",
+    )
+    assert.equal(target.width, 24, "maintain the accessible pointer target")
     const grip = await handle.evaluate((node) => {
       const css = getComputedStyle(node, "::after")
       return {
@@ -754,6 +851,7 @@ try {
       const page = await mobile.newPage()
       for (const name of [
         "Calendar",
+        "Carousel",
         "Tabs",
         "Tree",
         "Toast",

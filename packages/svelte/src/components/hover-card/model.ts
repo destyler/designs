@@ -5,7 +5,8 @@ export const hoverCardTiming = { openDelay: 240, closeDelay: 300 } as const
 
 export const hoverCardPositioning = {
   placement: "bottom-start",
-  gutter: 0,
+  gutter: 4,
+  shift: 4,
 } as const
 
 export function resolveHoverCard({

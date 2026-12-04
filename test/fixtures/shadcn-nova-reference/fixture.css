@@ -11,8 +11,9 @@ label { font-weight:500; display:flex; align-items:center; gap:8px; line-height:
 .overlay-samples section.stretch {justify-items:stretch}
 .layout-samples section.stretch{justify-items:stretch}
 .layout-samples .carousel-box{width:calc(100% - 96px);margin-inline:48px;min-height:90px}
+.layout-samples .ready-carousel-box{width:100%;min-height:90px}
 .layout-samples .scroll-content p{margin:0;line-height:24px}
 .layout-samples .panel-content{padding:16px}
 .layout-samples .aspect-content{height:100%;display:grid;place-items:center;background:#8882}
-.layout-samples .layout-input{height:32px;border:1px solid #aaa;border-radius:10px}
-.layout-samples .layout-toast-button{height:32px;background:#18181b;color:white;border:0;padding-inline:10px;border-radius:10px}
+.layout-samples .layout-input{box-sizing:border-box;height:32px;border:1px solid var(--rd-system-colors--input);border-radius:10px;background:var(--rd-system-colors--controlSurface)}
+.layout-samples .layout-toast-button{box-sizing:border-box;height:32px;background:var(--rd-system-colors--primary);color:var(--rd-system-colors--onPrimary);border:1px solid transparent;padding-inline:10px;border-radius:10px;font:inherit;font-weight:500}

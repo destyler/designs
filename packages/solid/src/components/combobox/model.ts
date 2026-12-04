@@ -1,7 +1,7 @@
 import { validateAccessibleText } from "../../utils/accessible-text"
 import type { ComboboxOption } from "./types"
 
-export const comboboxPosition = { sameWidth: true }
+export const comboboxPosition = { sameWidth: true, gutter: 6 }
 
 export const comboboxTranslations = {
   triggerLabel: "Show options",

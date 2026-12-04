@@ -8,7 +8,7 @@ function App() {
   return <main className="layout-samples">
     <section><Calendar label="Release date" defaultValue="2026-05-15" locale="en-US"/></section>
     <section className="stretch"><OTPInput label="Verification code" length={6} defaultValue={["1","2","3","","",""]}/></section>
-    <section className="stretch"><div className="carousel-box"><Carousel label="Slides" items={[{id:"first",label:"First slide"},{id:"second",label:"Second slide"}]}/></div></section>
+    <section className="stretch"><div className="ready-carousel-box"><Carousel label="Slides" items={[{id:"first",label:"First slide"},{id:"second",label:"Second slide"}]}/></div></section>
     <section className="stretch"><ScrollArea maxHeight={120} label="Items"><div className="scroll-content">{Array.from({length:12},(_,i)=><p key={i}>Item {i+1}</p>)}</div></ScrollArea></section>
     <section className="stretch"><Splitter label="Resize files" defaultSize={50} first="Files" second="Details"/></section>
     <section><NavigationMenu label="Navigation" items={[{id:"workspace",label:"Workspace",links:[{id:"settings",label:"Settings",href:"#settings"}]}]}/></section>
