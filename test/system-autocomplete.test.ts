@@ -201,3 +201,112 @@ test("project recipe patches inherit the preset anatomy and validate new recipes
     /Missing slots for new recipe: custom/,
   )
 })
+
+test("Ready component completion works before generation and without a visual preset", () => {
+  const root = resolve("artifacts")
+  mkdirSync(root, { recursive: true })
+  const dir = mkdtempSync(join(root, "system-ready-intellisense-"))
+  try {
+    const filename = join(dir, "example.ts")
+    const target = join(dir, ".destyler/types.d.ts")
+    const system = createSystem({
+      components: { select: { trigger: { height: "32px" } } },
+    })
+    assert.deepEqual(Object.keys(system.getAutocomplete().recipes), ["select"])
+    assert.doesNotMatch(system.generateCSS(), /data-rd-recipe="checkbox"/)
+    const first = `
+import type { ReadyComponentOverrides } from '@destyler-ui/system'
+const first: ReadyComponentOverrides = { checkbox: { control: 'rounded' } }
+// @ts-expect-error unknown component
+const invalid: ReadyComponentOverrides = { bogus: {} }
+// @ts-expect-error unknown slot
+const badSlot: ReadyComponentOverrides = { checkbox: { bogus: '' } }
+// @ts-expect-error unknown variant value
+const badVariant: ReadyComponentOverrides = { select: { variants: { size: { tiny: { trigger: '' } } } } }
+`
+    const generated = `
+import type { ComponentOverrides, RecipeName } from './.destyler/types.js'
+const next: ComponentOverrides = { checkbox: { control: 'rounded' }, select: { trigger: 'h-8' } }
+const active: RecipeName = 'select'
+// @ts-expect-error checkbox is not a configured CSS recipe
+const inactive: RecipeName = 'checkbox'
+// @ts-expect-error unknown slot
+const badNext: ComponentOverrides = { checkbox: { bogus: '' } }
+`
+    const options: ts.CompilerOptions = {
+      strict: true,
+      noEmit: true,
+      skipLibCheck: false,
+      target: ts.ScriptTarget.ES2022,
+      module: ts.ModuleKind.NodeNext,
+      moduleResolution: ts.ModuleResolutionKind.NodeNext,
+    }
+    const verify = (source: string, files: string[], markers: string[][]) => {
+      writeFileSync(filename, source)
+      const service = ts.createLanguageService({
+        getScriptFileNames: () => files,
+        getScriptVersion: () => "0",
+        getScriptSnapshot: (p) => {
+          const content = ts.sys.readFile(p)
+          return content === undefined
+            ? undefined
+            : ts.ScriptSnapshot.fromString(content)
+        },
+        getCurrentDirectory: () => dir,
+        getCompilationSettings: () => options,
+        getDefaultLibFileName: ts.getDefaultLibFilePath,
+        fileExists: ts.sys.fileExists,
+        readFile: ts.sys.readFile,
+        readDirectory: ts.sys.readDirectory,
+        directoryExists: ts.sys.directoryExists,
+        getDirectories: ts.sys.getDirectories,
+      })
+      try {
+        const diagnostics = files.flatMap((file) =>
+          service.getSemanticDiagnostics(file),
+        )
+        assert.equal(
+          diagnostics.length,
+          0,
+          ts.formatDiagnosticsWithColorAndContext(diagnostics, {
+            getCanonicalFileName: (name) => name,
+            getCurrentDirectory: () => dir,
+            getNewLine: () => "\n",
+          }),
+        )
+        for (const [marker, expected] of markers) {
+          const pos = source.indexOf(marker) + marker.length
+          const entries =
+            service.getCompletionsAtPosition(filename, pos, {})?.entries ?? []
+          assert.ok(
+            entries.some((entry) => entry.name === expected),
+            expected + " missing",
+          )
+        }
+      } finally {
+        service.dispose()
+      }
+    }
+    verify(
+      first,
+      [filename],
+      [
+        ["ReadyComponentOverrides = { ", "dialog"],
+        ["checkbox: { ", "control"],
+      ],
+    )
+    generateIntegrationStylesheet(dir, {
+      components: { select: { trigger: { height: "32px" } } },
+    })
+    verify(
+      first + generated,
+      [filename, target],
+      [
+        ["ComponentOverrides = { checkbox: { control: 'rounded' }, ", "dialog"],
+        ["const next: ComponentOverrides = { checkbox: { ", "control"],
+      ],
+    )
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})

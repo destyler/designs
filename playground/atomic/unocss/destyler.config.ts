@@ -1,4 +1,4 @@
-import { defineConfig } from "@destyler-ui/system"
+import { defineConfig, type ReadyComponentOverrides } from "@destyler-ui/system"
 import { unocssStyles } from "@destyler-ui/unocss"
 
 export default defineConfig({
@@ -18,5 +18,5 @@ export default defineConfig({
       itemIndicator: "text-indigo-700",
       variants: { size: { sm: { trigger: "h-9 text-xs" } } },
     },
-  },
+  } satisfies ReadyComponentOverrides,
 })

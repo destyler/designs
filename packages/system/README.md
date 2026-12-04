@@ -87,6 +87,21 @@ atomic strings outside a bundler use
 All supported bundlers handle the async compilation automatically.
 Generated `.destyler/types.d.ts` exports `ComponentOverrides` for
 component, slot and variant completion; use `satisfies ComponentOverrides`.
+Before running a bundler, use the built-in `ReadyComponentOverrides` type
+from `@destyler-ui/system`. Both types suggest all Ready components even
+without a visual preset, including slots and finite variants. Generated
+types additionally include resolved project-specific recipes and tokens. No
+styles or recipes are registered just by importing either type.
+
+```ts
+import { defineConfig, type ReadyComponentOverrides } from '@destyler-ui/system'
+
+export default defineConfig({
+  components: {
+    select: { trigger: { height: '32px' } },
+  } satisfies ReadyComponentOverrides,
+})
+```
 
 ### Vite
 
