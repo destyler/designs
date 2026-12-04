@@ -1,0 +1,7 @@
+import { CheckIcon, ChevronDownIcon, ChevronUpIcon, XIcon } from "lucide-react"
+const icons = { CheckIcon, ChevronDownIcon, ChevronUpIcon, XIcon }
+export function IconPlaceholder({ lucide, className }: { lucide: keyof typeof icons; className?: string; [key: string]: unknown }) {
+  const Icon = icons[lucide]
+  if (!Icon) throw new Error("Unknown source icon " + lucide)
+  return <Icon className={className} />
+}

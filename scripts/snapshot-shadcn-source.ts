@@ -8,12 +8,18 @@ import { join, resolve } from "node:path"
 import ts from "typescript"
 
 const revision = "4aaea19d9cff3e0908e12a8c1d504b8c5ec34610"
-const [input, themeFile, globalFile] = process.argv.slice(2)
+const [input, themeFile, globalFile, novaStyle, previewFile] =
+  process.argv.slice(2)
+const nova = Boolean(novaStyle && previewFile)
 if (!input || !themeFile || !globalFile)
   throw new Error(
     "Pass the pinned registry UI directory, themes.ts and app/globals.css",
   )
-const output = resolve("packages/presets/shadcn/UPSTREAM.json")
+const output = resolve(
+  nova
+    ? "packages/presets/shadcn/UPSTREAM-NOVA.json"
+    : "packages/presets/shadcn/UPSTREAM.json",
+)
 const direct = {
   "aspect-ratio": ["aspect-ratio"],
   avatar: ["avatar"],
@@ -86,7 +92,16 @@ const files = [
 ].sort()
 const snapshot = Object.fromEntries(
   files.map((file) => {
-    const content = readFileSync(join(input, file + ".tsx"), "utf8")
+    const registry = nova
+      ? JSON.parse(readFileSync(join(input, file + ".json"), "utf8"))
+      : undefined
+    const content = nova
+      ? registry.files.find((entry: { path: string }) =>
+          entry.path.endsWith("/" + file + ".tsx"),
+        )?.content
+      : readFileSync(join(input, file + ".tsx"), "utf8")
+    if (typeof content !== "string")
+      throw new Error("Missing component source: " + file)
     const ast = ts.createSourceFile(
       file + ".tsx",
       content,
@@ -276,6 +291,18 @@ const modes = Object.fromEntries(
   }),
 )
 const globalSource = readFileSync(globalFile, "utf8")
+const siteModes = Object.fromEntries(
+  [":root", ".dark"].map((selector) => {
+    const block = globalSource.split("\n" + selector + " {")[1]?.split("\n}")[0]
+    if (!block) throw new Error("Missing upstream global theme " + selector)
+    return [
+      selector === ":root" ? "light" : "dark",
+      Object.fromEntries(
+        [...block.matchAll(/--([\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2]]),
+      ),
+    ]
+  }),
+)
 const radii = Object.fromEntries(
   [...globalSource.matchAll(/(--radius-[a-z0-9]+):\s*([^;]+);/g)].map(
     (match) => [match[1], match[2]],
@@ -288,7 +315,29 @@ writeFileSync(
   JSON.stringify(
     {
       revision,
-      directory: "apps/v4/registry/new-york-v4/ui",
+      directory: nova
+        ? "registry/base-nova/ui"
+        : "apps/v4/registry/new-york-v4/ui",
+      ...(nova
+        ? {
+            registry: "https://ui.shadcn.com/r/styles/base-nova/",
+            registryProvenance:
+              "Live published registry source; each file has its own content hash, not assumed to match the pinned git revision.",
+            preview: {
+              defaultStyle: "base-nova",
+              sha256: createHash("sha256")
+                .update(readFileSync(previewFile!))
+                .digest("hex"),
+            },
+            style: {
+              path: "apps/v4/registry/styles/style-nova.css",
+              sha256: createHash("sha256")
+                .update(readFileSync(novaStyle!))
+                .digest("hex"),
+            },
+            siteTheme: siteModes,
+          }
+        : {}),
       components,
       sources: snapshot,
       zinc: {

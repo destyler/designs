@@ -50,3 +50,31 @@ test("unstyled upstream primitive wrappers have no visual class definitions", ()
     ),
   )
 })
+
+test("current official docs Base Nova source inventory covers every Ready family", () => {
+  const nova = JSON.parse(
+    readFileSync(
+      new URL("../packages/presets/shadcn/UPSTREAM-NOVA.json", import.meta.url),
+      "utf8",
+    ),
+  )
+  assert.equal(nova.preview.defaultStyle, "base-nova")
+  assert.deepEqual(
+    Object.keys(nova.components).sort(),
+    Object.keys(readyRecipeContracts).sort(),
+  )
+  assert.equal(Object.keys(nova.sources).length, 38)
+  for (const source of Object.values(nova.sources) as {
+    sha256: string
+    classes: string[]
+  }[]) {
+    assert.match(source.sha256, /^[a-f0-9]{64}$/)
+    assert.ok(Array.isArray(source.classes))
+  }
+  assert.match(
+    nova.sources.select.slots["select-trigger"][0],
+    /data-\[size=default\]:h-8/,
+  )
+  assert.match(nova.sources.dialog.slots["dialog-content"][0], /sm:max-w-sm/)
+  assert.equal(nova.siteTheme.light.primary, "oklch(0% 0 0)")
+})

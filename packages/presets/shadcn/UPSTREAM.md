@@ -6,6 +6,19 @@ The current official documentation preview defaults to **base-nova**, not New Yo
 
 The historical New York comparison below is **not** a current-docs acceptance test. For example Nova uses 32px default Select triggers, 28px small triggers, a 384px desktop Dialog limit, 16px Dialog padding, and a subtle ring rather than a traditional border. The next recipe revision must map the modern `cn-*` style definitions and component states to Kit anatomy, preserve the framework-native Ready API, and compare real Base Nova examples alongside real Ready renders with matching content/theme. No component should be declared visually equivalent solely from the older tests.
 
+### Base Nova candidate and reproducible evidence
+
+The draft candidate is opt-in via `presetShadcn({ style: "nova" })` while the remaining component mapping is being completed. It currently adapts Select, Checkbox, Switch and Dialog (including its button and source Lucide glyphs). This is not a finished 45-family preset. The 38 generated, live registry source files are mapped in `UPSTREAM-NOVA.json` with each source file content hash; the separate immutable revision supplies site preview configuration, style-nova.css and site theme values. The snapshot does not claim that the live registry files have the same revision as the pinned GitHub files.
+
+The independent fixture uses the pinned Base UI 1.6.0 and official registry-generated TSX unchanged (a Lucide icon placeholder resolver selects the declared icon). It compares real interactive React renderings, the same site theme variables, and mobile/desktop in light/dark. Select alignment is explicitly start/popper mode to match Kit; the remaining popup placement gap and differences in focus/dismissal implementation are not claimed identical. 28 selected geometry/color groups and interactions are tested, not full screenshot pixel equality.
+
+```sh
+node scripts/snapshot-shadcn-source.ts <registry-json-dir> <checkout>/apps/v4/registry/themes.ts <checkout>/apps/v4/app/globals.css <checkout>/apps/v4/registry/styles/style-nova.css <checkout>/apps/v4/components/component-preview.tsx
+npm run build:system
+node scripts/test-shadcn-real-reference.ts <registry-json-dir> --nova
+```
+
+
 ## Historical New York v4 reference
 
 The visual reference is [shadcn/ui at 4aaea19](https://github.com/shadcn-ui/ui/tree/4aaea19d9cff3e0908e12a8c1d504b8c5ec34610/apps/v4/registry/new-york-v4/ui).
