@@ -491,6 +491,54 @@ try {
               ? page.locator('[data-slot="resizable-panel-group"]')
               : page.locator('[data-scope="splitter"][data-part="root"]')
           styles.splitter = await metrics(split, ["display", "flexDirection"])
+          if (nova) {
+            const handle = split.locator(
+              engine === "upstream"
+                ? '[data-slot="resizable-handle"]'
+                : '[data-part="resize-trigger"]',
+            )
+            const grip = await handle.evaluate((element, ready) => {
+              const css = ready
+                ? getComputedStyle(element, "::after")
+                : getComputedStyle(element.firstElementChild!)
+              return [css.width, css.height, css.backgroundImage]
+            }, engine === "ready")
+            assert.deepEqual(
+              grip,
+              ["4px", "24px", "none"],
+              engine + " Nova grip",
+            )
+            // Keyboard focus must not paint an oversized ring around the
+            // 24px Ready interaction area. Compare the visible divider instead.
+            await page.keyboard.press("Tab")
+            await handle.focus()
+            const focus = await handle.evaluate((element, ready) => {
+              const css = getComputedStyle(element)
+              const line = ready ? getComputedStyle(element, "::before") : css
+              return {
+                focused: element.matches(":focus-visible"),
+                outlineColor: css.outlineColor,
+                outlineStyle: css.outlineStyle,
+                outlineWidth: css.outlineWidth,
+                ring: line.boxShadow,
+                lineWidth: line.width,
+              }
+            }, engine === "ready")
+            assert.equal(focus.focused, true, engine + " keyboard focus")
+            assert.ok(
+              focus.outlineStyle === "none" ||
+                focus.outlineWidth === "0px" ||
+                focus.outlineColor === "rgba(0, 0, 0, 0)",
+              engine + " no painted outer outline: " + JSON.stringify(focus),
+            )
+            assert.notEqual(
+              focus.ring,
+              "none",
+              engine + " visible divider ring",
+            )
+            assert.equal(focus.lineWidth, "1px", engine + " divider width")
+            await handle.blur()
+          }
           const nav =
             engine === "upstream"
               ? page.locator('[data-slot="navigation-menu-trigger"]')

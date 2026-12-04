@@ -458,12 +458,44 @@ const verifiers = {
     )
     assert.ok(c.x > d.x, "Children are indented relative to their parent")
   },
-  async Splitter(_page, host) {
+  async Splitter(page, host) {
     await host.getByText("Files and folders", { exact: true }).waitFor()
     await host.getByText("Selected file details", { exact: true }).waitFor()
-    await host
-      .locator('[data-scope="splitter"][data-part="resize-trigger"]')
-      .waitFor()
+    const handle = host.locator(
+      '[data-scope="splitter"][data-part="resize-trigger"]',
+    )
+    await handle.waitFor()
+    const grip = await handle.evaluate((node) => {
+      const css = getComputedStyle(node, "::after")
+      return {
+        width: css.width,
+        height: css.height,
+        image: css.backgroundImage,
+      }
+    })
+    assert.deepEqual(grip, { width: "4px", height: "24px", image: "none" })
+    await page.keyboard.press("Tab")
+    await handle.focus()
+    assert.equal(
+      await handle.evaluate((node) => node.matches(":focus-visible")),
+      true,
+    )
+    assert.equal(
+      await handle.evaluate((node) => getComputedStyle(node).outlineColor),
+      "rgba(0, 0, 0, 0)",
+    )
+    assert.notEqual(
+      await handle.evaluate(
+        (node) => getComputedStyle(node, "::before").boxShadow,
+      ),
+      "none",
+    )
+    assert.equal(
+      await handle.evaluate((node) => getComputedStyle(node, "::before").width),
+      "1px",
+    )
+    await handle.press("ArrowRight")
+    await handle.blur()
     assert.equal(
       await host
         .locator('[data-scope="splitter"][data-part="panel"]')

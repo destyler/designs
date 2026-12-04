@@ -53,6 +53,22 @@ export function applyLayout({ set, sized, recipes }: NovaPatch) {
   })
   set("splitter", "resizeTrigger", {
     color: "{colors.hairline}",
+    outline: "none",
+    "&:is(:hover, :focus-visible):not([data-disabled])": {
+      color: "{colors.hairline}",
+    },
+    _focusVisible: {
+      outline: "2px solid transparent",
+      outlineOffset: "2px",
+      "&::before": { boxShadow: "0 0 0 1px {colors.ring}" },
+      _forcedColors: {
+        outlineColor: "transparent",
+        "&::before": {
+          outline: "1px solid Highlight",
+          boxShadow: "none",
+        },
+      },
+    },
     "&::after": {
       content: '""',
       position: "absolute",
