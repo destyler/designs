@@ -22,13 +22,13 @@ await writeFile(
 await writeFile(
   join(root, "entry.ts"),
   `
-import { catalog } from "../../examples/storybook/catalog"
+import { catalog } from "../../playgrounds/storybook/catalog"
 import "virtual:destyler.css"
 const loaders = {
-  react: () => import("../../examples/storybook/frameworks/react"),
-  solid: () => import("../../examples/storybook/frameworks/solid"),
-  vue: () => import("../../examples/storybook/frameworks/vue"),
-  svelte: () => import("../../examples/storybook/frameworks/svelte")
+  react: () => import("../../playgrounds/storybook/frameworks/react"),
+  solid: () => import("../../playgrounds/storybook/frameworks/solid"),
+  vue: () => import("../../playgrounds/storybook/frameworks/vue"),
+  svelte: () => import("../../playgrounds/storybook/frameworks/svelte")
 }
 const app = document.getElementById("app")!
 let dispose: (() => void) | undefined
@@ -49,15 +49,15 @@ await build({
     Destyler({ presets: [presetShadcn()] }),
     solid({
       include:
-        /(?:\/packages\/solid\/src\/|\/examples\/storybook\/frameworks\/solid\.|\/node_modules\/@destyler-kit\/solid\/)/,
+        /(?:\/packages\/solid\/src\/|\/playgrounds\/storybook\/frameworks\/solid\.|\/node_modules\/@destyler-kit\/solid\/)/,
     }),
     react({
       include:
-        /(?:\/packages\/react\/src\/|\/examples\/storybook\/frameworks\/react\.)/,
+        /(?:\/packages\/react\/src\/|\/playgrounds\/storybook\/frameworks\/react\.)/,
     }),
     vue(),
     svelte({
-      configFile: resolve("examples/storybook/frameworks/svelte.config.js"),
+      configFile: resolve("playgrounds/storybook/frameworks/svelte.config.js"),
     }),
   ],
   resolve: { dedupe: ["solid-js", "react", "react-dom", "vue", "svelte"] },

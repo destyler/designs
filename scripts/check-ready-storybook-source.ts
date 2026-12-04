@@ -11,12 +11,12 @@ import {
 } from "node:fs/promises"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
-import { catalog } from "../examples/storybook/catalog.ts"
+import { catalog } from "../playgrounds/storybook/catalog.ts"
 import {
   getImplementationUrl,
   getInstallUrl,
   getUsageSource,
-} from "../examples/storybook/usage-source.ts"
+} from "../playgrounds/storybook/usage-source.ts"
 
 const root = fileURLToPath(new URL("../", import.meta.url))
 const artifactDir = join(root, "artifacts")

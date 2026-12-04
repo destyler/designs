@@ -1,0 +1,16 @@
+{
+  "extends": "../../../tsconfig.json",
+  "compilerOptions": {
+    "types": ["node", "vite/client"],
+    "jsx": "react-jsx"
+  },
+  "include": [
+    "./*.ts",
+    "../*.ts",
+    "../stories/*.ts",
+    "../atomic/**/*.ts",
+    "../atomic/**/*.tsx",
+    "../frameworks/react.tsx",
+    "../frameworks/vue.ts"
+  ]
+}

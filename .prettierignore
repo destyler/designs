@@ -2,5 +2,5 @@ node_modules/
 dist/
 artifacts/
 coverage/
-examples/storybook/stories/
+playgrounds/storybook/stories/
 package-lock.json

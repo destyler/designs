@@ -104,7 +104,21 @@ try {
       (e) => e.getBoundingClientRect().width,
     )
     assert.equal(
-      await content.evaluate((e) => e.getBoundingClientRect().width),
+      await content.evaluate(
+        (e, width) =>
+          new Promise<number>((resolve) => {
+            // The floating positioner measures its reference asynchronously after opening.
+            const deadline = performance.now() + 2000
+            const measure = () => {
+              const actual = e.getBoundingClientRect().width
+              if (actual === width || performance.now() >= deadline)
+                resolve(actual)
+              else requestAnimationFrame(measure)
+            }
+            measure()
+          }),
+        triggerWidth,
+      ),
       triggerWidth,
     )
     assert.equal(

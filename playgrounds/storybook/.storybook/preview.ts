@@ -1,6 +1,6 @@
 import type { Preview } from '@storybook/html-vite'
 import 'virtual:destyler.css'
-import '../examples/storybook/canvas.css'
+import '../canvas.css'
 
 const preview: Preview = {
   globalTypes: {
