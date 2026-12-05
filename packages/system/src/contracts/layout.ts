@@ -58,7 +58,7 @@ export const layoutContracts = {
   },
   "scroll-area": {
     targets: { root: ":scope" },
-    slots: ["root", "viewport", "content"],
+    slots: ["root", "viewport", "content", "scrollbar", "thumb", "corner"],
     variants: {},
     defaults: {},
   },

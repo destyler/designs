@@ -78,6 +78,7 @@ export function Select(props: SelectProps) {
       <div ref={container} {...rootProps}>
         <SelectRootSlot
           {...api.behavior}
+          positioning={{ gutter: 4 }}
           collection={collection}
           value={selection.primitiveValue}
           onValueChange={(d) => {

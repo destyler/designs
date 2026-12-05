@@ -1,3 +1,5 @@
+import { applyNovaStyles } from "./nova.js"
+import { primaryButton } from "./recipes/button.js"
 import { overlayRecipes } from "./recipes/overlay.js"
 import { collectionRecipes } from "./recipes/collection.js"
 import { formRecipes } from "./recipes/form.js"
@@ -5,9 +7,11 @@ import { layoutRecipes } from "./recipes/layout.js"
 import { zincTokens, zincSemanticTokens, zincDarkMode } from "./tokens.js"
 import type { Preset } from "@destyler-ui/system"
 import { readyRecipeContracts } from "@destyler-ui/system"
-/** New York-inspired shadcn visual recipe. All visual decisions are in the preset, not the adapters. */
-export function presetShadcn(): Preset {
-  return {
+/** Shadcn Base Nova is the current official documentation style; New York remains opt-in. */
+export function presetShadcn(
+  options: { style?: "nova" | "new-york" } = {},
+): Preset {
+  const preset: Preset = {
     name: "destyler-shadcn",
     recipeContracts: readyRecipeContracts,
     recipeScope: { root: ".rd-component", boundary: ".rd-component" },
@@ -19,7 +23,7 @@ export function presetShadcn(): Preset {
           control: { sm: "32px", md: "36px", lg: "40px" },
           avatar: { sm: "24px", md: "32px", lg: "40px" },
           indicator: { sm: "14px", md: "16px", lg: "20px" },
-          checkRow: { sm: "24px", md: "28px", lg: "36px" },
+          checkRow: { sm: "16px", md: "20px", lg: "24px" },
           switchTrack: { sm: "24px", md: "32px", lg: "44px" },
           switchHeight: { sm: "14px", md: "1.15rem", lg: "24px" },
           switchThumb: { sm: "12px", md: "16px", lg: "20px" },
@@ -50,11 +54,20 @@ export function presetShadcn(): Preset {
         shadows: {
           control: "0 1px 2px rgb(0 0 0 / 5%)",
           selected: "0 1px 2px rgb(0 0 0 / 9%)",
+          small:
+            "0 1px 3px 0 rgb(0 0 0 / 10%), 0 1px 2px -1px rgb(0 0 0 / 10%)",
           overlay:
             "0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%)",
           modal:
             "0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%)",
         },
+      },
+      keyframes: {
+        "rd-shadcn-enter": {
+          from: { opacity: 0, scale: "0.95" },
+          to: { opacity: 1, scale: "1" },
+        },
+        "rd-shadcn-fade": { from: { opacity: 0 }, to: { opacity: 1 } },
       },
       semanticTokens: { colors: zincSemanticTokens },
       modes: { dark: { colors: zincDarkMode } },
@@ -79,15 +92,23 @@ export function presetShadcn(): Preset {
               justifyContent: "center",
               alignItems: "center",
               maxWidth: "100%",
-              paddingInline: "16px",
+              paddingInline: "8px",
+              gap: "sm",
+              whiteSpace: "nowrap",
+              lineHeight: "20px",
+              transitionProperty: "color,box-shadow",
+              transitionDuration: "150ms",
+              outline: "none",
               overflowWrap: "anywhere",
-              border: "1px solid {colors.hairline}",
+              border: "1px solid {colors.input}",
+              shadow: "control",
               rounded: "md",
-              bg: "surface",
+              bg: "transparent",
               color: "foreground",
               fontWeight: "medium",
               cursor: "pointer",
-              _pressed: { bg: "primary", color: "onPrimary" },
+              _hover: { bg: "highlight", color: "accentForeground" },
+              _pressed: { bg: "highlight", color: "accentForeground" },
               _focusVisible: {
                 outline: "2px solid transparent",
                 outlineOffset: "2px",
@@ -98,17 +119,37 @@ export function presetShadcn(): Preset {
                   boxShadow: "none",
                 },
               },
-              _disabled: { opacity: "disabled", cursor: "not-allowed" },
+              _disabled: { opacity: "disabled", pointerEvents: "none" },
             },
           },
           variants: {
             size: {
-              sm: { root: { minH: "control.sm", fontSize: "sm" } },
-              md: { root: { minH: "control.md", fontSize: "md" } },
-              lg: { root: { minH: "control.lg", fontSize: "lg" } },
+              sm: {
+                root: {
+                  minH: "control.sm",
+                  minW: "control.sm",
+                  fontSize: "md",
+                  paddingInline: "6px",
+                },
+              },
+              md: {
+                root: {
+                  minH: "control.md",
+                  minW: "control.md",
+                  fontSize: "md",
+                },
+              },
+              lg: {
+                root: {
+                  minH: "control.lg",
+                  minW: "control.lg",
+                  fontSize: "md",
+                  paddingInline: "10px",
+                },
+              },
             },
             variant: {
-              outline: { root: { borderColor: "outline" } },
+              outline: {},
               solid: {
                 root: {
                   bg: "highlight",
@@ -131,6 +172,8 @@ export function presetShadcn(): Preset {
             },
             label: { display: "block", fontWeight: "medium" },
             track: {
+              position: "relative",
+              width: "100%",
               overflow: "hidden",
               border: 0,
               borderRadius: "999px",
@@ -140,6 +183,9 @@ export function presetShadcn(): Preset {
             range: {
               height: "100%",
               bg: "primary",
+              transitionProperty: "all",
+              transitionDuration: "150ms",
+              _reducedMotion: { transition: "none" },
               _indeterminate: { width: "33.33%" },
               _forcedColors: { backgroundColor: "Highlight" },
             },
@@ -203,7 +249,7 @@ export function presetShadcn(): Preset {
               color: "foreground",
             },
             label: { fontWeight: "semibold" },
-            items: { display: "flex", flexWrap: "wrap", gap: "sm" },
+            items: { display: "flex", flexWrap: "wrap", gap: "{spacing.3}" },
             item: {
               position: "relative",
               display: "inline-flex",
@@ -232,7 +278,10 @@ export function presetShadcn(): Preset {
               borderRadius: "50%",
               bg: "controlSurface",
               shadow: "control",
-              _checked: { borderColor: "primary" },
+              transitionProperty: "color,box-shadow",
+              transitionDuration: "150ms",
+              outline: "none",
+              color: "primary",
               _checkedDot: {
                 content: '""',
                 width: "50%",
@@ -294,7 +343,7 @@ export function presetShadcn(): Preset {
               fontFamily: "{fonts.body}",
             },
             label: { fontWeight: "medium" },
-            controlWrap: { paddingInline: "calc(var(--rd-slider-thumb) / 2)" },
+            controlWrap: { paddingInline: 0 },
             control: {
               display: "flex",
               alignItems: "center",
@@ -320,17 +369,22 @@ export function presetShadcn(): Preset {
               width: "var(--rd-slider-thumb)",
               height: "var(--rd-slider-thumb)",
               border: "1px solid {colors.primary}",
-              shadow: "selected",
+              shadow: "small",
+              transitionProperty: "color,box-shadow",
+              transitionDuration: "150ms",
               borderRadius: "50%",
               bg: "{colors.white}",
               cursor: "grab",
               _dragging: { cursor: "grabbing" },
               _disabled: { cursor: "not-allowed" },
+              _hover: {
+                boxShadow: "0 0 0 4px {colors.ringHalf}, {shadows.small}",
+              },
               _focusVisible: {
                 outline: "2px solid transparent",
                 outlineOffset: "2px",
                 borderColor: "ring",
-                boxShadow: "0 0 0 3px {colors.ringHalf}",
+                boxShadow: "0 0 0 4px {colors.ringHalf}, {shadows.small}",
                 _forcedColors: {
                   outline: "2px solid Highlight",
                   boxShadow: "none",
@@ -375,7 +429,7 @@ export function presetShadcn(): Preset {
               vertical: {
                 controlWrap: {
                   paddingInline: 0,
-                  paddingBlock: "calc(var(--rd-slider-thumb) / 2)",
+                  paddingBlock: 0,
                 },
                 control: { height: "176px", width: "32px" },
                 track: { width: "var(--rd-slider-track)", height: "100%" },
@@ -574,27 +628,40 @@ export function presetShadcn(): Preset {
             content: {
               zIndex: "dropdown",
               boxSizing: "border-box",
-              maxHeight: "min(16rem,var(--available-height,16rem))",
+              maxHeight: "min(24rem,var(--available-height,24rem))",
+              position: "relative",
+              transformOrigin: "var(--transform-origin,center)",
+              _open: { animation: "rd-shadcn-enter 100ms ease-out" },
+              _reducedMotion: { animation: "none" },
               overflowY: "auto",
               overscrollBehavior: "contain",
-              border: "1px solid {colors.hairline}",
+              border: 0,
               rounded: "md",
               bg: "popover",
               color: "popoverForeground",
-              shadow: "overlay",
+              boxShadow:
+                "0 0 0 1px color-mix(in oklch,{colors.foreground} 10%,transparent), {shadows.overlay}",
               padding: "4px",
               _empty: { border: 0, boxShadow: "none", padding: 0 },
             },
             item: {
               display: "flex",
+              alignItems: "center",
               justifyContent: "space-between",
               gap: "sm",
-              padding: "6px 8px",
+              lineHeight: "20px",
+              userSelect: "none",
+              outline: "none",
+              position: "relative",
+              width: "100%",
+              boxSizing: "border-box",
+              padding: "6px 32px 6px 8px",
               rounded: "sm",
-              cursor: "pointer",
-              _highlighted: { bg: "highlight" },
-              _disabled: { opacity: "disabled", cursor: "not-allowed" },
+              cursor: "default",
+              _highlighted: { bg: "highlight", color: "accentForeground" },
+              _disabled: { opacity: "disabled", pointerEvents: "none" },
             },
+            itemIndicator: { position: "absolute", insetInlineEnd: "8px" },
             empty: {
               padding: "8px 10px",
               margin: 0,
@@ -658,7 +725,13 @@ export function presetShadcn(): Preset {
             },
             trigger: {
               boxSizing: "border-box",
-              font: "inherit",
+              fontFamily: "{fonts.body}",
+              fontSize: "md",
+              lineHeight: "20px",
+              whiteSpace: "nowrap",
+              transitionProperty: "color,box-shadow",
+              transitionDuration: "150ms",
+              outline: "none",
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
@@ -674,7 +747,13 @@ export function presetShadcn(): Preset {
               cursor: "pointer",
               textAlign: "start",
               "&[data-placeholder-shown]": { color: "secondary" },
-              _invalid: { borderColor: "destructive" },
+              _invalid: {
+                borderColor: "destructive",
+                _focusVisible: {
+                  borderColor: "destructive",
+                  boxShadow: "0 0 0 3px {colors.invalidRing}",
+                },
+              },
               _disabled: { opacity: 0.5, cursor: "not-allowed" },
               _focusVisible: {
                 outline: "2px solid transparent",
@@ -689,34 +768,47 @@ export function presetShadcn(): Preset {
             },
             label: { fontWeight: "medium", lineHeight: 1 },
             valueText: {
+              display: "flex",
+              alignItems: "center",
+              gap: "sm",
               minWidth: 0,
               overflow: "hidden",
               textOverflow: "ellipsis",
               whiteSpace: "nowrap",
             },
             indicator: {
-              display: "inline-grid",
-              placeItems: "center",
+              position: "relative",
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
               flexShrink: 0,
               width: "16px",
               height: "16px",
               color: "secondary",
               opacity: 0.5,
               fontSize: 0,
+              lineHeight: 0,
+              "& > span": { display: "none" },
               "&::after": {
                 content: '""',
+                position: "absolute",
+                top: "50%",
+                left: "50%",
                 width: "6px",
                 height: "6px",
                 borderInlineEnd: "1.5px solid currentColor",
                 borderBlockEnd: "1.5px solid currentColor",
-                transform: "translateY(-2px) rotate(45deg)",
+                transform: "translate(-50%,-65%) rotate(45deg)",
               },
             },
             content: {
-              zIndex: "dropdown",
+              zIndex: "modal",
+              position: "relative",
+              transformOrigin: "var(--transform-origin,center)",
               boxSizing: "border-box",
               minWidth: "max(8rem,var(--reference-width))",
-              maxHeight: "min(20rem,var(--available-height,20rem))",
+              maxHeight: "var(--available-height,calc(100dvh - 2rem))",
+              overflowX: "hidden",
               overflowY: "auto",
               overscrollBehavior: "contain",
               padding: "4px",
@@ -726,34 +818,47 @@ export function presetShadcn(): Preset {
               bg: "popover",
               color: "popoverForeground",
               boxShadow: "{shadows.overlay}",
+              _open: { animation: "rd-shadcn-enter 150ms ease-out" },
+              _reducedMotion: { animation: "none" },
             },
             item: {
               display: "flex",
-              justifyContent: "space-between",
+              width: "100%",
+              boxSizing: "border-box",
               alignItems: "center",
               gap: "sm",
               rounded: "sm",
+              lineHeight: "20px",
+              outline: "none",
+              userSelect: "none",
               position: "relative",
               cursor: "default",
-              _highlighted: { bg: "highlight", color: "foreground" },
-              _disabled: { opacity: 0.4, cursor: "not-allowed" },
+              _highlighted: { bg: "highlight", color: "accentForeground" },
+              _disabled: { opacity: 0.5, pointerEvents: "none" },
             },
             itemIndicator: {
               position: "absolute",
               insetInlineEnd: "8px",
+              top: "50%",
+              transform: "translateY(-50%)",
               width: "14px",
               height: "14px",
               display: "grid",
               placeItems: "center",
               fontSize: 0,
-              color: "foreground",
+              lineHeight: 0,
+              "& > span": { display: "none" },
+              color: "secondary",
               "&::after": {
+                position: "absolute",
+                top: "50%",
+                left: "50%",
                 content: '""',
                 width: "5px",
                 height: "9px",
                 borderInlineEnd: "2px solid currentColor",
                 borderBlockEnd: "2px solid currentColor",
-                transform: "rotate(45deg)",
+                transform: "translate(-50%,-60%) rotate(45deg)",
               },
             },
             description: {
@@ -830,6 +935,10 @@ export function presetShadcn(): Preset {
               fontFamily: "{fonts.body}",
               color: "foreground",
               _disabled: { opacity: 0.5, cursor: "not-allowed" },
+              '&:has(input[aria-invalid=true]) [data-part="control"], &[data-invalid] [data-part="control"]':
+                {
+                  borderColor: "destructive",
+                },
               _inputFocus: {
                 outline: "2px solid transparent",
                 outlineOffset: "2px",
@@ -849,6 +958,9 @@ export function presetShadcn(): Preset {
               border: "1px solid {colors.input}",
               rounded: "xs",
               shadow: "control",
+              transitionProperty: "box-shadow",
+              transitionDuration: "150ms",
+              outline: "none",
               bg: "controlSurface",
               color: "primary",
               _checked: {
@@ -857,7 +969,7 @@ export function presetShadcn(): Preset {
                 borderColor: "{colors.primary}",
               },
             },
-            label: { fontWeight: "medium", lineHeight: 1.25 },
+            label: { fontWeight: "medium", lineHeight: 1, userSelect: "none" },
             indicator: {
               lineHeight: 1,
               display: "grid",
@@ -962,11 +1074,12 @@ export function presetShadcn(): Preset {
               shadow: "control",
               borderRadius: "999px",
               paddingInline: 0,
+              transitionProperty: "all",
+              transitionDuration: "150ms",
               bg: "switchOff",
               _contrastMore: { backgroundColor: "{colors.zincOutline}" },
               _forcedColors: { transitionProperty: "none" },
               _checked: {
-                justifyContent: "flex-end",
                 bg: "primary",
                 borderColor: "primary",
               },
@@ -974,8 +1087,20 @@ export function presetShadcn(): Preset {
             thumb: {
               flex: "none",
               borderRadius: "50%",
+              pointerEvents: "none",
+              transitionProperty: "transform",
+              transitionDuration: "150ms",
               bg: "switchThumb",
-              _checked: { bg: "switchThumbChecked" },
+              _checked: {
+                bg: "switchThumbChecked",
+                transform:
+                  "translateX(calc(var(--rd-switch-track) - var(--rd-switch-thumb) - 2px))",
+              },
+              "&:dir(rtl)[data-state=checked]": {
+                transform:
+                  "translateX(calc(var(--rd-switch-thumb) - var(--rd-switch-track) + 2px))",
+              },
+              _reducedMotion: { transition: "none" },
               _forcedColors: {
                 forcedColorAdjust: "none",
                 backgroundColor: "CanvasText",
@@ -985,7 +1110,8 @@ export function presetShadcn(): Preset {
             label: {
               overflowWrap: "anywhere",
               fontWeight: "medium",
-              lineHeight: 1.25,
+              lineHeight: 1,
+              userSelect: "none",
             },
             description: { textStyle: "helper", margin: "4px 0 0" },
             error: {
@@ -998,19 +1124,34 @@ export function presetShadcn(): Preset {
             size: {
               sm: {
                 root: { minH: "checkRow.sm" },
-                control: { w: "switchTrack.sm", h: "switchHeight.sm" },
+                control: {
+                  w: "switchTrack.sm",
+                  h: "switchHeight.sm",
+                  "--rd-switch-track": "{sizes.switchTrack.sm}",
+                  "--rd-switch-thumb": "{sizes.switchThumb.sm}",
+                },
                 thumb: { w: "switchThumb.sm", h: "switchThumb.sm" },
                 label: { fontSize: "sm" },
               },
               md: {
                 root: { minH: "checkRow.md" },
-                control: { w: "switchTrack.md", h: "switchHeight.md" },
+                control: {
+                  w: "switchTrack.md",
+                  h: "switchHeight.md",
+                  "--rd-switch-track": "{sizes.switchTrack.md}",
+                  "--rd-switch-thumb": "{sizes.switchThumb.md}",
+                },
                 thumb: { w: "switchThumb.md", h: "switchThumb.md" },
                 label: { fontSize: "md" },
               },
               lg: {
                 root: { minH: "checkRow.lg" },
-                control: { w: "switchTrack.lg", h: "switchHeight.lg" },
+                control: {
+                  w: "switchTrack.lg",
+                  h: "switchHeight.lg",
+                  "--rd-switch-track": "{sizes.switchTrack.lg}",
+                  "--rd-switch-thumb": "{sizes.switchThumb.lg}",
+                },
                 thumb: { w: "switchThumb.lg", h: "switchThumb.lg" },
                 label: { fontSize: "lg" },
               },
@@ -1030,37 +1171,14 @@ export function presetShadcn(): Preset {
             "closeTrigger",
           ],
           base: {
-            trigger: {
-              display: "inline-flex",
-              alignItems: "center",
-              justifyContent: "center",
-              font: "inherit",
-              fontWeight: "medium",
-              minH: "control.md",
-              paddingInline: "12px",
-              rounded: "md",
-              border: "1px solid transparent",
-              shadow: "control",
-              bg: "primary",
-              color: "onPrimary",
-              cursor: "pointer",
-              _hover: { opacity: 0.9 },
-              _focusVisible: {
-                outline: "2px solid transparent",
-                outlineOffset: "2px",
-                borderColor: "ring",
-                boxShadow: "0 0 0 3px {colors.ringHalf}",
-                _forcedColors: {
-                  outline: "2px solid Highlight",
-                  boxShadow: "none",
-                },
-              },
-            },
+            trigger: primaryButton,
             backdrop: {
               position: "fixed",
               inset: 0,
               backgroundColor: "{colors.backdrop}",
-              zIndex: "overlay",
+              zIndex: "modal",
+              _open: { animation: "rd-shadcn-fade 150ms ease-out" },
+              _reducedMotion: { animation: "none" },
             },
             positioner: {
               position: "fixed",
@@ -1085,15 +1203,21 @@ export function presetShadcn(): Preset {
               position: "relative",
               gap: "{spacing.4}",
               shadow: "modal",
+              outline: "none",
+              _open: { animation: "rd-shadcn-enter 200ms ease-out" },
+              _reducedMotion: { animation: "none" },
             },
             title: {
               margin: 0,
               fontWeight: "semibold",
               fontSize: "{fontSizes.title}",
               lineHeight: 1,
-              paddingInlineEnd: "16px",
+              paddingInline: "16px",
               textAlign: "center",
-              "@media (min-width: 640px)": { textAlign: "start" },
+              "@media (min-width: 640px)": {
+                textAlign: "start",
+                paddingInlineStart: 0,
+              },
             },
             description: {
               textStyle: "helper",
@@ -1101,7 +1225,13 @@ export function presetShadcn(): Preset {
               textAlign: "center",
               "@media (min-width: 640px)": { textAlign: "start" },
             },
-            body: { paddingBlock: 0, fontSize: "md", minWidth: 0 },
+            body: {
+              paddingBlock: 0,
+              fontSize: "md",
+              minWidth: 0,
+              "& > :first-child": { marginBlockStart: 0 },
+              "& > :last-child": { marginBlockEnd: 0 },
+            },
             closeTrigger: {
               position: "absolute",
               insetBlockStart: "8px",
@@ -1176,6 +1306,18 @@ export function presetShadcn(): Preset {
         },
       },
       ":where([data-rd-theme])": { bg: "surface", color: "foreground" },
+      ":where(.rd-component, .rd-component *, .rd-component::before, .rd-component::after, .rd-component *::before, .rd-component *::after)":
+        {
+          boxSizing: "border-box",
+          borderColor: "{colors.hairline}",
+          outlineColor: "{colors.ringHalf}",
+        },
+      ":where(.rd-component button, .rd-component input, .rd-component select, .rd-component textarea, button.rd-component, input.rd-component)":
+        {
+          font: "inherit",
+          letterSpacing: "inherit",
+          color: "inherit",
+        },
       ":where(.rd-component)": {
         fontFamily: "{fonts.body}",
         fontSize: "{fontSizes.md}",
@@ -1243,6 +1385,7 @@ export function presetShadcn(): Preset {
       aspectRatio: { property: "aspectRatio", tokens: "aspectRatios" },
     },
   }
+  return options.style === "new-york" ? preset : applyNovaStyles(preset)
 }
 
 export default presetShadcn

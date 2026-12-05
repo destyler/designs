@@ -3,7 +3,7 @@ import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-c
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { Splitter as Primitive } from '@destyler-kit/vue';
 import { computed, ref, watch } from 'vue';
-import { preventSplitterHover, resolveSplitter, splitterFirstSize, splitterPanels } from './model'
+import { markSplitterPointerFocus, clearSplitterPointerFocus, preventSplitterHover, resolveSplitter, splitterFirstSize, splitterPanels } from './model'
 import type { SplitterProps } from './types';
 
 defineOptions({ inheritAttrs: false });
@@ -20,7 +20,7 @@ watch([()=>props.rootRef,element],([callback,node],_,onCleanup)=>{const cleanup=
 </script>
 
 <template>
-  <div ref="element" :class="readyRoot.className" v-bind="{ ...readyRoot.attributes, ...resolveRecipeApi('splitter', { orientation: layout.orientation }) }" @pointerover.capture="preventSplitterHover" :data-orientation="layout.orientation">
+  <div ref="element" :class="readyRoot.className" v-bind="{ ...readyRoot.attributes, ...resolveRecipeApi('splitter', { orientation: layout.orientation }) }" @pointerover.capture="preventSplitterHover" @pointerdown.capture="markSplitterPointerFocus" @keydown.capture="clearSplitterPointerFocus" @blur.capture="clearSplitterPointerFocus" :data-orientation="layout.orientation">
     <Primitive.Root :class="resolveSlotClass(props.slotProps, 'root')" :default-size="layout.defaultSize" :orientation="layout.orientation" @size-change="notify">
       <Primitive.Panel :class="resolveSlotClass(props.slotProps, 'panel')" :id="splitterPanels.first"><slot name="first" /></Primitive.Panel>
       <Primitive.ResizeTrigger :class="resolveSlotClass(props.slotProps, 'resizeTrigger')" :id="splitterPanels.handle" :step="layout.step" :disabled="layout.disabled"

@@ -88,7 +88,7 @@ export function nativeStory(name: string, framework: Framework, demo: Demo) {
           language: framework === 'React' || framework === 'Solid' ? 'tsx' : 'html',
         },
         description: {
-          story: `[View implementation on GitHub](${getImplementationUrl(name, framework)}). [Install Ready](${getInstallUrl()}). [Configure the Shadcn preset](https://github.com/destyler/designs/tree/main/packages/system#configuration-and-integration) and import \`virtual:destyler.css\`.`,
+          story: `[View implementation on GitHub](${getImplementationUrl(name, framework)}). [Install Ready](${getInstallUrl()}). [Configure the Shadcn preset](https://github.com/destyler/designs/tree/main/packages/system#configuration-and-integration) and import \`virtual:destyler.css\`. This preview uses the default Base Nova style from \`presetShadcn()\` and the Geist font; the native UnoCSS and Tailwind examples remain independent.`,
         },
       },
     },

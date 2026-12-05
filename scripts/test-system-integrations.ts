@@ -116,6 +116,7 @@ for (const [name, bundler, plugin] of [
     await new Promise((resolve, reject) => {
       let first = true
       let nativeChanged = false
+      let entryChanged = false
       const timer = setTimeout(
         () => reject(new Error(name + " configuration watch timed out")),
         20000,
@@ -151,8 +152,26 @@ for (const [name, bundler, plugin] of [
                   unoConfig.replace("2px", "3px"),
                 )
               } else if (/letter-spacing:\s*3px/.test(css)) {
-                clearTimeout(timer)
-                resolve()
+                if (!entryChanged) {
+                  entryChanged = true
+                  // Reuse the generated stylesheet unchanged in the next compilation.
+                  const entry = join(dir, "entry.js")
+                  await writeFile(
+                    entry,
+                    (await readFile(entry, "utf8")) +
+                      "\nconsole.log('watch-entry-updated')\n",
+                  )
+                } else {
+                  const bundle = await readFile(
+                    join(dir, "watch", "bundle.js"),
+                    "utf8",
+                  )
+                  if (bundle.includes("watch-entry-updated")) {
+                    assert.match(css, /data:image\/svg\+xml/)
+                    clearTimeout(timer)
+                    resolve()
+                  }
+                }
               }
             }
           } catch (e) {

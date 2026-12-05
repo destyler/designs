@@ -20,7 +20,7 @@ export function Slider(props: SliderProps) {
       defaultValue={resolved().defaultValue}
       name={props.name}
       disabled={props.disabled}
-      thumbAlignment="center"
+      thumbAlignment="contain"
       onValueChange={(event) => props.onValueChange?.(event.value[0])}
     >
       <Primitive.Label class={slotClass("label")}>

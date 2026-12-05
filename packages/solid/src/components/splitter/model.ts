@@ -94,3 +94,30 @@ export function preventSplitterHover(
     event.stopPropagation()
   }
 }
+
+/** Kit schedules focus during pointer dragging. Keep the focus indicator
+ * keyboard-only even when the browser classifies that delayed focus as visible. */
+function ownResizeTrigger(event: Pick<Event, "target" | "currentTarget">) {
+  const target = event.target
+  return target instanceof HTMLElement &&
+    target.matches('[data-scope="splitter"][data-part="resize-trigger"]') &&
+    target.parentElement?.parentElement === event.currentTarget
+    ? target
+    : undefined
+}
+export function markSplitterPointerFocus(
+  event: Pick<
+    PointerEvent,
+    "target" | "currentTarget" | "button" | "isPrimary"
+  >,
+) {
+  if (event.button !== 0 || event.isPrimary === false) return
+  const trigger = ownResizeTrigger(event)
+  if (trigger && !trigger.hasAttribute("data-disabled"))
+    trigger.setAttribute("data-rd-pointer-focus", "")
+}
+export function clearSplitterPointerFocus(
+  event: Pick<Event, "target" | "currentTarget">,
+) {
+  ownResizeTrigger(event)?.removeAttribute("data-rd-pointer-focus")
+}

@@ -2,7 +2,8 @@ import type { Recipe, Style } from "@destyler-ui/system"
 
 const label: Style = {
   fontWeight: "medium",
-  lineHeight: 1.25,
+  lineHeight: 1,
+  userSelect: "none",
   overflowWrap: "anywhere",
 }
 const helper: Style = {
@@ -280,11 +281,36 @@ export const formRecipes = {
     base: {
       root: grid,
       label,
-      input: { ...control, width: "100%", _invalid: { borderWidth: "medium" } },
+      input: {
+        ...control,
+        width: "100%",
+        lineHeight: "20px",
+        padding: "4px 12px",
+        transitionProperty: "color,box-shadow",
+        transitionDuration: "150ms",
+        outline: "none",
+        _invalid: {
+          borderColor: "destructive",
+          _focusVisible: { boxShadow: "0 0 0 3px {colors.invalidRing}" },
+        },
+      },
       description: helper,
       error: { ...helper, color: "foreground", fontWeight: "medium" },
     },
-    variants: { size: size("input") },
+    variants: {
+      size: {
+        ...size("input"),
+        md: {
+          input: {
+            minHeight: "{sizes.control.md}",
+            height: "{sizes.control.md}",
+            fontSize: "lg",
+            lineHeight: "24px",
+            "@media (min-width: 768px)": { fontSize: "md", lineHeight: "20px" },
+          },
+        },
+      },
+    },
     defaultVariants,
   },
   "file-upload": {
@@ -326,6 +352,11 @@ export const formRecipes = {
       control: { ...flex, gap: 0, flexWrap: "nowrap" },
       input: {
         ...control,
+        position: "relative",
+        lineHeight: "20px",
+        transitionProperty: "all",
+        transitionDuration: "150ms",
+        outline: "none",
         borderRadius: 0,
         borderInlineEndWidth: 0,
         "&:first-of-type": {
@@ -351,6 +382,7 @@ export const formRecipes = {
             input: {
               width: "{sizes.control." + t + "}",
               minHeight: "{sizes.control." + t + "}",
+              height: "{sizes.control." + t + "}",
               fontSize: t,
             },
           },
@@ -364,15 +396,34 @@ export const formRecipes = {
     base: {
       root: {
         ...flex,
-        alignItems: "flex-start",
+        alignItems: "center",
+        width: "fit-content",
+        gap: 0,
+        borderRadius: "{radii.md}",
         '&[data-orientation="vertical"]': { flexDirection: "column" },
       },
       item: {
         ...button,
+        flexShrink: 0,
+        minWidth: 0,
+        paddingInline: "12px",
+        lineHeight: "20px",
+        borderRadius: 0,
+        boxShadow: "none",
+        bg: "transparent",
+        "&:first-child": {
+          borderStartStartRadius: "{radii.md}",
+          borderEndStartRadius: "{radii.md}",
+        },
+        "&:last-child": {
+          borderStartEndRadius: "{radii.md}",
+          borderEndEndRadius: "{radii.md}",
+        },
+        "&:not(:first-child)": { borderInlineStartWidth: 0 },
+        "&:focus-visible": { zIndex: 10 },
         '&[aria-pressed="true"]': {
-          bg: "primary",
-          color: "onPrimary",
-          borderColor: "primary",
+          bg: "highlight",
+          color: "accentForeground",
         },
       },
     },

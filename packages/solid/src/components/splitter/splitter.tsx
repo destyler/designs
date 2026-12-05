@@ -13,6 +13,8 @@ import {
 } from "solid-js"
 import {
   preventSplitterHover,
+  markSplitterPointerFocus,
+  clearSplitterPointerFocus,
   resolveSplitter,
   splitterFirstSize,
   splitterPanels,
@@ -43,6 +45,9 @@ export function Splitter(props: Props) {
       {...readyRoot().attributes}
       {...resolveRecipeApi("splitter", { orientation: layout().orientation })}
       on:pointerover={{ capture: true, handleEvent: preventSplitterHover }}
+      on:pointerdown={{ capture: true, handleEvent: markSplitterPointerFocus }}
+      on:keydown={{ capture: true, handleEvent: clearSplitterPointerFocus }}
+      on:blur={{ capture: true, handleEvent: clearSplitterPointerFocus }}
       data-orientation={layout().orientation}
     >
       <Primitive.Root

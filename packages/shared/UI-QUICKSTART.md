@@ -31,6 +31,8 @@ import { presetShadcn } from '@destyler-ui/preset-shadcn'
 export default defineConfig({ presets: [presetShadcn()] })
 ```
 
+Base Nova is the default shadcn style. For the same typography as the official site, optionally install `@fontsource-variable/geist` and import it in the application entry; or override `theme.tokens.fonts.body` in System. The preset never installs a font or default CSS by itself.
+
 Add the [Vite, Webpack or Rspack plugin](../system/README.md). Import `virtual:destyler.css` once in the entry point.
 
 ## Package imports

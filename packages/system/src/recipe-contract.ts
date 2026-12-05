@@ -312,7 +312,13 @@ export type NavigationMenuSlot =
   | "content"
   | "panelLinks"
   | "link"
-export type ScrollAreaSlot = "root" | "viewport" | "content"
+export type ScrollAreaSlot =
+  | "root"
+  | "viewport"
+  | "content"
+  | "scrollbar"
+  | "thumb"
+  | "corner"
 export type SplitterSlot = "root" | "panel" | "resizeTrigger"
 export type StepsSlot =
   | "primitiveRoot"

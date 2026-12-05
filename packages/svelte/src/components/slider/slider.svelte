@@ -12,7 +12,7 @@ import type { SliderProps } from './types.js';
 
 <Primitive.Root class={recipe.slotClass('root','rd-component rd-slider')} {...recipe.root.recipe} orientation={resolveOrientation('slider',props.orientation)} min={resolved.min} max={resolved.max} step={resolved.step}
   value={resolved.value} defaultValue={resolved.defaultValue} name={props.name} disabled={props.disabled}
-  thumbAlignment="center" onValueChange={event => props.onValueChange?.(event.value[0])}>
+  thumbAlignment="contain" onValueChange={event => props.onValueChange?.(event.value[0])}>
   <Primitive.Label class={recipe.slotClass('label')}>{resolved.label}</Primitive.Label>
   <div class={recipe.slotClass('controlWrap','rd-slider-control-wrap')}><Primitive.Control class={recipe.slotClass('control')}>
     <Primitive.Track class={recipe.slotClass('track')}><Primitive.Range class={recipe.slotClass('range')} /></Primitive.Track>

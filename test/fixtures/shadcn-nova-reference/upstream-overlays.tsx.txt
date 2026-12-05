@@ -1,0 +1,37 @@
+import React from "react"
+import { createRoot } from "react-dom/client"
+import { ChevronDownIcon } from "lucide-react"
+import { Button } from "./source/button"
+import { Label } from "./source/label"
+import { Input } from "./source/input"
+import { Field, FieldSet, FieldLegend, FieldLabel, FieldGroup } from "./source/field"
+import { Popover, PopoverTrigger, PopoverContent, PopoverHeader, PopoverTitle, PopoverDescription } from "./source/popover"
+import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
+import { HoverCard, HoverCardTrigger, HoverCardContent } from "./source/hover-card"
+import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from "./source/tooltip"
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "./source/dropdown-menu"
+import { Combobox, ComboboxInput, ComboboxContent, ComboboxList, ComboboxItem, ComboboxEmpty } from "./source/combobox"
+import { Toggle } from "./source/toggle"
+import { ToggleGroup, ToggleGroupItem } from "./source/toggle-group"
+import { Separator } from "./source/separator"
+import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator } from "./source/breadcrumb"
+import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext } from "./source/pagination"
+import "./theme.css"
+import "./fixture.css"
+const options = [{value:"ada",label:"Ada Lovelace"},{value:"grace",label:"Grace Hopper"}]
+function App() {
+  return <main className="overlay-samples">
+    <section><Popover><PopoverTrigger render={<Button variant="outline"/>}>Preferences</PopoverTrigger><PopoverContent align="start"><PopoverHeader><PopoverTitle>Preferences</PopoverTitle><PopoverDescription>Choose your workspace.</PopoverDescription></PopoverHeader><PopoverPrimitive.Close render={<Button variant="outline"/>}>Close</PopoverPrimitive.Close></PopoverContent></Popover></section>
+    <section><HoverCard><HoverCardTrigger render={<a href="#studio"/>}>Studio workspace</HoverCardTrigger><HoverCardContent align="start"><strong>Studio</strong><div>Workspace preview.</div></HoverCardContent></HoverCard></section>
+    <section><TooltipProvider><Tooltip><TooltipTrigger render={<Button variant="outline"/>}>Archive</TooltipTrigger><TooltipContent side="bottom">Move to archive</TooltipContent></Tooltip></TooltipProvider></section>
+    <section><DropdownMenu><DropdownMenuTrigger render={<Button variant="outline"/>}>Document actions<ChevronDownIcon data-icon="inline-end"/></DropdownMenuTrigger><DropdownMenuContent align="start"><DropdownMenuItem>Rename</DropdownMenuItem><DropdownMenuItem>Duplicate</DropdownMenuItem></DropdownMenuContent></DropdownMenu></section>
+    <section className="stretch"><Label>Assignee</Label><Combobox items={options}><ComboboxInput placeholder="Search people" aria-label="Assignee" showClear/><ComboboxContent><ComboboxEmpty>No options available</ComboboxEmpty><ComboboxList>{(item)=><ComboboxItem key={item.value} value={item}>{item.label}</ComboboxItem>}</ComboboxList></ComboboxContent></Combobox></section>
+    <section><Toggle variant="outline" defaultPressed>Bold</Toggle></section>
+    <section><ToggleGroup variant="outline" spacing={0} multiple defaultValue={["bold"]} aria-label="Text formatting"><ToggleGroupItem value="bold">Bold</ToggleGroupItem><ToggleGroupItem value="italic">Italic</ToggleGroupItem></ToggleGroup></section>
+    <section className="stretch"><FieldSet><FieldLegend>Contact preferences</FieldLegend><FieldGroup><Field><FieldLabel htmlFor="email">Work email</FieldLabel><Input id="email" placeholder="name@example.com"/></Field></FieldGroup></FieldSet></section>
+    <section className="stretch"><Separator/></section>
+    <section><Breadcrumb><BreadcrumbList><BreadcrumbItem><BreadcrumbLink href="#workspace">Workspace</BreadcrumbLink></BreadcrumbItem><BreadcrumbSeparator>/</BreadcrumbSeparator><BreadcrumbItem><BreadcrumbPage>Projects</BreadcrumbPage></BreadcrumbItem></BreadcrumbList></Breadcrumb></section>
+    <section className="stretch"><Pagination><PaginationContent><PaginationItem><PaginationPrevious href="#page-1"/></PaginationItem><PaginationItem><PaginationLink href="#page-1">1</PaginationLink></PaginationItem><PaginationItem><PaginationLink href="#page-2" isActive>2</PaginationLink></PaginationItem><PaginationItem><PaginationLink href="#page-3">3</PaginationLink></PaginationItem><PaginationItem><PaginationNext href="#page-3"/></PaginationItem></PaginationContent></Pagination></section>
+  </main>
+}
+createRoot(document.getElementById("app")!).render(<App/>)

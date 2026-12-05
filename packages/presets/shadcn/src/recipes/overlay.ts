@@ -1,4 +1,5 @@
 import type { Recipe, Style } from "@destyler-ui/system"
+import { primaryButton, outlineButton } from "./button.js"
 
 const focus: Style = {
   outline: "2px solid transparent",
@@ -28,12 +29,6 @@ const button: Style = {
   overflowWrap: "anywhere",
   _focusVisible: focus,
   _disabled: disabled,
-}
-const primaryButton: Style = {
-  ...button,
-  borderColor: "{colors.primary}",
-  color: "{colors.onPrimary}",
-  background: "{colors.primary}",
 }
 const panel: Style = {
   boxSizing: "border-box",
@@ -126,9 +121,14 @@ export const overlayRecipes = {
         textUnderlineOffset: ".16em",
         _focusVisible: focus,
       },
-      positioner: { display: "block", zIndex: "{zIndex.overlay}" },
+      positioner: { display: "block", zIndex: "{zIndex.modal}" },
       content: {
         ...panel,
+        zIndex: "{zIndex.modal}",
+        transformOrigin: "var(--transform-origin,center)",
+        outline: "none",
+        _open: { animation: "rd-shadcn-enter 150ms ease-out" },
+        _reducedMotion: { animation: "none" },
         gap: "{spacing.xs}",
         maxInlineSize: "100%",
         lineHeight: "{lineHeights.normal}",
@@ -173,10 +173,15 @@ export const overlayRecipes = {
       "body",
     ],
     base: {
-      trigger: button,
-      positioner: { zIndex: "{zIndex.overlay}" },
+      trigger: outlineButton,
+      positioner: { zIndex: "{zIndex.modal}" },
       content: {
         ...panel,
+        zIndex: "{zIndex.modal}",
+        transformOrigin: "var(--transform-origin,center)",
+        outline: "none",
+        _open: { animation: "rd-shadcn-enter 150ms ease-out" },
+        _reducedMotion: { animation: "none" },
         maxBlockSize: "min(26rem, var(--available-height, calc(100vh - 2rem)))",
         overflow: "auto",
       },
@@ -358,6 +363,7 @@ export const overlayRecipes = {
       region: { zIndex: "{zIndex.toast} !important" },
       root: {
         ...panel,
+        borderRadius: "{radii.lg}",
         display: "grid",
         gridTemplateColumns: "minmax(0, 1fr) auto",
         alignItems: "start",
@@ -411,15 +417,22 @@ export const overlayRecipes = {
     slots: ["root", "trigger", "positioner", "content"],
     base: {
       root: { display: "inline-block" },
-      trigger: button,
-      positioner: { zIndex: "calc({zIndex.overlay} + 3)" },
+      trigger: outlineButton,
+      positioner: { zIndex: "{zIndex.modal}" },
       content: {
         ...panel,
+        zIndex: "{zIndex.modal}",
+        transformOrigin: "var(--transform-origin,center)",
+        outline: "none",
+        _open: { animation: "rd-shadcn-enter 150ms ease-out" },
+        _reducedMotion: { animation: "none" },
         background: "{colors.foreground}",
         color: "{colors.surface}",
-        border: "1px solid transparent",
+        border: 0,
         boxShadow: "none",
-        lineHeight: "{lineHeights.normal}",
+        lineHeight: "16px",
+        width: "fit-content",
+        textWrap: "balance",
         borderRadius: "{radii.md}",
       },
     },

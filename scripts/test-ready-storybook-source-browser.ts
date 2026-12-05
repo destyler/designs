@@ -280,7 +280,7 @@ try {
       Math.abs(geometry.height - 18.4) < 0.1,
       `${framework}: actual Shadcn switch height`,
     )
-    // Compare the *rendered* unchecked track against the pinned Zinc input
+    // Compare the *rendered* unchecked track against the official Base Nova site input
     // token, not a generic Ready palette. High-contrast preference restores
     // the darker boundary without changing native state or geometry.
     const trackColor = () =>
@@ -290,8 +290,22 @@ try {
         )
         return getComputedStyle(node).backgroundColor
       })
+    assert.ok(
+      await sw.evaluate(async (node) => {
+        await document.fonts.ready
+        return (
+          getComputedStyle(node).fontFamily.includes("Geist Variable") &&
+          [...document.fonts].some(
+            (face) =>
+              face.family.includes("Geist Variable") &&
+              face.status === "loaded",
+          )
+        )
+      }),
+      "Storybook uses the same actual Geist font as shadcn docs",
+    )
     const normalTrack = await trackColor()
-    assert.match(normalTrack, /oklch\(0\.92 0\.004 286\.32\)/)
+    assert.match(normalTrack, /oklch\(0\.922 0 0\)/)
     await manager.emulateMedia({ contrast: "more" })
     assert.match(await trackColor(), /oklch\(0\.55 0\.016 285\.938\)/)
     await manager.emulateMedia({ contrast: "no-preference" })
