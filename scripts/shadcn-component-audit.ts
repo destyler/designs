@@ -152,6 +152,40 @@ async function auditState(
       await slider.press("ArrowRight")
       assert.equal(await slider.getAttribute("aria-valuenow"), "40")
       await capture("changed")
+      if (!original) {
+        const track = part("slider-track", "slider", "track")
+        const thumb = part("slider-thumb", "slider", "thumb")
+        const bounds = await section.boundingBox()
+        const trackBounds = await track.boundingBox()
+        assert.ok(
+          bounds &&
+            trackBounds &&
+            Math.abs(bounds.width - trackBounds.width) < 1,
+          "Slider track spans section",
+        )
+        for (const [key, value] of [
+          ["Home", "0"],
+          ["End", "100"],
+        ]) {
+          await slider.press(key)
+          await changed(
+            async () => (await slider.getAttribute("aria-valuenow")) === value,
+            "slider endpoint",
+          )
+          await changed(async () => {
+            const box = await thumb.boundingBox()
+            return (
+              !!box &&
+              Math.abs(
+                key === "Home"
+                  ? box.x - trackBounds.x
+                  : box.x + box.width - trackBounds.x - trackBounds.width,
+              ) < 2
+            )
+          }, "slider thumb stays inside track at " + key)
+          await capture("endpoint-" + value)
+        }
+      }
       break
     }
     case "Tabs":
@@ -168,6 +202,14 @@ async function auditState(
     case "Collapse":
       await click(button("Setup"))
       await wait(section.getByText("Install the package", { exact: true }))
+      if (touch && !original) {
+        assert.equal(
+          await button("Setup").evaluate(
+            (e) => getComputedStyle(e).textDecorationLine,
+          ),
+          "none",
+        )
+      }
       await capture("expanded")
       break
     case "Avatar":
@@ -205,6 +247,18 @@ async function auditState(
       await click(button("Document actions"))
       const pop = part("dropdown-menu-content", "menu", "content")
       await wait(pop)
+      if (!original) {
+        const anchor = await button("Document actions").boundingBox()
+        assert.ok(anchor)
+        await changed(async () => {
+          const box = await pop.boundingBox()
+          return !!box && Math.abs(box.width - Math.max(128, anchor.width)) < 2
+        }, "Menu width follows anchor")
+        assert.match(
+          await pop.evaluate((e) => getComputedStyle(e).boxShadow),
+          /0px 0px 0px 1px/,
+        )
+      }
       await capture("open")
       await click(page.getByRole("menuitem", { name: "Rename" }))
       await pop.waitFor({ state: "hidden" })
@@ -350,6 +404,15 @@ async function auditState(
     case "NavigationMenu":
       await click(button("Workspace"))
       await wait(page.getByRole("link", { name: "Settings" }))
+      if (!original)
+        await changed(
+          async () =>
+            (await button("Workspace")
+              .locator("span[aria-hidden=true]")
+              .evaluate((e) => getComputedStyle(e).transform)) ===
+            "matrix(-1, 0, 0, -1, 0, 0)",
+          "NavigationMenu arrow rotates",
+        )
       await capture("open")
       break
     case "Label": {
@@ -434,7 +497,7 @@ export async function runComponentAudit(
               const bounds = await section.boundingBox()
               const nodes = await page.evaluate(() => {
                 const selector =
-                  'main > section:not([style*="display: none"]) :is(button,input,[role]), [data-slot$="-content"], [data-part="content"], [data-sonner-toast]'
+                  'main > section:not([style*="display: none"]) :is(button,input,[role]), [data-slot$="-content"], [data-part="content"], [data-sonner-toast], [data-part="track"], [data-part="thumb"], [data-slot="slider-track"], [data-slot="slider-thumb"]'
                 return [...document.querySelectorAll(selector)]
                   .filter(
                     (e) =>

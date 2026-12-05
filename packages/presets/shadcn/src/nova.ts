@@ -44,6 +44,7 @@ export function applyNovaStyles(preset: Preset): Preset {
     outlineButtonSurface: "{colors.surface}",
     outlineButtonBorder: "{colors.hairline}",
     outlineButtonHover: "{colors.mutedSurface}",
+    outlineButtonExpanded: "{colors.mutedSurface}",
     switchThumb: "{colors.surface}",
     switchThumbChecked: "{colors.surface}",
   }
@@ -66,6 +67,7 @@ export function applyNovaStyles(preset: Preset): Preset {
     outlineButtonSurface: "{colors.controlSurface}",
     outlineButtonBorder: "{colors.input}",
     outlineButtonHover: "{colors.controlHover}",
+    outlineButtonExpanded: "{colors.controlSurface}",
   }
   theme.semanticTokens = {
     ...theme.semanticTokens,
@@ -103,5 +105,38 @@ export function applyNovaStyles(preset: Preset): Preset {
   applyOverlays(patch)
   applyLayout(patch)
   applyExtensions(patch)
+  // Tailwind v4 applies hover only to devices whose primary pointer supports it.
+  // Transform built-in Nova recipes, not consumer overrides or System conditions.
+  const visited = new WeakSet<Style>()
+  const gateHover = (style: Style) => {
+    if (visited.has(style)) return
+    visited.add(style)
+    for (const [selector, value] of Object.entries(style)) {
+      if (typeof value !== "object") continue
+      gateHover(value)
+      if (
+        selector === "_hover" ||
+        (selector.includes(":hover") && !selector.includes(":focus-visible"))
+      ) {
+        const media = "@media (hover: hover)"
+        const existing = style[media]
+        style[media] = {
+          ...(typeof existing === "object" ? existing : {}),
+          [selector]: value,
+        }
+        delete style[selector]
+      }
+    }
+  }
+  for (const recipe of Object.values(recipes)) {
+    for (const slots of [
+      recipe.base,
+      ...Object.values(recipe.variants ?? {}).flatMap(Object.values),
+      ...(recipe.compoundVariants ?? []).map((variant) => variant.css),
+    ]) {
+      for (const style of Object.values(slots ?? {}))
+        if (style) gateHover(style)
+    }
+  }
   return { ...preset, theme }
 }

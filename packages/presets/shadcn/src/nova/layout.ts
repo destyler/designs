@@ -101,13 +101,15 @@ export function applyLayout({ set, sized, recipes }: NovaPatch) {
     display: "block",
     backgroundColor: "transparent",
   })
+  delete recipes.splitter.base?.resizeTrigger?.[
+    "&:is(:hover, :focus-visible):not([data-disabled])"
+  ]
   set("splitter", "resizeTrigger", {
     color: "{colors.hairline}",
     zIndex: 1,
     outline: "none",
-    "&:is(:hover, :focus-visible):not([data-disabled])": {
-      color: "{colors.hairline}",
-    },
+    "&:hover:not([data-disabled])": { color: "{colors.hairline}" },
+    "&:focus-visible:not([data-disabled])": { color: "{colors.hairline}" },
     _focusVisible: {
       outline: "2px solid transparent",
       outlineOffset: "2px",
@@ -144,6 +146,11 @@ export function applyLayout({ set, sized, recipes }: NovaPatch) {
   set("navigation-menu", "trigger", {
     boxShadow: "none",
     backgroundColor: "transparent",
+    minHeight: "calc({sizes.control.md} + 4px)",
+    justifyContent: "center",
+    gap: "4px",
+    fontWeight: "medium",
+    lineHeight: "20px",
     "& > span[aria-hidden=true]": {
       fontSize: 0,
       lineHeight: 0,
@@ -151,14 +158,20 @@ export function applyLayout({ set, sized, recipes }: NovaPatch) {
       height: "12px",
       display: "grid",
       placeItems: "center",
+      transition: "transform 150ms",
       "&::after": glyph("m6 9 6 6 6-6", "12px"),
     },
+    "&[aria-expanded=true]": {
+      backgroundColor: "{colors.mutedSurface}",
+      "& > span[aria-hidden=true]": { transform: "rotate(180deg)" },
+    },
   })
-  set("navigation-menu", "link", { boxShadow: "none" })
+  set("navigation-menu", "link", { boxShadow: "none", lineHeight: "20px" })
   // A disclosure must not reflow or vertically displace sibling triggers.
   set("navigation-menu", "content", {
     position: "absolute",
     insetBlockStart: "100%",
+    marginBlockStart: "8px",
     insetInlineStart: 0,
     width: "max-content",
     maxInlineSize: "min(24rem,calc(100vw - 24px))",

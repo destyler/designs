@@ -343,7 +343,7 @@ export function presetShadcn(
               fontFamily: "{fonts.body}",
             },
             label: { fontWeight: "medium" },
-            controlWrap: { paddingInline: "calc(var(--rd-slider-thumb) / 2)" },
+            controlWrap: { paddingInline: 0 },
             control: {
               display: "flex",
               alignItems: "center",
@@ -429,7 +429,7 @@ export function presetShadcn(
               vertical: {
                 controlWrap: {
                   paddingInline: 0,
-                  paddingBlock: "calc(var(--rd-slider-thumb) / 2)",
+                  paddingBlock: 0,
                 },
                 control: { height: "176px", width: "32px" },
                 track: { width: "var(--rd-slider-track)", height: "100%" },

@@ -28,7 +28,7 @@ export const outlineButton: Style = {
     color: "{colors.foreground}",
   },
   "&[aria-expanded=true]": {
-    backgroundColor: "{colors.mutedSurface}",
+    backgroundColor: "{colors.outlineButtonExpanded}",
     color: "{colors.foreground}",
   },
 }

@@ -78,6 +78,31 @@ test("Nova candidate preserves theme overrides and does not mutate New York", ()
     createSystem({ presets: [nova] }).generateCSS(),
   )
 })
+test("Nova pointer hover does not activate on touch; keyboard and user styles remain independent", () => {
+  const nova = presetShadcn({ style: "nova" })
+  const legacy = presetShadcn({ style: "new-york" })
+  const styles = nova.theme.slotRecipes
+  assert.ok(styles.collapse.base.itemTrigger["@media (hover: hover)"])
+  assert.equal(styles.collapse.base.itemTrigger._hover, undefined)
+  assert.ok(styles.toggle.base.root["@media (hover: hover)"])
+  assert.ok(styles.splitter.base.resizeTrigger._focusVisible)
+  assert.ok(legacy.theme.slotRecipes.toggle.base.root._hover)
+  const css = createSystem({
+    presets: [nova],
+    theme: {
+      slotRecipes: {
+        toggle: { base: { root: { "&:hover": { opacity: "0.9" } } } },
+      },
+    },
+  }).generateCSS({ components: ["toggle", "menu", "slider"] })
+  assert.match(css, /@media \(hover: hover\)/)
+  assert.match(css, /:hover\{opacity:0.9;/)
+  assert.match(css, /inline-size:var\(--reference-width\)/)
+  assert.match(
+    css,
+    /data-part="content"\]:focus-visible\{outline:none;box-shadow:0 0 0 1px/,
+  )
+})
 test("preset layering and project overrides, without mutation", () => {
   const preset = presetShadcn()
   const config = defineConfig({

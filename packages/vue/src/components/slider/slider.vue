@@ -33,7 +33,7 @@ function onChange(event: { value: number[] }) {
     :default-value="resolved.defaultValue"
     :name="name"
     :disabled="disabled"
-    thumb-alignment="center"
+    thumb-alignment="contain"
     @value-change="onChange"
   >
     <Primitive.Label :class="slotClass('label')">{{

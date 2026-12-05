@@ -32,7 +32,7 @@ export function applyOverlays({ set, sized }: NovaPatch) {
       placeItems: "center",
       width: "16px",
       height: "16px",
-      color: "secondary",
+      color: "inherit",
       "&::after": glyph("m6 9 6 6 6-6"),
     },
   })
@@ -100,6 +100,15 @@ export function applyOverlays({ set, sized }: NovaPatch) {
       _open: { animation: "rd-shadcn-enter 100ms ease-out" },
     })
   }
+  set("menu", "content", {
+    inlineSize: "var(--reference-width)",
+    _focusVisible: {
+      outline: "none",
+      boxShadow: popupRing + ", {shadows.overlay}",
+      _forcedColors: { outline: "1px solid Highlight", boxShadow: "none" },
+    },
+  })
+  set("collapsible", "content", { paddingBlockStart: 0 })
   set("menu", "item", {
     gap: "6px",
     padding: "4px 6px",
