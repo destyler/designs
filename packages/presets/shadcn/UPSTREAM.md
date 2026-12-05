@@ -29,6 +29,39 @@ node scripts/test-shadcn-real-reference.ts test/fixtures/shadcn-nova-reference/r
 node scripts/test-system-catalog-browser.ts --nova
 ```
 
+## Per-component default-state audit
+
+The optional `--audit` mode builds the exact original registry components and
+Ready React in isolated fixtures. It removes only the original fixture's
+explicit Select alignment, overlay alignment, and Tooltip side overrides, so
+the original component defaults are visible. Each family is isolated and
+captured before and after its own interaction at 900px and 360px in light and
+dark; narrow pointer interactions use touch, while HoverCard/Tooltip use
+hover. Output is `artifacts/shadcn-component-audit/<group>/results.json` with
+actual screenshots, bounds and interaction failures. A failure does not stop
+other cases in the group. Use `--audit-family=Carousel` to recheck a family.
+
+```sh
+node scripts/test-shadcn-real-reference.ts test/fixtures/shadcn-nova-reference/registry --nova --audit
+node scripts/test-shadcn-real-reference.ts test/fixtures/shadcn-nova-reference/registry --nova --extended --audit
+node scripts/test-shadcn-real-reference.ts test/fixtures/shadcn-nova-reference/registry --nova --overlays --audit
+node scripts/test-shadcn-real-reference.ts test/fixtures/shadcn-nova-reference/registry --nova --layout --audit
+```
+
+The audit verifies independent Checkbox/Switch pointer and keyboard state,
+OTP assembled value, Carousel visible slide text, ScrollArea real wheel
+scroll and Splitter actual resized panel width, among the other interactions.
+It intentionally reports observed visual differences instead of asserting
+pixel equivalence. At the reviewed 16f9844 UI baseline: Select's differently
+aligned popup is accepted and retained; Slider track inset, Menu popup
+width/focus treatment, touch-hover persistence on several controls,
+NavigationMenu open indicator and panel spacing, Collapsible content gap,
+and original overlay placement defaults remain review findings rather than
+claimed parity. Pagination's fixture uses original anchor links versus
+Ready's page state; Label's associated native input is not a Ready Field.
+The 13 extension families have no original one-to-one reference and require
+separate four-framework checks.
+
 ## Historical New York v4 reference
 
 The visual reference is [shadcn/ui at 4aaea19](https://github.com/shadcn-ui/ui/tree/4aaea19d9cff3e0908e12a8c1d504b8c5ec34610/apps/v4/registry/new-york-v4/ui).

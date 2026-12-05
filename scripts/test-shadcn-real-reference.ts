@@ -22,9 +22,11 @@ import type { AddressInfo } from "node:net"
 import type { Locator } from "playwright"
 import assert from "node:assert/strict"
 import { chromium } from "playwright"
+import { runComponentAudit } from "./shadcn-component-audit.ts"
 import { createSystem } from "../packages/system/dist/index.js"
 import { presetShadcn } from "../packages/presets/shadcn/dist/index.js"
 const nova = process.argv.includes("--nova")
+const audit = nova && process.argv.includes("--audit")
 const extended = nova && process.argv.includes("--extended")
 const overlays = nova && process.argv.includes("--overlays")
 const layout = nova && process.argv.includes("--layout")
@@ -146,7 +148,13 @@ for (const [root, template] of [
           : "ready.tsx.txt",
   ],
 ]) {
-  copyFileSync(join(fixture, template), join(root, "main.tsx"))
+  if (audit && root === upstreamRoot) {
+    const source = readFileSync(join(fixture, template), "utf8")
+      .replace(' alignItemWithTrigger={false} align="start"', "")
+      .replaceAll('Content align="start"', "Content")
+      .replace('TooltipContent side="bottom"', "TooltipContent")
+    writeFileSync(join(root, "main.tsx"), source)
+  } else copyFileSync(join(fixture, template), join(root, "main.tsx"))
   for (const file of ["index.html", "fixture.css"])
     copyFileSync(join(fixture, file), join(root, file))
 }
@@ -353,7 +361,19 @@ const results: {
   ready: unknown
 }[] = []
 try {
-  for (const width of [900, 360])
+  if (audit)
+    await runComponentAudit(
+      browser,
+      origin,
+      layout
+        ? "layout"
+        : overlays
+          ? "overlays"
+          : extended
+            ? "extended"
+            : "actual",
+    )
+  for (const width of audit ? [] : [900, 360])
     for (const mode of ["light", "dark"]) {
       const pages: Record<string, unknown> = {}
       for (const engine of ["upstream", "ready"]) {
@@ -1099,19 +1119,24 @@ try {
         ready: pages.ready,
       })
     }
-  writeFileSync(join(output, "results.json"), JSON.stringify(results, null, 2))
-  for (const result of results)
-    assert.deepEqual(
-      result.ready,
-      result.upstream,
-      `Actual source discrepancy: ${result.width}px ${result.mode}`,
+  if (!audit) {
+    writeFileSync(
+      join(output, "results.json"),
+      JSON.stringify(results, null, 2),
     )
-  console.log(
-    "Original source / Ready React: " +
-      (layout ? 44 : overlays ? 56 : extended ? 32 : 28) +
-      " slot/theme/viewport metric groups and real interactions matched. Screenshots in " +
-      output,
-  )
+    for (const result of results)
+      assert.deepEqual(
+        result.ready,
+        result.upstream,
+        `Actual source discrepancy: ${result.width}px ${result.mode}`,
+      )
+    console.log(
+      "Original source / Ready React: " +
+        (layout ? 44 : overlays ? 56 : extended ? 32 : 28) +
+        " slot/theme/viewport metric groups and real interactions matched. Screenshots in " +
+        output,
+    )
+  }
 } finally {
   await browser.close()
   await new Promise<void>((r, reject) =>
