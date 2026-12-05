@@ -151,6 +151,7 @@ export function applyLayout({ set, sized, recipes }: NovaPatch) {
     gap: "4px",
     fontWeight: "medium",
     lineHeight: "20px",
+    "&:not(:disabled):hover": { backgroundColor: "{colors.mutedSurface}" },
     "& > span[aria-hidden=true]": {
       fontSize: 0,
       lineHeight: 0,
@@ -162,7 +163,10 @@ export function applyLayout({ set, sized, recipes }: NovaPatch) {
       "&::after": glyph("m6 9 6 6 6-6", "12px"),
     },
     "&[aria-expanded=true]": {
-      backgroundColor: "{colors.mutedSurface}",
+      backgroundColor:
+        "color-mix(in oklch,{colors.mutedSurface} 50%,transparent)",
+      "&:hover": { backgroundColor: "{colors.mutedSurface}" },
+      "&:focus-visible": { backgroundColor: "{colors.mutedSurface}" },
       "& > span[aria-hidden=true]": { transform: "rotate(180deg)" },
     },
   })
