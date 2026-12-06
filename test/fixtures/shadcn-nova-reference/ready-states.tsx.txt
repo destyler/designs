@@ -1,0 +1,17 @@
+import React from "react"
+import { createRoot } from "react-dom/client"
+import { Field, Select, Checkbox, Switch, RadioGroup, Slider, Tabs, Collapse } from "../../packages/react/src/index"
+import "./theme.css"
+import "./fixture.css"
+const options=[{label:"Studio",value:"studio"},{label:"Personal",value:"personal"}]
+function App() { return <main className="state-samples">
+  <section data-audit="Field"><Field label="Work email" defaultValue="invalid" error="Enter an email address"/><Field label="Disabled email" defaultValue="name@example.com" disabled/><Field label="Read only email" defaultValue="name@example.com" readOnly/></section>
+  <section data-audit="Select"><Select label="Workspace" defaultValue="studio" options={options} error="Choose a workspace"/><Select label="Disabled workspace" defaultValue="studio" options={options} disabled/></section>
+  <section data-audit="Checkbox"><Checkbox label="Enabled" error="Confirm this option"/><Checkbox label="Disabled option" defaultChecked disabled/></section>
+  <section data-audit="Switch"><Switch label="Notifications" error="Confirm this option"/><Switch label="Disabled notifications" defaultChecked disabled/></section>
+  <section data-audit="RadioGroup"><RadioGroup label="Frequency" defaultValue="daily" items={[{value:"daily",label:"Daily"},{value:"weekly",label:"Weekly",disabled:true}]}/></section>
+  <section data-audit="Slider"><Slider label="Brightness" defaultValue={30} step={10}/><Slider label="Disabled brightness" defaultValue={30} step={10} disabled/></section>
+  <section data-audit="Tabs"><Tabs label="Project tabs" defaultValue="overview" items={[{value:"overview",label:"Overview",content:"Project overview"},{value:"details",label:"Details",content:"More details",disabled:true}]}/></section>
+  <section data-audit="Collapse"><Collapse defaultValue={["intro"]} items={[{value:"intro",label:"Introduction",content:"Get started"},{value:"setup",label:"Setup",content:"Install the package",disabled:true}]}/></section>
+</main> }
+createRoot(document.getElementById("app")!).render(<App/>)

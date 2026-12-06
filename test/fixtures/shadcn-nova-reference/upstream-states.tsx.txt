@@ -1,0 +1,26 @@
+import React from "react"
+import { createRoot } from "react-dom/client"
+import { Label } from "./source/label"
+import { Input } from "./source/input"
+import { Field, FieldLabel, FieldError } from "./source/field"
+import { Select, SelectTrigger, SelectContent, SelectGroup, SelectItem, SelectValue } from "./source/select"
+import { Checkbox } from "./source/checkbox"
+import { Switch } from "./source/switch"
+import { RadioGroup, RadioGroupItem } from "./source/radio-group"
+import { Slider } from "./source/slider"
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "./source/tabs"
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "./source/accordion"
+import "./theme.css"
+import "./fixture.css"
+const options=[{label:"Studio",value:"studio"},{label:"Personal",value:"personal"}]
+function App(){return <main className="state-samples">
+  <section data-audit="Field"><Field data-invalid={true}><FieldLabel htmlFor="email">Work email</FieldLabel><Input id="email" defaultValue="invalid" aria-invalid="true" aria-describedby="email-error"/><FieldError id="email-error">Enter an email address</FieldError></Field><Field data-disabled={true}><FieldLabel htmlFor="disabled-email">Disabled email</FieldLabel><Input id="disabled-email" defaultValue="name@example.com" disabled/></Field><Field><FieldLabel htmlFor="readonly-email">Read only email</FieldLabel><Input id="readonly-email" defaultValue="name@example.com" readOnly/></Field></section>
+  <section data-audit="Select"><Field data-invalid={true}><FieldLabel>Workspace</FieldLabel><Select items={options} defaultValue="studio"><SelectTrigger aria-label="Workspace" aria-invalid="true" aria-describedby="select-error"><SelectValue/></SelectTrigger><SelectContent><SelectGroup>{options.map(o=><SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>)}</SelectGroup></SelectContent></Select><FieldError id="select-error">Choose a workspace</FieldError></Field><Field data-disabled={true}><FieldLabel>Disabled workspace</FieldLabel><Select items={options} defaultValue="studio" disabled><SelectTrigger aria-label="Disabled workspace"><SelectValue/></SelectTrigger></Select></Field></section>
+  <section data-audit="Checkbox"><Field data-invalid={true}><label><Checkbox aria-label="Enabled" aria-invalid="true" aria-describedby="check-error"/> Enabled</label><FieldError id="check-error">Confirm this option</FieldError></Field><label><Checkbox aria-label="Disabled option" defaultChecked disabled/> Disabled option</label></section>
+  <section data-audit="Switch"><Field data-invalid={true}><label><Switch aria-label="Notifications" aria-invalid="true" aria-describedby="switch-error"/> Notifications</label><FieldError id="switch-error">Confirm this option</FieldError></Field><label><Switch aria-label="Disabled notifications" defaultChecked disabled/> Disabled notifications</label></section>
+  <section data-audit="RadioGroup"><Label>Frequency</Label><RadioGroup aria-label="Frequency" defaultValue="daily"><label><RadioGroupItem value="daily" aria-label="Daily"/> Daily</label><label><RadioGroupItem value="weekly" aria-label="Weekly" disabled/> Weekly</label></RadioGroup></section>
+  <section data-audit="Slider"><Label>Brightness</Label><Slider aria-label="Brightness" defaultValue={[30]} step={10}/><Label>Disabled brightness</Label><Slider aria-label="Disabled brightness" defaultValue={[30]} step={10} disabled/></section>
+  <section data-audit="Tabs"><Tabs defaultValue="overview" aria-label="Project tabs"><TabsList><TabsTrigger value="overview">Overview</TabsTrigger><TabsTrigger value="details" disabled>Details</TabsTrigger></TabsList><TabsContent value="overview">Project overview</TabsContent><TabsContent value="details">More details</TabsContent></Tabs></section>
+  <section data-audit="Collapse"><Accordion defaultValue={["intro"]}><AccordionItem value="intro"><AccordionTrigger>Introduction</AccordionTrigger><AccordionContent>Get started</AccordionContent></AccordionItem><AccordionItem value="setup" disabled><AccordionTrigger>Setup</AccordionTrigger><AccordionContent>Install the package</AccordionContent></AccordionItem></Accordion></section>
+</main>}
+createRoot(document.getElementById("app")!).render(<App/>)

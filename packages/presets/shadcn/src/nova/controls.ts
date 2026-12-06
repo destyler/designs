@@ -135,6 +135,58 @@ export function applyControls({ set, sized, recipes }: NovaPatch) {
   })
   set("field", "label", { lineHeight: "1.375" })
   set("field", "error", { color: "destructive", fontWeight: "normal" })
+  // Base Nova explicitly paints invalid controls even before keyboard focus.
+  // The ordinary, non-invalid focus ring still requires focus-visible.
+  const invalid = {
+    borderColor: "{colors.invalidBorder}",
+    boxShadow: "0 0 0 3px {colors.invalidRing}",
+    _focusVisible: {
+      borderColor: "{colors.invalidBorder}",
+      boxShadow: "0 0 0 3px {colors.invalidRing}",
+      _forcedColors: { outline: "2px solid Highlight", boxShadow: "none" },
+    },
+    _forcedColors: { outline: "1px solid CanvasText", boxShadow: "none" },
+  }
+  for (const [family, slot] of [
+    ["field", "input"],
+    ["select", "trigger"],
+  ] as const)
+    set(family, slot, {
+      _invalid: { ...invalid, color: "{colors.destructive}" },
+    })
+  for (const family of ["checkbox", "switch"]) {
+    // The inherited combined selector must not be nested: appending
+    // a checked predicate to a comma-separated selector would match one
+    // unchecked branch. Keep the measured visual control as the target.
+    const root = recipes[family].base?.root
+    if (root)
+      delete root[
+        '&:has(input[aria-invalid=true]) [data-part="control"], &[data-invalid] [data-part="control"]'
+      ]
+    const invalidChoice = {
+      borderColor: "{colors.invalidBorder}",
+      boxShadow: "0 0 0 3px {colors.invalidRing}",
+      ...(family === "checkbox"
+        ? { "&[data-state=checked]": { borderColor: "{colors.primary}" } }
+        : {}),
+      _forcedColors: { outline: "1px solid CanvasText", boxShadow: "none" },
+    }
+    set(family, "root", {
+      '&[data-invalid] [data-part="control"]': invalidChoice,
+      '&:has(input[aria-invalid=true]) [data-part="control"]': invalidChoice,
+      '&[data-invalid]:has(input:focus-visible) [data-part="control"]': {
+        ...invalidChoice,
+        _forcedColors: { outline: "2px solid Highlight", boxShadow: "none" },
+      },
+    })
+  }
+  for (const family of ["checkbox", "switch"])
+    set(family, "label", { _invalid: { color: "{colors.destructive}" } })
+  for (const family of ["field", "select"])
+    set(family, "label", {
+      _invalid: { color: "{colors.destructive}" },
+      _disabled: { opacity: "disabled" },
+    })
   set("fieldset", "root", { gap: "16px" })
   set("fieldset", "legend", { marginBlockEnd: "6px", paddingInline: 0 })
   for (const size of controlSizes) {

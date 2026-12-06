@@ -22,12 +22,14 @@ import type { AddressInfo } from "node:net"
 import type { Locator } from "playwright"
 import assert from "node:assert/strict"
 import { chromium } from "playwright"
+import { runStateAudit } from "./shadcn-state-audit.ts"
 import { runComponentAudit } from "./shadcn-component-audit.ts"
 import { createSystem } from "../packages/system/dist/index.js"
 import { presetShadcn } from "../packages/presets/shadcn/dist/index.js"
 const nova = process.argv.includes("--nova")
 const audit = nova && process.argv.includes("--audit")
-const extended = nova && process.argv.includes("--extended")
+const states = nova && process.argv.includes("--states")
+const extended = nova && (process.argv.includes("--extended") || states)
 const overlays = nova && process.argv.includes("--overlays")
 const layout = nova && process.argv.includes("--layout")
 const snapshot = JSON.parse(
@@ -77,6 +79,7 @@ const files = [
         "pagination",
       ]
     : []),
+  ...(states ? ["field", "separator"] : []),
   ...(extended
     ? [
         "input",
@@ -129,23 +132,27 @@ if (nova)
 for (const [root, template] of [
   [
     upstreamRoot,
-    layout
-      ? "upstream-layout.tsx.txt"
-      : overlays
-        ? "upstream-overlays.tsx.txt"
-        : extended
-          ? "upstream-extended.tsx.txt"
-          : "upstream.tsx.txt",
+    states
+      ? "upstream-states.tsx.txt"
+      : layout
+        ? "upstream-layout.tsx.txt"
+        : overlays
+          ? "upstream-overlays.tsx.txt"
+          : extended
+            ? "upstream-extended.tsx.txt"
+            : "upstream.tsx.txt",
   ],
   [
     readyRoot,
-    layout
-      ? "ready-layout.tsx.txt"
-      : overlays
-        ? "ready-overlays.tsx.txt"
-        : extended
-          ? "ready-extended.tsx.txt"
-          : "ready.tsx.txt",
+    states
+      ? "ready-states.tsx.txt"
+      : layout
+        ? "ready-layout.tsx.txt"
+        : overlays
+          ? "ready-overlays.tsx.txt"
+          : extended
+            ? "ready-extended.tsx.txt"
+            : "ready.tsx.txt",
   ],
 ]) {
   if (audit && root === upstreamRoot) {
@@ -361,7 +368,8 @@ const results: {
   ready: unknown
 }[] = []
 try {
-  if (audit)
+  if (states) await runStateAudit(browser, origin)
+  else if (audit)
     await runComponentAudit(
       browser,
       origin,
@@ -373,7 +381,7 @@ try {
             ? "extended"
             : "actual",
     )
-  for (const width of audit ? [] : [900, 360])
+  for (const width of audit || states ? [] : [900, 360])
     for (const mode of ["light", "dark"]) {
       const pages: Record<string, unknown> = {}
       for (const engine of ["upstream", "ready"]) {
@@ -1119,7 +1127,7 @@ try {
         ready: pages.ready,
       })
     }
-  if (!audit) {
+  if (!audit && !states) {
     writeFileSync(
       join(output, "results.json"),
       JSON.stringify(results, null, 2),

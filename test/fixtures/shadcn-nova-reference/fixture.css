@@ -17,3 +17,6 @@ label { font-weight:500; display:flex; align-items:center; gap:8px; line-height:
 .layout-samples .aspect-content{height:100%;display:grid;place-items:center;background:#8882}
 .layout-samples .layout-input{box-sizing:border-box;height:32px;border:1px solid var(--rd-system-colors--input);border-radius:10px;background:var(--rd-system-colors--controlSurface)}
 .layout-samples .layout-toast-button{box-sizing:border-box;height:32px;background:var(--rd-system-colors--primary);color:var(--rd-system-colors--onPrimary);border:1px solid transparent;padding-inline:10px;border-radius:10px;font:inherit;font-weight:500}
+
+.state-samples section {justify-items:stretch}
+.state-samples [data-slot=select-trigger] {width:fit-content}
