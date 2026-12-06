@@ -60,7 +60,7 @@ export function createToastController(): ToastController {
 export const readyToastGroup = {
   placement: "bottom-end" as const,
   max: MAX_VISIBLE,
-  gap: 12,
+  gap: 14,
   removeDelay: 0,
   pauseOnPageIdle: true,
   // v0.0.5 hard-wires a document listener; [] matches every event, so use a
@@ -87,9 +87,46 @@ export function bindToastHost(
   mountedHosts.set(doc, element)
   binding.host = host
   let previousFocus: HTMLElement | undefined
+  // Keep Kit's measured stack geometry; the Nova preset can collapse only
+  // its presentation. Expand on hover, keyboard focus or touch, never hide
+  // a focused notification or interfere with the controller's timer.
+  let pointerInside = false
+  let touchExpanded = false
+  let focusInside = false
+  const syncExpanded = () => {
+    const region = element.querySelector(
+      '[data-scope="toast"][data-part="group"]',
+    )
+    region?.toggleAttribute(
+      "data-rd-toast-expanded",
+      pointerInside || touchExpanded || focusInside,
+    )
+  }
+  const pointerOver = (event: PointerEvent) => {
+    if (event.pointerType === "touch") return
+    pointerInside = true
+    syncExpanded()
+  }
+  const pointerOut = (event: PointerEvent) => {
+    if (
+      event.relatedTarget instanceof Node &&
+      element.contains(event.relatedTarget)
+    )
+      return
+    pointerInside = false
+    syncExpanded()
+  }
+  const pointerDown = (event: PointerEvent) => {
+    if (event.pointerType !== "touch") return
+    touchExpanded =
+      event.target instanceof Node && element.contains(event.target)
+    syncExpanded()
+  }
   const focusIn = (event: FocusEvent) => {
     // Avoid the primitive group's blur behavior moving focus back on ordinary Tab.
     event.stopPropagation()
+    focusInside = true
+    syncExpanded()
     if (
       event.relatedTarget instanceof HTMLElement &&
       !element.contains(event.relatedTarget)
@@ -105,6 +142,8 @@ export function bindToastHost(
       element.contains(event.relatedTarget)
     )
       return
+    focusInside = false
+    syncExpanded()
     if (doc.visibilityState !== "hidden") host.resume()
   }
   const dismissFocus = (event: MouseEvent | KeyboardEvent) => {
@@ -131,6 +170,17 @@ export function bindToastHost(
       }
     })
   }
+  const observer = new MutationObserver(() => {
+    if (element.querySelector('[data-scope="toast"][data-part="root"]')) return
+    pointerInside = false
+    touchExpanded = false
+    focusInside = false
+    syncExpanded()
+  })
+  observer.observe(element, { childList: true, subtree: true })
+  element.addEventListener("pointerover", pointerOver, true)
+  element.addEventListener("pointerout", pointerOut, true)
+  doc.addEventListener("pointerdown", pointerDown, true)
   element.addEventListener("focusin", focusIn, true)
   element.addEventListener("focusout", focusOut, true)
   element.addEventListener("click", dismissFocus, true)
@@ -138,6 +188,10 @@ export function bindToastHost(
   return () => {
     delete binding.host
     if (mountedHosts.get(doc) === element) mountedHosts.delete(doc)
+    observer.disconnect()
+    element.removeEventListener("pointerover", pointerOver, true)
+    element.removeEventListener("pointerout", pointerOut, true)
+    doc.removeEventListener("pointerdown", pointerDown, true)
     element.removeEventListener("focusin", focusIn, true)
     element.removeEventListener("focusout", focusOut, true)
     element.removeEventListener("click", dismissFocus, true)

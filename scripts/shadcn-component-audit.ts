@@ -463,10 +463,103 @@ async function auditState(
       await capture("success")
       await click(button("Show info"))
       await wait(page.getByText("Information", { exact: true }))
+      await page.waitForTimeout(450)
       await capture("stacked-info")
+      const cards = original
+        ? page.locator("[data-sonner-toast]")
+        : page.locator('[data-scope="toast"][data-part="root"]')
+      const front = cards.filter({ hasText: "Information" })
+      if (!original) {
+        const collapsed = await cards.evaluateAll((nodes) =>
+          nodes.map((node) => {
+            const rect = node.getBoundingClientRect()
+            return { width: rect.width, y: rect.y, height: rect.height }
+          }),
+        )
+        assert.equal(collapsed.length, 3)
+        assert.ok(
+          collapsed[1].width < collapsed[0].width &&
+            collapsed[2].width < collapsed[1].width,
+          "stacked cards narrow progressively",
+        )
+        assert.ok(
+          collapsed[1].y > collapsed[0].y - 30,
+          "older card stays behind front",
+        )
+      }
+      if (touch) {
+        if (!original) await front.tap()
+      } else await front.hover()
+      if (!original || !touch) {
+        await page.waitForTimeout(450)
+        await capture("expanded-stack")
+      }
+      if (!original) {
+        const expanded = await cards.evaluateAll((nodes) =>
+          nodes.map((node) => {
+            const rect = node.getBoundingClientRect()
+            return { width: rect.width, y: rect.y, height: rect.height }
+          }),
+        )
+        assert.ok(
+          expanded.every(
+            (card) => Math.abs(card.width - expanded[0].width) < 1,
+          ),
+          "expanded cards use full width",
+        )
+        assert.ok(
+          Math.abs(expanded[0].y - expanded[1].y - expanded[1].height - 14) < 1,
+          "expanded card gap",
+        )
+        if (touch) await page.touchscreen.tap(5, 5)
+        else {
+          await page.mouse.move(5, 5)
+          await page.mouse.click(5, 5)
+        }
+        await changed(async () => {
+          const widths = await cards.evaluateAll((nodes) =>
+            nodes.map((node) => node.getBoundingClientRect().width),
+          )
+          return widths[1] < widths[0] - 8
+        }, "outside interaction collapses stack")
+        const close = page.getByRole("button", {
+          name: "Dismiss Saved successfully",
+        })
+        await close.focus()
+        await page.waitForTimeout(450)
+        assert.ok(
+          await close.evaluate((e) => e === document.activeElement),
+          "older close button stays keyboard accessible",
+        )
+        assert.ok(
+          await cards.evaluateAll((nodes) =>
+            nodes.every(
+              (node) =>
+                Math.abs(
+                  node.getBoundingClientRect().width -
+                    nodes[0].getBoundingClientRect().width,
+                ) < 1,
+            ),
+          ),
+          "keyboard focus expands all cards",
+        )
+        await capture("focused-older")
+        await page.keyboard.press("Escape")
+        await page
+          .getByText("Saved successfully", { exact: true })
+          .waitFor({ state: "hidden" })
+        await changed(
+          async () => (await cards.count()) === 2,
+          "dismissed toast is removed",
+        )
+      }
       if (!original) {
         for (const tone of ["success", "info"]) {
           const toast = page.locator('[data-rd-toast-tone="' + tone + '"]')
+          if (tone === "success") {
+            assert.equal(await toast.count(), 0)
+            continue
+          }
           assert.equal(await toast.count(), 1)
           assert.notEqual(
             await toast.evaluate(
@@ -475,7 +568,30 @@ async function auditState(
             "none",
           )
         }
-        assert.equal(await page.locator("[data-rd-toast-tone]").count(), 2)
+        assert.equal(await page.locator("[data-rd-toast-tone]").count(), 1)
+        await click(button("Show long"))
+        await wait(page.getByText("Long notification", { exact: true }))
+        const long = cards.filter({ hasText: "Long notification" })
+        if (touch) await long.tap()
+        else await long.hover()
+        await page.waitForTimeout(450)
+        const mixed = await cards.evaluateAll((nodes) =>
+          nodes.map((node) => {
+            const rect = node.getBoundingClientRect()
+            return { width: rect.width, y: rect.y, height: rect.height }
+          }),
+        )
+        assert.equal(mixed.length, 3)
+        assert.ok(
+          mixed[0].height > mixed[1].height,
+          "long message wraps to natural height",
+        )
+        for (let i = 1; i < mixed.length; i++)
+          assert.ok(
+            Math.abs(mixed[i - 1].y - mixed[i].y - mixed[i].height - 14) < 1,
+            "variable height stack gap",
+          )
+        await capture("mixed-height")
       }
       break
     }

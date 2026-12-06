@@ -88,6 +88,7 @@ jobs:
           node scripts/test-shadcn-real-reference.ts test/fixtures/shadcn-nova-reference/registry --nova --overlays
           node scripts/test-shadcn-real-reference.ts test/fixtures/shadcn-nova-reference/registry --nova --layout
           node scripts/test-shadcn-real-reference.ts test/fixtures/shadcn-nova-reference/registry --nova --states
+          node scripts/test-shadcn-real-reference.ts test/fixtures/shadcn-nova-reference/registry --nova --layout --audit --audit-family=Toast
       - name: Save actual Base Nova comparison evidence
         if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -96,6 +97,7 @@ jobs:
           path: |
             artifacts/shadcn-nova-*-reference/
             artifacts/shadcn-state-audit/
+            artifacts/shadcn-component-audit/layout-recheck/
           if-no-files-found: warn
           retention-days: 7
       - name: Verify System presets with real Tailwind and four frameworks

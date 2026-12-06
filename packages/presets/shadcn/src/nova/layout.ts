@@ -189,6 +189,11 @@ export function applyLayout({ set, sized, recipes }: NovaPatch) {
     gridTemplateColumns: "minmax(0,1fr)",
     gap: 0,
     boxShadow: "0 4px 12px rgb(0 0 0 / 10%)",
+    transitionProperty:
+      "transform,opacity,height,inline-size,inset-inline-end,box-shadow",
+    transitionDuration: "400ms,400ms,400ms,400ms,400ms,200ms",
+    transitionTimingFunction: "ease",
+    _reducedMotion: { transition: "none" },
     "&[data-type=success]": {
       borderInlineStart: "1px solid {colors.hairline}",
     },
@@ -203,6 +208,25 @@ export function applyLayout({ set, sized, recipes }: NovaPatch) {
     "&[data-rd-toast-tone=info]::before": glyph(
       "M12 16v-4 M12 8h.01 M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20",
     ),
+  })
+  // Collapse the presentation, without changing Kit's natural-height
+  // measurements or its native expanded offsets. The inline height:auto
+  // measurement still wins over the collapsed CSS height.
+  set("toast", "region", {
+    "@media (min-width: 601px)": {
+      bottom: "max(env(safe-area-inset-bottom,0px),24px) !important",
+      insetInlineEnd: "calc(env(safe-area-inset-right,0px) + 24px) !important",
+    },
+    "&:not([data-rd-toast-expanded]):not(:focus-within) [data-scope=toast][data-part=root][data-sibling][data-mounted][data-state=open]":
+      {
+        transform:
+          "translateY(calc(-14px * var(--index) - var(--first-height) * 0.025 * var(--index)))",
+        inlineSize: "calc(100% - 5% * var(--index))",
+        insetInlineEnd: "calc(2.5% * var(--index))",
+        height: "calc(var(--first-height) * (1 - 0.05 * var(--index)))",
+        "& > :not([data-ghost])": { opacity: 0, pointerEvents: "none" },
+        "&::before": { opacity: 0 },
+      },
   })
   sized("toast", "md", "region", {
     inlineSize: "min(356px,calc(100vw - 2rem))",
