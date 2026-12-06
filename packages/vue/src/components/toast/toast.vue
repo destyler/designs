@@ -21,7 +21,7 @@ watch([()=>props.rootRef,host],([callback,node],_,onCleanup)=>{const cleanup=att
   <div :class="readyRoot.className" v-bind="{ ...readyRoot.attributes, ...resolveRecipeApi('toast', { size: props.size }) }" ref="host">
     <Toaster :class="resolveSlotClass(props.slotProps, 'region')" :toaster="toaster" :aria-label="validateAccessibleText(label, 'Toast', 'label')" :aria-atomic="false">
       <template #default="{ id, meta }">
-        <Primitive.Root :class="resolveSlotClass(props.slotProps, 'root')" role="group" :aria-atomic="false" :tabindex="-1"
+        <Primitive.Root :class="resolveSlotClass(props.slotProps, 'root')" :data-rd-toast-tone="toastMessageView(id, meta).tone" role="group" :aria-atomic="false" :tabindex="-1"
           :aria-labelledby="toastMessageView(id, meta).titleId" :aria-describedby="toastMessageView(id, meta).descriptionId">
           <div data-rd-slot="toast-body" :class="resolveSlotClass(props.slotProps, 'body')">
             <Primitive.Title :class="resolveSlotClass(props.slotProps, 'title')">{{ toastMessageView(id, meta).title }}</Primitive.Title>

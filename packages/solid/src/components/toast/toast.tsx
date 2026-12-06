@@ -19,7 +19,7 @@ export function Toast(props: ToastProps) {
     <Toaster class={resolveSlotClass(props.slotProps, 'region')} toaster={toaster} aria-label={validateAccessibleText(props.label ?? 'Notifications', 'Toast', 'label')} aria-atomic={false}>
       {options => {
         const message = toastMessageView(options().id, options().meta)
-        return <Primitive.Root class={resolveSlotClass(props.slotProps, 'root')} role="group" aria-atomic={false} tabIndex={-1}
+        return <Primitive.Root class={resolveSlotClass(props.slotProps, 'root')} data-rd-toast-tone={message.tone} role="group" aria-atomic={false} tabIndex={-1}
           aria-labelledby={message.titleId} aria-describedby={message.descriptionId}>
           <div data-rd-slot="toast-body" class={resolveSlotClass(props.slotProps, 'body')}>
             <Primitive.Title class={resolveSlotClass(props.slotProps, 'title')}>{message.title}</Primitive.Title>

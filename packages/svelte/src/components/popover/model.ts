@@ -18,6 +18,7 @@ export function popoverText(
 }
 
 export const popoverPositioning = {
-  placement: "bottom-start",
+  placement: "bottom",
   gutter: 4,
+  overflowPadding: 5,
 } as const

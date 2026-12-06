@@ -19,7 +19,7 @@ import type { ToastProps } from './types.js'
   <Toaster class={resolveSlotClass(slotProps, 'region')} {toaster} aria-label={validateAccessibleText(label, 'Toast', 'label')} aria-atomic={false}>
     {#snippet children(options)}
       {@const message = toastMessageView(options().id, options().meta)}
-      <Primitive.Root class={resolveSlotClass(slotProps, 'root')} role="group" aria-atomic={false} tabindex={-1}
+      <Primitive.Root class={resolveSlotClass(slotProps, 'root')} data-rd-toast-tone={message.tone} role="group" aria-atomic={false} tabindex={-1}
         aria-labelledby={message.titleId} aria-describedby={message.descriptionId}>
         <div data-rd-slot="toast-body" class={resolveSlotClass(slotProps, 'body')}>
           <Primitive.Title class={resolveSlotClass(slotProps, 'title')}>{message.title}</Primitive.Title>

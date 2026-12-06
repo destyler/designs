@@ -40,7 +40,7 @@ export function applyOverlays({ set, sized }: NovaPatch) {
   set("hover-card", "trigger", {
     color: "{colors.foreground}",
     textDecoration: "none",
-    _hover: { textDecoration: "underline" },
+    _hover: { textDecoration: "none" },
   })
   set("fieldset", "root", { padding: 0 })
   for (const size of controlSizes) sized("fieldset", size, "root", { p: 0 })
@@ -170,6 +170,7 @@ export function applyOverlays({ set, sized }: NovaPatch) {
     margin: 0,
   })
   set("hover-card", "content", { gap: 0, lineHeight: "20px" })
+  set("hover-card", "description", { color: "{colors.popoverForeground}" })
   set("popover", "description", {
     margin: "-8px 0 0",
     lineHeight: "20px",

@@ -43,6 +43,7 @@ const families: Record<Group, string[]> = {
 }
 type Engine = "upstream" | "ready"
 const wait = (node: Locator) => node.waitFor({ state: "visible" })
+const widthOf = (page: Page) => page.viewportSize()?.width ?? 0
 async function changed(predicate: () => Promise<boolean>, message: string) {
   for (let i = 0; i < 40; i++) {
     if (await predicate()) return
@@ -220,6 +221,17 @@ async function auditState(
       const pop = part("popover-content", "popover", "content")
       await wait(pop)
       await capture("open")
+      const anchor = await button("Preferences").boundingBox()
+      const box = await pop.boundingBox()
+      assert.ok(
+        anchor && box && Math.abs(box.y - anchor.y - anchor.height - 4) < 2,
+        "Popover default bottom gap",
+      )
+      if (!original)
+        assert.ok(
+          box.x >= 4 && box.x + box.width <= widthOf(page) - 4,
+          "Popover stays inside viewport",
+        )
       await escape(pop)
       break
     }
@@ -239,6 +251,12 @@ async function auditState(
       const tip = part("tooltip-content", "tooltip", "content")
       await wait(tip)
       await capture("hover")
+      const anchor = await button("Archive").boundingBox()
+      const box = await tip.boundingBox()
+      assert.ok(
+        anchor && box && Math.abs(anchor.y - box.y - box.height - 4) < 2,
+        "Tooltip default top gap",
+      )
       await page.mouse.move(0, 0)
       await tip.waitFor({ state: "hidden" })
       break
@@ -440,6 +458,25 @@ async function auditState(
       await click(button("Show notification"))
       await wait(page.getByText("Settings saved", { exact: true }))
       await capture("open")
+      await click(button("Show success"))
+      await wait(page.getByText("Saved successfully", { exact: true }))
+      await capture("success")
+      await click(button("Show info"))
+      await wait(page.getByText("Information", { exact: true }))
+      await capture("stacked-info")
+      if (!original) {
+        for (const tone of ["success", "info"]) {
+          const toast = page.locator('[data-rd-toast-tone="' + tone + '"]')
+          assert.equal(await toast.count(), 1)
+          assert.notEqual(
+            await toast.evaluate(
+              (e) => getComputedStyle(e, "::before").maskImage,
+            ),
+            "none",
+          )
+        }
+        assert.equal(await page.locator("[data-rd-toast-tone]").count(), 2)
+      }
       break
     }
     default:

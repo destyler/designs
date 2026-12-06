@@ -21,13 +21,13 @@ type ToastHost = {
 function readyToastOptions({
   title,
   description,
-  tone = "info",
+  tone,
   duration = 6000,
 }: ToastMessage) {
   validateAccessibleText(title, "Toast", "title")
   if (description !== undefined)
     validateAccessibleText(description, "Toast", "description")
-  if (tone !== "info" && tone !== "success")
+  if (tone !== undefined && tone !== "info" && tone !== "success")
     throw new Error("Ready Toast: tone must be info or success.")
   if (!Number.isSafeInteger(duration) || duration < 1000 || duration > 30_000) {
     throw new RangeError(
@@ -35,7 +35,7 @@ function readyToastOptions({
     )
   }
   // Text metadata works across React/Vue/Solid nodes and Svelte Snippet types.
-  return { type: tone, duration, meta: { title, description } }
+  return { type: tone ?? "info", duration, meta: { title, description, tone } }
 }
 
 export function createToastController(): ToastController {
@@ -155,6 +155,10 @@ export function toastMessageView(
   return {
     title,
     description,
+    tone:
+      metadata?.tone === "success" || metadata?.tone === "info"
+        ? metadata.tone
+        : undefined,
     titleId: `toast:${id}:title`,
     descriptionId: description ? `toast:${id}:description` : undefined,
     closeLabel: `Dismiss ${title}`,

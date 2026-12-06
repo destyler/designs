@@ -189,6 +189,20 @@ export function applyLayout({ set, sized, recipes }: NovaPatch) {
     gridTemplateColumns: "minmax(0,1fr)",
     gap: 0,
     boxShadow: "0 4px 12px rgb(0 0 0 / 10%)",
+    "&[data-type=success]": {
+      borderInlineStart: "1px solid {colors.hairline}",
+    },
+    "&[data-rd-toast-tone]": {
+      gridTemplateColumns: "16px minmax(0,1fr)",
+      alignItems: "center",
+      columnGap: "6px",
+    },
+    "&[data-rd-toast-tone=success]::before": glyph(
+      "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20 M9 12l2 2 4-4",
+    ),
+    "&[data-rd-toast-tone=info]::before": glyph(
+      "M12 16v-4 M12 8h.01 M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20",
+    ),
   })
   sized("toast", "md", "region", {
     inlineSize: "min(356px,calc(100vw - 2rem))",
@@ -200,18 +214,19 @@ export function applyLayout({ set, sized, recipes }: NovaPatch) {
   })
   set("toast", "title", {
     fontSize: "13px",
-    lineHeight: "18px",
+    lineHeight: "1.5",
     fontWeight: "medium",
   })
+  set("toast", "body", { display: "flex", flexDirection: "column", gap: "2px" })
   set("toast", "description", {
     fontSize: "13px",
-    lineHeight: "18px",
-    color: "{colors.popoverForeground}",
+    lineHeight: "1.4",
+    color: "{colors.toastDescription}",
   })
   set("toast", "closeTrigger", {
     position: "absolute",
-    insetBlockStart: "-10px",
-    insetInlineStart: "-10px",
+    insetBlockStart: "-9px",
+    insetInlineStart: "-9px",
     width: "24px",
     height: "24px",
     minInlineSize: "24px",

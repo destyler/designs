@@ -27,7 +27,7 @@ function App() {
     <section className="stretch"><Label htmlFor="standalone">Standalone label</Label><Input id="standalone"/></section>
     <section><Collapsible><CollapsibleTrigger render={<Button variant="outline"/>}>Advanced settings</CollapsibleTrigger><CollapsibleContent>Advanced content</CollapsibleContent></Collapsible></section>
     <section className="stretch"><AspectRatio ratio={16/9}><div className="aspect-content">16:9</div></AspectRatio></section>
-    <section><Button onClick={()=>toast("Settings saved",{description:"Your workspace is ready.",duration:30000})}>Show notification</Button><Toaster position="bottom-right" theme={matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"} closeButton/></section>
+    <section><Button onClick={()=>toast("Settings saved",{description:"Your workspace is ready.",duration:30000})}>Show notification</Button><Button onClick={()=>toast.success("Saved successfully",{description:"Your workspace is ready.",duration:30000})}>Show success</Button><Button onClick={()=>toast.info("Information",{duration:30000})}>Show info</Button><Toaster position="bottom-right" theme={matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"} closeButton/></section>
   </main>
 }
 createRoot(document.getElementById("app")!).render(<App/>)
