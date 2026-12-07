@@ -1,29 +1,12 @@
-import type { Preset, RecipePatch, Style, TokenTree } from "@destyler-ui/system"
-import { applyControls } from "./nova/controls.js"
-import { applyCollections } from "./nova/collections.js"
-import { applyOverlays } from "./nova/overlays.js"
-import { applyLayout } from "./nova/layout.js"
-import { applyExtensions } from "./nova/extensions.js"
+import { applyComponentNovaStyles } from "./components/index.js"
+import type { Preset, SlotStyles, Style, TokenTree } from "@destyler-ui/system"
 /** Current official Base Nova source mapping.
  * No Tailwind/Base UI runtime is required by Destyler consumers.
  * The existing New York reference remains available as an explicit style.
  */
 export function applyNovaStyles(preset: Preset): Preset {
   const theme = preset.theme!
-  const recipes = structuredClone(theme.slotRecipes!)
-  theme.slotRecipes = recipes
-  const set = (family: string, slot: string, values: Style) => {
-    const recipe = recipes[family]
-    recipe.base = {
-      ...recipe.base,
-      [slot]: { ...recipe.base?.[slot], ...values },
-    }
-  }
-  const sized = (family: string, size: string, slot: string, values: Style) => {
-    const recipe: RecipePatch = recipes[family]
-    const styles = recipe.variants!.size![size]
-    styles[slot] = { ...styles[slot], ...values }
-  }
+  const recipes = theme.slotRecipes!
 
   // Values from the official documentation globals.css, not the older Zinc theme.
   const light: TokenTree = {
@@ -103,12 +86,7 @@ export function applyNovaStyles(preset: Preset): Preset {
       progressTrack: { sm: "3px", md: "4px", lg: "6px" },
     },
   }
-  const patch = { recipes, set, sized }
-  applyControls(patch)
-  applyCollections(patch)
-  applyOverlays(patch)
-  applyLayout(patch)
-  applyExtensions(patch)
+  applyComponentNovaStyles(recipes)
   // Tailwind v4 applies hover only to devices whose primary pointer supports it.
   // Transform built-in Nova recipes, not consumer overrides or System conditions.
   const visited = new WeakSet<Style>()
@@ -137,7 +115,7 @@ export function applyNovaStyles(preset: Preset): Preset {
       recipe.base,
       ...Object.values(recipe.variants ?? {}).flatMap(Object.values),
       ...(recipe.compoundVariants ?? []).map((variant) => variant.css),
-    ]) {
+    ] as (SlotStyles | undefined)[]) {
       for (const style of Object.values(slots ?? {}))
         if (style) gateHover(style)
     }
