@@ -13,6 +13,10 @@ import {
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
 const root = fileURLToPath(new URL("../", import.meta.url))
+const preset = process.argv[2]?.replace(/^--preset=/, "") ?? "shadcn"
+if (!["shadcn", "element-plus"].includes(preset))
+  throw Error("Expected --preset=shadcn or --preset=element-plus")
+const selectedStyles = ["@destyler-ui/system", "@destyler-ui/preset-" + preset]
 const packages = JSON.parse(
   await readFile(join(root, "artifacts/ui-packages/results.json"), "utf8"),
 )
@@ -20,9 +24,17 @@ execFileSync("npm", ["run", "pack:system"], { cwd: root, stdio: "inherit" })
 const stylePackages = JSON.parse(
   await readFile(join(root, "artifacts/system-packages/results.json"), "utf8"),
 )
-const target = await mkdtemp("/tmp/destyler-ui-consumers-")
+const target = await mkdtemp("/tmp/destyler-ui-consumers-" + preset + "-")
 console.log("UI consumer evidence:", target)
-await writeFile(join(root, "artifacts/ui-consumer-evidence.txt"), target + "\n")
+await writeFile(
+  join(
+    root,
+    preset === "shadcn"
+      ? "artifacts/ui-consumer-evidence.txt"
+      : "artifacts/ui-consumer-element-plus-evidence.txt",
+  ),
+  target + "\n",
+)
 const results = []
 const run = (command, args, cwd) =>
   execFileSync(command, args, {
@@ -44,6 +56,7 @@ for (const pack of packages) {
       cwd,
       archive,
       "--ui",
+      "--preset=" + preset,
     ],
     root,
   )
@@ -60,12 +73,14 @@ for (const pack of packages) {
         .sort(),
       [
         `node_modules/${name}`,
-        "node_modules/@destyler-ui/preset-shadcn",
-        "node_modules/@destyler-ui/system",
+        ...selectedStyles.map((style) => "node_modules/" + style),
       ].sort(),
     )
-    for (const style of stylePackages) {
-      const installed = lock.packages["node_modules/" + style.name]
+    for (const name of selectedStyles) {
+      const style = stylePackages.find((style) => style.name === name)
+      assert.ok(style, name + " missing from packed style inventory")
+      const installed = lock.packages["node_modules/" + name]
+      assert.ok(installed, name + " missing from consumer lockfile")
       assert.equal(installed.integrity, style.integrity)
       assert.match(installed.resolved, /^file:/)
     }
@@ -235,6 +250,7 @@ void [Checkbox,Select,Dialog,check,focus,component,invalid,subpath]
       ),
     )
   results.push({
+    preset,
     framework,
     name,
     integrity,

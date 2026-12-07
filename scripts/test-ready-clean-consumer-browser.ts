@@ -63,6 +63,22 @@ try {
       await page.goto("http://127.0.0.1:" + server.address().port + "/")
       const trigger = page.locator(".workspace-trigger")
       await trigger.waitFor()
+      const selectedPreset = results.find(
+        (result) => result.framework === framework,
+      )?.preset
+      if (selectedPreset === "element-plus") {
+        assert.equal(
+          await page
+            .locator("html")
+            .evaluate((node) =>
+              getComputedStyle(node)
+                .getPropertyValue("--rd-system-colors--primary")
+                .trim(),
+            ),
+          "#409eff",
+        )
+      }
+
       assert.match(await trigger.textContent(), /Studio/)
       assert.equal(
         await trigger.evaluate((e) => getComputedStyle(e).borderRadius),

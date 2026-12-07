@@ -155,10 +155,14 @@ jobs:
         run: npm run build:ui
       - name: Verify isolated installs, frozen locks, types, builds and SSR
         run: npm run test:ui:consumers
+      - name: Verify independent Element Plus consumer installs and builds
+        run: node scripts/verify-ui-consumers.ts --preset=element-plus
       - name: Install Chromium for Playwright
         run: npx --no-install playwright install --with-deps --only-shell chromium
       - name: Verify independent consumers in Chromium
-        run: node scripts/test-ready-clean-consumer-browser.ts "$(cat artifacts/ui-consumer-evidence.txt)"
+        run: |
+          node scripts/test-ready-clean-consumer-browser.ts "$(cat artifacts/ui-consumer-evidence.txt)"
+          node scripts/test-ready-clean-consumer-browser.ts "$(cat artifacts/ui-consumer-element-plus-evidence.txt)"
       - name: Save the four private preview packages for review
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

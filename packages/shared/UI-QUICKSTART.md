@@ -33,10 +33,9 @@ export default defineConfig({ presets: [presetShadcn()] })
 
 Shadcn uses a single pinned visual style. For the same typography as the official site, optionally install `@fontsource-variable/geist` and import it in the application entry; or override `theme.tokens.fonts.body` in System. The preset never installs a font or default CSS by itself.
 
-To use Element Plus, install its local archive from the same pack command
-(`artifacts/system-packages/destyler-ui-preset-element-plus-0.0.0.tgz`)
-in the independent consumer and use `presetElementPlus()` from
-`@destyler-ui/preset-element-plus` instead of `presetShadcn()`.
+To use Element Plus, add `--preset=element-plus` after `--ui` when running
+the consumer generator. It selects the local Element Plus archive and creates
+a config using that preset instead of Shadcn.
 
 Add the [Vite, Webpack or Rspack plugin](../system/README.md). Import `virtual:destyler.css` once in the entry point.
 
