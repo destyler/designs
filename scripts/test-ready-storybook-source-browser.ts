@@ -376,7 +376,7 @@ try {
       .waitFor()
     const sw = canvas.locator('[data-scope="switch"][data-part="control"]')
     if ((await theme.getAttribute("data-rd-theme")) !== "default") {
-      await manager.getByRole("button", { name: /Shadcn color mode/ }).click()
+      await manager.getByRole("button", { name: /Color mode/ }).click()
       await manager.getByText("Light", { exact: true }).click()
       await canvas.locator('html[data-rd-theme="default"]').waitFor()
     }
@@ -434,9 +434,7 @@ try {
       await sw.evaluate((node) => parseFloat(getComputedStyle(node).width)),
       32,
     )
-    await manager
-      .getByRole("button", { name: /Shadcn color mode Dark/ })
-      .click()
+    await manager.getByRole("button", { name: /Color mode Dark/ }).click()
     await manager.getByText("Light", { exact: true }).click()
     await canvas.locator('html[data-rd-theme="default"]').waitFor()
     assert.equal(await trackColor(), normalTrack)
