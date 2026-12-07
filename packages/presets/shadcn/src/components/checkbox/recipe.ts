@@ -1,5 +1,5 @@
 import type { Recipe } from "@destyler-ui/system"
-import { glyph } from "../../shared/glyph.js"
+import { glyph } from "../../shared/glyph"
 
 export const checkboxRecipe = {
   slots: ["root", "control", "indicator", "label", "description", "error"],

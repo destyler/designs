@@ -1,1 +1,1 @@
-export { aspectRatioRecipe } from "./recipe.js"
+export { aspectRatioRecipe } from "./recipe"

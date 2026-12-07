@@ -1,1 +1,1 @@
-export { popoverRecipe } from "./recipe.js"
+export { popoverRecipe } from "./recipe"

@@ -1,1 +1,1 @@
-export { toggleGroupRecipe } from "./recipe.js"
+export { toggleGroupRecipe } from "./recipe"

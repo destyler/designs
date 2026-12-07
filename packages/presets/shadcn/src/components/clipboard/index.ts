@@ -1,1 +1,1 @@
-export { clipboardRecipe } from "./recipe.js"
+export { clipboardRecipe } from "./recipe"

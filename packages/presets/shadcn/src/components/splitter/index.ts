@@ -1,1 +1,1 @@
-export { splitterRecipe } from "./recipe.js"
+export { splitterRecipe } from "./recipe"

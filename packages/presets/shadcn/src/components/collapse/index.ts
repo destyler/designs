@@ -1,1 +1,1 @@
-export { collapseRecipe } from "./recipe.js"
+export { collapseRecipe } from "./recipe"

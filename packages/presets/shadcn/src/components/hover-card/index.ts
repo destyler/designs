@@ -1,1 +1,1 @@
-export { hoverCardRecipe } from "./recipe.js"
+export { hoverCardRecipe } from "./recipe"

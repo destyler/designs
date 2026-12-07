@@ -60,6 +60,20 @@ test("every Shadcn recipe owns a component directory and independent instances",
   )
   assert.equal(presetShadcn.length, 0)
 })
+test("Shadcn TypeScript source uses extensionless relative imports", () => {
+  const source = new URL("../packages/presets/shadcn/src/", import.meta.url)
+  for (const path of readdirSync(source, {
+    recursive: true,
+    encoding: "utf8",
+  })) {
+    if (!path.endsWith(".ts")) continue
+    assert.doesNotMatch(
+      readFileSync(new URL(path, source), "utf8"),
+      /(?:from\s+|import\s*\(\s*)["']\.{1,2}\/[^"']+\.(?:[cm]?js|[cm]?ts)["']/,
+      path,
+    )
+  }
+})
 test("Shadcn preserves the pinned theme geometry and user token overrides", () => {
   const preset = presetShadcn()
   assert.equal(preset.theme!.tokens!.sizes.dialog.md, "384px")

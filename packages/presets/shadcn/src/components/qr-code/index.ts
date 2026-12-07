@@ -1,1 +1,1 @@
-export { qrCodeRecipe } from "./recipe.js"
+export { qrCodeRecipe } from "./recipe"

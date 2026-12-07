@@ -1,1 +1,1 @@
-export { carouselRecipe } from "./recipe.js"
+export { carouselRecipe } from "./recipe"

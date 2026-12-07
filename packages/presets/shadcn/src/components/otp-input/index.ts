@@ -1,1 +1,1 @@
-export { otpInputRecipe } from "./recipe.js"
+export { otpInputRecipe } from "./recipe"

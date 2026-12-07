@@ -1,1 +1,1 @@
-export { numberInputRecipe } from "./recipe.js"
+export { numberInputRecipe } from "./recipe"

@@ -1,1 +1,1 @@
-export { fieldsetRecipe } from "./recipe.js"
+export { fieldsetRecipe } from "./recipe"

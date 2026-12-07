@@ -1,1 +1,1 @@
-export { calendarRecipe } from "./recipe.js"
+export { calendarRecipe } from "./recipe"

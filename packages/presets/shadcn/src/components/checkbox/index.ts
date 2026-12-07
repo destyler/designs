@@ -1,1 +1,1 @@
-export { checkboxRecipe } from "./recipe.js"
+export { checkboxRecipe } from "./recipe"

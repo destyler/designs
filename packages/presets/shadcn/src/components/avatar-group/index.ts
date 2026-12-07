@@ -1,1 +1,1 @@
-export { avatarGroupRecipe } from "./recipe.js"
+export { avatarGroupRecipe } from "./recipe"

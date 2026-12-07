@@ -1,1 +1,1 @@
-export { toastRecipe } from "./recipe.js"
+export { toastRecipe } from "./recipe"

@@ -1,1 +1,1 @@
-export { colorPickerRecipe } from "./recipe.js"
+export { colorPickerRecipe } from "./recipe"

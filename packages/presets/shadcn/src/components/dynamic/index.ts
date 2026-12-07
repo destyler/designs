@@ -1,1 +1,1 @@
-export { dynamicRecipe } from "./recipe.js"
+export { dynamicRecipe } from "./recipe"

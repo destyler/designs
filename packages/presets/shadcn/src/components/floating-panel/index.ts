@@ -1,1 +1,1 @@
-export { floatingPanelRecipe } from "./recipe.js"
+export { floatingPanelRecipe } from "./recipe"

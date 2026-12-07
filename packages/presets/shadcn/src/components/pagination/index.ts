@@ -1,1 +1,1 @@
-export { paginationRecipe } from "./recipe.js"
+export { paginationRecipe } from "./recipe"

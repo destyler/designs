@@ -1,7 +1,7 @@
 import type { Preset } from "@destyler-ui/system"
 import { readyRecipeContracts } from "@destyler-ui/system"
-import { recipes } from "./components/index.js"
-import { tokens, semanticTokens, modes } from "./tokens.js"
+import { recipes } from "./components/index"
+import { tokens, semanticTokens, modes } from "./tokens"
 
 export function createShadcnTheme(): Preset {
   return {

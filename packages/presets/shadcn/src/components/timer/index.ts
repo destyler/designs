@@ -1,1 +1,1 @@
-export { timerRecipe } from "./recipe.js"
+export { timerRecipe } from "./recipe"

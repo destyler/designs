@@ -1,1 +1,1 @@
-export { scrollAreaRecipe } from "./recipe.js"
+export { scrollAreaRecipe } from "./recipe"

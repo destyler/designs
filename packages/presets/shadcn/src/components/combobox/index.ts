@@ -1,1 +1,1 @@
-export { comboboxRecipe } from "./recipe.js"
+export { comboboxRecipe } from "./recipe"

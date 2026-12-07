@@ -1,1 +1,1 @@
-export { radioGroupRecipe } from "./recipe.js"
+export { radioGroupRecipe } from "./recipe"
