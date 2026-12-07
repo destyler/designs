@@ -79,16 +79,16 @@ jobs:
       - name: Install Chromium for Playwright
         id: browser
         run: npx --no-install playwright install --with-deps --only-shell chromium
-      - name: Compare legacy New York and current Base Nova source styles
-        run: node scripts/test-shadcn-source-parity.ts && node scripts/test-shadcn-source-parity.ts --nova
+      - name: Compare pinned shadcn source styles
+        run: node scripts/test-shadcn-source-parity.ts
       - name: Render actual pinned Base Nova source alongside Destyler
         run: |
-          node scripts/test-shadcn-real-reference.ts test/fixtures/shadcn-nova-reference/registry --nova
-          node scripts/test-shadcn-real-reference.ts test/fixtures/shadcn-nova-reference/registry --nova --extended
-          node scripts/test-shadcn-real-reference.ts test/fixtures/shadcn-nova-reference/registry --nova --overlays
-          node scripts/test-shadcn-real-reference.ts test/fixtures/shadcn-nova-reference/registry --nova --layout
-          node scripts/test-shadcn-real-reference.ts test/fixtures/shadcn-nova-reference/registry --nova --states
-          node scripts/test-shadcn-real-reference.ts test/fixtures/shadcn-nova-reference/registry --nova --layout --audit --audit-family=Toast
+          node scripts/test-shadcn-real-reference.ts test/fixtures/shadcn-nova-reference/registry
+          node scripts/test-shadcn-real-reference.ts test/fixtures/shadcn-nova-reference/registry --extended
+          node scripts/test-shadcn-real-reference.ts test/fixtures/shadcn-nova-reference/registry --overlays
+          node scripts/test-shadcn-real-reference.ts test/fixtures/shadcn-nova-reference/registry --layout
+          node scripts/test-shadcn-real-reference.ts test/fixtures/shadcn-nova-reference/registry --states
+          node scripts/test-shadcn-real-reference.ts test/fixtures/shadcn-nova-reference/registry --layout --audit --audit-family=Toast
       - name: Verify independent Base Nova extension designs
         run: node scripts/test-shadcn-extension-design.ts
       - name: Verify Avatar group, badge and Carousel indicators
@@ -111,7 +111,7 @@ jobs:
       - name: Verify native UnoCSS and Tailwind plugins
         run: npm run test:css-plugins && npm run test:css-plugins:browser
       - name: Verify all 184 native catalog components with generated preset only
-        run: node scripts/test-system-catalog-browser.ts && node scripts/test-system-catalog-browser.ts --nova
+        run: node scripts/test-system-catalog-browser.ts
       - name: Verify internal React composition and packed public API
         run: node scripts/test-react-compound-browser.ts
       - name: Verify Vite, Webpack and Rspack integration builds and watch mode

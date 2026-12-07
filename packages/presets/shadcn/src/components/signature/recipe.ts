@@ -1,5 +1,4 @@
 import type { Recipe } from "@destyler-ui/system"
-import { focus, disabled, button, muted, height } from "../../shared/overlay.js"
 
 export const signatureRecipe = {
   slots: [
@@ -16,11 +15,13 @@ export const signatureRecipe = {
   ],
   base: {
     root: { display: "grid", gap: "{spacing.sm}", minInlineSize: 0 },
-    label: {
+    label: { fontSize: "{fontSizes.md}", fontWeight: "{fontWeights.semibold}" },
+    hint: {
+      color: "{colors.secondary}",
       fontSize: "{fontSizes.md}",
-      fontWeight: "{fontWeights.semibold}",
+      lineHeight: "{lineHeights.normal}",
+      margin: 0,
     },
-    hint: { ...muted, margin: 0 },
     control: {
       position: "relative",
       boxSizing: "border-box",
@@ -35,6 +36,7 @@ export const signatureRecipe = {
         cursor: "not-allowed",
         touchAction: "auto !important",
       },
+      rounded: "lg",
     },
     guide: {
       position: "absolute",
@@ -52,25 +54,89 @@ export const signatureRecipe = {
       justifyContent: "space-between",
       gap: "{spacing.sm}",
     },
-    status: { ...muted, margin: 0 },
-    clearTrigger: button,
+    status: {
+      color: "{colors.secondary}",
+      fontSize: "{fontSizes.md}",
+      lineHeight: "{lineHeights.normal}",
+      margin: 0,
+    },
+    clearTrigger: {
+      boxSizing: "border-box",
+      display: "inline-flex",
+      alignItems: "center",
+      justifyContent: "center",
+      minWidth: 0,
+      maxWidth: "100%",
+      border: "1px solid {colors.outlineButtonBorder}",
+      borderRadius: "{radii.lg}",
+      boxShadow: "none",
+      background: "{colors.surface}",
+      color: "{colors.foreground}",
+      paddingInline: "{spacing.md}",
+      paddingBlock: "{spacing.xs}",
+      cursor: "pointer",
+      fontWeight: "medium",
+      fontFamily: "{fonts.body}",
+      overflowWrap: "anywhere",
+      _focusVisible: {
+        outline: "2px solid transparent",
+        outlineOffset: "2px",
+        borderColor: "{colors.ring}",
+        boxShadow: "0 0 0 3px {colors.ringHalf}",
+        _forcedColors: { outline: "2px solid Highlight", boxShadow: "none" },
+      },
+      _disabled: { opacity: "{opacity.disabled}", cursor: "not-allowed" },
+      gap: "6px",
+      backgroundColor: "{colors.outlineButtonSurface}",
+      padding: "0 10px",
+      fontSize: "{fontSizes.md}",
+      lineHeight: "20px",
+      whiteSpace: "nowrap",
+      "&[aria-expanded=true]": {
+        backgroundColor: "{colors.outlineButtonExpanded}",
+        color: "{colors.foreground}",
+      },
+      borderColor: "{colors.outlineButtonBorder}",
+      shadow: "none",
+      "@media (hover: hover)": {
+        _hover: {
+          backgroundColor: "{colors.outlineButtonHover}",
+          color: "{colors.foreground}",
+        },
+      },
+    },
   },
   variants: {
     size: {
       sm: {
         root: { inlineSize: "min(24rem, 100%)" },
         control: { blockSize: "9rem" },
-        clearTrigger: height("sm"),
+        clearTrigger: {
+          minBlockSize: "{sizes.control.sm}",
+          fontSize: "0.8rem",
+          minHeight: "{sizes.control.sm}",
+          height: "{sizes.control.sm}",
+        },
       },
       md: {
         root: { inlineSize: "min(32rem, 100%)" },
         control: { blockSize: "12rem" },
-        clearTrigger: height("md"),
+        clearTrigger: {
+          minBlockSize: "{sizes.control.md}",
+          fontSize: "{fontSizes.md}",
+          minHeight: "{sizes.control.md}",
+          height: "{sizes.control.md}",
+        },
       },
       lg: {
         root: { inlineSize: "min(40rem, 100%)" },
         control: { blockSize: "15rem" },
-        clearTrigger: height("lg"),
+        clearTrigger: {
+          minBlockSize: "{sizes.control.lg}",
+          fontSize: "{fontSizes.md}",
+          minHeight: "{sizes.control.lg}",
+          height: "{sizes.control.lg}",
+        },
       },
     },
   },

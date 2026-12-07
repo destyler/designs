@@ -1,13 +1,5 @@
 import type { Recipe } from "@destyler-ui/system"
-import {
-  foreground,
-  surface,
-  border,
-  radius,
-  focus,
-  disabled,
-  button,
-} from "../../shared/collection.js"
+import { glyph } from "../../shared/glyph.js"
 
 export const collapseRecipe = {
   slots: [
@@ -19,39 +11,70 @@ export const collapseRecipe = {
     "heading",
   ],
   base: {
-    root: { minWidth: 0, color: foreground, fontFamily: "{fonts.body}" },
-    item: { borderBottom: border, "&:last-child": { borderBottom: 0 } },
+    root: {
+      minWidth: 0,
+      color: "{colors.foreground}",
+      fontFamily: "{fonts.body}",
+    },
+    item: {
+      borderBottom: "1px solid {colors.hairline}",
+      "&:last-child": { borderBottom: 0 },
+    },
     heading: { margin: 0 },
     itemTrigger: {
-      ...button,
-      width: "100%",
+      boxSizing: "border-box",
       display: "flex",
-      justifyContent: "space-between",
-      gap: "{spacing.4}",
       alignItems: "flex-start",
-      padding: "16px 0",
-      border: 0,
-      borderRadius: radius,
+      justifyContent: "space-between",
+      minHeight: "{sizes.control.md}",
+      border: "1px solid transparent",
+      borderRadius: "{radii.lg}",
       boxShadow: "none",
+      backgroundColor: "transparent",
+      color: "{colors.foreground}",
+      paddingInline: "{spacing.3}",
+      font: "inherit",
+      cursor: "pointer",
+      overflowWrap: "anywhere",
+      _focusVisible: {
+        outline: "2px solid transparent",
+        outlineOffset: "2px",
+        borderColor: "{colors.ring}",
+        boxShadow: "0 0 0 3px {colors.ringHalf}",
+        _forcedColors: { outline: "2px solid Highlight", boxShadow: "none" },
+      },
+      _disabled: { opacity: "{opacity.disabled}", cursor: "not-allowed" },
+      width: "100%",
+      gap: "normal",
+      padding: "10px 0",
       transitionProperty: "all",
       transitionDuration: "150ms",
       lineHeight: "20px",
-      backgroundColor: "transparent",
       fontWeight: "{fontWeights.medium}",
       textAlign: "start",
-      "&:not([data-disabled],:disabled):hover": {
-        textDecoration: "underline",
-        backgroundColor: "transparent",
+      "@media (hover: hover)": {
+        "&:not(:disabled,[data-disabled],[aria-disabled=true]):hover": {
+          backgroundColor: "{colors.highlight}",
+        },
+        "&:not([data-disabled],:disabled):hover": {
+          textDecoration: "underline",
+          backgroundColor: "transparent",
+        },
       },
     },
     itemIndicator: {
       flexShrink: 0,
       "&[data-state=open]": { transform: "rotate(180deg)" },
+      color: "secondary",
+      width: "16px",
+      height: "16px",
+      fontSize: 0,
+      display: "grid",
+      placeItems: "center",
+      lineHeight: 0,
+      "&::after": { ...glyph("m6 9 6 6 6-6") },
     },
-    itemContent: {
-      padding: "{spacing.1} {spacing.1} {spacing.3}",
-      overflowWrap: "anywhere",
-    },
+    itemContent: { padding: "0 0 10px", overflowWrap: "anywhere" },
   },
   variants: {
     size: {

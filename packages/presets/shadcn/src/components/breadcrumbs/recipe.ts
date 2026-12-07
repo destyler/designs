@@ -1,14 +1,9 @@
 import type { Recipe } from "@destyler-ui/system"
-import { focusRing } from "../../shared/layout.js"
 
 export const breadcrumbsRecipe = {
   slots: ["root", "list", "item", "separator", "link"],
   base: {
-    root: {
-      minInlineSize: 0,
-      fontFamily: "{fonts.body}",
-      color: "secondary",
-    },
+    root: { minInlineSize: 0, fontFamily: "{fonts.body}", color: "secondary" },
     list: {
       display: "flex",
       flexWrap: "wrap",
@@ -17,13 +12,13 @@ export const breadcrumbsRecipe = {
       margin: 0,
       padding: 0,
       gap: "6px",
-      "@media (min-width: 640px)": { gap: "10px" },
+      "@media (min-width: 640px)": { gap: "6px" },
     },
     item: {
       display: "inline-flex",
       minInlineSize: 0,
       alignItems: "center",
-      gap: "6px",
+      gap: "4px",
     },
     link: {
       overflowWrap: "anywhere",
@@ -32,13 +27,17 @@ export const breadcrumbsRecipe = {
       textUnderlineOffset: "0.15em",
       transitionProperty: "color",
       transitionDuration: "150ms",
-      _hover: { color: "foreground" },
-      _focusVisible: focusRing,
+      _focusVisible: {
+        outline: "1px solid {colors.ringHalf}",
+        outlineOffset: "2px",
+        _forcedColors: { outlineColor: "Highlight" },
+      },
       "&[data-current=page], &[aria-current=page]": {
         color: "foreground",
         fontWeight: "normal",
         textDecoration: "none",
       },
+      "@media (hover: hover)": { _hover: { color: "foreground" } },
     },
     separator: { color: "secondary" },
   },

@@ -467,7 +467,7 @@ try {
     await writeFile(
       join(tmp, "theme.css"),
       createSystem({
-        presets: [presetShadcn({ style: "nova" })],
+        presets: [presetShadcn()],
       }).generateCSS(),
     )
     await writeFile(

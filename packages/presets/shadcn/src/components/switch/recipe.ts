@@ -25,6 +25,21 @@ export const switchRecipe = {
           boxShadow: "none",
         },
       },
+      '&[data-invalid] [data-part="control"]': {
+        borderColor: "{colors.invalidBorder}",
+        boxShadow: "0 0 0 3px {colors.invalidRing}",
+        _forcedColors: { outline: "1px solid CanvasText", boxShadow: "none" },
+      },
+      '&:has(input[aria-invalid=true]) [data-part="control"]': {
+        borderColor: "{colors.invalidBorder}",
+        boxShadow: "0 0 0 3px {colors.invalidRing}",
+        _forcedColors: { outline: "1px solid CanvasText", boxShadow: "none" },
+      },
+      '&[data-invalid]:has(input:focus-visible) [data-part="control"]': {
+        borderColor: "{colors.invalidBorder}",
+        boxShadow: "0 0 0 3px {colors.invalidRing}",
+        _forcedColors: { outline: "2px solid Highlight", boxShadow: "none" },
+      },
     },
     control: {
       boxSizing: "border-box",
@@ -40,10 +55,8 @@ export const switchRecipe = {
       bg: "switchOff",
       _contrastMore: { backgroundColor: "{colors.zincOutline}" },
       _forcedColors: { transitionProperty: "none" },
-      _checked: {
-        bg: "primary",
-        borderColor: "primary",
-      },
+      _checked: { bg: "primary", borderColor: "primary" },
+      boxShadow: "none",
     },
     thumb: {
       flex: "none",
@@ -73,6 +86,7 @@ export const switchRecipe = {
       fontWeight: "medium",
       lineHeight: 1,
       userSelect: "none",
+      _invalid: { color: "{colors.destructive}" },
     },
     description: { textStyle: "helper", margin: "4px 0 0" },
     error: {
@@ -84,7 +98,7 @@ export const switchRecipe = {
   variants: {
     size: {
       sm: {
-        root: { minH: "checkRow.sm" },
+        root: { minH: 0 },
         control: {
           w: "switchTrack.sm",
           h: "switchHeight.sm",
@@ -95,7 +109,7 @@ export const switchRecipe = {
         label: { fontSize: "sm" },
       },
       md: {
-        root: { minH: "checkRow.md" },
+        root: { minH: 0 },
         control: {
           w: "switchTrack.md",
           h: "switchHeight.md",
@@ -106,7 +120,7 @@ export const switchRecipe = {
         label: { fontSize: "md" },
       },
       lg: {
-        root: { minH: "checkRow.lg" },
+        root: { minH: 0 },
         control: {
           w: "switchTrack.lg",
           h: "switchHeight.lg",

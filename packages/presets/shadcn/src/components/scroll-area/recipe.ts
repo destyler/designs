@@ -1,5 +1,4 @@
 import type { Recipe } from "@destyler-ui/system"
-import { focusRing } from "../../shared/layout.js"
 
 export const scrollAreaRecipe = {
   slots: ["root", "viewport", "content", "scrollbar", "thumb", "corner"],
@@ -11,6 +10,12 @@ export const scrollAreaRecipe = {
       border: 0,
       bg: "surface",
       color: "foreground",
+      "&:has([data-part=viewport]:focus-visible)": {
+        outline: "1px solid {colors.ringHalf}",
+        outlineOffset: 0,
+        boxShadow: "0 0 0 3px {colors.ringHalf}",
+        _forcedColors: { outlineColor: "Highlight", boxShadow: "none" },
+      },
     },
     viewport: {
       width: "100%",
@@ -19,11 +24,27 @@ export const scrollAreaRecipe = {
       transitionProperty: "color,box-shadow",
       transitionDuration: "150ms",
       overscrollBehavior: "contain",
-      _focusVisible: { ...focusRing, outlineOffset: "-3px" },
+      _focusVisible: { outline: "none", boxShadow: "none" },
+      outline: "none",
+      scrollbarWidth: "none !important",
+      "&::-webkit-scrollbar": { display: "none" },
     },
-    content: { p: "md" },
-    scrollbar: { display: "none" },
-    thumb: { display: "none" },
-    corner: { display: "none" },
+    content: { p: 0 },
+    scrollbar: {
+      display: "flex",
+      padding: "1px",
+      boxSizing: "border-box",
+      transitionProperty: "color,background-color",
+      transitionDuration: "150ms",
+      backgroundColor: "transparent",
+    },
+    thumb: {
+      display: "block",
+      backgroundColor: "{colors.hairline}",
+      border: "1px solid transparent",
+      backgroundClip: "padding-box",
+      borderRadius: "999px",
+    },
+    corner: { display: "block", backgroundColor: "transparent" },
   },
 } satisfies Recipe

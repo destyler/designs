@@ -99,7 +99,7 @@ export default defineConfig({
 })
 ```
 
-The optional shadcn preset defaults to the current official Base Nova style: 32 reference families and 13 Destyler extensions. New York remains an explicit style option. System is the only source of component CSS; neither framework packages nor presets export precompiled styles. System and Preset are private local packages as well.
+The optional shadcn preset uses a single shadcn visual style: 33 reference families and 13 Destyler extensions. System is the only source of component CSS; neither framework packages nor presets export precompiled styles. System and Preset are private local packages as well.
 
 ## Development
 

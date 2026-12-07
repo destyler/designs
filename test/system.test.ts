@@ -37,79 +37,50 @@ test("every Shadcn recipe owns a component directory and independent instances",
     .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name)
     .sort()
-  for (const style of ["nova", "new-york"] as const) {
-    const initial = presetShadcn({ style })
-    const recipes = initial.theme!.slotRecipes!
-    assert.deepEqual(Object.keys(recipes).sort(), directories)
-    assert.deepEqual(Object.keys(readyRecipeContracts).sort(), directories)
-    const expected = createSystem({ presets: [initial] }).generateCSS()
-    recipes.select.base!.trigger!.border = "99px solid red"
-    assert.equal(
-      createSystem({ presets: [presetShadcn({ style })] }).generateCSS(),
-      expected,
+  const initial = presetShadcn()
+  const recipes = initial.theme!.slotRecipes!
+  assert.deepEqual(Object.keys(recipes).sort(), directories)
+  assert.deepEqual(Object.keys(readyRecipeContracts).sort(), directories)
+  for (const family of directories) {
+    assert.deepEqual(
+      readdirSync(
+        new URL(
+          "../packages/presets/shadcn/src/components/" + family + "/",
+          import.meta.url,
+        ),
+      ).sort(),
+      ["index.ts", "recipe.ts"],
     )
   }
-})
-test("New York v4 uses the pinned upstream Zinc theme and control geometry", () => {
-  const preset = presetShadcn({ style: "new-york" })
-  const tokens = preset.theme.tokens
-  assert.equal(tokens.colors.ink, "oklch(0.141 0.005 285.823)")
-  assert.equal(tokens.colors.primaryInk, "oklch(0.21 0.006 285.885)")
-  assert.equal(tokens.colors.darkPrimary, "oklch(0.92 0.004 286.32)")
-  assert.equal(tokens.colors.zincDarkInput, "oklch(1 0 0 / 15%)")
-  assert.deepEqual(tokens.radii, {
-    xs: "4px",
-    sm: "6px",
-    md: "8px",
-    lg: "10px",
-    xl: "14px",
-  })
-  assert.equal(tokens.sizes.dialog.md, "32rem")
-  assert.equal(tokens.sizes.switchThumb.md, "16px")
-  const css = createSystem({ presets: [preset] }).generateCSS()
-  assert.match(
-    css,
-    /--rd-system-colors--primaryInk:oklch\(0\.21 0\.006 285\.885\)/,
+  const expected = createSystem({ presets: [initial] }).generateCSS()
+  recipes.select.base!.trigger!.border = "99px solid red"
+  assert.equal(
+    createSystem({ presets: [presetShadcn()] }).generateCSS(),
+    expected,
   )
-  assert.match(
-    css,
-    /--rd-system-colors--controlSurface:color-mix\(in oklch,var\(--rd-system-colors--input\) 30%,transparent\)/,
-  )
+  assert.equal(presetShadcn.length, 0)
 })
-test("Nova candidate preserves theme overrides and does not mutate New York", () => {
-  const legacy = createSystem({
-    presets: [presetShadcn({ style: "new-york" })],
-  }).generateCSS()
-  const nova = presetShadcn({ style: "nova" })
+test("Shadcn preserves the pinned theme geometry and user token overrides", () => {
+  const preset = presetShadcn()
+  assert.equal(preset.theme!.tokens!.sizes.dialog.md, "384px")
+  assert.equal(preset.theme!.tokens!.sizes.control.sm, "28px")
   const css = createSystem({
-    presets: [nova],
+    presets: [preset],
     theme: { tokens: { sizes: { control: { md: "46px" } } } },
   }).generateCSS()
   assert.match(css, /--rd-system-sizes--control--md:46px/)
   assert.match(css, /--rd-system-sizes--sliderThumb--md:12px/)
   assert.match(css, /--rd-system-colors--primary:oklch\(0% 0 0\)/)
-  assert.equal(
-    createSystem({
-      presets: [presetShadcn({ style: "new-york" })],
-    }).generateCSS(),
-    legacy,
-  )
-  assert.equal(
-    createSystem({ presets: [presetShadcn({ style: "nova" })] }).generateCSS(),
-    createSystem({ presets: [nova] }).generateCSS(),
-  )
 })
-test("Nova pointer hover does not activate on touch; keyboard and user styles remain independent", () => {
-  const nova = presetShadcn({ style: "nova" })
-  const legacy = presetShadcn({ style: "new-york" })
-  const styles = nova.theme.slotRecipes
+test("Shadcn pointer hover does not activate on touch; keyboard and user styles remain independent", () => {
+  const preset = presetShadcn()
+  const styles = preset.theme.slotRecipes
   assert.ok(styles.collapse.base.itemTrigger["@media (hover: hover)"])
   assert.equal(styles.collapse.base.itemTrigger._hover, undefined)
   assert.ok(styles.toggle.base.root["@media (hover: hover)"])
   assert.ok(styles.splitter.base.resizeTrigger._focusVisible)
-  assert.ok(legacy.theme.slotRecipes.toggle.base.root._hover)
   const css = createSystem({
-    presets: [nova],
+    presets: [preset],
     theme: {
       slotRecipes: {
         toggle: { base: { root: { "&:hover": { opacity: "0.9" } } } },

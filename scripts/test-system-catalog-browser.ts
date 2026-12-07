@@ -12,11 +12,7 @@ import { svelte } from "@sveltejs/vite-plugin-svelte"
 import Destyler from "../packages/system/dist/vite.js"
 import { presetShadcn } from "../packages/presets/shadcn/dist/index.js"
 import { readyRecipeContracts } from "../packages/system/dist/index.js"
-
-const nova = process.argv.includes("--nova")
-const root = resolve(
-  nova ? "artifacts/system-catalog-nova" : "artifacts/system-catalog",
-)
+const root = resolve("artifacts/system-catalog-nova")
 await mkdir(root, { recursive: true })
 await writeFile(
   join(root, "index.html"),
@@ -50,7 +46,7 @@ await build({
   base: "./",
   plugins: [
     Destyler({
-      presets: [presetShadcn({ style: nova ? "nova" : "new-york" })],
+      presets: [presetShadcn()],
     }),
     solid({
       include:

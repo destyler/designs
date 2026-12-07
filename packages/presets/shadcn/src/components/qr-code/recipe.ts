@@ -3,7 +3,6 @@ import type { Recipe } from "@destyler-ui/system"
 export const qrCodeRecipe = {
   slots: ["root", "frame", "pattern"],
   base: {
-    // Machine-readable QR contrast intentionally remains theme-independent.
     root: { minInlineSize: 0, maxInlineSize: "100%" },
     frame: {
       display: "block",

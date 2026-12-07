@@ -12,27 +12,19 @@ import {
   readyRecipeContracts,
 } from "../packages/system/dist/index.js"
 import { presetShadcn } from "../packages/presets/shadcn/dist/index.js"
-
-const nova = process.argv.includes("--nova")
 const snapshot = JSON.parse(
-  readFileSync(
-    nova
-      ? "packages/presets/shadcn/UPSTREAM-NOVA.json"
-      : "packages/presets/shadcn/UPSTREAM.json",
-    "utf8",
-  ),
+  readFileSync("packages/presets/shadcn/UPSTREAM-NOVA.json", "utf8"),
 )
 const classes = (file: string, slot: string) => {
   const source = snapshot.sources[file]
   if (slot === "@sonner-theme") return source.classes[0] ?? ""
-  if (nova && file === "progress" && slot === "progress")
-    slot = "progress-track"
-  if (nova && file === "combobox" && slot === "combobox-content")
+  if (file === "progress" && slot === "progress") slot = "progress-track"
+  if (file === "combobox" && slot === "combobox-content")
     return source.slots[slot][0].replace(
       "max-h-(--available-height)",
       "max-h-[min(252px,var(--available-height))]",
     )
-  if (nova && file === "carousel" && slot === "carousel-previous") {
+  if (file === "carousel" && slot === "carousel-previous") {
     const v = snapshot.sources.button.variantClasses.buttonVariants
     return [
       ...v.base.map((value: string) => value.replace(/\brounded-lg\b/g, "")),
@@ -562,7 +554,14 @@ const names: Record<string, keyof typeof readyRecipeContracts> = {
 const recipeFor = (file: string) =>
   names[file] ?? (file as keyof typeof readyRecipeContracts)
 const referenced = Object.entries(snapshot.components)
-  .filter(([, value]) => (value as { kind: string }).kind === "reference")
+  .filter(
+    ([, value]) =>
+      (
+        value as {
+          kind: string
+        }
+      ).kind === "reference",
+  )
   .map(([name]) => name)
   .sort()
 const compared = [
@@ -572,7 +571,7 @@ const compared = [
     "collapsible",
     // AvatarGroup/dot are measured using actual native adapters and the
     // pinned avatar-group source geometry in test-avatar-carousel-browser.ts.
-    ...(nova ? ["avatar-group"] : []),
+    "avatar-group",
   ]),
 ].sort()
 assert.deepEqual(
@@ -584,7 +583,7 @@ const variables = (obj: Record<string, string>) =>
   Object.entries(obj)
     .map(([name, value]) => "--" + name + ":" + value + ";")
     .join("")
-const { light, dark } = nova ? snapshot.siteTheme : snapshot.zinc.modes
+const { light, dark } = snapshot.siteTheme
 const colorKeys = [
   "background",
   "foreground",
@@ -611,7 +610,7 @@ const sourceCSS = await compile(
   ${radiusTheme}
   ${colorKeys.map((name) => "--color-" + name + ":var(--" + name + ");").join("")}
 }
-${nova ? readFileSync("test/fixtures/shadcn-nova-reference/upstream-tailwind.css", "utf8") + "@layer base { * { @apply border-border outline-ring/50; } body { @apply bg-background text-foreground; } }" : ""}
+${readFileSync("test/fixtures/shadcn-nova-reference/upstream-tailwind.css", "utf8") + "@layer base { * { @apply border-border outline-ring/50; } body { @apply bg-background text-foreground; } }"}
 :root {${variables(light)}}
 .dark {${variables(dark)}}`,
   { base: process.cwd(), onDependency: () => {} },
@@ -620,7 +619,7 @@ const native = sourceCSS.build(
   cases.flatMap((c) => classes(c.file, c.slot).split(/\s+/)),
 )
 const system = createSystem({
-  presets: [presetShadcn({ style: nova ? "nova" : "new-york" })],
+  presets: [presetShadcn()],
 }).generateCSS()
 const browser = await chromium.launch({
   headless: true,
@@ -647,18 +646,16 @@ try {
                 .join(";") +
               '; background-color:var(--normal-bg);color:var(--normal-text);border:1px solid var(--normal-border);border-radius:var(--border-radius)"'
             : ""
-        const sourceState = nova
-          ? [
-              c.attrs.includes('data-state="checked"') ? "data-checked" : "",
-              c.attrs.includes('data-state="open"') ? "data-open" : "",
-              c.attrs.includes('data-state="active"') ? "data-active" : "",
-              c.attrs.includes('data-state="on"') ? "data-pressed" : "",
-              c.attrs.includes('data-orientation="horizontal"')
-                ? "data-horizontal"
-                : "",
-              c.file === "toggle-group" ? 'data-size="default"' : "",
-            ].join(" ")
-          : ""
+        const sourceState = [
+          c.attrs.includes('data-state="checked"') ? "data-checked" : "",
+          c.attrs.includes('data-state="open"') ? "data-open" : "",
+          c.attrs.includes('data-state="active"') ? "data-active" : "",
+          c.attrs.includes('data-state="on"') ? "data-pressed" : "",
+          c.attrs.includes('data-orientation="horizontal"')
+            ? "data-horizontal"
+            : "",
+          c.file === "toggle-group" ? 'data-size="default"' : "",
+        ].join(" ")
         const upstream = `<html class="${mode === "dark" ? "dark" : ""}"><style>${native}</style><div id="target" class="${classes(c.file, c.slot).replaceAll('"', "&quot;")}" ${c.attrs} ${sourceState} ${sonnerStyle}>${c.body}</div></html>`
         const recipe = recipeFor(c.file)
         const wrappers =
@@ -745,9 +742,7 @@ try {
   }
   assert.deepEqual(failures, [], failures.join("\n"))
   console.log(
-    (nova
-      ? "Official Base Nova source style fixture: "
-      : "Pinned New York source style fixture: ") +
+    "Official Base Nova source style fixture: " +
       cases.length * 4 +
       " slot/mode/viewport comparisons passed",
   )

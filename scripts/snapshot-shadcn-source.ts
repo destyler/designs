@@ -1,25 +1,19 @@
-/** Snapshot static class strings from the official, immutable New York registry.
- * Pass a local checkout's apps/v4/registry/new-york-v4/ui directory.
+/** Snapshot static class strings from the pinned shadcn Base Nova registry.
+ * Pass the preserved registry JSON directory and pinned upstream theme sources.
  * This is development tooling; it never installs or executes upstream components.
  */
 import { readFileSync, writeFileSync } from "node:fs"
 import { createHash } from "node:crypto"
 import { join, resolve } from "node:path"
 import ts from "typescript"
-
 const revision = "4aaea19d9cff3e0908e12a8c1d504b8c5ec34610"
 const [input, themeFile, globalFile, novaStyle, previewFile] =
   process.argv.slice(2)
-const nova = Boolean(novaStyle && previewFile)
-if (!input || !themeFile || !globalFile)
+if (!input || !themeFile || !globalFile || !novaStyle || !previewFile)
   throw new Error(
-    "Pass the pinned registry UI directory, themes.ts and app/globals.css",
+    "Pass the pinned registry JSON directory, themes.ts, app/globals.css, style-nova.css, and component-preview.tsx",
   )
-const output = resolve(
-  nova
-    ? "packages/presets/shadcn/UPSTREAM-NOVA.json"
-    : "packages/presets/shadcn/UPSTREAM.json",
-)
+const output = resolve("packages/presets/shadcn/UPSTREAM-NOVA.json")
 const direct = {
   "aspect-ratio": ["aspect-ratio"],
   avatar: ["avatar"],
@@ -54,7 +48,7 @@ const direct = {
   slider: ["slider"],
   combobox: ["combobox", "command", "input-group"],
 } as const
-// Such components do not have a 1:1 New York counterpart. Source patterns
+// Such components do not have a 1:1 upstream counterpart. Source patterns
 // guide their extension styling, without claiming parity to a nonexistent part.
 const extensions = {
   clipboard: ["input-group", "button"],
@@ -71,17 +65,13 @@ const extensions = {
   tour: ["popover", "dialog", "button"],
   "number-input": ["input-group", "input", "button"],
 } as const
-
 const components = Object.fromEntries(
   [
     ...Object.entries(direct).map(([key, files]) => [
       key,
       { kind: "reference", files },
     ]),
-    [
-      "avatar-group",
-      { kind: nova ? "reference" : "extension", files: ["avatar"] },
-    ],
+    ["avatar-group", { kind: "reference", files: ["avatar"] }],
     ...Object.entries(extensions).map(([key, files]) => [
       key,
       { kind: "extension", files },
@@ -92,19 +82,17 @@ const files = [
   ...new Set([
     ...Object.values(direct).flat(),
     ...Object.values(extensions).flat(),
-    ...(nova ? ["textarea"] : []),
+    "textarea",
   ]),
 ].sort()
 const snapshot = Object.fromEntries(
   files.map((file) => {
-    const registry = nova
-      ? JSON.parse(readFileSync(join(input, file + ".json"), "utf8"))
-      : undefined
-    const content = nova
-      ? registry.files.find((entry: { path: string }) =>
-          entry.path.endsWith("/" + file + ".tsx"),
-        )?.content
-      : readFileSync(join(input, file + ".tsx"), "utf8")
+    const registry = JSON.parse(
+      readFileSync(join(input, file + ".json"), "utf8"),
+    )
+    const content = registry.files.find((entry: { path: string }) =>
+      entry.path.endsWith("/" + file + ".tsx"),
+    )?.content
     if (typeof content !== "string")
       throw new Error("Missing component source: " + file)
     const ast = ts.createSourceFile(
@@ -120,7 +108,10 @@ const snapshot = Object.fromEntries(
     const styleVariables: Record<string, string> = {}
     const variantClasses: Record<
       string,
-      { base: string[]; variants: Record<string, Record<string, string[]>> }
+      {
+        base: string[]
+        variants: Record<string, Record<string, string[]>>
+      }
     > = {}
     const literals = (node: ts.Node): string[] => {
       if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node))
@@ -185,7 +176,6 @@ const snapshot = Object.fromEntries(
             }
           }
         }
-
         if (cls) {
           const values = literals(cls)
           values.forEach((v) => classes.add(v))
@@ -320,29 +310,25 @@ writeFileSync(
   JSON.stringify(
     {
       revision,
-      directory: nova
-        ? "registry/base-nova/ui"
-        : "apps/v4/registry/new-york-v4/ui",
-      ...(nova
-        ? {
-            registry: "https://ui.shadcn.com/r/styles/base-nova/",
-            registryProvenance:
-              "Live published registry source; each file has its own content hash, not assumed to match the pinned git revision.",
-            preview: {
-              defaultStyle: "base-nova",
-              sha256: createHash("sha256")
-                .update(readFileSync(previewFile!))
-                .digest("hex"),
-            },
-            style: {
-              path: "apps/v4/registry/styles/style-nova.css",
-              sha256: createHash("sha256")
-                .update(readFileSync(novaStyle!))
-                .digest("hex"),
-            },
-            siteTheme: siteModes,
-          }
-        : {}),
+      directory: "registry/base-nova/ui",
+      ...{
+        registry: "https://ui.shadcn.com/r/styles/base-nova/",
+        registryProvenance:
+          "Live published registry source; each file has its own content hash, not assumed to match the pinned git revision.",
+        preview: {
+          defaultStyle: "base-nova",
+          sha256: createHash("sha256")
+            .update(readFileSync(previewFile!))
+            .digest("hex"),
+        },
+        style: {
+          path: "apps/v4/registry/styles/style-nova.css",
+          sha256: createHash("sha256")
+            .update(readFileSync(novaStyle!))
+            .digest("hex"),
+        },
+        siteTheme: siteModes,
+      },
       components,
       sources: snapshot,
       zinc: {

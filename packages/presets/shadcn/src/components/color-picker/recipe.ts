@@ -1,14 +1,4 @@
 import type { Recipe } from "@destyler-ui/system"
-import {
-  label,
-  focus,
-  disabled,
-  control,
-  grid,
-  flex,
-  size,
-  defaultVariants,
-} from "../../shared/form.js"
 
 export const colorPickerRecipe = {
   slots: [
@@ -21,24 +11,69 @@ export const colorPickerRecipe = {
     "input",
   ],
   base: {
-    root: { ...grid, justifyItems: "start" },
-    label,
-    control: flex,
-    swatchGroup: flex,
+    root: {
+      display: "grid",
+      minWidth: 0,
+      gap: "sm",
+      fontFamily: "{fonts.body}",
+      color: "foreground",
+      justifyItems: "start",
+    },
+    label: {
+      fontWeight: "medium",
+      lineHeight: 1,
+      userSelect: "none",
+      overflowWrap: "anywhere",
+    },
+    control: {
+      display: "flex",
+      flexWrap: "wrap",
+      gap: "sm",
+      alignItems: "center",
+      minWidth: 0,
+    },
+    swatchGroup: {
+      display: "flex",
+      flexWrap: "wrap",
+      gap: "sm",
+      alignItems: "center",
+      minWidth: 0,
+    },
     input: {
-      ...control,
+      boxSizing: "border-box",
+      minWidth: 0,
+      maxWidth: "100%",
+      border: "1px solid {colors.input}",
+      rounded: "lg",
+      shadow: "control",
+      bg: "controlSurface",
+      color: "foreground",
+      font: "inherit",
+      px: "md",
+      _focusVisible: {
+        outline: "2px solid transparent",
+        outlineOffset: "2px",
+        borderColor: "ring",
+        boxShadow: "0 0 0 3px {colors.ringHalf}",
+        _forcedColors: { outline: "2px solid Highlight", boxShadow: "none" },
+      },
+      _invalid: { borderColor: "destructive" },
+      _disabled: { opacity: "disabled", cursor: "not-allowed" },
       width: "10ch",
       fontFamily: "ui-monospace,monospace",
+      boxShadow: "none",
+      paddingInline: "10px",
+      "&::placeholder": { color: "{colors.secondary}", opacity: 1 },
     },
     valueSwatch: {
       boxSizing: "border-box",
       border: "1px solid {colors.hairline}",
-      rounded: "md",
+      rounded: "lg",
     },
     swatchTrigger: {
       boxSizing: "border-box",
       border: "1px solid {colors.hairline}",
-      rounded: "md",
+      rounded: "lg",
       background: "var(--color)",
       cursor: "pointer",
       padding: 0,
@@ -46,27 +81,52 @@ export const colorPickerRecipe = {
         outline: "2px solid {colors.primary}",
         outlineOffset: "1px",
       },
-      _focusVisible: focus,
-      _disabled: disabled,
+      _focusVisible: {
+        outline: "2px solid transparent",
+        outlineOffset: "2px",
+        borderColor: "ring",
+        boxShadow: "0 0 0 3px {colors.ringHalf}",
+        _forcedColors: { outline: "2px solid Highlight", boxShadow: "none" },
+      },
+      _disabled: { opacity: "disabled", cursor: "not-allowed" },
     },
   },
   variants: {
-    size: Object.fromEntries(
-      (["sm", "md", "lg"] as const).map((t) => [
-        t,
-        {
-          input: { minHeight: "{sizes.control." + t + "}", fontSize: t },
-          valueSwatch: {
-            width: "{sizes.control." + t + "}",
-            height: "{sizes.control." + t + "}",
-          },
-          swatchTrigger: {
-            width: "{sizes.control." + t + "}",
-            height: "{sizes.control." + t + "}",
-          },
+    size: {
+      sm: {
+        input: { minHeight: "{sizes.control.sm}", fontSize: "sm" },
+        valueSwatch: {
+          width: "{sizes.control.sm}",
+          height: "{sizes.control.sm}",
         },
-      ]),
-    ),
+        swatchTrigger: {
+          width: "{sizes.control.sm}",
+          height: "{sizes.control.sm}",
+        },
+      },
+      md: {
+        input: { minHeight: "{sizes.control.md}", fontSize: "md" },
+        valueSwatch: {
+          width: "{sizes.control.md}",
+          height: "{sizes.control.md}",
+        },
+        swatchTrigger: {
+          width: "{sizes.control.md}",
+          height: "{sizes.control.md}",
+        },
+      },
+      lg: {
+        input: { minHeight: "{sizes.control.lg}", fontSize: "lg" },
+        valueSwatch: {
+          width: "{sizes.control.lg}",
+          height: "{sizes.control.lg}",
+        },
+        swatchTrigger: {
+          width: "{sizes.control.lg}",
+          height: "{sizes.control.lg}",
+        },
+      },
+    },
   },
-  defaultVariants,
+  defaultVariants: { size: "md" },
 } satisfies Recipe

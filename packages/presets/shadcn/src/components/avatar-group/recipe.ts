@@ -3,11 +3,7 @@ import type { Recipe } from "@destyler-ui/system"
 export const avatarGroupRecipe = {
   slots: ["root", "count"],
   base: {
-    root: {
-      display: "inline-flex",
-      alignItems: "center",
-      fontFamily: "{fonts.body}",
-    },
+    root: { display: "flex", alignItems: "center", fontFamily: "{fonts.body}" },
     count: {
       position: "relative",
       display: "flex",
@@ -15,7 +11,7 @@ export const avatarGroupRecipe = {
       alignItems: "center",
       justifyContent: "center",
       borderRadius: "50%",
-      bg: "highlight",
+      bg: "mutedSurface",
       color: "secondary",
       boxShadow: "0 0 0 2px {colors.surface}",
       marginInlineStart: "-8px",
@@ -28,7 +24,7 @@ export const avatarGroupRecipe = {
         count: {
           width: "{sizes.avatar.sm}",
           height: "{sizes.avatar.sm}",
-          fontSize: "sm",
+          fontSize: "md",
         },
       },
       md: {

@@ -1,4 +1,5 @@
 import type { Recipe } from "@destyler-ui/system"
+import { glyph } from "../../shared/glyph.js"
 
 export const checkboxRecipe = {
   slots: ["root", "control", "indicator", "label", "description", "error"],
@@ -11,19 +12,30 @@ export const checkboxRecipe = {
       fontFamily: "{fonts.body}",
       color: "foreground",
       _disabled: { opacity: 0.5, cursor: "not-allowed" },
-      '&:has(input[aria-invalid=true]) [data-part="control"], &[data-invalid] [data-part="control"]':
-        {
-          borderColor: "destructive",
-        },
       _inputFocus: {
         outline: "2px solid transparent",
         outlineOffset: "2px",
         borderColor: "ring",
         boxShadow: "0 0 0 3px {colors.ringHalf}",
-        _forcedColors: {
-          outline: "2px solid Highlight",
-          boxShadow: "none",
-        },
+        _forcedColors: { outline: "2px solid Highlight", boxShadow: "none" },
+      },
+      '&[data-invalid] [data-part="control"]': {
+        borderColor: "{colors.invalidBorder}",
+        boxShadow: "0 0 0 3px {colors.invalidRing}",
+        "&[data-state=checked]": { borderColor: "{colors.primary}" },
+        _forcedColors: { outline: "1px solid CanvasText", boxShadow: "none" },
+      },
+      '&:has(input[aria-invalid=true]) [data-part="control"]': {
+        borderColor: "{colors.invalidBorder}",
+        boxShadow: "0 0 0 3px {colors.invalidRing}",
+        "&[data-state=checked]": { borderColor: "{colors.primary}" },
+        _forcedColors: { outline: "1px solid CanvasText", boxShadow: "none" },
+      },
+      '&[data-invalid]:has(input:focus-visible) [data-part="control"]': {
+        borderColor: "{colors.invalidBorder}",
+        boxShadow: "0 0 0 3px {colors.invalidRing}",
+        "&[data-state=checked]": { borderColor: "{colors.primary}" },
+        _forcedColors: { outline: "2px solid Highlight", boxShadow: "none" },
       },
     },
     control: {
@@ -34,7 +46,8 @@ export const checkboxRecipe = {
       border: "1px solid {colors.input}",
       rounded: "xs",
       shadow: "control",
-      transitionProperty: "box-shadow",
+      transitionProperty:
+        "color,background-color,border-color,outline-color,text-decoration-color,fill,stroke",
       transitionDuration: "150ms",
       outline: "none",
       bg: "controlSurface",
@@ -44,21 +57,20 @@ export const checkboxRecipe = {
         color: "onPrimary",
         borderColor: "{colors.primary}",
       },
+      boxShadow: "none",
     },
-    label: { fontWeight: "medium", lineHeight: 1, userSelect: "none" },
+    label: {
+      fontWeight: "medium",
+      lineHeight: 1,
+      userSelect: "none",
+      _invalid: { color: "{colors.destructive}" },
+    },
     indicator: {
       lineHeight: 1,
       display: "grid",
       placeItems: "center",
       fontSize: 0,
-      "&::after": {
-        content: '""',
-        width: "4px",
-        height: "8px",
-        borderInlineEnd: "2px solid currentColor",
-        borderBlockEnd: "2px solid currentColor",
-        transform: "translateY(-1px) rotate(45deg)",
-      },
+      "&::after": { ...glyph("M20 6 9 17l-5-5", "14px") },
     },
     description: {
       textStyle: "helper",
@@ -74,7 +86,7 @@ export const checkboxRecipe = {
   variants: {
     size: {
       sm: {
-        root: { minHeight: "{sizes.checkRow.sm}" },
+        root: { minHeight: 0 },
         control: {
           width: "{sizes.indicator.sm}",
           height: "{sizes.indicator.sm}",
@@ -83,7 +95,7 @@ export const checkboxRecipe = {
         label: { fontSize: "{fontSizes.sm}" },
       },
       md: {
-        root: { minHeight: "{sizes.checkRow.md}" },
+        root: { minHeight: 0 },
         control: {
           width: "{sizes.indicator.md}",
           height: "{sizes.indicator.md}",
@@ -91,7 +103,7 @@ export const checkboxRecipe = {
         label: { fontSize: "{fontSizes.md}" },
       },
       lg: {
-        root: { minHeight: "{sizes.checkRow.lg}" },
+        root: { minHeight: 0 },
         control: {
           width: "{sizes.indicator.lg}",
           height: "{sizes.indicator.lg}",
@@ -104,11 +116,7 @@ export const checkboxRecipe = {
       solid: {},
       outline: {
         control: {
-          _checked: {
-            bg: "surface",
-            color: "primary",
-            borderColor: "primary",
-          },
+          _checked: { bg: "surface", color: "primary", borderColor: "primary" },
         },
       },
     },

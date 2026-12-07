@@ -1,5 +1,0 @@
-body { margin:0; font-family:ui-sans-serif,system-ui,sans-serif; background:var(--background,#fff); color:var(--foreground,#111); font-size:14px; line-height:1.5; }
-html[data-rd-theme=dark] body {background:oklch(0.141 0.005 285.823);color:oklch(0.985 0 0)}
-main { width:min(100%,420px); box-sizing:border-box; padding:24px; display:grid; gap:24px; }
-section { display:grid; gap:8px; justify-items:start; }
-label { font-weight:500; display:flex; align-items:center; gap:8px; }

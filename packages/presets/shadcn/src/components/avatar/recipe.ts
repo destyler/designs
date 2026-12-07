@@ -8,7 +8,7 @@ export const avatarRecipe = {
       position: "relative",
       userSelect: "none",
       aspectRatio: "1",
-      overflow: "hidden",
+      overflow: "visible",
       flexShrink: 0,
       verticalAlign: "middle",
       borderRadius: "50%",
@@ -17,12 +17,22 @@ export const avatarRecipe = {
         boxShadow: "0 0 0 2px {colors.surface}",
         "&:not(:first-child)": { marginInlineStart: "-8px" },
       },
+      "&::after": {
+        content: '""',
+        position: "absolute",
+        inset: 0,
+        borderRadius: "50%",
+        border: "1px solid {colors.hairline}",
+        pointerEvents: "none",
+        mixBlendMode: "{effects.avatarBlend}",
+      },
     },
     image: {
       aspectRatio: "1",
       inlineSize: "100%",
       blockSize: "100%",
       objectFit: "cover",
+      borderRadius: "50%",
     },
     dot: {
       position: "absolute",
@@ -45,7 +55,7 @@ export const avatarRecipe = {
       inlineSize: "100%",
       blockSize: "100%",
       borderRadius: "50%",
-      bg: "highlight",
+      bg: "mutedSurface",
       color: "secondary",
       minInlineSize: 0,
       maxInlineSize: "100%",
@@ -53,6 +63,7 @@ export const avatarRecipe = {
       textOverflow: "ellipsis",
       whiteSpace: "nowrap",
       fontWeight: "normal",
+      fontSize: "md",
     },
   },
   variants: {
@@ -60,6 +71,7 @@ export const avatarRecipe = {
       sm: {
         root: { inlineSize: "{sizes.avatar.sm}", fontSize: "sm" },
         dot: { width: "8px", height: "8px" },
+        fallback: { fontSize: "sm" },
       },
       md: {
         root: { inlineSize: "{sizes.avatar.md}", fontSize: "md" },

@@ -1,5 +1,5 @@
 /** Optional actual upstream React/Radix comparison, separate from offline CI.
- * Run with a checkout of the official pinned New York v4 registry UI directory.
+ * Run with the preserved official Base Nova registry JSON directory.
  * The dedicated fixture has an independent npm lock and does not change root dependencies.
  */
 import { compile } from "@tailwindcss/node"
@@ -26,19 +26,13 @@ import { runStateAudit } from "./shadcn-state-audit.ts"
 import { runComponentAudit } from "./shadcn-component-audit.ts"
 import { createSystem } from "../packages/system/dist/index.js"
 import { presetShadcn } from "../packages/presets/shadcn/dist/index.js"
-const nova = process.argv.includes("--nova")
-const audit = nova && process.argv.includes("--audit")
-const states = nova && process.argv.includes("--states")
-const extended = nova && (process.argv.includes("--extended") || states)
-const overlays = nova && process.argv.includes("--overlays")
-const layout = nova && process.argv.includes("--layout")
+const audit = process.argv.includes("--audit")
+const states = process.argv.includes("--states")
+const extended = process.argv.includes("--extended") || states
+const overlays = process.argv.includes("--overlays")
+const layout = process.argv.includes("--layout")
 const snapshot = JSON.parse(
-  readFileSync(
-    nova
-      ? "packages/presets/shadcn/UPSTREAM-NOVA.json"
-      : "packages/presets/shadcn/UPSTREAM.json",
-    "utf8",
-  ),
+  readFileSync("packages/presets/shadcn/UPSTREAM-NOVA.json", "utf8"),
 )
 const files = [
   "select",
@@ -46,7 +40,7 @@ const files = [
   "switch",
   "dialog",
   "button",
-  ...(nova ? ["label"] : []),
+  "label",
   ...(layout
     ? [
         "calendar",
@@ -92,28 +86,16 @@ const files = [
       ]
     : []),
 ]
-const upstreamRoot = resolve(
-  nova
-    ? "artifacts/shadcn-nova-upstream-preview"
-    : "artifacts/shadcn-upstream-preview",
-)
-const readyRoot = resolve(
-  nova
-    ? "artifacts/shadcn-nova-ready-preview"
-    : "artifacts/shadcn-ready-preview",
-)
+const upstreamRoot = resolve("artifacts/shadcn-nova-upstream-preview")
+const readyRoot = resolve("artifacts/shadcn-nova-ready-preview")
 const original = process.argv[2]
 if (!original) throw new Error("Pass the pinned upstream registry ui directory")
-const fixture = resolve(
-  nova
-    ? "test/fixtures/shadcn-nova-reference"
-    : "test/fixtures/shadcn-reference",
-)
+const fixture = resolve("test/fixtures/shadcn-nova-reference")
 mkdirSync(join(upstreamRoot, "source"), { recursive: true })
 mkdirSync(readyRoot, { recursive: true })
 for (const file of files) {
   const target = join(upstreamRoot, "source", file + ".tsx")
-  if (nova) {
+  {
     const json = JSON.parse(
       readFileSync(join(original, file + ".json"), "utf8"),
     )
@@ -122,13 +104,12 @@ for (const file of files) {
     )?.content
     if (typeof source !== "string") throw new Error("Missing source " + file)
     writeFileSync(target, source)
-  } else copyFileSync(join(original, file + ".tsx"), target)
+  }
 }
-if (nova)
-  copyFileSync(
-    join(fixture, "icon-placeholder.tsx.txt"),
-    join(upstreamRoot, "source", "icon-placeholder.tsx"),
-  )
+copyFileSync(
+  join(fixture, "icon-placeholder.tsx.txt"),
+  join(upstreamRoot, "source", "icon-placeholder.tsx"),
+)
 for (const [root, template] of [
   [
     upstreamRoot,
@@ -170,14 +151,7 @@ const installedLock = join(upstreamRoot, "package-lock.json")
 const needsInstall =
   !existsSync(installedLock) ||
   !readFileSync(lock).equals(readFileSync(installedLock)) ||
-  !existsSync(
-    join(
-      upstreamRoot,
-      nova
-        ? "node_modules/@base-ui/react/package.json"
-        : "node_modules/radix-ui/package.json",
-    ),
-  )
+  !existsSync(join(upstreamRoot, "node_modules/@base-ui/react/package.json"))
 for (const file of ["package.json", "package-lock.json"])
   copyFileSync(join(fixture, file), join(upstreamRoot, file))
 if (needsInstall)
@@ -221,11 +195,11 @@ const css = await compile(
       .join("") +
     keys.map((k) => "--color-" + k + ":var(--" + k + ");").join("") +
     " } " +
-    (nova ? readFileSync(join(fixture, "upstream-tailwind.css"), "utf8") : "") +
+    readFileSync(join(fixture, "upstream-tailwind.css"), "utf8") +
     " @layer base { * { @apply border-border outline-ring/50; } } :root{" +
-    variables(nova ? snapshot.siteTheme.light : snapshot.zinc.modes.light) +
+    variables(snapshot.siteTheme.light) +
     "} .dark{" +
-    variables(nova ? snapshot.siteTheme.dark : snapshot.zinc.modes.dark) +
+    variables(snapshot.siteTheme.dark) +
     "}",
   { base: upstreamRoot, onDependency: () => {} },
 )
@@ -240,7 +214,7 @@ writeFileSync(
 writeFileSync(
   join(readyRoot, "theme.css"),
   createSystem({
-    presets: [presetShadcn({ style: nova ? "nova" : "new-york" })],
+    presets: [presetShadcn()],
   }).generateCSS(),
 )
 await build({
@@ -250,26 +224,22 @@ await build({
   plugins: [react()],
   resolve: {
     alias: {
-      [nova
-        ? "@/registry/base-nova/ui/button"
-        : "@/registry/new-york-v4/ui/button"]: join(
+      ["@/registry/base-nova/ui/button"]: join(
         upstreamRoot,
         "source/button.tsx",
       ),
-      ...(nova
-        ? {
-            ...Object.fromEntries(
-              files.map((file) => [
-                "@/registry/base-nova/ui/" + file,
-                join(upstreamRoot, "source", file + ".tsx"),
-              ]),
-            ),
-            "@/app/(create)/components/icon-placeholder": join(
-              upstreamRoot,
-              "source/icon-placeholder.tsx",
-            ),
-          }
-        : {}),
+      ...{
+        ...Object.fromEntries(
+          files.map((file) => [
+            "@/registry/base-nova/ui/" + file,
+            join(upstreamRoot, "source", file + ".tsx"),
+          ]),
+        ),
+        "@/app/(create)/components/icon-placeholder": join(
+          upstreamRoot,
+          "source/icon-placeholder.tsx",
+        ),
+      },
     },
   },
   build: { outDir: join(upstreamRoot, "dist"), emptyOutDir: true },
@@ -350,15 +320,13 @@ const metrics = async (locator: Locator, props: string[]) =>
     )
   }, props)
 const output = resolve(
-  nova
-    ? layout
-      ? "artifacts/shadcn-nova-layout-reference"
-      : overlays
-        ? "artifacts/shadcn-nova-overlay-reference"
-        : extended
-          ? "artifacts/shadcn-nova-extended-reference"
-          : "artifacts/shadcn-nova-actual-reference"
-    : "artifacts/shadcn-actual-reference",
+  layout
+    ? "artifacts/shadcn-nova-layout-reference"
+    : overlays
+      ? "artifacts/shadcn-nova-overlay-reference"
+      : extended
+        ? "artifacts/shadcn-nova-extended-reference"
+        : "artifacts/shadcn-nova-actual-reference",
 )
 mkdirSync(output, { recursive: true })
 const results: {
@@ -495,7 +463,7 @@ try {
             "viewport",
           )
           styles.scroll = await metrics(viewport, ["boxHeight"])
-          if (nova && engine === "ready") {
+          if (engine === "ready") {
             const bar = page.locator(
               '[data-scope="scroll-area"][data-part="scrollbar"][data-orientation="vertical"]',
             )
@@ -519,7 +487,7 @@ try {
               ? page.locator('[data-slot="resizable-panel-group"]')
               : page.locator('[data-scope="splitter"][data-part="root"]')
           styles.splitter = await metrics(split, ["display", "flexDirection"])
-          if (nova) {
+          {
             const handle = split.locator(
               engine === "upstream"
                 ? '[data-slot="resizable-handle"]'
@@ -965,7 +933,7 @@ try {
         }
         const trigger = page.getByRole("combobox", { name: "Workspace" })
         await trigger.waitFor()
-        if (nova) {
+        {
           await page.evaluate(async () => {
             await document.fonts.ready
           })
@@ -985,7 +953,7 @@ try {
         ])
         await trigger.click()
         const menu =
-          nova && engine === "upstream"
+          engine === "upstream"
             ? page.locator('[data-slot="select-content"]')
             : page.getByRole("listbox")
         await menu.waitFor()
@@ -994,7 +962,7 @@ try {
           "minWidth",
           "borderRadius",
           "backgroundColor",
-          nova ? "borderTopWidth" : "borderTopColor",
+          "borderTopWidth",
           "overflowY",
         ])
         await page.screenshot({
@@ -1011,7 +979,7 @@ try {
           engine === "upstream"
             ? page.locator('[data-slot="checkbox"]')
             : page.locator('[data-scope="checkbox"][data-part="control"]')
-        if (nova) {
+        {
           const checked = (value: boolean) =>
             page
               .getByRole("checkbox", { name: "Enabled", checked: value })
@@ -1027,8 +995,6 @@ try {
           await checked(true)
           await nativeCheckbox.blur()
           await page.waitForTimeout(300)
-        } else {
-          await checkbox.click()
         }
         const checkStyle = await metrics(checkbox, [
           "boxWidth",
@@ -1037,14 +1003,12 @@ try {
           "backgroundColor",
           "borderTopColor",
         ])
-        const switchBefore = nova
-          ? await metrics(
-              engine === "upstream"
-                ? page.locator('[data-slot="switch"]')
-                : page.locator('[data-scope="switch"][data-part="control"]'),
-              ["backgroundColor"],
-            )
-          : undefined
+        const switchBefore = await metrics(
+          engine === "upstream"
+            ? page.locator('[data-slot="switch"]')
+            : page.locator('[data-scope="switch"][data-part="control"]'),
+          ["backgroundColor"],
+        )
         await (
           engine === "upstream"
             ? page.getByRole("switch", { name: "Notifications" })
@@ -1070,7 +1034,7 @@ try {
         const thumbStyle = {
           width: thumbBox.width,
           height: thumbBox.height,
-          ...(nova ? await metrics(thumb, ["backgroundColor"]) : {}),
+          ...(await metrics(thumb, ["backgroundColor"])),
           endGap:
             Math.round(
               (trackBox.x + trackBox.width - thumbBox.x - thumbBox.width) * 100,
@@ -1098,7 +1062,7 @@ try {
           "paddingTop",
           "gap",
           "backgroundColor",
-          nova ? "borderTopWidth" : "borderTopColor",
+          "borderTopWidth",
         ])
         await page.screenshot({
           path: join(output, engine + "-" + mode + "-" + width + "-dialog.png"),
@@ -1112,7 +1076,7 @@ try {
           checkbox: checkStyle,
           switch: {
             ...switchStyle,
-            ...(nova ? { unchecked: switchBefore } : {}),
+            ...{ unchecked: switchBefore },
           },
           thumb: thumbStyle,
           dialog: dialogStyle,
