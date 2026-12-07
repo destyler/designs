@@ -34,6 +34,11 @@
       "solid": "./dist/components/avatar/index.jsx",
       "default": "./dist/components/avatar/index.jsx"
     },
+    "./avatar-group": {
+      "types": "./dist/components/avatar-group/index.d.ts",
+      "solid": "./dist/components/avatar-group/index.jsx",
+      "default": "./dist/components/avatar-group/index.jsx"
+    },
     "./breadcrumbs": {
       "types": "./dist/components/breadcrumbs/index.d.ts",
       "solid": "./dist/components/breadcrumbs/index.jsx",

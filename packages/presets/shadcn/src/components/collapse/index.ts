@@ -1,0 +1,1 @@
+export { collapseRecipe } from "./recipe"

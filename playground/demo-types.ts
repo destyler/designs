@@ -6,9 +6,48 @@ export type Demo = {
   slots?: Record<string, string>
   action?: { label: string; message: ToastMessage }
   wide?: boolean
+  /** Real consumer-owned state and change callback, not a static value prop. */
+  controlled?: ControlledDemo
+  /** Consumer layout example, not a component prop. */
+  frame?: { width?: number; height?: number }
 }
 
-export type Mount = (target: HTMLElement, name: string, definition: Demo) => () => void | Promise<void>
+export type DemoArgs = Record<string, unknown>
+export type ControlledDemo = 'select' | 'checkbox'
+export type ControlledValue = string | boolean | undefined
+
+export function initialControlledValue(mode: ControlledDemo | undefined, args: object): ControlledValue {
+  const { value, checked } = args as DemoArgs
+  return mode === 'select' ? (typeof value === 'string' ? value : '') :
+    mode === 'checkbox' ? checked === true : undefined
+}
+
+export function controlledProps(
+  mode: ControlledDemo | undefined,
+  value: ControlledValue,
+  change: (value: string | boolean) => void,
+  vue = false,
+): DemoArgs {
+  if (mode === 'select')
+    return { value, [vue ? 'onUpdate:value' : 'onValueChange']: change }
+  if (mode === 'checkbox')
+    return { checked: value, [vue ? 'onUpdate:checked' : 'onCheckedChange']: change }
+  return {}
+}
+
+// Keep the callable disposal contract used by the native browser fixtures;
+// updates replace props on the existing framework instance.
+export type MountedDemo = (() => void | Promise<void>) & {
+  update: (args: DemoArgs) => void
+}
+export type Mount = (target: HTMLElement, name: string, definition: Demo) => MountedDemo
+
+export function mountedDemo(
+  dispose: () => void | Promise<void>,
+  update: MountedDemo['update'],
+): MountedDemo {
+  return Object.assign(dispose, { update })
+}
 
 // A missing public export should fail visibly, rather than falling back to
 // another component or silently shipping an empty framework story.

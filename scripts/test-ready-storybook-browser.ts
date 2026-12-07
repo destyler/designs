@@ -4,6 +4,8 @@ import { readFile, realpath } from "node:fs/promises"
 import { extname, resolve, sep } from "node:path"
 import { fileURLToPath } from "node:url"
 import { chromium } from "playwright"
+import { catalog } from "../playground/catalog.ts"
+import { scenariosFor, storyId } from "../playground/scenarios.ts"
 
 const built = await realpath(
   fileURLToPath(new URL("../artifacts/storybook", import.meta.url)),
@@ -43,7 +45,6 @@ const server = createServer(async (request, response) => {
 })
 
 const frameworks = ["react", "vue", "solid", "svelte"]
-const storyId = (name, framework) => `ready-${name.toLowerCase()}--${framework}`
 const storyURL = (origin, id) => `${origin}/iframe.html?id=${id}&viewMode=story`
 const hostFor = (canvas, name, framework) =>
   canvas.locator(
@@ -52,6 +53,30 @@ const hostFor = (canvas, name, framework) =>
 const active = (locator) =>
   locator.evaluate((node) => node === node.ownerDocument.activeElement)
 const notice = (canvas) => canvas.getByText("Settings saved", { exact: true })
+
+// Compare painted panel geometry after the floating engine has positioned it.
+async function assertPopupGap(anchor, panel, expected) {
+  await panel.waitFor()
+  const deadline = Date.now() + 2000
+  let gap = NaN
+  while (Date.now() < deadline) {
+    const [a, b] = await Promise.all([
+      anchor.boundingBox(),
+      panel.boundingBox(),
+    ])
+    if (a && b) {
+      gap = b.y >= a.y ? b.y - a.y - a.height : a.y - b.y - b.height
+      if (Math.abs(gap - expected) <= 1) return
+    }
+    await panel.evaluate(
+      () => new Promise<void>((r) => requestAnimationFrame(() => r())),
+    )
+  }
+  assert.ok(
+    Math.abs(gap - expected) <= 1,
+    `Expected popup gap ${expected}px; actual ${gap}px`,
+  )
+}
 
 async function assertRendered(canvas, name, framework) {
   const host = hostFor(canvas, name, framework)
@@ -68,6 +93,46 @@ async function assertRendered(canvas, name, framework) {
 }
 
 const verifiers = {
+  async Carousel(page, host) {
+    const group = host.locator(
+      '[data-scope="carousel"][data-part="item-group"]',
+    )
+    const prev = host.getByRole("button", { name: /previous slide/i })
+    const next = host.getByRole("button", { name: /next slide/i })
+    const [g, a, b] = await Promise.all([
+      group.boundingBox(),
+      prev.boundingBox(),
+      next.boundingBox(),
+    ])
+    assert.ok(g && a && b)
+    assert.ok(
+      a.x + a.width <= g.x && b.x >= g.x + g.width,
+      "arrows flank the slide, not a footer row",
+    )
+    assert.ok(
+      Math.abs(a.y + a.height / 2 - g.y - g.height / 2) < 1 &&
+        Math.abs(b.y + b.height / 2 - g.y - g.height / 2) < 1,
+    )
+    assert.equal(
+      await host.locator('[data-part="indicator-group"]').isVisible(),
+      false,
+    )
+    await next.click()
+    await host
+      .getByRole("status")
+      .getByText("Slide 2 of 3", { exact: true })
+      .waitFor({ state: "attached" })
+    await prev.click()
+    await host
+      .getByRole("status")
+      .getByText("Slide 1 of 3", { exact: true })
+      .waitFor({ state: "attached" })
+    assert.ok(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    )
+  },
   async Checkbox(page, host) {
     const label = { name: "Email me product updates", exact: true }
     const checkbox = host.getByRole("checkbox", label)
@@ -76,6 +141,14 @@ const verifiers = {
       await control.evaluate((node) => getComputedStyle(node).width),
       "16px",
     )
+    await host
+      .getByRole("checkbox", { ...label, checked: false })
+      .waitFor({ state: "attached" })
+    await control.click()
+    await host
+      .getByRole("checkbox", { ...label, checked: true })
+      .waitFor({ state: "attached" })
+    await control.click()
     await host
       .getByRole("checkbox", { ...label, checked: false })
       .waitFor({ state: "attached" })
@@ -133,7 +206,7 @@ const verifiers = {
         .locator(`[data-scope="calendar"][data-part="${part}"]`)
         .boundingBox()
       assert.ok(
-        bounds && bounds.width >= 32 && bounds.height >= 32,
+        bounds && bounds.width >= 28 && bounds.height >= 28,
         "Calendar navigation must be a usable square control",
       )
     }
@@ -196,7 +269,7 @@ const verifiers = {
     await dialog.waitFor()
     assert.equal(
       await dialog.evaluate((node) => getComputedStyle(node).paddingTop),
-      "24px",
+      "16px",
     )
     const geometry = await dialog.evaluate((node) => ({
       display: getComputedStyle(node).display,
@@ -213,16 +286,22 @@ const verifiers = {
       right: getComputedStyle(node).right,
       background: getComputedStyle(node).backgroundColor,
       hitArea: getComputedStyle(node).width,
-      cross: getComputedStyle(node, "::before").width,
+      cross: getComputedStyle(node, "::after").width,
+      mask: getComputedStyle(node, "::after").maskImage,
     }))
-    assert.deepEqual(icon, {
-      position: "absolute",
-      top: "8px",
-      right: "8px",
-      background: "rgba(0, 0, 0, 0)",
-      hitArea: "32px",
-      cross: "12px",
-    })
+    assert.match(icon.mask, /data:image\/svg\+xml/)
+    assert.deepEqual(
+      { ...icon, mask: undefined },
+      {
+        mask: undefined,
+        position: "absolute",
+        top: "8px",
+        right: "8px",
+        background: "rgba(0, 0, 0, 0)",
+        hitArea: "28px",
+        cross: "16px",
+      },
+    )
     assert.equal(
       await closer.getAttribute("aria-hidden"),
       null,
@@ -253,7 +332,7 @@ const verifiers = {
     })
     assert.equal(
       await button.evaluate((node) => getComputedStyle(node).height),
-      "36px",
+      "32px",
       "Toast demo must not render a browser-default button",
     )
     await button.click()
@@ -268,10 +347,11 @@ const verifiers = {
     const normalBorder = await trigger.evaluate(
       (node) => getComputedStyle(node).borderTopColor,
     )
-    assert.match(normalBorder, /oklch\(0\.92 0\.004 286\.32\)/)
-    assert.notEqual(
+    assert.match(normalBorder, /oklch\(0\.922 0 0\)/)
+    assert.equal(
       await trigger.evaluate((node) => getComputedStyle(node).boxShadow),
       "none",
+      "Nova Select does not add the legacy shadow",
     )
     await page.emulateMedia({ contrast: "more" })
     assert.notEqual(
@@ -279,14 +359,49 @@ const verifiers = {
       normalBorder,
     )
     await page.emulateMedia({ contrast: "no-preference" })
+    const chevron = trigger.locator('[data-part="indicator"]')
+    const icon = await chevron.evaluate((node) => {
+      const box = node.getBoundingClientRect()
+      const iconStyle = getComputedStyle(node, "::after")
+      return {
+        height: box.height,
+        top: parseFloat(iconStyle.top),
+        position: iconStyle.position,
+      }
+    })
+    assert.deepEqual(
+      icon,
+      { height: 16, top: 8, position: "absolute" },
+      "Select chevron stays centered, not below its text",
+    )
     await trigger.click()
     const studio = host.getByRole("option", { name: "Studio", exact: true })
     await studio.waitFor()
+    await assertPopupGap(
+      trigger,
+      host.locator('[data-scope="select"][data-part="content"]:visible'),
+      4,
+    )
     await studio.click()
     await trigger.getByText("Studio", { exact: true }).waitFor()
     await host
       .locator('[data-scope="select"][data-part="content"]:visible')
       .waitFor({ state: "hidden" })
+    await trigger.click()
+    await studio.waitFor()
+    const selected = studio.locator('[data-part="item-indicator"]')
+    await selected.waitFor()
+    const offset = await selected.evaluate((node) => {
+      const box = node.getBoundingClientRect()
+      const row = node.closest('[data-part="item"]')!.getBoundingClientRect()
+      return Math.abs(box.y + box.height / 2 - row.y - row.height / 2)
+    })
+    assert.ok(offset <= 1, "Selected check indicator is vertically centered")
+    const reopened = host.locator(
+      '[data-scope="select"][data-part="content"]:visible',
+    )
+    await studio.click()
+    await reopened.waitFor({ state: "hidden" })
   },
   async Combobox(page, host) {
     const trigger = host.locator('[data-scope="combobox"][data-part="trigger"]')
@@ -305,8 +420,20 @@ const verifiers = {
     })
     assert.deepEqual(
       silhouette,
-      { border: "1px", radius: "8px", gap: "0px", inner: ["0px", "0px"] },
+      { border: "1px", radius: "10px", gap: "0px", inner: ["0px", "0px"] },
       "Combobox is one bordered input group, not two unrelated boxes",
+    )
+    await page.keyboard.press("Tab")
+    const input = host.getByRole("combobox")
+    await input.focus()
+    assert.equal(
+      await input.evaluate((e) => getComputedStyle(e).outlineStyle),
+      "none",
+    )
+    assert.notEqual(
+      await group.evaluate((e) => getComputedStyle(e).boxShadow),
+      "none",
+      "focus ring surrounds entire input group",
     )
     await trigger.click()
     const option = host.getByRole("option", {
@@ -314,11 +441,101 @@ const verifiers = {
       exact: true,
     })
     await option.waitFor()
+    await assertPopupGap(
+      group,
+      host.locator('[data-scope="combobox"][data-part="content"]:visible'),
+      6,
+    )
     await option.click()
     await host.getByRole("combobox").filter({ visible: true }).waitFor()
     assert.equal(await host.getByRole("combobox").inputValue(), "Grace Hopper")
   },
-  async NumberInput(_page, host) {
+  async Popover(page, host) {
+    const trigger = host.getByRole("button", {
+      name: "Notification settings",
+      exact: true,
+    })
+    await trigger.click()
+    await assertPopupGap(
+      trigger,
+      host.locator('[data-scope="popover"][data-part="content"]:visible'),
+      4,
+    )
+    const title = host.getByText("Notifications", { exact: true })
+    await title.waitFor()
+    const css = await title.evaluate((e) => {
+      const s = getComputedStyle(e)
+      return {
+        fontSize: s.fontSize,
+        lineHeight: s.lineHeight,
+        margin: s.margin,
+      }
+    })
+    assert.deepEqual(css, {
+      fontSize: "14px",
+      lineHeight: "20px",
+      margin: "0px",
+    })
+    await page.keyboard.press("Escape")
+  },
+  async Progress(_page, host) {
+    const root = host.locator('[data-scope="progress"][data-part="root"]')
+    const track = root.locator('[data-part="track"]')
+    const range = track.locator('[data-part="range"]')
+    assert.ok(
+      Math.abs(
+        (await track.boundingBox())!.width - (await host.boundingBox())!.width,
+      ) < 1,
+    )
+    assert.equal((await track.boundingBox())!.height, 4)
+    assert.ok(
+      Math.abs(
+        (await range.boundingBox())!.width /
+          (await track.boundingBox())!.width -
+          0.64,
+      ) < 0.01,
+    )
+  },
+  async NavigationMenu(page, host) {
+    const trigger = host.locator(
+      '[data-scope="navigation-menu"][data-part="trigger"]',
+    )
+    const link = host.getByRole("link", { name: "Overview", exact: true })
+    const before = await link.boundingBox()
+    const triggerBefore = await trigger.boundingBox()
+    await trigger.click()
+    await host.getByRole("link", { name: "Design", exact: true }).waitFor()
+    const after = await link.boundingBox(),
+      triggerAfter = await trigger.boundingBox()
+    assert.ok(before && after && triggerBefore && triggerAfter)
+    assert.ok(
+      Math.abs(before.y - after.y) < 1 &&
+        Math.abs(triggerBefore.y - triggerAfter.y) < 1,
+      "opening does not shift sibling navigation controls",
+    )
+    await page.keyboard.press("Escape")
+  },
+  async ScrollArea(page, host) {
+    const viewport = host.locator(
+      '[data-scope="scroll-area"][data-part="viewport"]',
+    )
+    await page.keyboard.press("Tab")
+    await viewport.focus()
+    const root = host.locator('[data-scope="scroll-area"][data-part="root"]')
+    assert.equal(
+      await viewport.evaluate((e) => e.matches(":focus-visible")),
+      true,
+    )
+    assert.equal(
+      await root.evaluate((e) => getComputedStyle(e).outlineWidth),
+      "1px",
+    )
+    assert.notEqual(
+      await root.evaluate((e) => getComputedStyle(e).boxShadow),
+      "none",
+    )
+  },
+  async NumberInput(page, host) {
     const control = host.locator(
       '[data-scope="number-input"][data-part="control"]',
     )
@@ -342,6 +559,26 @@ const verifiers = {
         boxes.every((box, i) => !i || Math.abs(box.x - boxes[i - 1].right) < 1),
       "NumberInput segments visually touch",
     )
+    const description = host.getByText("Choose between one and ten tickets.", {
+      exact: true,
+    })
+    const groupBox = await control.boundingBox(),
+      descBox = await description.boundingBox()
+    assert.ok(
+      groupBox && descBox && descBox.y >= groupBox.y + groupBox.height + 3,
+      "description does not collide with control",
+    )
+    await page.keyboard.press("Tab")
+    const input = control.locator("input:visible")
+    await input.focus()
+    assert.equal(
+      await input.evaluate((e) => getComputedStyle(e).outlineStyle),
+      "none",
+    )
+    assert.notEqual(
+      await control.evaluate((e) => getComputedStyle(e).boxShadow),
+      "none",
+    )
   },
   async OTPInput(_page, host) {
     const inputs = host.locator('[data-scope="otp-input"][data-part="input"]')
@@ -362,12 +599,12 @@ const verifiers = {
     assert.ok(
       geometry.every(
         (box, i) =>
-          box.height === 36 &&
+          box.height === 32 &&
           (!i || Math.abs(box.x - geometry[i - 1].right) < 1),
       ),
-      "OTPInput slots are a contiguous 36px medium control",
+      "OTPInput slots are a contiguous 32px medium control",
     )
-    assert.equal(geometry[0].radius, "8px")
+    assert.equal(geometry[0].radius, "10px")
     assert.equal(geometry[5].borderRight, "1px")
   },
   async HoverCard(page, host) {
@@ -378,6 +615,7 @@ const verifiers = {
     await page.mouse.move(0, 0)
     await trigger.hover()
     await content.waitFor({ state: "visible" })
+    await assertPopupGap(trigger, content, 4)
     await trigger.focus()
     await page.keyboard.press("Escape")
     await content.waitFor({ state: "hidden" })
@@ -386,6 +624,11 @@ const verifiers = {
     const trigger = host.locator('[data-scope="menu"][data-part="trigger"]')
     await trigger.click()
     await host.getByRole("menuitem", { name: "Rename" }).waitFor()
+    await assertPopupGap(
+      trigger,
+      host.locator('[data-scope="menu"][data-part="content"]:visible'),
+      4,
+    )
     await host
       .locator('[data-scope="menu"][data-part="content"]:focus')
       .waitFor()
@@ -395,6 +638,15 @@ const verifiers = {
       .waitFor({ state: "hidden" })
   },
   async Tree(_page, host) {
+    const heading = host.locator('[data-scope="tree-view"][data-part="label"]')
+    assert.equal(
+      await heading.evaluate((e) => getComputedStyle(e).fontSize),
+      "14px",
+    )
+    assert.equal(
+      await heading.evaluate((e) => getComputedStyle(e).lineHeight),
+      "21px",
+    )
     const branch = host
       .locator('[data-scope="tree-view"][data-part="branch-control"]')
       .first()
@@ -421,12 +673,101 @@ const verifiers = {
     )
     assert.ok(c.x > d.x, "Children are indented relative to their parent")
   },
-  async Splitter(_page, host) {
+  async Splitter(page, host) {
     await host.getByText("Files and folders", { exact: true }).waitFor()
     await host.getByText("Selected file details", { exact: true }).waitFor()
-    await host
-      .locator('[data-scope="splitter"][data-part="resize-trigger"]')
-      .waitFor()
+    const handle = host.locator(
+      '[data-scope="splitter"][data-part="resize-trigger"]',
+    )
+    await handle.waitFor()
+    const panels = host.locator('[data-scope="splitter"][data-part="panel"]')
+    const left = await panels.nth(0).boundingBox(),
+      right = await panels.nth(1).boundingBox(),
+      target = await handle.boundingBox()
+    assert.ok(left && right && target)
+    assert.ok(
+      Math.abs(right.x - (left.x + left.width) - 1) < 1,
+      "only the 1px divider consumes pane layout",
+    )
+    assert.equal(target.width, 24, "maintain the accessible pointer target")
+    const grip = await handle.evaluate((node) => {
+      const css = getComputedStyle(node, "::after")
+      return {
+        width: css.width,
+        height: css.height,
+        image: css.backgroundImage,
+      }
+    })
+    assert.deepEqual(grip, { width: "4px", height: "24px", image: "none" })
+    await page.keyboard.press("Tab")
+    await handle.focus()
+    assert.equal(
+      await handle.evaluate((node) => node.matches(":focus-visible")),
+      true,
+    )
+    assert.equal(
+      await handle.evaluate((node) => getComputedStyle(node).outlineColor),
+      "rgba(0, 0, 0, 0)",
+    )
+    assert.notEqual(
+      await handle.evaluate(
+        (node) => getComputedStyle(node, "::before").boxShadow,
+      ),
+      "none",
+    )
+    assert.equal(
+      await handle.evaluate((node) => getComputedStyle(node, "::before").width),
+      "1px",
+    )
+    const initial = Number(await handle.getAttribute("aria-valuenow"))
+    const panel = host
+      .locator('[data-scope="splitter"][data-part="panel"]')
+      .first()
+    const initialWidth = (await panel.boundingBox())!.width
+    await handle.press("ArrowRight")
+    assert.equal(
+      Number(await handle.getAttribute("aria-valuenow")),
+      initial + 5,
+    )
+    assert.ok((await panel.boundingBox())!.width > initialWidth)
+    await handle.blur()
+    const box = await handle.boundingBox()
+    assert.ok(box)
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+    await page.mouse.down()
+    const noPointerRing = async () => {
+      await handle.evaluate(
+        () =>
+          new Promise<void>((resolve) =>
+            requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+          ),
+      )
+      assert.equal(
+        await handle.evaluate(
+          (node) => getComputedStyle(node, "::before").boxShadow,
+        ),
+        "none",
+        "pointer-invoked focus must not paint a keyboard ring",
+      )
+    }
+    await noPointerRing()
+    await page.mouse.move(box.x + box.width / 2 + 25, box.y + box.height / 2, {
+      steps: 5,
+    })
+    await noPointerRing()
+    assert.ok(Number(await handle.getAttribute("aria-valuenow")) > initial + 5)
+    await page.mouse.up()
+    await noPointerRing()
+    await page.keyboard.press("Tab")
+    await handle.focus()
+    assert.notEqual(
+      await handle.evaluate(
+        (node) => getComputedStyle(node, "::before").boxShadow,
+      ),
+      "none",
+      "keyboard ring returns after pointer dragging",
+    )
+    await handle.blur()
     assert.equal(
       await host
         .locator('[data-scope="splitter"][data-part="panel"]')
@@ -446,18 +787,30 @@ try {
   const index = await fetch(`${origin}/index.json`)
   assert.ok(index.ok, "Build Storybook before running the browser check.")
   const { entries } = await index.json()
-  const stories = Object.values(entries).filter(
-    (entry) => entry.type === "story" && entry.id.startsWith("ready-"),
+  const names = Object.keys(catalog)
+  assert.equal(
+    names.length,
+    46,
+    "46 Ready component families (45 originals + AvatarGroup)",
   )
-  assert.equal(stories.length, 180, "45 Ready components × 4 runtimes")
-  const names = [
-    ...new Set(stories.map((entry) => entry.title.replace(/^Ready\//, ""))),
-  ]
-  assert.equal(names.length, 45)
+  const stories = Object.values(entries).filter(
+    (entry) =>
+      entry.type === "story" && /^(react|vue|solid|svelte)-/.test(entry.id),
+  )
+  const expectedCount =
+    names.reduce((sum, name) => sum + scenariosFor(name).length, 0) *
+    frameworks.length
+  assert.equal(
+    stories.length,
+    expectedCount,
+    "Every named scenario has four native stories",
+  )
   for (const name of names) {
     for (const framework of frameworks) {
-      const id = storyId(name, framework)
-      assert.ok(entries[id]?.type === "story", `Missing story: ${id}`)
+      for (const scenario of scenariosFor(name)) {
+        const id = storyId(name, framework, scenario.name)
+        assert.ok(entries[id]?.type === "story", `Missing story: ${id}`)
+      }
     }
   }
 
@@ -493,6 +846,14 @@ try {
           assert.ok(response?.ok())
           const host = await assertRendered(page, name, framework)
           await verifiers[name]?.(page, host)
+          // Every added scenario must mount its real native component as well.
+          for (const scenario of scenariosFor(name).slice(1)) {
+            const variantId = storyId(name, framework, scenario.name)
+            await page.goto(storyURL(origin, variantId), {
+              waitUntil: "domcontentloaded",
+            })
+            await assertRendered(page, name, framework)
+          }
         } catch (error) {
           throw new Error(`Storybook ${id}: ${error.message}`, { cause: error })
         }
@@ -519,6 +880,7 @@ try {
       const page = await mobile.newPage()
       for (const name of [
         "Calendar",
+        "Carousel",
         "Tabs",
         "Tree",
         "Toast",
@@ -554,9 +916,29 @@ try {
     .click()
   await notice(canvas).waitFor()
   for (const framework of ["svelte", "react"]) {
-    await manager
-      .locator(`[data-item-id="${storyId("Toast", framework)}"]`)
-      .click()
+    const item = manager.locator(
+      `[data-item-id="${storyId("Toast", framework)}"]`,
+    )
+    if (!(await item.isVisible())) {
+      const branch = manager
+        .locator(`[data-item-id="${framework}"] [aria-expanded]`)
+        .first()
+      if (
+        (await branch.isVisible()) &&
+        (await branch.getAttribute("aria-expanded")) === "false"
+      )
+        await branch.click()
+      const component = manager.locator(
+        `[data-item-id="${framework}-toast"] [aria-expanded]`,
+      )
+      await component.waitFor({ state: "visible" })
+      if (
+        (await component.isVisible()) &&
+        (await component.getAttribute("aria-expanded")) === "false"
+      )
+        await component.click()
+    }
+    await item.click()
     const host = await assertRendered(canvas, "Toast", framework)
     await notice(canvas).waitFor({ state: "hidden" })
     await host
@@ -571,7 +953,7 @@ try {
     "Unexpected errors in the real Storybook and its canvases",
   )
   console.log(
-    "Storybook: 180 native Ready stories rendered; thirteen interaction and geometry samples passed in all four runtimes; manager remount passed.",
+    `Storybook: all ${expectedCount} native scenarios rendered (184 defaults); ${Object.keys(verifiers).length} interaction and geometry samples passed in all four runtimes; manager remount passed.`,
   )
 } finally {
   await browser?.close()

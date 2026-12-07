@@ -1,0 +1,147 @@
+import { catalog } from './catalog.ts'
+import type { Demo } from './demo-types.ts'
+
+export const frameworkNames = ['React', 'Vue', 'Svelte', 'Solid'] as const
+export type FrameworkName = typeof frameworkNames[number]
+export type Family = keyof typeof catalog
+export type Control = {
+  control: 'boolean' | 'text' | 'number' | 'select' | { type: 'number'; min?: number; max?: number; step?: number }
+  options?: readonly (string | number)[]
+  description?: string
+}
+export type Scenario = {
+  name: string
+  demo: Demo
+  argTypes: Record<string, Control>
+  initialOnly?: readonly string[]
+  description?: string
+}
+const sizes = ['sm', 'md', 'lg'] as const
+const noSemanticSize = new Set<Family>(['AspectRatio', 'QRCode', 'ScrollArea', 'Separator', 'Splitter'])
+export const independentExtensions = new Set<Family>(['Clipboard', 'ColorPicker', 'Dynamic', 'Edit', 'FileUpload', 'FloatingPanel', 'NumberInput', 'QRCode', 'Signature', 'Steps', 'Timer', 'Tour', 'Tree'])
+const bool = (description: string): Control => ({ control: 'boolean', description })
+const number = (description: string, min?: number, max?: number, step = 1): Control => ({ control: { type: 'number', min, max, step }, description })
+const choice = (options: readonly (string | number)[], description: string): Control => ({ control: 'select', options, description })
+const text = (description: string): Control => ({ control: 'text', description })
+
+// Only explicitly supported, safely editable public props are exposed as Controls.
+// Native callbacks, required item structures and initial-only values use separate
+// examples rather than arbitrary object editors that could create invalid states.
+const controls: Partial<Record<Family, Record<string, Control>>> = {
+  AspectRatio: { ratio: choice([1, 4 / 3, 16 / 9, 21 / 9], 'Aspect ratio') },
+  Avatar: { fallback: text('Fallback initials'), dot: text('Accessible status dot label') },
+  AvatarGroup: { max: number('Maximum visible avatars', 1, 6) },
+  Carousel: { dots: bool('Show clickable slide indicators') },
+  Breadcrumbs: { separator: text('Separator text') },
+  Calendar: { showOutsideDays: bool('Show dates outside current month') },
+  Checkbox: { disabled: bool('Disable interaction'), required: bool('Required field'), variant: choice(['solid', 'outline'], 'Visual variant') },
+  Collapse: { collapsible: bool('Allow closing the active item'), disabled: bool('Disable interaction') },
+  Collapsible: { disabled: bool('Disable interaction') },
+  ColorPicker: { disabled: bool('Disable interaction') },
+  Combobox: { disabled: bool('Disable interaction'), placeholder: text('Search placeholder') },
+  Dynamic: { disabled: bool('Disable interaction') },
+  Edit: { disabled: bool('Disable interaction') },
+  Field: { disabled: bool('Disable interaction'), readOnly: bool('Read-only field'), required: bool('Required field'), placeholder: text('Input placeholder') },
+  Fieldset: { disabled: bool('Disable nested fields') },
+  FileUpload: { disabled: bool('Disable file selection'), maxFiles: number('Maximum files', 1, 10) },
+  NumberInput: { disabled: bool('Disable interaction'), required: bool('Required field'), readOnly: bool('Read-only field') },
+  OTPInput: { mask: bool('Mask digits'), disabled: bool('Disable interaction') },
+  Progress: { value: number('Current progress', 0, 100) },
+  QRCode: { size: number('Square dimensions in CSS pixels (not semantic size)', 96, 512, 8) },
+  RadioGroup: { disabled: bool('Disable interaction'), orientation: choice(['vertical', 'horizontal'], 'Item orientation') },
+  ScrollArea: { maxHeight: number('Maximum height in CSS pixels', 48, 240, 8) },
+  Select: { disabled: bool('Disable interaction'), required: bool('Required field'), variant: choice(['outline', 'filled'], 'Visual variant'), placeholder: text('Selection placeholder') },
+  Separator: { orientation: choice(['horizontal', 'vertical'], 'Separator orientation') },
+  Signature: { disabled: bool('Disable drawing') },
+  Slider: { disabled: bool('Disable interaction'), orientation: choice(['horizontal', 'vertical'], 'Slider orientation') },
+  Switch: { disabled: bool('Disable interaction'), required: bool('Required field') },
+  Tabs: { orientation: choice(['horizontal', 'vertical'], 'Tab orientation'), activationMode: choice(['automatic', 'manual'], 'Keyboard activation') },
+  Toggle: { disabled: bool('Disable interaction'), variant: choice(['outline', 'solid'], 'Visual variant') },
+  ToggleGroup: { disabled: bool('Disable interaction'), orientation: choice(['horizontal', 'vertical'], 'Item orientation') },
+}
+const initialValues: Partial<Record<Family, Record<string, unknown>>> = {
+  Avatar: { fallback: 'AL' }, Carousel: { dots: false }, Breadcrumbs: { separator: '/' }, Calendar: { showOutsideDays: true },
+  Checkbox: { variant: 'solid', disabled: false, required: false }, Collapse: { disabled: false },
+  Collapsible: { disabled: false }, ColorPicker: { disabled: false }, Combobox: { disabled: false },
+  Dynamic: { disabled: false }, Edit: { disabled: false }, Field: { disabled: false, readOnly: false },
+  Fieldset: { disabled: false }, FileUpload: { disabled: false }, NumberInput: { disabled: false, required: false, readOnly: false },
+  OTPInput: { disabled: false, mask: false }, RadioGroup: { disabled: false, orientation: 'vertical' },
+  Select: { disabled: false, required: false, variant: 'outline' }, Signature: { disabled: false },
+  Slider: { disabled: false, orientation: 'horizontal' }, Switch: { disabled: false, required: false },
+  Tabs: { orientation: 'horizontal', activationMode: 'automatic' }, Toggle: { disabled: false, variant: 'outline' },
+  ToggleGroup: { disabled: false, orientation: 'horizontal' },
+}
+
+// Each named scenario passes real native props. The packed-source check compiles
+// every example separately against all four packages, not only the React types.
+const variants: Partial<Record<Family, Record<string, Record<string, unknown>>>> = {
+  AspectRatio: { Square: { ratio: 1 }, Portrait: { ratio: 3 / 4 } },
+  Avatar: { CustomFallback: { fallback: 'DL' }, StatusDot: { dot: 'Online' }, Image: { src: 'data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Crect%20width=%2232%22%20height=%2232%22%20fill=%22%23d4d4d8%22/%3E%3Ccircle%20cx=%2216%22%20cy=%2211%22%20r=%226%22%20fill=%22%2371717a%22/%3E%3Cpath%20d=%22M5%2032A11%2011%200%200%201%2027%2032%22%20fill=%22%2371717a%22/%3E%3C/svg%3E' } },
+  AvatarGroup: { Compact: { max: 2 }, All: { max: 5 } },
+  Carousel: { Dots: { dots: true } },
+  Calendar: { HideOutsideDays: { showOutsideDays: false } },
+  Checkbox: { Checked: { defaultChecked: true }, Disabled: { disabled: true }, Invalid: { error: 'Select this option to continue.' }, Outline: { variant: 'outline' } },
+  Clipboard: { Empty: { value: '' } },
+  Collapse: { Multiple: { multiple: true, defaultValue: ['getting-started', 'themes'] }, Disabled: { disabled: true } },
+  Collapsible: { Open: { defaultOpen: true }, Disabled: { disabled: true } },
+  ColorPicker: { CustomPresets: { presets: ['#171717', '#525252', '#A3A3A3'], defaultValue: '#525252' }, Disabled: { disabled: true } },
+  Combobox: { Selected: { defaultValue: 'ada' }, Disabled: { disabled: true } },
+  Dialog: { Open: { defaultOpen: true } },
+  Dynamic: { Empty: { defaultValue: [] }, TagLimit: { maxTags: 2 }, Disabled: { disabled: true } },
+  Edit: { Empty: { defaultValue: '', placeholder: 'Enter a name' }, Disabled: { disabled: true } },
+  Field: { ReadOnly: { readOnly: true, defaultValue: 'ada@example.com' }, Disabled: { disabled: true }, Invalid: { error: 'Enter a valid email address.' }, Password: { type: 'password', label: 'Password', placeholder: 'Enter a password' } },
+  Fieldset: { Disabled: { disabled: true } },
+  FileUpload: { SingleFile: { maxFiles: 1 }, Disabled: { disabled: true } },
+  FloatingPanel: { Open: { defaultOpen: true } },
+  NumberInput: { Decimal: { min: 0, max: 10, step: 0.5, defaultValue: '2.5' }, ReadOnly: { readOnly: true }, Invalid: { error: 'Choose a valid quantity.' }, Disabled: { disabled: true } },
+  OTPInput: { Masked: { mask: true }, Disabled: { disabled: true } },
+  Pagination: { FirstPage: { defaultPage: 1 }, LastPage: { defaultPage: 9 } },
+  Popover: { Open: { defaultOpen: true } },
+  Progress: { Indeterminate: { value: null }, Complete: { value: 100 } },
+  QRCode: { Compact: { size: 96 }, Large: { size: 256 } },
+  RadioGroup: { Horizontal: { orientation: 'horizontal' }, Disabled: { disabled: true } },
+  ScrollArea: { Short: { maxHeight: 48 }, Tall: { maxHeight: 160 } },
+  Select: { Selected: { defaultValue: 'studio' }, Invalid: { error: 'Choose a workspace.' }, Disabled: { disabled: true }, Filled: { variant: 'filled' }, Required: { required: true } },
+  Separator: { Vertical: { orientation: 'vertical' } },
+  Signature: { Disabled: { disabled: true } },
+  Slider: { Vertical: { orientation: 'vertical' }, Disabled: { disabled: true } },
+  Splitter: { Vertical: { orientation: 'vertical' }, Disabled: { disabled: true } },
+  Steps: { InProgress: { defaultStep: 1 }, Completed: { defaultStep: 3 } },
+  Switch: { Checked: { defaultChecked: true }, Disabled: { disabled: true }, Invalid: { error: 'Enable notifications to continue.' } },
+  Tabs: { Vertical: { orientation: 'vertical' }, Manual: { activationMode: 'manual' } },
+  Timer: { CustomLabels: { startLabel: 'Start session', pauseLabel: 'Pause session', resetLabel: 'Reset session' } },
+  Toggle: { Pressed: { defaultPressed: true }, Solid: { variant: 'solid' }, Disabled: { disabled: true } },
+  ToggleGroup: { Vertical: { orientation: 'vertical' }, MultipleSelected: { defaultValue: ['bold', 'italic'] }, Disabled: { disabled: true } },
+  Tree: { Selected: { defaultSelectedValue: ['guide'] }, Expanded: { defaultExpandedValue: ['documents', 'assets'] } },
+}
+
+export function scenariosFor(family: Family): Scenario[] {
+  const base: Demo = catalog[family]
+  const semanticSize = !noSemanticSize.has(family)
+  const argTypes = { ...(semanticSize ? { size: choice(sizes, 'Semantic density from the System preset') } : {}), ...controls[family] }
+  const description = independentExtensions.has(family)
+    ? 'Destyler extension designed with the Base Nova design language; no direct official shadcn component.'
+    : 'Official Base Nova visual reference with Destyler’s framework-native API.'
+  const args = { ...base.args, ...initialValues[family], ...(semanticSize ? { size: 'md' } : {}) }
+  const result: Scenario[] = [{ name: 'Default', demo: { ...base, args }, argTypes, description }]
+  if (semanticSize) for (const [name, size] of [['Small', 'sm'], ['Large', 'lg']]) result.push({ name, demo: { ...base, args: { ...args, size } }, argTypes, description })
+  for (const [name, overrides] of Object.entries(variants[family] ?? {})) {
+    const scenarioControls = Object.fromEntries(Object.entries(argTypes).filter(([key]) => key !== 'value' || overrides.value !== null))
+    result.push({ name, demo: { ...base, args: { ...args, ...overrides } }, argTypes: scenarioControls, description })
+  }
+  if (family === 'Select' || family === 'Checkbox') result.push({
+    name: 'Controlled', demo: { ...base, args: { ...args, ...(family === 'Select' ? { value: 'studio' } : { checked: false }) }, controlled: family === 'Select' ? 'select' : 'checkbox' }, argTypes,
+    description: 'Controlled native consumer example; interaction updates framework-local state. Changing size or disabled preserves the selected value.',
+  })
+  if (family === 'Select' || family === 'Field' || family === 'AspectRatio') result.push({
+    name: 'CustomWidth', demo: { ...base, args, frame: { width: 240 } }, argTypes,
+    description: 'A 240px consumer layout container; width is CSS on the wrapper, not an invented component prop.',
+  })
+  if (family === 'ScrollArea') result.push({
+    name: 'CustomHeight', demo: { ...base, args: { ...args, maxHeight: 192 }, frame: { width: 240, height: 220 } }, argTypes,
+    description: 'A fixed-height consumer container with the public maxHeight prop (192 CSS px).',
+  })
+  return result
+}
+
+export const storyId = (family: string, framework: string, scenario = 'Default') => `${framework.toLowerCase()}-${family.toLowerCase()}--${scenario.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()}`

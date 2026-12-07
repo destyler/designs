@@ -11,12 +11,10 @@ const resolved = computed(() => resolveProgress(props));
 </script>
 
 <template>
-  <div class="rd-component" v-bind="resolveRecipeApi('progress', props)">
-    <Primitive.Root :class="resolveSlotClass(props.slotProps, 'root')" :model-value="resolved.value" :min="resolved.min" :max="resolved.max">
+  <Primitive.Root v-bind="resolveRecipeApi('progress', props)" :class="resolveSlotClass(props.slotProps, 'root', 'rd-component')" :model-value="resolved.value" :min="resolved.min" :max="resolved.max">
       <span :id="labelId" :class="resolveSlotClass(props.slotProps, 'label', 'rd-progress-label')">{{ resolved.label }}</span>
       <Primitive.Track :class="resolveSlotClass(props.slotProps, 'track')" :aria-labelledby="labelId">
         <Primitive.Range :class="resolveSlotClass(props.slotProps, 'range')" />
       </Primitive.Track>
-    </Primitive.Root>
-  </div>
+  </Primitive.Root>
 </template>

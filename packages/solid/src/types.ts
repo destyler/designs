@@ -26,6 +26,7 @@ export type {
   ProgressSlot,
   BreadcrumbsSlot,
   AvatarSlot,
+  AvatarGroupSlot,
   SeparatorSlot,
   AspectRatioSlot,
   FieldSlot,
@@ -60,6 +61,7 @@ export type {
 } from "./hooks/dom-ref"
 export type { AspectRatioProps } from "./components/aspect-ratio/types"
 export type { AvatarProps } from "./components/avatar/types"
+export type { AvatarGroupProps, AvatarGroupItem } from "./components/avatar-group/types"
 export type {
   BreadcrumbsItem,
   BreadcrumbsProps,

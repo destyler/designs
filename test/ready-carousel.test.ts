@@ -111,6 +111,7 @@ if (process.argv[2] === "--worker") {
     "ready after mount",
   )
   assert.equal(region().getAttribute("aria-roledescription"), "carousel")
+  assert.equal(parts("indicator-group")[0].getAttribute("data-rd-dots"), "true")
   assert.equal(parts("item")[0].getAttribute("aria-label"), "First (1 of 3)")
   assert.equal(
     parts("item")[1].querySelector("a").textContent.trim(),

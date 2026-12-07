@@ -131,12 +131,12 @@ try {
       locator.evaluate((node, key) => getComputedStyle(node)[key], key)
     assert.equal(
       await style(trigger, "minHeight"),
-      isStatic ? "36px" : "46px",
+      isStatic ? "32px" : "46px",
       name + " size",
     )
     assert.equal(
       await style(trigger, "borderRadius"),
-      isStatic ? "8px" : "0px",
+      isStatic ? "10px" : "0px",
       name + " Tailwind override",
     )
     assert.match(await trigger.innerText(), /Studio/)
@@ -150,7 +150,7 @@ try {
     )
     assert.equal(
       await style(control, "backgroundColor"),
-      isStatic ? "oklch(0.21 0.006 285.885)" : "rgb(124, 58, 237)",
+      isStatic ? "oklch(0 0 0)" : "rgb(124, 58, 237)",
       name + " semantic override",
     )
     const night = page.locator(
@@ -163,16 +163,16 @@ try {
     )
     assert.equal(
       await style(page.locator('[data-rd-theme="dark"]'), "backgroundColor"),
-      "oklch(0.141 0.005 285.823)",
+      "oklch(0.145 0 0)",
       name + " readable theme container",
     )
-    assert.equal(await style(night, "minHeight"), "32px", name + " night size")
+    assert.equal(await style(night, "minHeight"), "28px", name + " night size")
     const nested = page.locator(
       '[data-rd-theme="default"] [data-scope="checkbox"][data-part="control"]',
     )
     assert.equal(
       await style(nested, "backgroundColor"),
-      isStatic ? "oklch(0.21 0.006 285.885)" : "rgb(124, 58, 237)",
+      isStatic ? "oklch(0 0 0)" : "rgb(124, 58, 237)",
       name + " nested default",
     )
     assert.equal(await style(nested, "width"), "20px", name + " nested size")
@@ -183,7 +183,7 @@ try {
       .first()
     assert.equal(
       await style(filled, "backgroundColor"),
-      "oklch(0.967 0.001 286.375)",
+      "oklch(0.97 0 0)",
       name + " filled select",
     )
     await filled.evaluate((node) =>
@@ -191,6 +191,9 @@ try {
     )
     await page.getByRole("button", { name: "Change appearance" }).click()
     const changed = page.locator('[data-test-preserved="true"]')
+    await changed.evaluate(async (node) => {
+      await Promise.allSettled(node.getAnimations().map((a) => a.finished))
+    })
     assert.equal(
       await style(changed, "backgroundColor"),
       "rgba(0, 0, 0, 0)",
@@ -198,7 +201,7 @@ try {
     )
     assert.equal(
       await style(changed, "minHeight"),
-      "40px",
+      "36px",
       name + " reactive size",
     )
     assert.match(await changed.innerText(), /Studio/)
@@ -230,9 +233,22 @@ try {
           .querySelector('[data-scope="switch"][data-part="control"]')
           ?.getAttribute("data-state") === "checked",
     )
+    const switchColor = isStatic ? "oklch(0 0 0)" : "rgb(124, 58, 237)"
+    // The native Shadcn switch now transitions its visual state. Wait for
+    // the actual final semantic color, not just the synchronous data-state.
+    await page.waitForFunction(
+      (expected) => {
+        const node = document.querySelector(
+          '[data-scope="switch"][data-part="control"]',
+        )
+        return node && getComputedStyle(node).backgroundColor === expected
+      },
+      switchColor,
+      { timeout: 2000 },
+    )
     assert.equal(
       await style(switchControl, "backgroundColor"),
-      isStatic ? "oklch(0.21 0.006 285.885)" : "rgb(124, 58, 237)",
+      switchColor,
       name + " switch semantic color",
     )
     await page.getByRole("button", { name: "Preferences" }).click()
@@ -251,7 +267,7 @@ try {
         dialog.locator('[data-scope="select"][data-part="trigger"]'),
         "minHeight",
       ),
-      "32px",
+      "28px",
       name + " nested recipe size",
     )
     // Kit installs the focus trap asynchronously; wait for real initial focus.
@@ -284,7 +300,7 @@ try {
     assert.ok(await radio.getByRole("radio", { name: "Personal" }).isChecked())
     const slider = page.getByRole("slider", { name: "Volume" })
     assert.equal(await slider.getAttribute("aria-orientation"), "vertical")
-    assert.equal(await style(slider, "width"), "20px")
+    assert.equal(await style(slider, "width"), "16px")
     await slider.focus()
     await slider.press("ArrowUp")
     await page.waitForFunction(
@@ -326,8 +342,8 @@ try {
     const number = page.getByRole("spinbutton", { name: "Quantity" })
     assert.equal(
       await style(number, "minHeight"),
-      "40px",
-      name + " number input size",
+      "34px",
+      name + " number input fits inside the 36px group border",
     )
     const numberRoot = page.locator('[data-rd-recipe="number-input"]')
     await numberRoot.locator('[data-part="increment-trigger"]').click()
@@ -344,7 +360,7 @@ try {
     const combo = comboRoot.locator('[data-part="input"]')
     assert.equal(
       await style(combo, "minHeight"),
-      "32px",
+      "26px",
       name + " combobox size",
     )
     await combo.click()
@@ -395,6 +411,9 @@ try {
     await page.evaluate(
       () => (document.documentElement.dataset.rdTheme = "dark"),
     )
+    await trigger.evaluate(async (node) => {
+      await Promise.allSettled(node.getAnimations().map((a) => a.finished))
+    })
     assert.equal(
       await style(trigger, "backgroundColor"),
       "oklch(1 0 0 / 0.045)",
@@ -424,7 +443,7 @@ try {
     const toggle = page.getByRole("button", { name: "Bold" })
     assert.equal(
       await style(toggle, "minHeight"),
-      "40px",
+      "36px",
       name + " toggle size",
     )
     await toggle.click()
@@ -434,15 +453,18 @@ try {
           .querySelector('[data-rd-recipe="toggle"] [data-part="root"]')
           .getAttribute("data-state") === "on",
     )
+    await toggle.evaluate(async (node) => {
+      await Promise.allSettled(node.getAnimations().map((a) => a.finished))
+    })
     assert.equal(
       await style(toggle, "backgroundColor"),
-      isStatic ? "oklch(0.21 0.006 285.885)" : "rgb(124, 58, 237)",
+      isStatic ? "oklch(0 0 0)" : "rgb(124, 58, 237)",
       name + " pressed toggle",
     )
     const progress = page.locator('[data-rd-recipe="progress"]')
     assert.equal(
       await style(progress.locator('[data-part="track"]'), "height"),
-      "6px",
+      "3px",
       name + " progress size",
     )
     assert.equal(
@@ -452,7 +474,7 @@ try {
     const disclosure = page.getByRole("button", { name: "More settings" })
     assert.equal(
       await style(disclosure, "minHeight"),
-      "40px",
+      "36px",
       name + " collapsible size",
     )
     await disclosure.press("Enter")
@@ -460,7 +482,7 @@ try {
     await nestedToggle.waitFor()
     assert.equal(
       await style(nestedToggle, "minHeight"),
-      "32px",
+      "28px",
       name + " nested recipe isolation",
     )
     await disclosure.click()

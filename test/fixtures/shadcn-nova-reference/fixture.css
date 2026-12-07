@@ -1,0 +1,22 @@
+@import "@fontsource-variable/geist";
+body { margin:0; font-family:"Geist Variable",Geist,ui-sans-serif,system-ui,sans-serif; background:var(--background,#fff); color:var(--foreground,#111); font-size:14px; line-height:1.5; }
+html[data-rd-theme=dark] body {background:oklch(0.145 0 0);color:oklch(0.985 0 0)}
+main { width:min(100%,420px); box-sizing:border-box; padding:24px; display:grid; gap:24px; }
+section { display:grid; gap:8px; justify-items:start; }
+label { font-weight:500; display:flex; align-items:center; gap:8px; line-height:1; }
+
+.extended section { justify-items:stretch; }
+.extended section:last-child { justify-items:start; }
+
+.overlay-samples section.stretch {justify-items:stretch}
+.layout-samples section.stretch{justify-items:stretch}
+.layout-samples .carousel-box{width:calc(100% - 96px);margin-inline:48px;min-height:90px}
+.layout-samples .ready-carousel-box{width:100%;min-height:90px}
+.layout-samples .scroll-content p{margin:0;line-height:24px}
+.layout-samples .panel-content{padding:16px}
+.layout-samples .aspect-content{height:100%;display:grid;place-items:center;background:#8882}
+.layout-samples .layout-input{box-sizing:border-box;height:32px;border:1px solid var(--rd-system-colors--input);border-radius:10px;background:var(--rd-system-colors--controlSurface)}
+.layout-samples .layout-toast-button{box-sizing:border-box;height:32px;background:var(--rd-system-colors--primary);color:var(--rd-system-colors--onPrimary);border:1px solid transparent;padding-inline:10px;border-radius:10px;font:inherit;font-weight:500}
+
+.state-samples section {justify-items:stretch}
+.state-samples [data-slot=select-trigger] {width:fit-content}

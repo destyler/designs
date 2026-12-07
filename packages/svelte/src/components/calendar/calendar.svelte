@@ -8,7 +8,7 @@ import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref.js'
 
   const parseIsoDate = (iso: string) => parseDate(iso)
 
-  let { value, defaultValue, disabledDates, label, min, max, locale = 'en-US', onValueChange, slotProps, rootProps, rootRef, size }: CalendarProps = $props()
+  let { value, defaultValue, disabledDates, label, min, max, locale = 'en-US', showOutsideDays = true, onValueChange, slotProps, rootProps, rootRef, size }: CalendarProps = $props()
   const config = $derived(calendarConstraints(parseIsoDate, { label, min, max, disabledDates }))
   let element: HTMLDivElement
   const readyRoot=$derived(resolveRootApi(rootProps,'rd-component rd-calendar'))
@@ -37,7 +37,7 @@ import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref.js'
             <Primitive.Table class={resolveSlotClass(slotProps, 'table')} aria-label={config.label}>
               <Primitive.TableHead class={resolveSlotClass(slotProps, 'tableHead')}><Primitive.TableRow class={resolveSlotClass(slotProps, 'tableRow')}>
                 {#each calendar().weekDays as day (day.value.toString())}
-                  <Primitive.TableHeader class={resolveSlotClass(slotProps, 'tableHeader')} title={day.long}>{day.short}</Primitive.TableHeader>
+                  <Primitive.TableHeader class={resolveSlotClass(slotProps, 'tableHeader')} title={day.long}>{Array.from(day.short).slice(0, 2).join('')}</Primitive.TableHeader>
                 {/each}
               </Primitive.TableRow></Primitive.TableHead>
               <Primitive.TableBody class={resolveSlotClass(slotProps, 'tableBody')}>
@@ -45,7 +45,7 @@ import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref.js'
                   <Primitive.TableRow class={resolveSlotClass(slotProps, 'tableRow')}>
                     {#each week as day (day.toString())}
                       <Primitive.TableCell class={resolveSlotClass(slotProps, 'tableCell')} value={day} disabled={config.disabledDates.has(day.toString())}>
-                        <Primitive.TableCellTrigger class={resolveSlotClass(slotProps, 'tableCellTrigger')} type="button">{day.compare(calendar().visibleRange.start) < 0 || day.compare(calendar().visibleRange.end) > 0 ? '' : day.day}</Primitive.TableCellTrigger>
+                        <Primitive.TableCellTrigger class={resolveSlotClass(slotProps, 'tableCellTrigger')} type="button">{(day.compare(calendar().visibleRange.start) < 0 || day.compare(calendar().visibleRange.end) > 0) && !showOutsideDays ? '' : day.day}</Primitive.TableCellTrigger>
                       </Primitive.TableCell>
                     {/each}
                   </Primitive.TableRow>

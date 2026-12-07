@@ -1,0 +1,22 @@
+import React from "react"
+import { createRoot } from "react-dom/client"
+import { Popover, HoverCard, Tooltip, Menu, Combobox, Toggle, ToggleGroup, Fieldset, Field, Separator, Breadcrumbs, Pagination } from "../../packages/react/src/index"
+import "./theme.css"
+import "./fixture.css"
+const options = [{value:"ada",label:"Ada Lovelace"},{value:"grace",label:"Grace Hopper"}]
+function App() {
+  return <main className="overlay-samples">
+    <section><Popover trigger="Preferences" title="Preferences" description="Choose your workspace."/></section>
+    <section><HoverCard label="Studio workspace" href="#studio" title="Studio" description="Workspace preview."/></section>
+    <section><Tooltip trigger="Archive" text="Move to archive"/></section>
+    <section><Menu trigger="Document actions" items={[{value:"rename",label:"Rename"},{value:"duplicate",label:"Duplicate"}]}/></section>
+    <section className="stretch"><Combobox label="Assignee" placeholder="Search people" options={options}/></section>
+    <section><Toggle label="Bold" variant="outline" defaultPressed/></section>
+    <section><ToggleGroup label="Text formatting" defaultValue={["bold"]} items={[{value:"bold",label:"Bold"},{value:"italic",label:"Italic"}]}/></section>
+    <section className="stretch"><Fieldset legend="Contact preferences"><Field label="Work email" placeholder="name@example.com"/></Fieldset></section>
+    <section className="stretch"><Separator/></section>
+    <section><Breadcrumbs items={[{label:"Workspace",href:"#workspace"},{label:"Projects"}]}/></section>
+    <section className="stretch"><Pagination label="Page navigation" count={30} defaultPage={2} /></section>
+  </main>
+}
+createRoot(document.getElementById("app")!).render(<App/>)

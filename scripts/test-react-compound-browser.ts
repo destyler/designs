@@ -96,7 +96,7 @@ try {
   await trigger.waitFor()
   const computed = (locator, key) =>
     locator.evaluate((node, key) => getComputedStyle(node)[key], key)
-  assert.equal(await computed(trigger, "minHeight"), "32px")
+  assert.equal(await computed(trigger, "minHeight"), "28px")
   assert.equal(await scope.getAttribute("data-rd-variant"), "filled")
   assert.equal(
     await scope.locator('[data-part="root"]').getAttribute("variant"),
@@ -114,7 +114,7 @@ try {
     () =>
       getComputedStyle(
         document.querySelector('[data-owner="compound"] [data-part="trigger"]'),
-      ).minHeight === "40px",
+      ).minHeight === "36px",
   )
   assert.match(await trigger.innerText(), /Studio/)
   await trigger.click()
@@ -188,7 +188,7 @@ try {
         .getAttribute("aria-valuenow") === "40",
   )
   const number = extra.getByRole("spinbutton", { name: "Quantity" })
-  assert.equal(await computed(number, "minHeight"), "40px")
+  assert.equal(await computed(number, "minHeight"), "34px")
   await extra
     .locator('[data-scope="number-input"][data-part="increment-trigger"]')
     .click()
@@ -202,7 +202,7 @@ try {
     .waitFor()
   const combo = extra.locator('[data-rd-recipe="combobox"]')
   const comboInput = combo.locator('[data-part="input"]')
-  assert.equal(await computed(comboInput, "minHeight"), "32px")
+  assert.equal(await computed(comboInput, "minHeight"), "26px")
   await comboInput.click()
   await comboInput.fill("Stud")
   await combo.getByRole("option", { name: "Studio" }).click()
@@ -213,10 +213,10 @@ try {
       ).value === "Studio",
   )
   const readyTrigger = page.locator(".ready-local")
-  assert.equal(await computed(readyTrigger, "minHeight"), "40px")
+  assert.equal(await computed(readyTrigger, "minHeight"), "36px")
   assert.match(await readyTrigger.getAttribute("class"), /provider-override/)
   const publicTrigger = page.locator(".workspace-trigger")
-  assert.equal(await computed(publicTrigger, "minHeight"), "32px")
+  assert.equal(await computed(publicTrigger, "minHeight"), "28px")
   assert.match(await publicTrigger.innerText(), /Studio/)
   await publicTrigger.click()
   await page

@@ -8,9 +8,13 @@ export function tooltipText({ trigger, text }: TooltipProps) {
   }
 }
 
-export const tooltipPositioning = { placement: "bottom" as const, gutter: 4 }
+export const tooltipPositioning = {
+  placement: "top" as const,
+  gutter: 4,
+  overflowPadding: 5,
+}
 
-const openDelay = 300
+const openDelay = 0
 
 const closeGrace = 250
 

@@ -15,6 +15,7 @@ import type { CarouselItem, CarouselProps } from "./types"
 export function Carousel({
   label,
   items,
+  dots,
   onPageChange,
   renderSlide,
   slotProps,
@@ -86,6 +87,7 @@ export function Carousel({
                       className={resolveSlotClass(slotProps, "indicatorGroup")}
                       role="group"
                       aria-label="Choose a slide"
+                      data-rd-dots={dots === undefined ? undefined : String(dots)}
                     >
                       {items.map((item, index) => (
                         <Primitive.Indicator

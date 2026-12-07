@@ -1,11 +1,22 @@
 <script lang="ts">
-  import { createRawSnippet, type Component } from 'svelte'
+  import { createRawSnippet, untrack, type Component } from 'svelte'
+  import type { Readable } from 'svelte/store'
   import * as components from '../../packages/svelte/src'
-  import { componentFor, type Demo } from '../demo-types'
+  import { componentFor, controlledProps, initialControlledValue, type Demo, type DemoArgs } from '../demo-types'
 
-  let { name, demo }: { name: string; demo: Demo } = $props()
+  let { name, demo, args }: { name: string; demo: Demo; args: Readable<DemoArgs> } = $props()
+  let previousRequested = untrack(() => initialControlledValue(demo.controlled, demo.args))
+  let value = $state(previousRequested)
+  $effect(() => {
+    const requested = initialControlledValue(demo.controlled, $args)
+    if (requested !== previousRequested) {
+      previousRequested = requested
+      value = requested
+    }
+  })
+  const controlled = $derived(controlledProps(demo.controlled, value, next => { value = next }))
   const DemoComponent = $derived(componentFor<Component>(components, name))
-  const forId = $derived(name === 'Label' ? (demo.args as { for: string }).for : undefined)
+  const forId = $derived(name === 'Label' ? $args.for as string | undefined : undefined)
   const controller = $derived(demo.action ? components.createToastController() : undefined)
   const slots = $derived(Object.fromEntries(Object.entries(demo.slots ?? {}).map(([key, text]) => [key,
     createRawSnippet(() => ({
@@ -24,7 +35,8 @@
 {/snippet}
 
 {#if name === 'Separator'}<p>Workspace details</p>{/if}
-<DemoComponent {...demo.args} {...slots} {...controller ? { controller } : {}} {...demo.child ? { children: content } : {}} />
+<DemoComponent {...$args} {...controlled} {...slots} {...controller ? { controller } : {}} {...demo.child ? { children: content } : {}} />
+{#if demo.controlled}<output aria-label="Current value">{String(value)}</output>{/if}
 {#if name === 'Separator'}<p>Notification preferences</p>{/if}
 {#if forId}<input id={forId} class="rd-component rd-input" />{/if}
 {#if demo.action}

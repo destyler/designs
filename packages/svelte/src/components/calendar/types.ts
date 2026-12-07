@@ -14,5 +14,7 @@ export interface CalendarProps extends ReadyRootOptions, ReadyRecipeOptions {
   max?: string
   disabledDates?: readonly string[]
   locale?: string
+  /** Render adjacent-month dates as muted, non-selectable context. Defaults to true. */
+  showOutsideDays?: boolean
   onValueChange?: (value: string) => void
 }

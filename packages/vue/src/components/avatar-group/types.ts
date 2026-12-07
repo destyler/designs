@@ -1,0 +1,19 @@
+import type { ReadyRecipeOptions, ReadySlotProps, AvatarGroupSlot } from "../../styled-system/recipe-contract"
+
+export interface AvatarGroupItem {
+  /** Stable identifier, unique within the group. */
+  id: string
+  /** Accessible person's name. */
+  alt: string
+  src?: string
+  fallback?: string
+  dot?: string
+}
+
+export interface AvatarGroupProps extends ReadyRecipeOptions {
+  label?: string
+  items: readonly AvatarGroupItem[]
+  /** Maximum visible people; omitted renders all items. */
+  max?: number
+  slotProps?: ReadySlotProps<AvatarGroupSlot>
+}

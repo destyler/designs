@@ -4,8 +4,10 @@ import type { HoverCardProps } from "./types.js"
 export const hoverCardTiming = { openDelay: 240, closeDelay: 300 } as const
 
 export const hoverCardPositioning = {
-  placement: "bottom-start",
-  gutter: 0,
+  placement: "bottom",
+  gutter: 4,
+  overflowPadding: 5,
+  shift: 4,
 } as const
 
 export function resolveHoverCard({

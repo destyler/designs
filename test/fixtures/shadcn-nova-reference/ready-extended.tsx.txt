@@ -1,0 +1,17 @@
+import React from "react"
+import { createRoot } from "react-dom/client"
+import { Field, RadioGroup, Progress, Slider, Tabs, Collapse, Avatar } from "../../packages/react/src/index"
+import "./theme.css"
+import "./fixture.css"
+function App() {
+  return <main className="extended">
+    <section><Field label="Work email" placeholder="name@example.com" /></section>
+    <section><RadioGroup label="Frequency" defaultValue="daily" items={[{value:"daily",label:"Daily"},{value:"weekly",label:"Weekly"}]}/></section>
+    <section><Progress label="Upload progress" value={42}/></section>
+    <section><Slider label="Brightness" defaultValue={30} step={10}/></section>
+    <section><Tabs label="Project tabs" defaultValue="overview" items={[{value:"overview",label:"Overview",content:"Project overview"},{value:"details",label:"Details",content:"More details"}]}/></section>
+    <section><Collapse defaultValue={["intro"]} items={[{value:"intro",label:"Introduction",content:"Get started"},{value:"setup",label:"Setup",content:"Install the package"}]}/></section>
+    <section><Avatar alt="Ada Lovelace" fallback="AL"/></section>
+  </main>
+}
+createRoot(document.getElementById("app")!).render(<App/>)

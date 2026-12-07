@@ -26,6 +26,8 @@
     "directory": "packages/presets/shadcn"
   },
   "scripts": {
+    "check": "tsc -p tsconfig.json",
+    "prebuild": "npm run check",
     "build": "tsdown",
     "postbuild": "node ../../../scripts/generate-preset-assets.ts"
   }

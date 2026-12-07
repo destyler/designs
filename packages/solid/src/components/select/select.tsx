@@ -83,6 +83,7 @@ export function Select(props: SelectProps) {
         name={props.name}
         disabled={props.disabled}
         collection={collection()}
+        positioning={{ gutter: 4 }}
         value={selection().primitiveValue}
         onValueChange={(d) => {
           const next = toSingleSelection(d.value)

@@ -21,7 +21,7 @@ export function Slider(props: SliderProps) {
         orientation={resolveOrientation("slider", props.orientation)}
         name={props.name}
         disabled={props.disabled}
-        thumbAlignment="center"
+        thumbAlignment="contain"
         onValueChange={(event) => props.onValueChange?.(event.value[0])}
       >
         <Parts.Label>{label}</Parts.Label>

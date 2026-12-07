@@ -8,6 +8,8 @@ import { Splitter as Primitive } from "@destyler-kit/react"
 import type { ReactNode } from "react"
 import {
   preventSplitterHover,
+  markSplitterPointerFocus,
+  clearSplitterPointerFocus,
   resolveSplitter,
   splitterFirstSize,
   splitterPanels,
@@ -35,6 +37,9 @@ export function Splitter(props: Props) {
       {...readyRoot.attributes}
       {...resolveRecipeApi("splitter", { orientation: layout.orientation })}
       onPointerOverCapture={(event) => preventSplitterHover(event)}
+      onPointerDownCapture={markSplitterPointerFocus}
+      onKeyDownCapture={clearSplitterPointerFocus}
+      onBlurCapture={clearSplitterPointerFocus}
       data-orientation={layout.orientation}
     >
       <Primitive.Root

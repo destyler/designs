@@ -34,6 +34,11 @@
       "svelte": "./dist/svelte/src/components/avatar/index.js",
       "default": "./dist/svelte/src/components/avatar/index.js"
     },
+    "./avatar-group": {
+      "types": "./dist/svelte/src/components/avatar-group/index.d.ts",
+      "svelte": "./dist/svelte/src/components/avatar-group/index.js",
+      "default": "./dist/svelte/src/components/avatar-group/index.js"
+    },
     "./breadcrumbs": {
       "types": "./dist/svelte/src/components/breadcrumbs/index.d.ts",
       "svelte": "./dist/svelte/src/components/breadcrumbs/index.js",

@@ -12,8 +12,7 @@ import { svelte } from "@sveltejs/vite-plugin-svelte"
 import Destyler from "../packages/system/dist/vite.js"
 import { presetShadcn } from "../packages/presets/shadcn/dist/index.js"
 import { readyRecipeContracts } from "../packages/system/dist/index.js"
-
-const root = resolve("artifacts/system-catalog")
+const root = resolve("artifacts/system-catalog-nova")
 await mkdir(root, { recursive: true })
 await writeFile(
   join(root, "index.html"),
@@ -46,7 +45,9 @@ await build({
   configFile: false,
   base: "./",
   plugins: [
-    Destyler({ presets: [presetShadcn()] }),
+    Destyler({
+      presets: [presetShadcn()],
+    }),
     solid({
       include:
         /(?:\/packages\/solid\/src\/|\/playground\/frameworks\/solid\.|\/node_modules\/@destyler-kit\/solid\/)/,
@@ -95,7 +96,7 @@ try {
     await page.goto("http://127.0.0.1:" + server.address().port + "/")
     await page.waitForFunction(() => Boolean(window.catalogNames))
     const names = await page.evaluate(() => window.catalogNames)
-    assert.equal(names.length, 45)
+    assert.equal(names.length, 46)
     for (const name of names) {
       const recipe = name
         .replace(/([A-Z]+)([A-Z][a-z])/g, "$1-$2")
@@ -268,7 +269,7 @@ try {
     assert.deepEqual(errors, [], framework + " unexpected browser errors")
     console.log(
       framework +
-        ": all 45 native components rendered and affected by generated preset CSS",
+        ": all 46 native components rendered and affected by generated preset CSS",
     )
     await page.close()
   }

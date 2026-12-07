@@ -1,0 +1,147 @@
+import type { Recipe } from "@destyler-ui/system"
+import { glyph } from "../../shared/glyph"
+
+export const menuRecipe = {
+  slots: ["trigger", "positioner", "content", "item", "root"],
+  base: {
+    root: {
+      position: "relative",
+      display: "inline-block",
+      maxInlineSize: "100%",
+      color: "{colors.foreground}",
+      fontFamily: "{fonts.body}",
+    },
+    trigger: {
+      boxSizing: "border-box",
+      display: "inline-flex",
+      alignItems: "center",
+      justifyContent: "center",
+      minHeight: "{sizes.control.md}",
+      border: "1px solid {colors.outlineButtonBorder}",
+      borderRadius: "{radii.lg}",
+      boxShadow: "none",
+      backgroundColor: "{colors.outlineButtonSurface}",
+      color: "{colors.foreground}",
+      paddingInline: "{spacing.3}",
+      font: "inherit",
+      cursor: "pointer",
+      overflowWrap: "anywhere",
+      _focusVisible: {
+        outline: "2px solid transparent",
+        outlineOffset: "2px",
+        borderColor: "{colors.ring}",
+        boxShadow: "0 0 0 3px {colors.ringHalf}",
+        _forcedColors: { outline: "2px solid Highlight", boxShadow: "none" },
+      },
+      _disabled: { opacity: "{opacity.disabled}", cursor: "not-allowed" },
+      gap: "6px",
+      maxInlineSize: "100%",
+      padding: "0 10px",
+      fontSize: "{fontSizes.md}",
+      fontWeight: "medium",
+      lineHeight: "20px",
+      whiteSpace: "nowrap",
+      "&[aria-expanded=true]": {
+        backgroundColor: "{colors.outlineButtonExpanded}",
+        color: "{colors.foreground}",
+      },
+      paddingInlineEnd: "8px",
+      "& > span[aria-hidden=true]": {
+        fontSize: 0,
+        lineHeight: 0,
+        display: "grid",
+        placeItems: "center",
+        width: "16px",
+        height: "16px",
+        color: "inherit",
+        "&::after": { ...glyph("m6 9 6 6 6-6") },
+      },
+      "@media (hover: hover)": {
+        "&:not(:disabled,[data-disabled],[aria-disabled=true]):hover": {
+          backgroundColor: "{colors.highlight}",
+        },
+        _hover: {
+          backgroundColor: "{colors.outlineButtonHover}",
+          color: "{colors.foreground}",
+        },
+      },
+    },
+    positioner: { zIndex: "{zIndex.modal}" },
+    content: {
+      boxSizing: "border-box",
+      minInlineSize: "min(8rem, 85vw)",
+      maxInlineSize: "min(24rem, 90vw)",
+      maxBlockSize: "var(--available-height,calc(100dvh - 2rem))",
+      overflowX: "hidden",
+      overflowY: "auto",
+      transformOrigin: "var(--transform-origin,center)",
+      zIndex: "{zIndex.modal}",
+      _open: { animation: "rd-shadcn-enter 100ms ease-out" },
+      _reducedMotion: { animation: "none" },
+      padding: "{spacing.1}",
+      border: 0,
+      borderRadius: "{radii.lg}",
+      color: "{colors.popoverForeground}",
+      backgroundColor: "{colors.popover}",
+      boxShadow:
+        "0 0 0 1px color-mix(in oklch,{colors.foreground} 10%,transparent), {shadows.overlay}",
+      _focusVisible: {
+        outline: "none",
+        boxShadow:
+          "0 0 0 1px color-mix(in oklch,{colors.foreground} 10%,transparent), {shadows.overlay}",
+        _forcedColors: { outline: "1px solid Highlight", boxShadow: "none" },
+      },
+      rounded: "lg",
+      inlineSize: "var(--reference-width)",
+    },
+    item: {
+      boxSizing: "border-box",
+      display: "flex",
+      alignItems: "center",
+      lineHeight: "20px",
+      gap: "6px",
+      padding: "4px 6px",
+      outline: "none",
+      userSelect: "none",
+      borderRadius: "{radii.md}",
+      overflowWrap: "anywhere",
+      cursor: "default",
+      _highlighted: {
+        color: "{colors.accentForeground}",
+        backgroundColor: "{colors.highlight}",
+      },
+      _disabled: { opacity: "disabled", pointerEvents: "none" },
+    },
+  },
+  variants: {
+    size: {
+      sm: {
+        root: { fontSize: "{fontSizes.sm}" },
+        trigger: {
+          minHeight: "{sizes.control.sm}",
+          height: "{sizes.control.sm}",
+          fontSize: "0.8rem",
+        },
+        item: { minHeight: "{sizes.control.sm}" },
+      },
+      md: {
+        root: { fontSize: "{fontSizes.md}" },
+        trigger: {
+          height: "{sizes.control.md}",
+          minHeight: "{sizes.control.md}",
+          fontSize: "{fontSizes.md}",
+        },
+      },
+      lg: {
+        root: { fontSize: "{fontSizes.lg}" },
+        trigger: {
+          minHeight: "{sizes.control.lg}",
+          height: "{sizes.control.lg}",
+          fontSize: "{fontSizes.md}",
+        },
+        item: { minHeight: "{sizes.control.lg}" },
+      },
+    },
+  },
+  defaultVariants: { size: "md" },
+} satisfies Recipe

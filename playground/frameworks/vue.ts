@@ -1,25 +1,31 @@
-import { createApp, h, type VNodeChild, type Component } from 'vue'
+import { createApp, h, ref, shallowRef, watch, type VNodeChild, type Component } from 'vue'
 import * as components from '../../packages/vue/src'
-import { componentFor, type Mount } from '../demo-types'
+import { componentFor, controlledProps, initialControlledValue, mountedDemo, type DemoArgs, type Mount } from '../demo-types'
 
-export const mountDemo: Mount = (target, name, { args, child, slots, action }) => {
+export const mountDemo: Mount = (target, name, { args, child, slots, action, controlled }) => {
   const Component = componentFor<Component>(components, name)
   const controller = action ? components.createToastController() : undefined
-  const forId = name === 'Label' ? (args as { for: string }).for : undefined
+  const current = shallowRef<DemoArgs>({ ...args })
+  const provided: Record<string, () => VNodeChild> = Object.fromEntries(Object.entries(slots ?? {}).map(([key, value]) => [key, () => value]))
+  if (child) provided.default = () => typeof child === 'string' ? child : h(components.Field, child.args)
   const app = createApp({
-    render() {
-      const provided: Record<string, () => VNodeChild> = Object.fromEntries(Object.entries(slots ?? {}).map(([key, value]) => [key, () => value]))
-      if (child) provided.default = () => typeof child === 'string' ? child : h(components.Field, child.args)
-      return [
-        name === 'Separator' && h('p', 'Workspace details'),
-        h(Component, { ...args, ...(controller ? { controller } : {}) }, provided),
-        name === 'Separator' && h('p', 'Notification preferences'),
-        forId && h('input', { id: forId, class: 'rd-component rd-input' }),
-        action && h('button', { type: 'button', class: 'rd-component rd-button', onClick: () => controller?.show(action.message) }, action.label),
-      ]
+    setup() {
+      const value = ref(initialControlledValue(controlled, args))
+      watch(() => initialControlledValue(controlled, current.value), requested => { value.value = requested })
+      return () => {
+        const forId = name === 'Label' ? current.value.for as string | undefined : undefined
+        return [
+          name === 'Separator' && h('p', 'Workspace details'),
+          h(Component, { ...current.value, ...controlledProps(controlled, value.value, next => { value.value = next }, true), ...(controller ? { controller } : {}) }, provided),
+          controlled && h('output', { 'aria-label': 'Current value' }, String(value.value)),
+          name === 'Separator' && h('p', 'Notification preferences'),
+          forId && h('input', { id: forId, class: 'rd-component rd-input' }),
+          action && h('button', { type: 'button', class: 'rd-component rd-button', onClick: () => controller?.show(action.message) }, action.label),
+        ]
+      }
     },
   })
   app.config.idPrefix = 'ready-story'
   app.mount(target)
-  return () => app.unmount()
+  return mountedDemo(() => app.unmount(), next => { current.value = next })
 }

@@ -269,7 +269,10 @@ export type PaginationSlot =
 export type CollapsibleSlot = "root" | "trigger" | "content"
 export type ProgressSlot = "root" | "track" | "range" | "label"
 export type BreadcrumbsSlot = "root" | "list" | "item" | "separator" | "link"
-export type AvatarSlot = "root" | "image" | "fallback"
+export type AvatarGroupSlot =
+  (typeof readyRecipeContracts)["avatar-group"]["slots"][number]
+export type AvatarSlot =
+  (typeof readyRecipeContracts)["avatar"]["slots"][number]
 export type SeparatorSlot = "root"
 export type AspectRatioSlot = "root" | "content"
 
@@ -312,7 +315,13 @@ export type NavigationMenuSlot =
   | "content"
   | "panelLinks"
   | "link"
-export type ScrollAreaSlot = "root" | "viewport" | "content"
+export type ScrollAreaSlot =
+  | "root"
+  | "viewport"
+  | "content"
+  | "scrollbar"
+  | "thumb"
+  | "corner"
 export type SplitterSlot = "root" | "panel" | "resizeTrigger"
 export type StepsSlot =
   | "primitiveRoot"

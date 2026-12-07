@@ -37,7 +37,7 @@ export function emitMenuSelection(
   if (item && !item.disabled) notify?.(item.value)
 }
 
-export const menuPosition = { placement: "bottom-start", gutter: 6 } as const
+export const menuPosition = { placement: "bottom-start", gutter: 4 } as const
 
 type MenuActions = { open: boolean; setHighlightedValue: (id: string) => void }
 

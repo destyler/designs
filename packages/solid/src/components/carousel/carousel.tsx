@@ -86,6 +86,7 @@ export function Carousel(
                       )}
                       role="group"
                       aria-label="Choose a slide"
+                      data-rd-dots={props.dots === undefined ? undefined : String(props.dots)}
                     >
                       <For each={items()}>
                         {(_, index) => (

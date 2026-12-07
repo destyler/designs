@@ -11,8 +11,18 @@ export const layoutContracts = {
       root: ":scope",
       image: '[data-scope="image"][data-part="image"]',
       fallback: '[data-scope="image"][data-part="fallback"]',
+      dot: ".rd-avatar-dot",
     },
-    slots: ["root", "image", "fallback"],
+    slots: ["root", "image", "fallback", "dot"],
+    variants: { size: ["sm", "md", "lg"] },
+    defaults: { size: "md" },
+  },
+  "avatar-group": {
+    targets: {
+      root: ":scope",
+      count: ".rd-avatar-group-count",
+    },
+    slots: ["root", "count"],
     variants: { size: ["sm", "md", "lg"] },
     defaults: { size: "md" },
   },
@@ -58,7 +68,7 @@ export const layoutContracts = {
   },
   "scroll-area": {
     targets: { root: ":scope" },
-    slots: ["root", "viewport", "content"],
+    slots: ["root", "viewport", "content", "scrollbar", "thumb", "corner"],
     variants: {},
     defaults: {},
   },
