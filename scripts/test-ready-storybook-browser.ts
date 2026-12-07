@@ -928,7 +928,10 @@ try {
         (await branch.getAttribute("aria-expanded")) === "false"
       )
         await branch.click()
-      const component = manager.locator(`[data-item-id="${framework}-toast"]`)
+      const component = manager.locator(
+        `[data-item-id="${framework}-toast"] [aria-expanded]`,
+      )
+      await component.waitFor({ state: "visible" })
       if (
         (await component.isVisible()) &&
         (await component.getAttribute("aria-expanded")) === "false"
