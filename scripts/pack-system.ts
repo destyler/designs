@@ -56,6 +56,13 @@ try {
   import { createSystem } from '@destyler-ui/system'
  import { destyler } from '@destyler-ui/system/vite'
  import { presetShadcn } from '@destyler-ui/preset-shadcn'
+ import presetElementPlus from '@destyler-ui/preset-element-plus'
+ const elementConfig={presets:[presetElementPlus()]}
+ const elementCss=createSystem(elementConfig).generateCSS()
+ assert.match(elementCss,/--rd-system-colors--primary:#409eff/)
+ const elementPlugin=destyler(elementConfig)
+ assert.equal(await elementPlugin.load(elementPlugin.resolveId('virtual:destyler.css')),elementCss)
+ assert.throws(()=>import.meta.resolve('@destyler-ui/preset-element-plus/styles.css'),{code:'ERR_PACKAGE_PATH_NOT_EXPORTED'})
  const config={presets:[presetShadcn()],theme:{tokens:{colors:{brand:{500:"#abcd12"}}}}}
  const css=createSystem(config).generateCSS()
  assert.throws(()=>import.meta.resolve('@destyler-ui/preset-shadcn/styles.css'),{code:'ERR_PACKAGE_PATH_NOT_EXPORTED'})
@@ -76,6 +83,9 @@ try {
  import 'virtual:destyler.css'
  import { defineSlotRecipe, type RecipeVariantProps } from '@destyler-ui/system'
  import type { TokenKey, RecipeVariants } from '@destyler-ui/preset-shadcn/generated'
+ import type { TokenKey as ElementTokenKey, RecipeVariants as ElementRecipeVariants } from '@destyler-ui/preset-element-plus/generated'
+ const elementToken:ElementTokenKey='colors.primary'
+ const elementSelect:ElementRecipeVariants['select']={size:'lg',variant:'filled'}
  import type { TokenReference, RecipeStyle, TypedSystem } from './.destyler/types.js'
  import { createSystem } from '@destyler-ui/system'
  const typed:TypedSystem=createSystem({})
@@ -125,7 +135,7 @@ try {
     { cwd: dir, stdio: "inherit" },
   )
   console.log(
-    "Independent install: two local npm archives, no prebuilt CSS export, virtual CSS and generated types passed",
+    "Independent install: local System and preset npm archives, no prebuilt CSS export, virtual CSS and generated types passed",
   )
 } finally {
   rmSync(dir, { recursive: true, force: true })

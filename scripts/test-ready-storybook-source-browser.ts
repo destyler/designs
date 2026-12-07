@@ -120,11 +120,30 @@ try {
         .trim(),
     )
   assert.ok(await surface())
-  await manager.getByRole("button", { name: /Shadcn color mode Light/ }).click()
+  await manager.getByRole("button", { name: /Color mode Light/ }).click()
   await manager.getByText("Dark", { exact: true }).click()
   await canvas.locator('html[data-rd-theme="dark"]').waitFor()
   assert.equal(await checked.count(), 1)
   await snippet.waitFor()
+
+  await manager.getByRole("button", { name: /Design preset Shadcn/ }).click()
+  await manager.getByText("Element Plus", { exact: true }).click()
+  await canvas.locator('html[data-rd-preset="element-plus"]').waitFor()
+  assert.equal(
+    await control.evaluate((node) => getComputedStyle(node).width),
+    "14px",
+  )
+  assert.equal(await checked.count(), 1)
+  assert.equal(await canvas.locator("#destyler-storybook-preset").count(), 1)
+  await manager
+    .getByRole("button", { name: /Design preset Element Plus/ })
+    .click()
+  await manager.getByText("Shadcn", { exact: true }).click()
+  await canvas.locator('html[data-rd-preset="shadcn"]').waitFor()
+  assert.equal(
+    await control.evaluate((node) => getComputedStyle(node).width),
+    "16px",
+  )
 
   // Native controls must change actual props on the existing native component,
   // not reset its unrelated checked state or replace the DOM node.
@@ -403,9 +422,7 @@ try {
     assert.match(await trackColor(), /oklch\(0\.55 0\.016 285\.938\)/)
     await manager.emulateMedia({ contrast: "no-preference" })
 
-    await manager
-      .getByRole("button", { name: /Shadcn color mode Light/ })
-      .click()
+    await manager.getByRole("button", { name: /Color mode Light/ }).click()
     await manager.getByText("Dark", { exact: true }).click()
     await canvas.locator('html[data-rd-theme="dark"]').waitFor()
     assert.notEqual(

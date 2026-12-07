@@ -111,7 +111,10 @@ jobs:
       - name: Verify native UnoCSS and Tailwind plugins
         run: npm run test:css-plugins && npm run test:css-plugins:browser
       - name: Verify all 184 native catalog components with generated preset only
-        run: node scripts/test-system-catalog-browser.ts
+        run: |
+          node scripts/test-system-catalog-browser.ts
+          node scripts/test-system-catalog-browser.ts --preset=element-plus
+          node scripts/test-element-plus-reference.ts
       - name: Verify internal React composition and packed public API
         run: node scripts/test-react-compound-browser.ts
       - name: Verify Vite, Webpack and Rspack integration builds and watch mode

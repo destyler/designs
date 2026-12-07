@@ -11,7 +11,7 @@ accessibility defaults and a pluggable design system.
 | `packages/react`, `packages/vue`, `packages/solid`, `packages/svelte` | Independent framework packages; each has 46 component families |
 | `packages/shared` | Shared documentation; historical styles live only in test fixtures |
 | `packages/system` | Framework-independent styling engine and build tool integrations |
-| `packages/presets/*` | Independent visual presets; currently `shadcn` |
+| `packages/presets/*` | Independent visual presets; `shadcn` and `element-plus` |
 | `packages/plugins/*` | Optional native atomic-CSS adapters for UnoCSS and Tailwind |
 | `examples/ready` | Four native consumer examples |
 | `playground` | Interactive component catalog and explicit usage examples |
@@ -88,7 +88,7 @@ See the [four-framework quickstart](packages/shared/UI-QUICKSTART.md) and
 ## Styling system
 
 The [System package](packages/system/README.md) supports Vite, Webpack and Rspack
-with the same `destyler.config.ts` and `import 'virtual:destyler.css'`. The repository itself uses that exact configuration for demos and Storybook.
+with the same `destyler.config.ts` and `import 'virtual:destyler.css'`. Consumer demos use that exact configuration. Storybook generates both preset styles through System and activates only one at a time.
 
 ```ts
 import { defineConfig } from '@destyler-ui/system'
@@ -99,7 +99,7 @@ export default defineConfig({
 })
 ```
 
-The optional shadcn preset uses a single shadcn visual style: 33 reference families and 13 Destyler extensions. System is the only source of component CSS; neither framework packages nor presets export precompiled styles. System and Preset are private local packages as well.
+The optional Shadcn preset uses a single shadcn visual style: 33 reference families and 13 Destyler extensions. System is the only source of component CSS; neither framework packages nor presets export precompiled styles. System and Preset are private local packages as well. The independent Element Plus preset uses the pinned Theme Chalk visual language (version 2.14.9) and the same native adapters; select one preset per System configuration.
 
 ## Development
 

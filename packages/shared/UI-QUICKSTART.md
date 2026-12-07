@@ -20,7 +20,7 @@ npm run build
 npm run dev
 ```
 
-The generator creates an independent application using the actual archived package, its selected Kit peer and runtime dependencies. Keep all three local archives at versioned relative locations for persistent applications and commit the lockfile with the archive. The examples reflect the same 45 component families across the four frameworks.
+The generator creates an independent application using the actual archived package, its selected Kit peer and runtime dependencies. Keep all three local archives at versioned relative locations for persistent applications and commit the lockfile with the archive. The examples reflect the same 46 component families across the four frameworks.
 
 ## Configure System
 
@@ -31,7 +31,12 @@ import { presetShadcn } from '@destyler-ui/preset-shadcn'
 export default defineConfig({ presets: [presetShadcn()] })
 ```
 
-Base Nova is the default shadcn style. For the same typography as the official site, optionally install `@fontsource-variable/geist` and import it in the application entry; or override `theme.tokens.fonts.body` in System. The preset never installs a font or default CSS by itself.
+Shadcn uses a single pinned visual style. For the same typography as the official site, optionally install `@fontsource-variable/geist` and import it in the application entry; or override `theme.tokens.fonts.body` in System. The preset never installs a font or default CSS by itself.
+
+To use Element Plus, install its local archive from the same pack command
+(`artifacts/system-packages/destyler-ui-preset-element-plus-0.0.0.tgz`)
+in the independent consumer and use `presetElementPlus()` from
+`@destyler-ui/preset-element-plus` instead of `presetShadcn()`.
 
 Add the [Vite, Webpack or Rspack plugin](../system/README.md). Import `virtual:destyler.css` once in the entry point.
 

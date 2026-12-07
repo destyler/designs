@@ -10,7 +10,12 @@ const paths = execFileSync(
   .slice(1)
 let text =
   "THIRD-PARTY NOTICES\n\nshadcn/ui\nSource: https://github.com/shadcn-ui/ui/tree/4aaea19d9cff3e0908e12a8c1d504b8c5ec34610\n\n" +
-  (await readFile("packages/presets/shadcn/SHADCN-NOTICE.md", "utf8"))
+  (await readFile("packages/presets/shadcn/SHADCN-NOTICE.md", "utf8")) +
+  "\n\nElement Plus\nSource: https://github.com/element-plus/element-plus/tree/2.14.9\n\n" +
+  (await readFile(
+    "packages/presets/element-plus/ELEMENT-PLUS-NOTICE.md",
+    "utf8",
+  ))
 for (const path of [...new Set(paths)].sort()) {
   const pkg = JSON.parse(await readFile(path + "/package.json", "utf8"))
   const licenses = (await readdir(path)).filter((name) =>

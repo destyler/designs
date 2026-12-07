@@ -1,0 +1,1 @@
+export { menuRecipe } from "./recipe"

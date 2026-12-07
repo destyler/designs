@@ -153,7 +153,7 @@ export function nativeStory(name: string, framework: Framework, demo: Demo, opti
           language: framework === 'React' || framework === 'Solid' ? 'tsx' : 'html',
         },
         description: {
-          story: `${options.description ? options.description + '\n\n' : ''}[View implementation on GitHub](${getImplementationUrl(name, framework)}). [Public Props](${getImplementationUrl(name, framework).replace(/[^/]+$/, 'types.ts')}). Code is the reproducible example at its initial settings. [Install Ready](${getInstallUrl()}). [Configure the Shadcn preset](https://github.com/destyler/designs/tree/main/packages/system#configuration-and-integration) and import \`virtual:destyler.css\`. This preview uses the default Base Nova style from \`presetShadcn()\` and the Geist font; the native UnoCSS and Tailwind examples remain independent.`,
+          story: `${options.description ? options.description + '\n\n' : ''}[View implementation on GitHub](${getImplementationUrl(name, framework)}). [Public Props](${getImplementationUrl(name, framework).replace(/[^/]+$/, 'types.ts')}). Code is the reproducible example at its initial settings. [Install Ready](${getInstallUrl()}). [Configure the Shadcn preset](https://github.com/destyler/designs/tree/main/packages/system#configuration-and-integration) and import \`virtual:destyler.css\`. Choose Shadcn or Element Plus from the Design preset toolbar; only one preset is active at a time. the native UnoCSS and Tailwind examples remain independent.`,
         },
       },
     },

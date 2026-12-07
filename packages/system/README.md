@@ -1,6 +1,6 @@
 # System and installable Presets (experimental)
 
-This is a local, private 0.0.0 preview with all 45 component families. System is the only styling entry; the UI packages and preset do not include precompiled CSS.
+This is a local, private 0.0.0 preview with all 46 component families. System is the only styling entry; the UI packages and preset do not include precompiled CSS.
 
 ## Package boundaries
 
@@ -10,8 +10,9 @@ This is a local, private 0.0.0 preview with all 45 component families. System is
 - `@destyler-ui/system`: framework-independent config resolver, design-token
   dictionary, conditions, utility aliases, slot recipe compiler and type output.
 - `@destyler-ui/preset-shadcn`: Shadcn visual recipes (33 reference families and 13 Destyler extensions).
+- `@destyler-ui/preset-element-plus`: independent Element Plus Theme Chalk visual recipes. Select one complete visual preset per System configuration.
 
-These packages are not published. `npm run pack:system` creates two local
+These packages are not published. `npm run pack:system` creates System and both preset local
 archives, then verifies they install in an independent consumer.
 
 ## Configuration and integration
@@ -32,6 +33,18 @@ export default defineConfig({
   },
 })
 ```
+
+To use the Element Plus design instead, change the preset import and factory:
+
+```ts
+import { defineConfig } from '@destyler-ui/system'
+import presetElementPlus from '@destyler-ui/preset-element-plus'
+
+export default defineConfig({ presets: [presetElementPlus()] })
+```
+
+The same native component APIs, bundler plugins and virtual stylesheet work
+with either style. Do not combine two complete visual presets in one config.
 
 ### Override components directly
 

@@ -1,0 +1,394 @@
+{
+  "version": "2.14.9",
+  "revision": "ebb4e4e2e12be6dc75c6c5d1b6865df94310b743",
+  "tarballIntegrity": "sha512-ugBD9sxCQNLNhqzQLB2xdtkqGAE395pJ/p8ck8wzKS490lAf6OfANOuZN3+n97fFA7DfTgn/8W+p74e9IIMUYQ==",
+  "sources": {
+    "base.css": "7bfd6f2b3d76e70375324807807e58db029497b4c6ac66ac491a01c9e6292cdc",
+    "dark/css-vars.css": "28e7253e91dab71d259970d7c2b21674ceffa29fa446f5968a40933215161600",
+    "el-card.css": "d9555a52e9f61e5a0d152b98972376ca0b416a1f649b10cd04e2cb7a0b9b8126",
+    "el-avatar.css": "7f11de0c2c285ddf17a8f22439b9cd5e307531a5798804e41e4a53cda8210caa",
+    "el-avatar-group.css": "d217171c2a4243b4d90c2ac9ac392b5cd3a75b6d333d8aeae0c55f659357a9c8",
+    "el-badge.css": "43ce0d367033995d6ed52ff1b4e468c8e6b2950c629e26518d1e137e6376a1a0",
+    "el-breadcrumb.css": "0ecaee785f324648f3c7a1e5ad6ae6598ec1ca40c25b7d7b3962a282eb5ec66a",
+    "el-breadcrumb-item.css": "9b9b3b64e77dde81fefc504f863d2b883d57062f3c5eda9a116bc47d5dde35bb",
+    "el-carousel.css": "44fdb100c1f98640b1f6758a23e1826a4b80df672ab609e6ef21ec72b69b23e2",
+    "el-carousel-item.css": "3efedf280f52dd422502cafe69d6c29fcabf86a0bd2a714f28b6be1caac5f1fc",
+    "el-form.css": "922dea5a71dfd3edbed04ea50dcf82303d85338eceb299cd46b3852312d3685f",
+    "el-form-item.css": "1227ea5f3446c61c6aeb57d2994a9e4e98440f479b0df4c339062a0f21c6127e",
+    "el-divider.css": "59c229fdeedf857e0d366faa2b9b16789c172c1226d592cb42be6bb7d4a1a7df",
+    "el-scrollbar.css": "eb30a13f1d491b6293d1aed6f5c86fe073b2cbc1063e333dd6fdbe5818aacc28",
+    "el-splitter.css": "aaccdc9afab481afa491e53d7348939a327ecce7a0ddb21980b6591091c73c55",
+    "el-splitter-panel.css": "d03214db6f6debbdf12afabc4c22b693e34769f596dfe6248916708d94c30252",
+    "el-input.css": "befc3339dc94a68a18cbf9b9c8305829aaa941fe10e258c5b3ad136df0f087fe",
+    "el-button.css": "fa6566ab37f24b6bb9456585da2b6eb27be0bf771a8adb52193c90aa57a5ad5b",
+    "el-color-picker.css": "6841b0f3686166168df6765e2fef5d8d340f96e4854cffec47b8bc2a72dc7a77",
+    "el-color-picker-panel.css": "4693d339d2b1b1cd5fb13faca0a6015b0326e527e1114470579e36a232420f7b",
+    "el-input-tag.css": "b037704183cab685cc267a3c1844799448a31f1067683737e9c059a877f71da9",
+    "el-tag.css": "b71a816a99a4e4cc88b155b7d2d498954faffd980379a5fb8cec23d7d1d5eba9",
+    "el-upload.css": "2cf4d98494765289a90388e2abf6313570f7079e39d9dba08faeec90f93cccc3",
+    "el-input-otp.css": "f5a5a24fd845283cd6bbf55e2d7c3c6773c05ffabf5820a1d7bcb4f2564149eb",
+    "el-segmented.css": "73ee7d44387fc51f3ea1cd470eca1ed13f02871b6054d3290b1a08899f587621",
+    "el-button-group.css": "b90a9214e9e28dfa2108cf8de500b72ba9cd677cd72fb5b09a7a42cec6d94c05",
+    "el-calendar.css": "f27613bd30e9d9f59301e9301068037277e91146eb92c1c9cc49cf977942e2f6",
+    "el-date-picker-panel.css": "c3553d3a258c7d03304df85a51f6c50f7ac8b2d13bd79e50805b129c29f79074",
+    "el-collapse.css": "b9a6ddabd5672af765ae9127da489ad334a3859cd3b8309f110eae35d95b4c1c",
+    "el-collapse-item.css": "c75ae5868b95ac1f8c7979106b043e9401ae7fe0579d421399c78f5d57dd3352",
+    "el-menu.css": "407cf56d632142f696efc5b54c2aa9a70b29540c0838d9f1e2adc0f4f286da68",
+    "el-sub-menu.css": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "el-pagination.css": "918695795d9af392521f68892ea2b54e6eb072a5e50f8c18e37bcbfc09cc5ebe",
+    "el-steps.css": "982eae3a3f1569bfb57ae5c56f63f902a0510d96e668e5a79aef78d59941937d",
+    "el-step.css": "79fd0e8afe348470cf0d7aac467da9e713ef40f237a8b6c8c518fa0b97f58026",
+    "el-tabs.css": "c43bdf0b1380348bb3021566f3481238004bb9b4e1b6eb4903ea8803523aa2e4",
+    "el-tree.css": "2384e2a7e02611c47ebecad57ca76edff2914d704677199f3d9425efc72c8f12",
+    "el-dropdown.css": "a41cbab063d641e5eace30e50d08d5ff9613c41d82c424c93c8fc73a2de7877b",
+    "el-dropdown-menu.css": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "el-dropdown-item.css": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "el-dialog.css": "2f7c6087e1d35517c162ba73b0f1f822e70daa6dd63611d0d18f381b2b9fe67b",
+    "el-drawer.css": "3e1685e3b031a360240667662be6cbebecb4d1720c62135196c62f7e93d1c449",
+    "el-popover.css": "c70473570c4669a6baedac3d32e29de338111ee91b06eeefb69382eb8bd57019",
+    "el-popper.css": "5367364ed1b75d9ce15a58402f585c648070b0626416233e8477c6456b011e13",
+    "el-statistic.css": "160e01e58b8f5e95aed98717b3e60729bf5192fc526ea3bb481c632b55104dac",
+    "el-notification.css": "8c8360194f3ce45d3bf73068402dd067bf409dfe5e914d1104c57834efd726c2",
+    "el-message.css": "04d6dde32cf96c16f914cafc941fc9ef5ee478e7961ed0f50a6f68009b3d2e0f",
+    "el-tooltip.css": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "el-tour.css": "6adb566d3c168702b35211078868d92f7d38bd1e40233bb0bbe537f8f98dc756",
+    "el-check-tag.css": "b800a899fb09de44e3ce68d55274b3235f1d598bc4fa9556825941e84d960026",
+    "el-progress.css": "d23fe34b3a250aadf896323a17b1b80753c6b7b2cf1b41570db5032ea1b46f9a",
+    "el-checkbox.css": "d4568c9af3179cd52c6b0f1ae085af254fa90fdb239a21f47c71731e1f27b72d",
+    "el-select.css": "9d28e13f6c553d71658317dd7c84bc6db4f2dcbcb29dd298b9f08d9bed07c83f",
+    "el-select-dropdown.css": "1290c44426ac9cea03c701c237eb435724eacb5b6b422ae4e9534fd36670113d",
+    "el-option.css": "07a8cceb7b98bde9d1ff7fe3f1a9be1c52fcb89b1807f11767873168c46a1754",
+    "el-switch.css": "c5aa8d0a60d0aa179266c33fe076a241137faad605857cd2d3792e63b472920a",
+    "el-overlay.css": "b06c2bbd5309053245a6d18ca96486b3ef1e6966a9c372a77d6a9430f0d7218c",
+    "el-radio.css": "ba3cfb4f223a1a3409aea4f528a47cef6500327ce43ad902156267325fbac338",
+    "el-radio-group.css": "bb7593948fb004ef29c63dac7a9c15e60e1773cfee152ce89c02448c856c9f5d",
+    "el-slider.css": "648d5002cd1c76157b1d63c14858c4888bf13d4126cb2fc07845bfdf5ec07bc2",
+    "el-input-number.css": "2c7b95917e4e751ff2a84de940ea202039dd6cfe93c04fb669c064c9c4d8dc8b",
+    "el-autocomplete.css": "7fc6dc79ef62ac67908a6e1a018109f823f098f8d0cda5682436332eb70542b0"
+  },
+  "components": {
+    "aspect-ratio": {
+      "kind": "extension",
+      "files": [
+        "card"
+      ]
+    },
+    "avatar": {
+      "kind": "reference",
+      "files": [
+        "avatar"
+      ]
+    },
+    "avatar-group": {
+      "kind": "reference",
+      "files": [
+        "avatar-group",
+        "avatar",
+        "badge"
+      ]
+    },
+    "breadcrumbs": {
+      "kind": "reference",
+      "files": [
+        "breadcrumb",
+        "breadcrumb-item"
+      ]
+    },
+    "carousel": {
+      "kind": "reference",
+      "files": [
+        "carousel",
+        "carousel-item"
+      ]
+    },
+    "fieldset": {
+      "kind": "extension",
+      "files": [
+        "form",
+        "form-item"
+      ]
+    },
+    "label": {
+      "kind": "reference",
+      "files": [
+        "form-item"
+      ]
+    },
+    "separator": {
+      "kind": "reference",
+      "files": [
+        "divider"
+      ]
+    },
+    "scroll-area": {
+      "kind": "reference",
+      "files": [
+        "scrollbar"
+      ]
+    },
+    "splitter": {
+      "kind": "reference",
+      "files": [
+        "splitter",
+        "splitter-panel"
+      ]
+    },
+    "clipboard": {
+      "kind": "extension",
+      "files": [
+        "input",
+        "button"
+      ]
+    },
+    "color-picker": {
+      "kind": "reference",
+      "files": [
+        "color-picker",
+        "color-picker-panel"
+      ]
+    },
+    "dynamic": {
+      "kind": "reference",
+      "files": [
+        "input-tag",
+        "tag"
+      ]
+    },
+    "edit": {
+      "kind": "extension",
+      "files": [
+        "input",
+        "button"
+      ]
+    },
+    "field": {
+      "kind": "reference",
+      "files": [
+        "input",
+        "form-item"
+      ]
+    },
+    "file-upload": {
+      "kind": "reference",
+      "files": [
+        "upload",
+        "button"
+      ]
+    },
+    "otp-input": {
+      "kind": "reference",
+      "files": [
+        "input-otp",
+        "input"
+      ]
+    },
+    "toggle-group": {
+      "kind": "reference",
+      "files": [
+        "segmented",
+        "button-group"
+      ]
+    },
+    "calendar": {
+      "kind": "reference",
+      "files": [
+        "calendar",
+        "date-picker-panel"
+      ]
+    },
+    "collapse": {
+      "kind": "reference",
+      "files": [
+        "collapse",
+        "collapse-item"
+      ]
+    },
+    "navigation-menu": {
+      "kind": "reference",
+      "files": [
+        "menu",
+        "sub-menu"
+      ]
+    },
+    "pagination": {
+      "kind": "reference",
+      "files": [
+        "pagination"
+      ]
+    },
+    "steps": {
+      "kind": "reference",
+      "files": [
+        "steps",
+        "step"
+      ]
+    },
+    "tabs": {
+      "kind": "reference",
+      "files": [
+        "tabs"
+      ]
+    },
+    "tree": {
+      "kind": "reference",
+      "files": [
+        "tree"
+      ]
+    },
+    "menu": {
+      "kind": "reference",
+      "files": [
+        "dropdown",
+        "dropdown-menu",
+        "dropdown-item"
+      ]
+    },
+    "floating-panel": {
+      "kind": "extension",
+      "files": [
+        "dialog",
+        "drawer"
+      ]
+    },
+    "hover-card": {
+      "kind": "extension",
+      "files": [
+        "popover"
+      ]
+    },
+    "popover": {
+      "kind": "reference",
+      "files": [
+        "popover",
+        "popper"
+      ]
+    },
+    "qr-code": {
+      "kind": "extension",
+      "files": [
+        "card"
+      ]
+    },
+    "signature": {
+      "kind": "extension",
+      "files": [
+        "card",
+        "button"
+      ]
+    },
+    "timer": {
+      "kind": "extension",
+      "files": [
+        "statistic",
+        "button"
+      ]
+    },
+    "toast": {
+      "kind": "reference",
+      "files": [
+        "notification",
+        "message"
+      ]
+    },
+    "tooltip": {
+      "kind": "reference",
+      "files": [
+        "tooltip",
+        "popper"
+      ]
+    },
+    "tour": {
+      "kind": "reference",
+      "files": [
+        "tour"
+      ]
+    },
+    "toggle": {
+      "kind": "extension",
+      "files": [
+        "check-tag",
+        "button"
+      ]
+    },
+    "progress": {
+      "kind": "reference",
+      "files": [
+        "progress"
+      ]
+    },
+    "collapsible": {
+      "kind": "extension",
+      "files": [
+        "collapse-item"
+      ]
+    },
+    "checkbox": {
+      "kind": "reference",
+      "files": [
+        "checkbox"
+      ]
+    },
+    "select": {
+      "kind": "reference",
+      "files": [
+        "select",
+        "select-dropdown",
+        "option"
+      ]
+    },
+    "switch": {
+      "kind": "reference",
+      "files": [
+        "switch"
+      ]
+    },
+    "dialog": {
+      "kind": "reference",
+      "files": [
+        "dialog",
+        "overlay"
+      ]
+    },
+    "radio-group": {
+      "kind": "reference",
+      "files": [
+        "radio",
+        "radio-group"
+      ]
+    },
+    "slider": {
+      "kind": "reference",
+      "files": [
+        "slider"
+      ]
+    },
+    "number-input": {
+      "kind": "reference",
+      "files": [
+        "input-number",
+        "input"
+      ]
+    },
+    "combobox": {
+      "kind": "reference",
+      "files": [
+        "autocomplete",
+        "select-dropdown",
+        "input"
+      ]
+    }
+  },
+  "icons": {
+    "version": "2.3.2",
+    "tarballIntegrity": "sha512-OzIuTaIfC8QXEPmJvB4Y4kw34rSXdCJzxcD1kFStBvr8bK6X1zQAYDo0CNMjojnfTqRQCJ0I7prlErcoRiET2A==",
+    "names": [
+      "ArrowLeft",
+      "ArrowRight",
+      "Check",
+      "ArrowDown",
+      "Close",
+      "CircleCheckFilled",
+      "InfoFilled"
+    ]
+  }
+}

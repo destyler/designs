@@ -11,8 +11,14 @@ import vue from "@vitejs/plugin-vue"
 import { svelte } from "@sveltejs/vite-plugin-svelte"
 import Destyler from "../packages/system/dist/vite.js"
 import { presetShadcn } from "../packages/presets/shadcn/dist/index.js"
+import { presetElementPlus } from "../packages/presets/element-plus/dist/index.js"
 import { readyRecipeContracts } from "../packages/system/dist/index.js"
-const root = resolve("artifacts/system-catalog-nova")
+const elementPlus = process.argv.includes("--preset=element-plus")
+const root = resolve(
+  elementPlus
+    ? "artifacts/system-catalog-element-plus"
+    : "artifacts/system-catalog-nova",
+)
 await mkdir(root, { recursive: true })
 await writeFile(
   join(root, "index.html"),
@@ -32,11 +38,11 @@ const loaders = {
 const app = document.getElementById("app")!
 let dispose: (() => void) | undefined
 window.catalogNames = Object.keys(catalog)
-window.mountSample = async (framework, name) => {
+window.mountSample = async (framework, name, overrides = {}) => {
   dispose?.()
   app.replaceChildren()
   const { mountDemo } = await loaders[framework]()
-  dispose = mountDemo(app, name, catalog[name])
+  dispose = mountDemo(app, name, { ...catalog[name], args: { ...catalog[name].args, ...overrides } })
 }
 `,
 )
@@ -46,7 +52,7 @@ await build({
   base: "./",
   plugins: [
     Destyler({
-      presets: [presetShadcn()],
+      presets: [elementPlus ? presetElementPlus() : presetShadcn()],
     }),
     solid({
       include:
