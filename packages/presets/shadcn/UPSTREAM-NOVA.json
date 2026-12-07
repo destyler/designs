@@ -111,6 +111,12 @@
         "avatar"
       ]
     },
+    "avatar-group": {
+      "kind": "reference",
+      "files": [
+        "avatar"
+      ]
+    },
     "breadcrumbs": {
       "kind": "reference",
       "files": [

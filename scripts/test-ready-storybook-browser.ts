@@ -4,6 +4,8 @@ import { readFile, realpath } from "node:fs/promises"
 import { extname, resolve, sep } from "node:path"
 import { fileURLToPath } from "node:url"
 import { chromium } from "playwright"
+import { catalog } from "../playground/catalog.ts"
+import { scenariosFor, storyId } from "../playground/scenarios.ts"
 
 const built = await realpath(
   fileURLToPath(new URL("../artifacts/storybook", import.meta.url)),
@@ -43,7 +45,6 @@ const server = createServer(async (request, response) => {
 })
 
 const frameworks = ["react", "vue", "solid", "svelte"]
-const storyId = (name, framework) => `ready-${name.toLowerCase()}--${framework}`
 const storyURL = (origin, id) => `${origin}/iframe.html?id=${id}&viewMode=story`
 const hostFor = (canvas, name, framework) =>
   canvas.locator(
@@ -786,18 +787,30 @@ try {
   const index = await fetch(`${origin}/index.json`)
   assert.ok(index.ok, "Build Storybook before running the browser check.")
   const { entries } = await index.json()
-  const stories = Object.values(entries).filter(
-    (entry) => entry.type === "story" && entry.id.startsWith("ready-"),
+  const names = Object.keys(catalog)
+  assert.equal(
+    names.length,
+    46,
+    "46 Ready component families (45 originals + AvatarGroup)",
   )
-  assert.equal(stories.length, 180, "45 Ready components × 4 runtimes")
-  const names = [
-    ...new Set(stories.map((entry) => entry.title.replace(/^Ready\//, ""))),
-  ]
-  assert.equal(names.length, 45)
+  const stories = Object.values(entries).filter(
+    (entry) =>
+      entry.type === "story" && /^(react|vue|solid|svelte)-/.test(entry.id),
+  )
+  const expectedCount =
+    names.reduce((sum, name) => sum + scenariosFor(name).length, 0) *
+    frameworks.length
+  assert.equal(
+    stories.length,
+    expectedCount,
+    "Every named scenario has four native stories",
+  )
   for (const name of names) {
     for (const framework of frameworks) {
-      const id = storyId(name, framework)
-      assert.ok(entries[id]?.type === "story", `Missing story: ${id}`)
+      for (const scenario of scenariosFor(name)) {
+        const id = storyId(name, framework, scenario.name)
+        assert.ok(entries[id]?.type === "story", `Missing story: ${id}`)
+      }
     }
   }
 
@@ -833,6 +846,14 @@ try {
           assert.ok(response?.ok())
           const host = await assertRendered(page, name, framework)
           await verifiers[name]?.(page, host)
+          // Every added scenario must mount its real native component as well.
+          for (const scenario of scenariosFor(name).slice(1)) {
+            const variantId = storyId(name, framework, scenario.name)
+            await page.goto(storyURL(origin, variantId), {
+              waitUntil: "domcontentloaded",
+            })
+            await assertRendered(page, name, framework)
+          }
         } catch (error) {
           throw new Error(`Storybook ${id}: ${error.message}`, { cause: error })
         }
@@ -895,9 +916,26 @@ try {
     .click()
   await notice(canvas).waitFor()
   for (const framework of ["svelte", "react"]) {
-    await manager
-      .locator(`[data-item-id="${storyId("Toast", framework)}"]`)
-      .click()
+    const item = manager.locator(
+      `[data-item-id="${storyId("Toast", framework)}"]`,
+    )
+    if (!(await item.isVisible())) {
+      const branch = manager
+        .locator(`[data-item-id="${framework}"] [aria-expanded]`)
+        .first()
+      if (
+        (await branch.isVisible()) &&
+        (await branch.getAttribute("aria-expanded")) === "false"
+      )
+        await branch.click()
+      const component = manager.locator(`[data-item-id="${framework}-toast"]`)
+      if (
+        (await component.isVisible()) &&
+        (await component.getAttribute("aria-expanded")) === "false"
+      )
+        await component.click()
+    }
+    await item.click()
     const host = await assertRendered(canvas, "Toast", framework)
     await notice(canvas).waitFor({ state: "hidden" })
     await host
@@ -912,7 +950,7 @@ try {
     "Unexpected errors in the real Storybook and its canvases",
   )
   console.log(
-    `Storybook: 180 native Ready stories rendered; ${Object.keys(verifiers).length} interaction and geometry samples passed in all four runtimes; manager remount passed.`,
+    `Storybook: all ${expectedCount} native scenarios rendered (184 defaults); ${Object.keys(verifiers).length} interaction and geometry samples passed in all four runtimes; manager remount passed.`,
   )
 } finally {
   await browser?.close()

@@ -5,7 +5,7 @@
   import { carouselPage, notifyCarouselPage, slideLabel, validateCarousel } from './model.js'
 import type { CarouselItem, CarouselProps } from './types.js'
 
-  let { label, items, onPageChange, slide, slotProps, size }: CarouselProps & { slide?: Snippet<[CarouselItem, number]> } = $props()
+  let { label, items, dots, onPageChange, slide, slotProps, size }: CarouselProps & { slide?: Snippet<[CarouselItem, number]> } = $props()
   const rootId = $props.id()
   const slides = $derived(validateCarousel(label, items))
 </script>
@@ -29,7 +29,7 @@ import type { CarouselItem, CarouselProps } from './types.js'
           <Primitive.Control class={resolveSlotClass(slotProps, 'control')}>
             <Primitive.PrevTrigger class={resolveSlotClass(slotProps, 'prevTrigger')} disabled={false} aria-disabled={!api().canScrollPrev}
               onclick={event => { if (!api().canScrollPrev) event.preventDefault() }}>Previous</Primitive.PrevTrigger>
-            <Primitive.IndicatorGroup class={resolveSlotClass(slotProps, 'indicatorGroup')} role="group" aria-label="Choose a slide">
+            <Primitive.IndicatorGroup class={resolveSlotClass(slotProps, 'indicatorGroup')} role="group" aria-label="Choose a slide" data-rd-dots={dots === undefined ? undefined : String(dots)}>
               {#each slides as item, index (item.id)}
                 <Primitive.Indicator class={resolveSlotClass(slotProps, 'indicator')} {index} tabindex={active === index ? 0 : -1}
                   aria-current={active === index || undefined}>{index + 1}</Primitive.Indicator>

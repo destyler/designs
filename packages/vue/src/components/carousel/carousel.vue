@@ -29,7 +29,7 @@ function change({ page }: { page: number }) {
         <Primitive.Control :class="resolveSlotClass(props.slotProps, 'control')">
           <Primitive.PrevTrigger :class="resolveSlotClass(props.slotProps, 'prevTrigger')" :disabled="false" :aria-disabled="!canScrollPrev"
             @click="!canScrollPrev && $event.preventDefault()">Previous</Primitive.PrevTrigger>
-          <Primitive.IndicatorGroup :class="resolveSlotClass(props.slotProps, 'indicatorGroup')" role="group" aria-label="Choose a slide">
+          <Primitive.IndicatorGroup :class="resolveSlotClass(props.slotProps, 'indicatorGroup')" role="group" aria-label="Choose a slide" :data-rd-dots="props.dots === undefined ? undefined : String(props.dots)">
             <Primitive.Indicator :class="resolveSlotClass(props.slotProps, 'indicator')" v-for="(item, index) in slides" :key="item.id" :index="index"
               :tabindex="carouselPage(page, slides.length) === index ? 0 : -1"
               :aria-current="carouselPage(page, slides.length) === index || undefined">{{ index + 1 }}</Primitive.Indicator>

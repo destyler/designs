@@ -16,6 +16,8 @@ export interface CarouselProps extends ReadyRecipeOptions {
   slotProps?: ReadySlotProps<CarouselSlot>
   label: string
   items: readonly CarouselItem[]
+  /** Enable visual pagination dots in the preset. Defaults to the preset's normal indicators. */
+  dots?: boolean
   /** Called with the zero-based page after successful navigation. */
   onPageChange?: (page: number) => void
 }

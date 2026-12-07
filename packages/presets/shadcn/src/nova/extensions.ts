@@ -25,6 +25,7 @@ export function applyExtensions({ set, sized }: NovaPatch) {
     ["edit", "submitTrigger", "solid"],
     ["edit", "cancelTrigger", "outline"],
     ["file-upload", "trigger", "solid"],
+    ["file-upload", "itemDeleteTrigger", "outline"],
     ["steps", "prevTrigger", "outline"],
     ["steps", "nextTrigger", "solid"],
     ["floating-panel", "trigger", "solid"],
@@ -33,10 +34,19 @@ export function applyExtensions({ set, sized }: NovaPatch) {
     ["timer", "actionTrigger", "solid"],
     ["timer", "resetTrigger", "outline"],
     ["tour", "trigger", "outline"],
+    ["tour", "closeTrigger", "outline"],
     ["tour", "backTrigger", "outline"],
     ["tour", "nextTrigger", "solid"],
   ] as const) {
-    set(family, slot, kind === "solid" ? solidButton : outlineButton)
+    // Legacy button recipes sometimes declare borderColor after border and
+    // keep a shadow alias. Override both so a Previous/Remove/Close action
+    // uses the same flat Nova outline rather than a dark or elevated rim.
+    set(family, slot, {
+      ...(kind === "solid" ? solidButton : outlineButton),
+      borderColor:
+        kind === "solid" ? "transparent" : "{colors.outlineButtonBorder}",
+      shadow: "none",
+    })
     for (const size of controlSizes)
       sized(family, size, slot, {
         minHeight: "{sizes.control." + size + "}",
@@ -80,7 +90,17 @@ export function applyExtensions({ set, sized }: NovaPatch) {
     sized("dynamic", size, "itemPreview", { minHeight: "21px", fontSize: "sm" })
     sized("dynamic", size, "input", { minHeight: "24px" })
   }
+  // A native input contributes its intrinsic width to the auto-sized grid
+  // track even with minWidth:0 on the input itself. Allow the track and its
+  // flex control to shrink to the actual container at every control size.
+  set("number-input", "root", {
+    gridTemplateColumns: "minmax(0,1fr)",
+    "&:has([data-part=input][aria-invalid=true]) [data-part=label]": {
+      color: "{colors.destructive}",
+    },
+  })
   set("number-input", "control", {
+    minWidth: 0,
     border: "1px solid {colors.input}",
     rounded: "lg",
     bg: "controlSurface",
@@ -88,6 +108,18 @@ export function applyExtensions({ set, sized }: NovaPatch) {
     "&:has([data-part=input]:focus-visible)": {
       borderColor: "ring",
       boxShadow: "0 0 0 3px {colors.ringHalf}",
+      _forcedColors: { outline: "2px solid Highlight", boxShadow: "none" },
+    },
+    // The input group has a single outer border. Reflect the invalid
+    // native input on that border, following the Nova Field state.
+    "&:has([data-part=input][aria-invalid=true])": {
+      borderColor: "{colors.invalidBorder}",
+      boxShadow: "0 0 0 3px {colors.invalidRing}",
+      _forcedColors: { outline: "1px solid CanvasText", boxShadow: "none" },
+    },
+    "&:has([data-part=input][aria-invalid=true]:focus-visible)": {
+      borderColor: "{colors.invalidBorder}",
+      boxShadow: "0 0 0 3px {colors.invalidRing}",
       _forcedColors: { outline: "2px solid Highlight", boxShadow: "none" },
     },
   })
@@ -98,6 +130,7 @@ export function applyExtensions({ set, sized }: NovaPatch) {
     lineHeight: "20px",
     outline: "none",
     _focusVisible: { outline: "none", boxShadow: "none" },
+    _invalid: { color: "{colors.destructive}" },
   })
   for (const slot of ["decrementTrigger", "incrementTrigger"])
     set("number-input", slot, {

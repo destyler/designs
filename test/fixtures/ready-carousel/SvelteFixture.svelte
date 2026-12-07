@@ -4,7 +4,7 @@
 </script>
 
 <main>
-  <Carousel label="Stories" {items} onPageChange={record}>
+  <Carousel dots={true} label="Stories" {items} onPageChange={record}>
     {#snippet slide(item, index)}
       <a href={`#item-${index}`}>{item.content}</a>
     {/snippet}

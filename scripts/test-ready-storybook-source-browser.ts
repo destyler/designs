@@ -67,7 +67,7 @@ try {
   // Exercise the actual manager rather than directly mounting the host.
   const manager = await context.newPage()
   manager.on("pageerror", (error) => errors.push(error.message))
-  await manager.goto(`${origin}/?path=/story/ready-checkbox--react`)
+  await manager.goto(`${origin}/?path=/story/react-checkbox--default`)
   const canvas = manager.frameLocator("#storybook-preview-iframe")
   const codeTab = manager.getByRole("tab", { name: "Code", exact: true })
   const code = manager.locator(".docblock-source").filter({ visible: true })
@@ -126,8 +126,77 @@ try {
   assert.equal(await checked.count(), 1)
   await snippet.waitFor()
 
+  // Native controls must change actual props on the existing native component,
+  // not reset its unrelated checked state or replace the DOM node.
+  for (const framework of ["react", "vue", "solid", "svelte"]) {
+    await manager.goto(`${origin}/?path=/story/${framework}-checkbox--default`)
+    const checkbox = canvas.getByRole("checkbox", { name })
+    await checkbox.focus()
+    await manager.keyboard.press("Space")
+    await checked.waitFor({ state: "attached" })
+    const control = canvas.locator(
+      '[data-scope="checkbox"][data-part="control"]',
+    )
+    const initialWidth = await control.evaluate((node) => {
+      node.dataset.storybookControlProbe = "preserved"
+      return getComputedStyle(node).width
+    })
+    await manager.getByRole("tab", { name: /^Controls/ }).click()
+    const size = manager.getByRole("combobox", { name: "size", exact: true })
+    await size.selectOption("lg")
+    await canvas
+      .locator('[data-rd-recipe="checkbox"][data-rd-size="lg"]')
+      .waitFor({ state: "attached" })
+    assert.notEqual(
+      await control.evaluate((node) => getComputedStyle(node).width),
+      initialWidth,
+    )
+    assert.equal(
+      await control.getAttribute("data-storybook-control-probe"),
+      "preserved",
+    )
+    assert.equal(await checked.count(), 1)
+    const disabled = manager.locator('label[aria-label="disabled"]')
+    await disabled.click()
+    await canvas
+      .getByRole("checkbox", { name })
+      .locator("xpath=self::*[@disabled]")
+      .waitFor({ state: "attached" })
+    await disabled.click()
+    await canvas
+      .getByRole("checkbox", { name })
+      .locator("xpath=self::*[not(@disabled)]")
+      .waitFor({ state: "attached" })
+    await manager.getByRole("button", { name: "Reset controls" }).click()
+    await canvas
+      .locator('[data-rd-recipe="checkbox"][data-rd-size="md"]')
+      .waitFor({ state: "attached" })
+    assert.equal(await checked.count(), 1)
+    assert.equal(
+      await control.getAttribute("data-storybook-control-probe"),
+      "preserved",
+    )
+  }
+
+  for (const framework of ["react", "vue", "solid", "svelte"]) {
+    await manager.goto(`${origin}/?path=/story/${framework}-select--controlled`)
+    const output = canvas.locator('output[aria-label="Current value"]')
+    await output.filter({ hasText: "studio" }).waitFor()
+    await canvas.locator('[data-scope="select"][data-part="trigger"]').click()
+    await canvas.getByRole("option", { name: "Personal", exact: true }).click()
+    await output.filter({ hasText: "personal" }).waitFor()
+    await manager.getByRole("tab", { name: /^Controls/ }).click()
+    await manager
+      .getByRole("combobox", { name: "size", exact: true })
+      .selectOption("lg")
+    await canvas
+      .locator('[data-rd-recipe="select"][data-rd-size="lg"]')
+      .waitFor({ state: "attached" })
+    assert.equal(await output.textContent(), "personal")
+  }
+
   // The native Code panel must follow the selected story and its syntax.
-  await manager.goto(`${origin}/?path=/story/ready-splitter--solid`)
+  await manager.goto(`${origin}/?path=/story/solid-splitter--default`)
   await canvas
     .locator(
       '[data-ready-story="Splitter"][data-framework="solid"][data-status="ready"]',
@@ -140,9 +209,28 @@ try {
     ["svelte", /\{#snippet first\(\)\}/],
   ]) {
     if (framework !== "solid") {
-      await manager
-        .locator(`[data-item-id="ready-splitter--${framework}"]`)
-        .click()
+      const item = manager.locator(
+        `[data-item-id="${framework}-splitter--default"]`,
+      )
+      if (!(await item.isVisible())) {
+        const branch = manager
+          .locator(`[data-item-id="${framework}"] [aria-expanded]`)
+          .first()
+        if (
+          (await branch.isVisible()) &&
+          (await branch.getAttribute("aria-expanded")) === "false"
+        )
+          await branch.click()
+        const component = manager.locator(
+          `[data-item-id="${framework}-splitter"] [aria-expanded]`,
+        )
+        if (
+          (await component.isVisible()) &&
+          (await component.getAttribute("aria-expanded")) === "false"
+        )
+          await component.click()
+      }
+      await item.click()
       await canvas
         .locator(
           `[data-ready-story="Splitter"][data-framework="${framework}"][data-status="ready"]`,
@@ -171,7 +259,7 @@ try {
 
   // Installation/implementation/theme links live on Storybook's native Docs
   // page rather than a custom card inserted in the component preview.
-  await manager.goto(`${origin}/?path=/docs/ready-checkbox--docs`)
+  await manager.goto(`${origin}/?path=/docs/react-checkbox--docs`)
   const docs = manager.frameLocator("#storybook-preview-iframe")
   await docs
     .getByRole("link", { name: "View implementation on GitHub" })
@@ -197,20 +285,20 @@ try {
     .getAttribute("href")
   const revision = implementationUrl.match(/\/blob\/([a-f0-9]{40})\//)?.[1]
   assert.ok(revision)
-  await manager.goto(`${origin}/?path=/docs/ready-calendar--docs`)
-  await docs
-    .getByRole("link", { name: "View implementation on GitHub" })
-    .first()
-    .waitFor()
-  const implementations = await docs
-    .getByRole("link", { name: "View implementation on GitHub" })
-    .evaluateAll((links) => links.map((link) => link.getAttribute("href")))
   for (const [framework, ext] of [
     ["react", "tsx"],
     ["solid", "tsx"],
     ["vue", "vue"],
     ["svelte", "svelte"],
   ]) {
+    await manager.goto(`${origin}/?path=/docs/${framework}-calendar--docs`)
+    await docs
+      .getByRole("link", { name: "View implementation on GitHub" })
+      .first()
+      .waitFor()
+    const implementations = await docs
+      .getByRole("link", { name: "View implementation on GitHub" })
+      .evaluateAll((links) => links.map((link) => link.getAttribute("href")))
     assert.ok(
       implementations.includes(
         `https://github.com/destyler/designs/blob/${revision}/packages/${framework}/src/components/calendar/calendar.${ext}`,
@@ -218,7 +306,7 @@ try {
       `${framework}: Calendar implementation link matches the shared implementation revision`,
     )
   }
-  await manager.goto(`${origin}/?path=/docs/ready-checkbox--docs`)
+  await manager.goto(`${origin}/?path=/docs/react-checkbox--docs`)
   await docs
     .getByRole("link", { name: "Configure the Shadcn preset" })
     .first()
@@ -234,12 +322,17 @@ try {
   // Each native Docs example runs in a separate iframe. The default 100px
   // height visibly clipped Calendar and Tree while all canvas tests passed.
   for (const component of ["calendar", "tree", "select", "signature"]) {
-    await manager.goto(`${origin}/?path=/docs/ready-${component}--docs`)
-    const frames = manager.frameLocator("#storybook-preview-iframe")
-    await frames.getByRole("link", { name: "Install Ready" }).first().waitFor()
     for (const framework of ["react", "vue", "solid", "svelte"]) {
+      await manager.goto(
+        `${origin}/?path=/docs/${framework}-${component}--docs`,
+      )
+      const frames = manager.frameLocator("#storybook-preview-iframe")
+      await frames
+        .getByRole("link", { name: "Install Ready" })
+        .first()
+        .waitFor()
       const frame = frames
-        .frameLocator(`iframe[src*="id=ready-${component}--${framework}"]`)
+        .frameLocator(`iframe[src*="id=${framework}-${component}--default"]`)
         .last()
       const story = frame.locator('[data-ready-story][data-status="ready"]')
       await story.locator(":scope > div > *:visible").first().waitFor()
@@ -258,7 +351,7 @@ try {
 
   // Check actual control geometry, not only theme tokens or canvas chrome.
   for (const framework of ["react", "vue", "solid", "svelte"]) {
-    await manager.goto(`${origin}/?path=/story/ready-switch--${framework}`)
+    await manager.goto(`${origin}/?path=/story/${framework}-switch--default`)
     await canvas
       .locator('[data-ready-story="Switch"][data-status="ready"]')
       .waitFor()

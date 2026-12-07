@@ -100,7 +100,7 @@ try {
     await page.goto("http://127.0.0.1:" + server.address().port + "/")
     await page.waitForFunction(() => Boolean(window.catalogNames))
     const names = await page.evaluate(() => window.catalogNames)
-    assert.equal(names.length, 45)
+    assert.equal(names.length, 46)
     for (const name of names) {
       const recipe = name
         .replace(/([A-Z]+)([A-Z][a-z])/g, "$1-$2")
@@ -273,7 +273,7 @@ try {
     assert.deepEqual(errors, [], framework + " unexpected browser errors")
     console.log(
       framework +
-        ": all 45 native components rendered and affected by generated preset CSS",
+        ": all 46 native components rendered and affected by generated preset CSS",
     )
     await page.close()
   }

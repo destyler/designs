@@ -24,7 +24,12 @@ export function applyCollections({ set, sized }: NovaPatch) {
     borderRadius: "50%",
     bg: "mutedSurface",
     color: "secondary",
+    fontSize: "md",
   })
+  sized("avatar", "sm", "fallback", { fontSize: "sm" })
+  set("avatar-group", "root", { display: "flex" })
+  set("avatar-group", "count", { bg: "mutedSurface" })
+  sized("avatar-group", "sm", "count", { fontSize: "md" })
   set("collapse", "itemTrigger", {
     gap: "normal",
     padding: "10px 0",

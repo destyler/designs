@@ -12,6 +12,7 @@ export const readyComponentNames = [
   "Separator",
   "Fieldset",
   "Avatar",
+  "AvatarGroup",
   "AspectRatio",
   "Breadcrumbs",
   "RadioGroup",

@@ -7,7 +7,7 @@ import { resolveAvatar } from "./model"
 import type { AvatarProps } from "./types"
 
 export function Avatar(props: AvatarProps) {
-  const { source, label, text } = resolveAvatar(props)
+  const { source, label, text, dot } = resolveAvatar(props)
   // A different URL starts a fresh primitive image state, not a visible stale image.
   return (
     <Primitive.Root
@@ -36,6 +36,7 @@ export function Avatar(props: AvatarProps) {
       >
         {text}
       </Primitive.Fallback>
+      {dot && <span className={resolveSlotClass(props.slotProps, "dot", "rd-avatar-dot")} aria-hidden="true" />}
     </Primitive.Root>
   )
 }

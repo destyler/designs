@@ -1,4 +1,4 @@
-import type { Demo } from './demo-types'
+import { initialControlledValue, type Demo } from './demo-types.ts'
 import type { Framework } from './host'
 
 const packageName = '@destyler-ui'
@@ -54,7 +54,18 @@ export function getUsageSource(name: string, framework: Framework, demo: Demo): 
       return binding(key, key)
     })
   }
-  const attributes = attributesFor(name, args)
+  const controlledProp = demo.controlled === 'select' ? 'value' : demo.controlled === 'checkbox' ? 'checked' : undefined
+  const initialValue = initialControlledValue(demo.controlled, args)
+  const setter = controlledProp === 'value' ? 'setValue' : 'setChecked'
+  const event = controlledProp === 'value' ? 'onValueChange' : 'onCheckedChange'
+  const attributes = attributesFor(name, Object.fromEntries(Object.entries(args).filter(([key]) => key !== controlledProp)))
+  if (controlledProp) {
+    if (vue) attributes.push(`v-model:${controlledProp}="${controlledProp}"`)
+    else {
+      attributes.push(binding(controlledProp, framework === 'Solid' ? `${controlledProp}()` : controlledProp))
+      attributes.push(binding(event, framework === 'Svelte' ? `(next) => ${controlledProp} = next` : setter))
+    }
+  }
   if (demo.action) attributes.push(binding('controller', 'controller'))
   if (jsx) for (const [key, value] of Object.entries(demo.slots ?? {})) attributes.push(binding(key, literal(value)))
 
@@ -76,6 +87,14 @@ export function getUsageSource(name: string, framework: Framework, demo: Demo): 
   if (name === 'Label') markup.push(`<input id="${attrText(String(args[labelKey]))}" ${classAttribute}="rd-component rd-input" />`)
 
   const setup: string[] = []
+  if (controlledProp) {
+    if (framework === 'React') setup.push(`const [${controlledProp}, ${setter}] = useState(${literal(initialValue)})`)
+    else if (framework === 'Solid') setup.push(`const [${controlledProp}, ${setter}] = createSignal(${literal(initialValue)})`)
+    else if (vue) setup.push(`const ${controlledProp} = ref(${literal(initialValue)})`)
+    else setup.push(`let ${controlledProp} = $state(${literal(initialValue)})`)
+    const expression = `String(${controlledProp}${framework === 'Solid' ? '()' : ''})`
+    markup.push(`<output aria-label="Current value">${vue ? `{{ ${expression} }}` : `{${expression}}`}</output>`)
+  }
   if (demo.action) {
     setup.push(framework === 'React' ? 'const [controller] = useState(createToastController)' : 'const controller = createToastController()')
     setup.push(`function notify() {\n  controller.show(${indent(literal(demo.action.message), 2).trimStart()})\n}`)
@@ -89,14 +108,23 @@ export function getUsageSource(name: string, framework: Framework, demo: Demo): 
   ]
   if (!vue) {
     const library = framework === 'React' ? 'react' : framework === 'Solid' ? 'solid-js' : 'svelte'
-    if (framework === 'React' && demo.action) importsCode.unshift(declarations.length
+    if (framework === 'React' && (demo.action || controlledProp)) importsCode.unshift(declarations.length
       ? "import { useState, type ComponentProps } from 'react'" : "import { useState } from 'react'")
+    else if (framework === 'Solid' && controlledProp) importsCode.unshift(declarations.length
+      ? "import { createSignal, type ComponentProps } from 'solid-js'" : "import { createSignal } from 'solid-js'")
     else if (declarations.length) importsCode.unshift(`import type { ComponentProps } from '${library}'`)
-  }
+  } else if (controlledProp) importsCode.unshift("import { ref } from 'vue'")
   const header = [importsCode.join('\n'), ...declarations].join('\n\n')
-  const content = markup.join('\n')
+  let content = markup.join('\n')
+  if (demo.frame) {
+    const { width, height } = demo.frame
+    const style = { ...(width !== undefined ? { width: `${width}px`, maxWidth: '100%' } : {}), ...(height !== undefined ? { height: `${height}px` } : {}) }
+    const css = Object.entries(style).map(([key, value]) => `${key.replace(/[A-Z]/g, c => '-' + c.toLowerCase())}: ${value}`).join('; ')
+    const attribute = framework === 'React' ? `style={${literal(style)}}` : `style="${css}"`
+    content = `<div ${attribute}>\n${indent(content, 2)}\n</div>`
+  }
   if (jsx) {
-    const result = markup.length === 1 ? content : `<>\n${indent(content, 2)}\n</>`
+    const result = demo.frame || markup.length === 1 ? content : `<>\n${indent(content, 2)}\n</>`
     return `${header}\n\nexport default function Example() {\n${setup.length ? indent(setup.join('\n'), 2) + '\n\n' : ''}  return (\n${indent(result, 4)}\n  )\n}\n`
   }
 

@@ -42,7 +42,7 @@ export const layoutRecipes = {
     },
   },
   avatar: {
-    slots: ["root", "image", "fallback"],
+    slots: ["root", "image", "fallback", "dot"],
     base: {
       root: {
         display: "flex",
@@ -54,12 +54,30 @@ export const layoutRecipes = {
         verticalAlign: "middle",
         borderRadius: "50%",
         fontFamily: "{fonts.body}",
+        "&.rd-avatar-group-item": {
+          boxShadow: "0 0 0 2px {colors.surface}",
+          "&:not(:first-child)": { marginInlineStart: "-8px" },
+        },
       },
       image: {
         aspectRatio: "1",
         inlineSize: "100%",
         blockSize: "100%",
         objectFit: "cover",
+      },
+      dot: {
+        position: "absolute",
+        right: 0,
+        bottom: 0,
+        zIndex: 10,
+        display: "inline-flex",
+        alignItems: "center",
+        justifyContent: "center",
+        borderRadius: "50%",
+        backgroundColor: "{colors.primary}",
+        boxShadow: "0 0 0 2px {colors.surface}",
+        userSelect: "none",
+        _forcedColors: { outline: "1px solid CanvasText" },
       },
       fallback: {
         display: "flex",
@@ -80,9 +98,59 @@ export const layoutRecipes = {
     },
     variants: {
       size: {
-        sm: { root: { inlineSize: "{sizes.avatar.sm}", fontSize: "sm" } },
-        md: { root: { inlineSize: "{sizes.avatar.md}", fontSize: "md" } },
-        lg: { root: { inlineSize: "{sizes.avatar.lg}", fontSize: "lg" } },
+        sm: {
+          root: { inlineSize: "{sizes.avatar.sm}", fontSize: "sm" },
+          dot: { width: "8px", height: "8px" },
+        },
+        md: {
+          root: { inlineSize: "{sizes.avatar.md}", fontSize: "md" },
+          dot: { width: "10px", height: "10px" },
+        },
+        lg: {
+          root: { inlineSize: "{sizes.avatar.lg}", fontSize: "lg" },
+          dot: { width: "12px", height: "12px" },
+        },
+      },
+    },
+    defaultVariants: { size: "md" },
+  },
+  "avatar-group": {
+    slots: ["root", "count"],
+    base: {
+      root: {
+        display: "inline-flex",
+        alignItems: "center",
+        fontFamily: "{fonts.body}",
+      },
+      count: {
+        position: "relative",
+        display: "flex",
+        flexShrink: 0,
+        alignItems: "center",
+        justifyContent: "center",
+        borderRadius: "50%",
+        bg: "highlight",
+        color: "secondary",
+        boxShadow: "0 0 0 2px {colors.surface}",
+        marginInlineStart: "-8px",
+        fontSize: "md",
+      },
+    },
+    variants: {
+      size: {
+        sm: {
+          count: {
+            width: "{sizes.avatar.sm}",
+            height: "{sizes.avatar.sm}",
+            fontSize: "sm",
+          },
+        },
+        md: {
+          count: { width: "{sizes.avatar.md}", height: "{sizes.avatar.md}" },
+        },
+        lg: {
+          count: { width: "{sizes.avatar.lg}", height: "{sizes.avatar.lg}" },
+        },
       },
     },
     defaultVariants: { size: "md" },
@@ -171,6 +239,7 @@ export const layoutRecipes = {
         alignItems: "center",
         flexWrap: "wrap",
         gap: "xs",
+        "&[data-rd-dots=false]": { display: "none" },
       },
       indicator: {
         ...carouselButton,

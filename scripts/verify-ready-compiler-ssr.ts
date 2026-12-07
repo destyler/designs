@@ -42,7 +42,7 @@ import * as Ready from '${name}'
 ${ui ? `import {Select as DirectSelect} from '${name}/select'` : "const DirectSelect = Ready.Select"}
 import {renderToString} from 'solid-js/web'
 const ref=()=>{throw Error('SSR called native ref')}
-assert.equal(${JSON.stringify(readyComponentNames)}.length,45);for(const family of ${JSON.stringify(readyComponentNames)})assert.ok(Ready[family],family+" missing")
+assert.equal(${JSON.stringify(readyComponentNames)}.length,46);for(const family of ${JSON.stringify(readyComponentNames)})assert.ok(Ready[family],family+" missing")
 assert.equal(Ready.Select,DirectSelect)
 const html=renderToString(()=><main><Ready.Checkbox label="Agree" defaultChecked inputRef={ref}/><Ready.Switch label="Switch" inputRef={ref}/><DirectSelect label="Workspace" options={[{label:'Studio',value:'studio'}]} defaultValue="studio" triggerRef={ref}/><Ready.Dialog title="Welcome" trigger="Open" triggerRef={ref}/></main>)
 assert.match(html,/checked/);assert.match(html,/Studio/);assert.match(html,/Open/);console.log('PASS Solid installed package compiler SSR')`,
@@ -83,7 +83,7 @@ function ref(){throw Error('SSR invoked ref')}
 import * as Ready from '${name}'
 import {render} from 'svelte/server'
 import SSR from './SSR.svelte'
-assert.equal(${JSON.stringify(readyComponentNames)}.length,45);for(const family of ${JSON.stringify(readyComponentNames)})assert.ok(Ready[family],family+" missing")
+assert.equal(${JSON.stringify(readyComponentNames)}.length,46);for(const family of ${JSON.stringify(readyComponentNames)})assert.ok(Ready[family],family+" missing")
 const {body}=render(SSR)
 assert.match(body,/checked/);assert.match(body,/Studio/);assert.match(body,/Open/);console.log('PASS Svelte installed package compiler SSR')`,
   )

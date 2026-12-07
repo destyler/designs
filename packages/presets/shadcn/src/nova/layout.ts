@@ -15,8 +15,56 @@ export function applyLayout({ set, sized, recipes }: NovaPatch) {
     flexWrap: "nowrap",
     margin: 0,
     pointerEvents: "none",
+    // Opt-in dots stay in flow below the slides, independently of the arrows.
+    "&:has([data-rd-dots=true])": {
+      position: "static",
+      transform: "none",
+      marginBlockStart: "8px",
+      justifyContent: "center",
+      "& > [data-part=prev-trigger], & > [data-part=next-trigger]": {
+        position: "absolute",
+        insetBlockStart: "calc(50% - 16px)",
+        transform: "translateY(-50%)",
+      },
+      "& > [data-part=prev-trigger]": { insetInlineStart: "-48px" },
+      "& > [data-part=next-trigger]": { insetInlineEnd: "-48px" },
+    },
   })
-  set("carousel", "indicatorGroup", { display: "none" })
+  set("carousel", "indicatorGroup", {
+    display: "none",
+    "&[data-rd-dots=true]": { display: "flex", gap: 0, pointerEvents: "auto" },
+    "&[data-rd-dots=true] [data-part=indicator]": {
+      minHeight: "24px",
+      minWidth: "24px",
+      width: "24px",
+      height: "24px",
+      padding: 0,
+      border: 0,
+      borderRadius: "50%",
+      backgroundColor: "transparent",
+      fontSize: 0,
+      color: "secondary",
+      "&::after": {
+        content: '""',
+        width: "8px",
+        height: "8px",
+        borderRadius: "50%",
+        backgroundColor: "currentColor",
+      },
+      "&[aria-current=true]": {
+        color: "primary",
+        backgroundColor: "transparent",
+      },
+      _focusVisible: {
+        outline: "1px solid {colors.ringHalf}",
+        outlineOffset: 0,
+      },
+      _forcedColors: {
+        color: "CanvasText",
+        "&[aria-current=true]": { color: "Highlight" },
+      },
+    },
+  })
   // Keep the native status live region present for assistive technology.
   set("carousel", "status", {
     position: "absolute",

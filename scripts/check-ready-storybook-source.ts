@@ -12,6 +12,7 @@ import {
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { catalog } from "../playground/catalog.ts"
+import { scenariosFor } from "../playground/scenarios.ts"
 import {
   getImplementationUrl,
   getInstallUrl,
@@ -31,7 +32,13 @@ const frameworks = [
     checker: "svelte-check/bin/svelte-check",
   },
 ]
-const entries = Object.entries(catalog)
+const entries = Object.keys(catalog).flatMap((component) =>
+  scenariosFor(component).map(({ name, demo }) => ({
+    component,
+    scenario: name,
+    demo,
+  })),
+)
 const installLink = new URL(getInstallUrl())
 const revision = new URL(
   getImplementationUrl("Checkbox", "React"),
@@ -53,7 +60,11 @@ async function assertLinkedContents(path) {
   )
 }
 await access(join(readyPackage, "UI-QUICKSTART.md"))
-assert.equal(entries.length, 45, "Expected the complete Ready catalog")
+assert.equal(
+  Object.keys(catalog).length,
+  46,
+  "Expected the complete Ready catalog",
+)
 await mkdir(artifactDir, { recursive: true })
 const scratch = await mkdtemp(join(artifactDir, "storybook-source-check-"))
 
@@ -80,7 +91,7 @@ try {
     const framework = name.toLowerCase()
     const dir = join(scratch, framework)
     await mkdir(dir)
-    for (const [component, demo] of entries) {
+    for (const { component, scenario, demo } of entries) {
       const source = getUsageSource(component, name, demo)
       assert.ok(
         source.includes(`from '@destyler-ui/${framework}'`),
@@ -115,7 +126,9 @@ try {
               : prop
           assert.match(
             opening,
-            new RegExp(`\\s:?${attribute}\\s*=`),
+            new RegExp(
+              `\\s${name === "Vue" && demo.controlled && key === (demo.controlled === "select" ? "value" : "checked") ? "v-model:" : ":?"}${attribute}\\s*=`,
+            ),
             `${name} ${componentName}: missing explicit ${attribute} prop`,
           )
         }
@@ -140,7 +153,13 @@ try {
       )
       await access(join(root, "packages", path))
       await assertLinkedContents(`packages/${path}`)
-      await writeFile(join(dir, `${component}.${extension}`), source)
+      await assertLinkedContents(
+        `packages/${path.replace(/[^/]+$/, "types.ts")}`,
+      )
+      await writeFile(
+        join(dir, `${component}-${scenario}.${extension}`),
+        source,
+      )
     }
 
     const config = join(dir, "tsconfig.json")

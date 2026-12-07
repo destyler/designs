@@ -570,6 +570,9 @@ const compared = [
     ...cases.map((c) => recipeFor(c.file)),
     "aspect-ratio",
     "collapsible",
+    // AvatarGroup/dot are measured using actual native adapters and the
+    // pinned avatar-group source geometry in test-avatar-carousel-browser.ts.
+    ...(nova ? ["avatar-group"] : []),
   ]),
 ].sort()
 assert.deepEqual(

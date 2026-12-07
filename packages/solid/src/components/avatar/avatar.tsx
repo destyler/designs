@@ -39,6 +39,9 @@ export function Avatar(props: AvatarProps) {
           >
             {resolved().text}
           </Primitive.Fallback>
+          <Show when={resolved().dot}>
+            <span class={resolveSlotClass(props.slotProps, "dot", "rd-avatar-dot")} aria-hidden="true" />
+          </Show>
         </Primitive.Root>
       )}
     </Show>

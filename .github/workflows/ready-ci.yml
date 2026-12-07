@@ -52,7 +52,7 @@ jobs:
   storybook:
     name: Storybook build and Chromium checks
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - name: Check out the proposed code
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -89,6 +89,10 @@ jobs:
           node scripts/test-shadcn-real-reference.ts test/fixtures/shadcn-nova-reference/registry --nova --layout
           node scripts/test-shadcn-real-reference.ts test/fixtures/shadcn-nova-reference/registry --nova --states
           node scripts/test-shadcn-real-reference.ts test/fixtures/shadcn-nova-reference/registry --nova --layout --audit --audit-family=Toast
+      - name: Verify independent Base Nova extension designs
+        run: node scripts/test-shadcn-extension-design.ts
+      - name: Verify Avatar group, badge and Carousel indicators
+        run: node scripts/test-avatar-carousel-browser.ts
       - name: Save actual Base Nova comparison evidence
         if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -98,13 +102,15 @@ jobs:
             artifacts/shadcn-nova-*-reference/
             artifacts/shadcn-state-audit/
             artifacts/shadcn-component-audit/layout-recheck/
+            artifacts/shadcn-extension-design/
+            artifacts/avatar-carousel-browser/
           if-no-files-found: warn
           retention-days: 7
       - name: Verify System presets with real Tailwind and four frameworks
         run: npm run test:system:browser
       - name: Verify native UnoCSS and Tailwind plugins
         run: npm run test:css-plugins && npm run test:css-plugins:browser
-      - name: Verify all 180 native catalog components with generated preset only
+      - name: Verify all 184 native catalog components with generated preset only
         run: node scripts/test-system-catalog-browser.ts && node scripts/test-system-catalog-browser.ts --nova
       - name: Verify internal React composition and packed public API
         run: node scripts/test-react-compound-browser.ts

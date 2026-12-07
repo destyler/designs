@@ -10,12 +10,12 @@ const filename = fileURLToPath(import.meta.url)
 const root = fileURLToPath(new URL("../", import.meta.url))
 const ready = join(root, "artifacts/ready-source")
 const fixtures = {
-  react: `import {useState} from 'react'; import {Avatar} from '${ready}/react/components/avatar/avatar';
-  export default function App(){const [source,setSource]=useState('/first.png');return <><Avatar alt="Ada Lovelace" src={source}/><Avatar alt="张三" src=" "/><Avatar alt="" fallback="•"/><button id="replace" onClick={()=>setSource('/second.png')}>Replace</button><button id="remove" onClick={()=>setSource('')}>Remove</button></>}`,
-  solid: `import {createSignal} from 'solid-js'; import {Avatar} from '${ready}/solid/components/avatar/avatar';
-  export default function App(){const [source,setSource]=createSignal('/first.png');return <><Avatar alt="Ada Lovelace" src={source()}/><Avatar alt="张三" src=" "/><Avatar alt="" fallback="•"/><button id="replace" onClick={()=>setSource('/second.png')}>Replace</button><button id="remove" onClick={()=>setSource('')}>Remove</button></>}`,
-  vue: `<script setup>import {ref} from 'vue';import Avatar from '${ready}/vue/components/avatar/avatar.vue';const source=ref('/first.png')</script><template><Avatar alt="Ada Lovelace" :src="source"/><Avatar alt="张三" src=" "/><Avatar alt="" fallback="•"/><button id="replace" @click="source='/second.png'">Replace</button><button id="remove" @click="source=''">Remove</button></template>`,
-  svelte: `<script>import Avatar from '${ready}/svelte/components/avatar/avatar.svelte';let source=$state('/first.png')</script><Avatar alt="Ada Lovelace" src={source}/><Avatar alt="张三" src=" "/><Avatar alt="" fallback="•"/><button id="replace" onclick={()=>source='/second.png'}>Replace</button><button id="remove" onclick={()=>source=''}>Remove</button>`,
+  react: `import {useState} from 'react'; import {Avatar} from '${ready}/react/components/avatar/avatar'; import {AvatarGroup} from '${ready}/react/components/avatar-group/avatar-group';
+  export default function App(){const [source,setSource]=useState('/first.png');return <><Avatar alt="Ada Lovelace" src={source}/><Avatar alt="张三" src=" "/><Avatar alt="" fallback="•"/><AvatarGroup label="Reviewers" items={[{id:"a",alt:"Alice",dot:"Online"},{id:"b",alt:"Bob"},{id:"c",alt:"Charlie"}]} max={2} size="lg"/><button id="replace" onClick={()=>setSource('/second.png')}>Replace</button><button id="remove" onClick={()=>setSource('')}>Remove</button></>}`,
+  solid: `import {createSignal} from 'solid-js'; import {Avatar} from '${ready}/solid/components/avatar/avatar'; import {AvatarGroup} from '${ready}/solid/components/avatar-group/avatar-group';
+  export default function App(){const [source,setSource]=createSignal('/first.png');return <><Avatar alt="Ada Lovelace" src={source()}/><Avatar alt="张三" src=" "/><Avatar alt="" fallback="•"/><AvatarGroup label="Reviewers" items={[{id:"a",alt:"Alice",dot:"Online"},{id:"b",alt:"Bob"},{id:"c",alt:"Charlie"}]} max={2} size="lg"/><button id="replace" onClick={()=>setSource('/second.png')}>Replace</button><button id="remove" onClick={()=>setSource('')}>Remove</button></>}`,
+  vue: `<script setup>import {ref} from 'vue';import Avatar from '${ready}/vue/components/avatar/avatar.vue';import AvatarGroup from '${ready}/vue/components/avatar-group/avatar-group.vue';const members=[{id:'a',alt:'Alice',dot:'Online'},{id:'b',alt:'Bob'},{id:'c',alt:'Charlie'}];const source=ref('/first.png')</script><template><Avatar alt="Ada Lovelace" :src="source"/><Avatar alt="张三" src=" "/><Avatar alt="" fallback="•"/><AvatarGroup label="Reviewers" :items="members" :max="2" size="lg"/><button id="replace" @click="source='/second.png'">Replace</button><button id="remove" @click="source=''">Remove</button></template>`,
+  svelte: `<script>import Avatar from '${ready}/svelte/components/avatar/avatar.svelte';import AvatarGroup from '${ready}/svelte/components/avatar-group/avatar-group.svelte';const members=[{id:'a',alt:'Alice',dot:'Online'},{id:'b',alt:'Bob'},{id:'c',alt:'Charlie'}];let source=$state('/first.png')</script><Avatar alt="Ada Lovelace" src={source}/><Avatar alt="张三" src=" "/><Avatar alt="" fallback="•"/><AvatarGroup label="Reviewers" items={members} max={2} size="lg"/><button id="replace" onclick={()=>source='/second.png'}>Replace</button><button id="remove" onclick={()=>source=''}>Remove</button>`,
 }
 
 const eventually = async (check) => {
@@ -35,8 +35,19 @@ function checkInitial(document) {
   const named = [...document.querySelectorAll("[role=img]")]
   assert.deepEqual(
     named.map((item) => item.getAttribute("aria-label")),
-    ["Ada Lovelace", "张三"],
+    ["Ada Lovelace", "张三", "Alice, Online", "Bob", "1 more person"],
   )
+  const group = document.querySelector('[role=group][aria-label="Reviewers"]')
+  assert.equal(group.getAttribute("data-rd-size"), "lg")
+  const members = [...group.querySelectorAll(".rd-avatar-group-item")]
+  assert.equal(members.length, 2)
+  assert.equal(members[0].getAttribute("data-rd-size"), "lg")
+  assert.equal(
+    members[0].querySelector(".rd-avatar-dot").getAttribute("aria-hidden"),
+    "true",
+  )
+  assert.equal(members[1].querySelector(".rd-avatar-dot"), null)
+  assert.equal(group.querySelector(".rd-avatar-group-count").textContent, "+1")
   const decorated = document.querySelector('.rd-avatar[aria-hidden="true"]')
   assert.equal(decorated.getAttribute("role"), null)
   assert.equal(decorated.textContent.trim(), "•")
@@ -127,7 +138,7 @@ if (process.argv[2] === "--run-client" || process.argv[2] === "--run-server") {
 } else {
   for (const framework of Object.keys(fixtures))
     test(
-      `Ready Avatar fallback, image events and accessible name in ${framework}`,
+      `Ready Avatar fallback, image events, badge and group in ${framework}`,
       { timeout: 60000 },
       async () => {
         const folder = await mkdtemp(join(root, "node_modules/.ready-avatar-"))

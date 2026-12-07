@@ -78,6 +78,10 @@ const components = Object.fromEntries(
       key,
       { kind: "reference", files },
     ]),
+    [
+      "avatar-group",
+      { kind: nova ? "reference" : "extension", files: ["avatar"] },
+    ],
     ...Object.entries(extensions).map(([key, files]) => [
       key,
       { kind: "extension", files },

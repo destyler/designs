@@ -1,24 +1,30 @@
 /** @jsxImportSource solid-js */
-import { createComponent, type Component } from 'solid-js'
+import { createComponent, createSignal, mergeProps, type Component } from 'solid-js'
 import { render } from 'solid-js/web'
 import * as components from '../../packages/solid/src'
-import { componentFor, type Mount } from '../demo-types'
+import { componentFor, controlledProps, initialControlledValue, mountedDemo, type DemoArgs, type Mount } from '../demo-types'
 
-export const mountDemo: Mount = (target, name, { args, child, slots, action }) => {
+export const mountDemo: Mount = (target, name, { args, child, slots, action, controlled }) => {
   const DemoComponent = componentFor<Component>(components, name)
   const controller = action ? components.createToastController() : undefined
-  const forId = name === 'Label' ? (args as { for: string }).for : undefined
+  const [current, setCurrent] = createSignal<DemoArgs>({ ...args })
+  const [value, setValue] = createSignal(initialControlledValue(controlled, args))
+  const forId = () => name === 'Label' ? current().for as string | undefined : undefined
 
-  return render(() => <>
+  const dispose = render(() => <>
     {name === 'Separator' && <p>Workspace details</p>}
-    {createComponent(DemoComponent, {
-      ...args,
-      ...slots,
+    {createComponent(DemoComponent, mergeProps(current, slots ?? {}, () => controlledProps(controlled, value(), setValue), {
       ...(controller ? { controller } : {}),
       get children() { return typeof child === 'string' ? child : child ? <components.Field {...child.args} /> : undefined },
-    })}
+    }))}
+    {controlled && <output aria-label="Current value">{String(value())}</output>}
     {name === 'Separator' && <p>Notification preferences</p>}
-    {forId && <input id={forId} class="rd-component rd-input" />}
+    {forId() && <input id={forId()} class="rd-component rd-input" />}
     {action && <button type="button" class="rd-component rd-button" onClick={() => controller?.show(action.message)}>{action.label}</button>}
   </>, target)
+  return mountedDemo(dispose, next => {
+    const requested = initialControlledValue(controlled, next)
+    if (requested !== initialControlledValue(controlled, current())) setValue(requested)
+    setCurrent(next)
+  })
 }

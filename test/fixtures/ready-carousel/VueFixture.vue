@@ -5,7 +5,7 @@ import { items, record } from './state'
 
 <template>
   <main>
-    <Carousel label="Stories" :items="items" @page-change="record">
+    <Carousel :dots="true" label="Stories" :items="items" @page-change="record">
       <template #slide="{ item, index }">
         <a :href="`#item-${index}`">{{ item.content }}</a>
       </template>

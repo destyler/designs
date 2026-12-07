@@ -8,7 +8,7 @@ accessibility defaults and a pluggable design system.
 
 | Path | Purpose |
 | --- | --- |
-| `packages/react`, `packages/vue`, `packages/solid`, `packages/svelte` | Independent framework packages; each has 45 component families |
+| `packages/react`, `packages/vue`, `packages/solid`, `packages/svelte` | Independent framework packages; each has 46 component families |
 | `packages/shared` | Shared documentation; historical styles live only in test fixtures |
 | `packages/system` | Framework-independent styling engine and build tool integrations |
 | `packages/presets/*` | Independent visual presets; currently `shadcn` |
@@ -39,8 +39,8 @@ packages/react/src/
   index.tsx
 ```
 
-All 45 families have dedicated directories and export-only package entries.
-Each framework exposes all 45 independent component subpaths, for example
+All 46 families have dedicated directories and export-only package entries.
+Each framework exposes all 46 independent component subpaths, for example
 `@destyler-ui/react/select` or `@destyler-ui/vue/select`, as well as its root entry.
 Keep framework-native state, controls and accessibility behavior in the
 component; every component owns its public props in a local `types.ts`.
@@ -51,7 +51,7 @@ style engine generates CSS at build time, not each time a component renders.
 The public component API is intentionally closed: consumers pass business
 properties such as options, value, label and slotProps. Internal styled slots
 are not public package exports; Kit already provides composable primitives.
-All 45 families have typed recipe anatomy and static shadcn styles for
+All 46 families have typed recipe anatomy and static shadcn styles for
 React, Vue, Solid and Svelte. Eight React families use internal slot recipe
 contexts; simple and other multi-part components bind the native recipe
 metadata without imposing a new public compound API. The generated CSS is
@@ -126,7 +126,7 @@ no source paths or emitted imports are rewritten for production builds.
 archives. The separate `build:fixture` source assembly is for legacy regression
 fixtures; production React, Vue and Solid packages do not depend on it.
 
-Storybook is a development and verification surface. Standalone consumer
+Storybook is a development and verification surface. It is organized by React, Vue, Svelte and Solid, with native live Controls, semantic sizes, explicit state and composition scenarios, and framework-specific copyable source. Consumer layout examples distinguish CSS dimensions from actual public props. The thirteen Destyler extensions use the pinned Base Nova design language without claiming an upstream equivalent. Standalone consumer
 installations, native interactions, SSR/hydration, types and package builds
 are verified independently of the preview.
 

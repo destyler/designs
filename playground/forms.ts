@@ -1,5 +1,5 @@
 import type {
-  AspectRatioProps, AvatarProps, BreadcrumbsProps, CarouselProps, CheckboxProps,
+  AspectRatioProps, AvatarProps, AvatarGroupProps, BreadcrumbsProps, CarouselProps, CheckboxProps,
   CollapseProps, CollapsibleProps, DialogProps, FieldProps, FieldsetProps,
 } from '../packages/react/src/types'
 import type { CalendarProps } from '../packages/react/src/components/calendar/types'
@@ -15,6 +15,16 @@ type Fixture<Props> = { args: Props; child?: Demo['child']; wide?: true }
 export const forms = {
   AspectRatio: { args: { ratio: 16 / 9 }, child: 'Widescreen 16:9' },
   Avatar: { args: { alt: 'Ada Lovelace' } },
+  AvatarGroup: { args: {
+    label: 'Design team', max: 3,
+    items: [
+      { id: 'ada', alt: 'Ada Lovelace', dot: 'Online' },
+      { id: 'grace', alt: 'Grace Hopper' },
+      { id: 'katherine', alt: 'Katherine Johnson' },
+      { id: 'alan', alt: 'Alan Turing' },
+      { id: 'margaret', alt: 'Margaret Hamilton' },
+    ],
+  } },
   Breadcrumbs: {
     args: {
       label: 'Project navigation',
@@ -117,6 +127,7 @@ export const forms = {
 } satisfies {
   AspectRatio: Fixture<AspectRatioProps>
   Avatar: Fixture<AvatarProps>
+  AvatarGroup: Fixture<AvatarGroupProps>
   Breadcrumbs: Fixture<BreadcrumbsProps>
   Calendar: Fixture<CalendarProps>
   Carousel: Fixture<CarouselProps>
