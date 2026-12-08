@@ -74,6 +74,8 @@ export const calendarRecipe = {
       border: "1px solid {colors.hairline}",
     },
     tableCellTrigger: {
+      transition: "background-color 200ms ease, color 200ms ease",
+      _reducedMotion: { transition: "none" },
       boxSizing: "border-box",
       display: "inline-flex",
       alignItems: "center",
@@ -114,6 +116,9 @@ export const calendarRecipe = {
       },
     },
     prevTrigger: {
+      transition:
+        "color 100ms, background-color 100ms, border-color 100ms, box-shadow 100ms",
+      _reducedMotion: { transition: "none" },
       boxSizing: "border-box",
       display: "inline-flex",
       alignItems: "center",
@@ -175,6 +180,9 @@ export const calendarRecipe = {
       },
     },
     nextTrigger: {
+      transition:
+        "color 100ms, background-color 100ms, border-color 100ms, box-shadow 100ms",
+      _reducedMotion: { transition: "none" },
       boxSizing: "border-box",
       display: "inline-flex",
       alignItems: "center",

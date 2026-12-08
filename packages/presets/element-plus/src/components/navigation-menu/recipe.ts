@@ -27,6 +27,8 @@ export const navigationMenuRecipe = {
       maxInlineSize: "100%",
     },
     trigger: {
+      transition: "border-color 300ms, background-color 300ms, color 300ms",
+      _reducedMotion: { transition: "none" },
       boxSizing: "border-box",
       display: "inline-flex",
       alignItems: "center",
@@ -105,6 +107,8 @@ export const navigationMenuRecipe = {
       },
     },
     link: {
+      transition: "border-color 300ms, background-color 300ms, color 300ms",
+      _reducedMotion: { transition: "none" },
       boxSizing: "border-box",
       display: "inline-flex",
       alignItems: "center",
@@ -159,6 +163,14 @@ export const navigationMenuRecipe = {
       },
     },
     content: {
+      "&[data-state=open]": {
+        animation: "rd-element-fade-in 300ms cubic-bezier(.55,0,.1,1)",
+        _reducedMotion: { animation: "none" },
+      },
+      "&[data-state=closed]:not([hidden])": {
+        animation: "rd-element-fade-out 300ms cubic-bezier(.55,0,.1,1)",
+        _reducedMotion: { animation: "none" },
+      },
       padding: "5px 0",
       marginBlockStart: "8px",
       position: "absolute",

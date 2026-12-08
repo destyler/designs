@@ -29,6 +29,8 @@ export const stepsRecipe = {
       paddingInlineStart: "1.75rem",
     },
     item: {
+      transition: "color 150ms ease-out",
+      _reducedMotion: { transition: "none" },
       padding: "{spacing.1} {spacing.2}",
       overflowWrap: "anywhere",
       color: "secondary",
@@ -52,6 +54,9 @@ export const stepsRecipe = {
       gap: "{spacing.2}",
     },
     prevTrigger: {
+      transition:
+        "color 100ms, background-color 100ms, border-color 100ms, box-shadow 100ms",
+      _reducedMotion: { transition: "none" },
       boxSizing: "border-box",
       display: "inline-flex",
       alignItems: "center",
@@ -101,6 +106,9 @@ export const stepsRecipe = {
       },
     },
     nextTrigger: {
+      transition:
+        "color 100ms, background-color 100ms, border-color 100ms, box-shadow 100ms",
+      _reducedMotion: { transition: "none" },
       boxSizing: "border-box",
       display: "inline-flex",
       alignItems: "center",

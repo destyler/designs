@@ -28,6 +28,8 @@ export const breadcrumbsRecipe = {
       gap: "4px",
     },
     link: {
+      transition: "color 300ms cubic-bezier(.645,.045,.355,1)",
+      _reducedMotion: { transition: "none" },
       overflowWrap: "anywhere",
       color: "foreground",
       fontWeight: "bold",

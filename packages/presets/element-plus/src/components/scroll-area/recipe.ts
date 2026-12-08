@@ -40,6 +40,8 @@ export const scrollAreaRecipe = {
       bg: "transparent",
     },
     thumb: {
+      transition: "background-color 300ms, opacity 300ms",
+      _reducedMotion: { transition: "none" },
       display: "block",
       backgroundClip: "padding-box",
       bg: "secondary",

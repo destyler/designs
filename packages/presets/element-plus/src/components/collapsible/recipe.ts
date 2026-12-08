@@ -9,6 +9,9 @@ export const collapsibleRecipe = {
       color: "foreground",
     },
     trigger: {
+      transition:
+        "color 100ms, background-color 100ms, border-color 100ms, box-shadow 100ms",
+      _reducedMotion: { transition: "none" },
       display: "inline-flex",
       alignItems: "center",
       justifyContent: "space-between",

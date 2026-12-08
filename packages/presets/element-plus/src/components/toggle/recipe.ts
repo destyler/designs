@@ -5,6 +5,8 @@ export const toggleRecipe = {
   slots: ["root"],
   base: {
     root: {
+      transition: "background-color 300ms, border-color 300ms, color 300ms",
+      _reducedMotion: { transition: "none" },
       display: "inline-flex",
       justifyContent: "center",
       alignItems: "center",

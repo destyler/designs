@@ -290,6 +290,26 @@ try {
           { framework, name },
         )
       }
+      await page.evaluate(() => {
+        const events: Array<{
+          scope: string
+          name: string
+          visible: boolean
+          state: string | null
+        }> = []
+        document.addEventListener("animationstart", (event) => {
+          if (!(event.target instanceof HTMLElement)) return
+          const node = event.target
+          const rect = node.getBoundingClientRect()
+          events.push({
+            scope: node.dataset.scope ?? "",
+            name: event.animationName,
+            visible: !node.hidden && rect.width > 0 && rect.height > 0,
+            state: node.getAttribute("data-state"),
+          })
+        })
+        Object.assign(window, { motionEvents: events })
+      })
       await mount("Switch")
       const thumb = page.locator('[data-scope="switch"][data-part="thumb"]')
       await page.locator('[data-scope="switch"][data-part="control"]').click()
@@ -381,9 +401,128 @@ try {
       )
       await page.getByRole("button", { name: "Advanced settings" }).click()
       await disclosure.waitFor({ state: "hidden" })
+      const motion = await page.evaluate(() =>
+        Reflect.get(window, "motionEvents"),
+      )
+      for (const [scope, name] of [
+        ["dialog", "rd-element-dialog-out"],
+        ["select", "rd-element-zoom-out"],
+        ["collapsible", "rd-element-collapse-out"],
+      ]) {
+        assert.ok(
+          motion.some(
+            (event) =>
+              event.scope === scope &&
+              event.name === name &&
+              event.visible &&
+              event.state === "closed",
+          ),
+          framework + "/" + scope + " must actually render its exit motion",
+        )
+      }
+      // Additional component families exercise the same authored styles on actual
+      // interactive native samples. Reload between overlays to isolate focus policies.
+      const freshMount = async (name: string) => {
+        await page.reload()
+        await page.waitForFunction(() => Boolean(window.catalogNames))
+        await mount(name)
+      }
+      for (const [name, scope, button, animation] of [
+        ["Menu", "menu", "Document actions", "rd-element-zoom-in"],
+        ["Popover", "popover", "Notification settings", "rd-element-fade-in"],
+        ["FloatingPanel", "floating-panel", "Open notes", "rd-element-fade-in"],
+        [
+          "NavigationMenu",
+          "navigation-menu",
+          "Resources",
+          "rd-element-fade-in",
+        ],
+        ["Tour", "tour", "Start workspace tour", "rd-element-fade-in"],
+      ]) {
+        await freshMount(name)
+        await page.getByRole("button", { name: button, exact: true }).click()
+        const content = page
+          .locator('[data-scope="' + scope + '"][data-part="content"]')
+          .first()
+        await content.waitFor({ state: "visible" })
+        assert.equal(
+          await content.evaluate(
+            (node) => getComputedStyle(node).animationName,
+          ),
+          animation,
+          framework + "/" + name,
+        )
+        await page.emulateMedia({ reducedMotion: "reduce" })
+        assert.equal(
+          await content.evaluate(
+            (node) => getComputedStyle(node).animationName,
+          ),
+          "none",
+          framework + "/" + name + " reduced motion",
+        )
+        await page.emulateMedia({ reducedMotion: "no-preference" })
+      }
+      for (const [name, scope, role, label] of [
+        ["HoverCard", "hover-card", "link", "Studio workspace"],
+        ["Tooltip", "tooltip", "button", "Archive"],
+      ] as const) {
+        await freshMount(name)
+        await page.getByRole(role, { name: label, exact: true }).hover()
+        const content = page
+          .locator('[data-scope="' + scope + '"][data-part="content"]')
+          .first()
+        await content.waitFor({ state: "visible" })
+        assert.equal(
+          await content.evaluate(
+            (node) => getComputedStyle(node).animationName,
+          ),
+          "rd-element-fade-in",
+          framework + "/" + name,
+        )
+        await page.mouse.move(0, 0)
+        await content.waitFor({ state: "hidden" })
+      }
+      await freshMount("Toast")
+      await page.getByRole("button", { name: "Show notification" }).click()
+      const toast = page
+        .locator('[data-scope="toast"][data-part="root"][data-state=open]')
+        .first()
+      await toast.waitFor({ state: "visible" })
+      await page.waitForFunction(() => {
+        const node = document.querySelector(
+          '[data-scope="toast"][data-part="root"][data-state=open]',
+        )
+        return (
+          node &&
+          getComputedStyle(node).animationName === "rd-element-notification-in"
+        )
+      })
+      await page.emulateMedia({ reducedMotion: "reduce" })
+      assert.equal(
+        await toast.evaluate((node) => getComputedStyle(node).animationName),
+        "none",
+      )
+      await page.emulateMedia({ reducedMotion: "no-preference" })
+      await freshMount("Toggle")
+      const toggle = page.getByRole("button", { name: "Pin item" })
+      await toggle.click()
+      assert.equal(await toggle.getAttribute("aria-pressed"), "true")
+      assert.ok(
+        await toggle.evaluate((node) =>
+          node.getAnimations().some((a) => a.playState === "running"),
+        ),
+        framework + " toggle feedback",
+      )
+      await page.emulateMedia({ reducedMotion: "reduce" })
+      assert.equal(
+        await toggle.evaluate(
+          (node) => getComputedStyle(node).transitionDuration,
+        ),
+        "0s",
+      )
       console.log(
         framework +
-          ": switch/dialog/select/disclosure motion and reduced-motion behavior verified",
+          ": switch/dialog/select/disclosure entrance/exit, seven overlay families, toast, toggle and reduced motion verified",
       )
     }
     assert.deepEqual(errors, [], framework + " unexpected browser errors")

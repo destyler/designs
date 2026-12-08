@@ -16,6 +16,9 @@ export const tourRecipe = {
   ],
   base: {
     trigger: {
+      transition:
+        "color 100ms, background-color 100ms, border-color 100ms, box-shadow 100ms",
+      _reducedMotion: { transition: "none" },
       boxSizing: "border-box",
       display: "inline-flex",
       alignItems: "center",
@@ -82,6 +85,14 @@ export const tourRecipe = {
       marginBlockStart: "calc({spacing.md} * 2)",
     },
     content: {
+      "&[data-state=open]": {
+        animation: "rd-element-fade-in 300ms cubic-bezier(.55,0,.1,1)",
+        _reducedMotion: { animation: "none" },
+      },
+      "&[data-state=closed]:not([hidden])": {
+        animation: "rd-element-fade-out 300ms cubic-bezier(.55,0,.1,1)",
+        _reducedMotion: { animation: "none" },
+      },
       boxSizing: "border-box",
       fontFamily: "{fonts.body}",
       overflowWrap: "anywhere",
@@ -104,6 +115,9 @@ export const tourRecipe = {
       color: "secondary",
     },
     closeTrigger: {
+      transition:
+        "color 100ms, background-color 100ms, border-color 100ms, box-shadow 100ms",
+      _reducedMotion: { transition: "none" },
       boxSizing: "border-box",
       display: "inline-flex",
       alignItems: "center",
@@ -168,6 +182,9 @@ export const tourRecipe = {
       color: "text",
     },
     backTrigger: {
+      transition:
+        "color 100ms, background-color 100ms, border-color 100ms, box-shadow 100ms",
+      _reducedMotion: { transition: "none" },
       boxSizing: "border-box",
       display: "inline-flex",
       alignItems: "center",
@@ -219,6 +236,9 @@ export const tourRecipe = {
       },
     },
     nextTrigger: {
+      transition:
+        "color 100ms, background-color 100ms, border-color 100ms, box-shadow 100ms",
+      _reducedMotion: { transition: "none" },
       boxSizing: "border-box",
       display: "inline-flex",
       flexShrink: 0,

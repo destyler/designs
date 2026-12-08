@@ -13,6 +13,9 @@ export const menuRecipe = {
       color: "foreground",
     },
     trigger: {
+      transition:
+        "color 100ms, background-color 100ms, border-color 100ms, box-shadow 100ms",
+      _reducedMotion: { transition: "none" },
       boxSizing: "border-box",
       display: "inline-flex",
       alignItems: "center",

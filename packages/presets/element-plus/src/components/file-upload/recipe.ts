@@ -36,6 +36,9 @@ export const fileUploadRecipe = {
       },
     },
     trigger: {
+      transition:
+        "color 100ms, background-color 100ms, border-color 100ms, box-shadow 100ms",
+      _reducedMotion: { transition: "none" },
       boxSizing: "border-box",
       minWidth: 0,
       maxWidth: "100%",
@@ -95,6 +98,8 @@ export const fileUploadRecipe = {
       listStyle: "none",
     },
     item: {
+      transition: "background-color 300ms, color 300ms",
+      _reducedMotion: { transition: "none" },
       display: "flex",
       flexWrap: "wrap",
       gap: "sm",
@@ -111,11 +116,16 @@ export const fileUploadRecipe = {
       },
     },
     itemName: {
+      transition: "color 300ms cubic-bezier(.645,.045,.355,1)",
+      _reducedMotion: { transition: "none" },
       minWidth: 0,
       overflowWrap: "anywhere",
       color: "text",
     },
     itemDeleteTrigger: {
+      transition:
+        "color 100ms, background-color 100ms, border-color 100ms, box-shadow 100ms",
+      _reducedMotion: { transition: "none" },
       boxSizing: "border-box",
       minWidth: 0,
       maxWidth: "100%",

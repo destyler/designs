@@ -64,3 +64,31 @@ test("Element Plus is an independent complete preset with one recipe per compone
     /--rd-system-colors--primary:#e4007f/,
   )
 })
+
+test("Element Plus motion audit distinguishes interactive and static families", () => {
+  const recipes = presetElementPlus().theme!.slotRecipes!
+  const staticFamilies = [
+    "aspect-ratio",
+    "avatar",
+    "avatar-group",
+    "fieldset",
+    "label",
+    "pagination",
+    "qr-code",
+    "separator",
+    "splitter",
+  ]
+  const actualStatic = Object.entries(recipes)
+    .filter(
+      ([, recipe]) =>
+        !/"(?:animation|transition)":/.test(JSON.stringify(recipe)),
+    )
+    .map(([name]) => name)
+    .sort()
+  assert.deepEqual(actualStatic, staticFamilies)
+  const css = createSystem({ presets: [presetElementPlus()] }).generateCSS()
+  assert.match(css, /@keyframes rd-element-dialog-out/)
+  assert.match(css, /@keyframes rd-element-collapse-out/)
+  assert.match(css, /@keyframes rd-element-zoom-out/)
+  assert.match(css, /prefers-reduced-motion: reduce/)
+})

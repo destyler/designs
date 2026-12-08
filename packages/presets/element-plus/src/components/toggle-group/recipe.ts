@@ -21,6 +21,8 @@ export const toggleGroupRecipe = {
       padding: "2px",
     },
     item: {
+      transition: "background-color 300ms, border-color 300ms, color 300ms",
+      _reducedMotion: { transition: "none" },
       boxSizing: "border-box",
       minWidth: 0,
       maxWidth: "100%",

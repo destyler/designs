@@ -67,6 +67,7 @@ export const editRecipe = {
       outline: "none",
       font: "inherit",
       transition: "box-shadow 200ms ease",
+      _reducedMotion: { transition: "none" },
       "@media (hover: hover)": {
         _hover: {
           boxShadow: "0 0 0 1px {colors.inputHover} inset",
@@ -99,6 +100,9 @@ export const editRecipe = {
       minWidth: 0,
     },
     editTrigger: {
+      transition:
+        "color 100ms, background-color 100ms, border-color 100ms, box-shadow 100ms",
+      _reducedMotion: { transition: "none" },
       boxSizing: "border-box",
       minWidth: 0,
       maxWidth: "100%",
@@ -149,6 +153,9 @@ export const editRecipe = {
       },
     },
     submitTrigger: {
+      transition:
+        "color 100ms, background-color 100ms, border-color 100ms, box-shadow 100ms",
+      _reducedMotion: { transition: "none" },
       boxSizing: "border-box",
       minWidth: 0,
       maxWidth: "100%",
@@ -200,6 +207,9 @@ export const editRecipe = {
       borderColor: "primary",
     },
     cancelTrigger: {
+      transition:
+        "color 100ms, background-color 100ms, border-color 100ms, box-shadow 100ms",
+      _reducedMotion: { transition: "none" },
       boxSizing: "border-box",
       minWidth: 0,
       maxWidth: "100%",

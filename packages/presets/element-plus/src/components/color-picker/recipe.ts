@@ -71,6 +71,7 @@ export const colorPickerRecipe = {
       outline: "none",
       font: "inherit",
       transition: "box-shadow 200ms ease",
+      _reducedMotion: { transition: "none" },
       "@media (hover: hover)": {
         _hover: {
           boxShadow: "0 0 0 1px {colors.inputHover} inset",

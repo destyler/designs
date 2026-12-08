@@ -50,6 +50,7 @@ export const numberInputRecipe = {
       font: "inherit",
       paddingInline: "11px",
       transition: "box-shadow 200ms ease",
+      _reducedMotion: { transition: "none" },
       "@media (hover: hover)": {
         _hover: {
           boxShadow: "0 0 0 1px {colors.inputHover} inset",
@@ -109,6 +110,9 @@ export const numberInputRecipe = {
       },
     },
     decrementTrigger: {
+      transition:
+        "color 100ms, background-color 100ms, border-color 100ms, box-shadow 100ms",
+      _reducedMotion: { transition: "none" },
       boxSizing: "border-box",
       cursor: "pointer",
       _disabled: {
@@ -156,6 +160,9 @@ export const numberInputRecipe = {
       borderInlineEnd: "1px solid {colors.input}",
     },
     incrementTrigger: {
+      transition:
+        "color 100ms, background-color 100ms, border-color 100ms, box-shadow 100ms",
+      _reducedMotion: { transition: "none" },
       boxSizing: "border-box",
       cursor: "pointer",
       _disabled: {

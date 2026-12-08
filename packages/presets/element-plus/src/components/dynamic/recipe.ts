@@ -58,6 +58,7 @@ export const dynamicRecipe = {
       font: "inherit",
       paddingInline: "11px",
       transition: "box-shadow 200ms ease",
+      _reducedMotion: { transition: "none" },
       "@media (hover: hover)": {
         _hover: {
           boxShadow: "0 0 0 1px {colors.inputHover} inset",
@@ -114,6 +115,9 @@ export const dynamicRecipe = {
       overflowWrap: "anywhere",
     },
     itemDeleteTrigger: {
+      transition:
+        "color 100ms, background-color 100ms, border-color 100ms, box-shadow 100ms",
+      _reducedMotion: { transition: "none" },
       minWidth: "24px",
       minHeight: "24px",
       cursor: "pointer",
@@ -181,6 +185,9 @@ export const dynamicRecipe = {
       },
     },
     clearTrigger: {
+      transition:
+        "color 100ms, background-color 100ms, border-color 100ms, box-shadow 100ms",
+      _reducedMotion: { transition: "none" },
       minWidth: "24px",
       minHeight: "24px",
       cursor: "pointer",
@@ -229,6 +236,9 @@ export const dynamicRecipe = {
       },
     },
     addTrigger: {
+      transition:
+        "color 100ms, background-color 100ms, border-color 100ms, box-shadow 100ms",
+      _reducedMotion: { transition: "none" },
       minWidth: "24px",
       minHeight: "24px",
       cursor: "pointer",
