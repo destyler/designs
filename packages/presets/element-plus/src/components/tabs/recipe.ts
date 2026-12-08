@@ -50,6 +50,9 @@ export const tabsRecipe = {
       },
     },
     trigger: {
+      transition:
+        "color 300ms cubic-bezier(.645,.045,.355,1), background-color 300ms",
+      _reducedMotion: { transition: "none" },
       boxSizing: "border-box",
       display: "inline-flex",
       alignItems: "center",

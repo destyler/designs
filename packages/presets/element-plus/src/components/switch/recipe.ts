@@ -40,8 +40,11 @@ export const switchRecipe = {
         borderColor: "primary",
       },
       transition: "background-color 300ms,border-color 300ms",
+      _reducedMotion: { transition: "none" },
     },
     thumb: {
+      transition: "transform 300ms, background-color 300ms",
+      _reducedMotion: { transition: "none" },
       flex: "none",
       pointerEvents: "none",
       _checked: {
@@ -57,6 +60,8 @@ export const switchRecipe = {
       borderRadius: "50%",
     },
     label: {
+      transition: "color 200ms",
+      _reducedMotion: { transition: "none" },
       overflowWrap: "anywhere",
       lineHeight: "24px",
       userSelect: "none",

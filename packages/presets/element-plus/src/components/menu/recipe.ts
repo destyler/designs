@@ -86,13 +86,22 @@ export const menuRecipe = {
       zIndex: "{zIndex.modal}",
     },
     content: {
+      "&[data-state=open]": {
+        animation: "rd-element-zoom-in 300ms cubic-bezier(.23,1,.32,1)",
+        _reducedMotion: { animation: "none" },
+      },
+      "&[data-state=closed]:not([hidden])": {
+        animation: "rd-element-zoom-out 300ms cubic-bezier(.23,1,.32,1)",
+        _reducedMotion: { animation: "none" },
+      },
+      _reducedMotion: { animation: "none" },
       boxSizing: "border-box",
       minInlineSize: "min(8rem, 85vw)",
       maxInlineSize: "min(24rem, 90vw)",
       maxBlockSize: "var(--available-height,calc(100dvh - 2rem))",
       overflowX: "hidden",
       overflowY: "auto",
-      transformOrigin: "var(--transform-origin,center)",
+      transformOrigin: "var(--transform-origin,top)",
       zIndex: "{zIndex.modal}",
       padding: "5px 0",
       inlineSize: "var(--reference-width)",

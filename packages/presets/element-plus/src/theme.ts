@@ -18,13 +18,35 @@ export function createElementPlusTheme(): Preset {
     theme: {
       tokens: tokens,
       keyframes: {
-        "rd-element-enter": {
-          from: {
-            opacity: 0,
-          },
-          to: {
-            opacity: 1,
-          },
+        "rd-element-fade-in": { from: { opacity: 0 }, to: { opacity: 1 } },
+        "rd-element-fade-out": { from: { opacity: 1 }, to: { opacity: 0 } },
+        "rd-element-zoom-in": {
+          from: { opacity: 0, transform: "scaleY(0)" },
+          to: { opacity: 1, transform: "scaleY(1)" },
+        },
+        "rd-element-zoom-out": {
+          from: { opacity: 1, transform: "scaleY(1)" },
+          to: { opacity: 0, transform: "scaleY(0)" },
+        },
+        "rd-element-dialog-in": {
+          from: { opacity: 0, transform: "translateY(-20px)" },
+          to: { opacity: 1, transform: "translateY(0)" },
+        },
+        "rd-element-dialog-out": {
+          from: { opacity: 1, transform: "translateY(0)" },
+          to: { opacity: 0, transform: "translateY(-20px)" },
+        },
+        "rd-element-collapse-in": {
+          from: { height: 0, overflow: "hidden", paddingBlock: 0 },
+          to: { height: "var(--destyler-height,auto)", overflow: "hidden" },
+        },
+        "rd-element-collapse-out": {
+          from: { height: "var(--destyler-height,auto)", overflow: "hidden" },
+          to: { height: 0, paddingBlock: 0, overflow: "hidden" },
+        },
+        "rd-element-notification-in": {
+          from: { opacity: 0, translate: "100% 0" },
+          to: { opacity: 1, translate: "0 0" },
         },
       },
       semanticTokens: semanticTokens,

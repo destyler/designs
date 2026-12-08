@@ -43,6 +43,7 @@ export const progressRecipe = {
       bg: "primary",
       borderRadius: "100px",
       transition: "width 600ms",
+      _reducedMotion: { transition: "none" },
     },
   },
   variants: {

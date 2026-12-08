@@ -29,6 +29,13 @@ export const toastRecipe = {
         },
     },
     root: {
+      transition:
+        "opacity 300ms, transform 300ms, left 300ms, right 300ms, top 400ms, bottom 300ms, height 300ms, inline-size 300ms",
+      "&[data-mounted][data-state=open]:not([data-sibling])": {
+        animation: "rd-element-notification-in 300ms ease",
+        _reducedMotion: { animation: "none" },
+      },
+      _reducedMotion: { transition: "none", animation: "none" },
       boxSizing: "border-box",
       fontFamily: "{fonts.body}",
       overflowWrap: "anywhere",

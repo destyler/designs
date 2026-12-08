@@ -44,6 +44,7 @@ export const checkboxRecipe = {
       boxShadow: "none",
       outline: "none",
       transition: "border-color 250ms,background-color 250ms",
+      _reducedMotion: { transition: "none" },
       "@media (hover: hover)": {
         _hover: {
           borderColor: "primary",
@@ -85,6 +86,8 @@ export const checkboxRecipe = {
       },
     },
     indicator: {
+      transition: "transform 150ms ease-in 50ms",
+      _reducedMotion: { transition: "none" },
       lineHeight: 1,
       display: "grid",
       placeItems: "center",

@@ -68,11 +68,20 @@ export const popoverRecipe = {
       zIndex: "{zIndex.modal}",
     },
     content: {
+      "&[data-state=open]": {
+        animation: "rd-element-fade-in 300ms cubic-bezier(.55,0,.1,1)",
+        _reducedMotion: { animation: "none" },
+      },
+      "&[data-state=closed]:not([hidden])": {
+        animation: "rd-element-fade-out 300ms cubic-bezier(.55,0,.1,1)",
+        _reducedMotion: { animation: "none" },
+      },
+      _reducedMotion: { animation: "none" },
       boxSizing: "border-box",
       fontFamily: "{fonts.body}",
       overflowWrap: "anywhere",
       zIndex: "{zIndex.modal}",
-      transformOrigin: "var(--transform-origin,center)",
+      transformOrigin: "var(--transform-origin,top)",
       maxBlockSize: "min(26rem, var(--available-height, calc(100vh - 2rem)))",
       overflow: "auto",
       display: "flex",

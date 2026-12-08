@@ -87,6 +87,8 @@ export const treeRecipe = {
       color: "placeholder",
     },
     branchIndicator: {
+      transition: "transform 300ms ease-in-out",
+      _reducedMotion: { transition: "none" },
       "&[data-state=open]": {
         transform: "rotate(90deg)",
       },

@@ -54,6 +54,7 @@ export const comboboxRecipe = {
       font: "inherit",
       paddingInline: "11px",
       transition: "box-shadow 200ms ease",
+      _reducedMotion: { transition: "none" },
       "@media (hover: hover)": {
         _hover: {
           boxShadow: "0 0 0 1px {colors.inputHover} inset",
@@ -142,6 +143,8 @@ export const comboboxRecipe = {
       },
     },
     trigger: {
+      transition: "transform 300ms",
+      _reducedMotion: { transition: "none" },
       cursor: "pointer",
       _disabled: {
         opacity: "disabled",
@@ -176,11 +179,20 @@ export const comboboxRecipe = {
       },
     },
     content: {
+      "&[data-state=open]": {
+        animation: "rd-element-zoom-in 300ms cubic-bezier(.23,1,.32,1)",
+        _reducedMotion: { animation: "none" },
+      },
+      "&[data-state=closed]:not([hidden])": {
+        animation: "rd-element-zoom-out 300ms cubic-bezier(.23,1,.32,1)",
+        _reducedMotion: { animation: "none" },
+      },
+      _reducedMotion: { animation: "none" },
       zIndex: "dropdown",
       boxSizing: "border-box",
       maxHeight: "274px",
       position: "relative",
-      transformOrigin: "var(--transform-origin,center)",
+      transformOrigin: "var(--transform-origin,top)",
       overflowY: "auto",
       overscrollBehavior: "contain",
       padding: "6px 0",

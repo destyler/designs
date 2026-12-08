@@ -67,6 +67,8 @@ export const carouselRecipe = {
       },
     },
     prevTrigger: {
+      transition: "background-color 300ms, color 300ms, opacity 300ms",
+      _reducedMotion: { transition: "none" },
       boxSizing: "border-box",
       display: "inline-flex",
       alignItems: "center",
@@ -172,6 +174,8 @@ export const carouselRecipe = {
       },
     },
     indicator: {
+      transition: "background-color 300ms, color 300ms, opacity 300ms",
+      _reducedMotion: { transition: "none" },
       boxSizing: "border-box",
       display: "inline-flex",
       alignItems: "center",
@@ -186,6 +190,8 @@ export const carouselRecipe = {
       minHeight: "{sizes.control.sm}",
     },
     nextTrigger: {
+      transition: "background-color 300ms, color 300ms, opacity 300ms",
+      _reducedMotion: { transition: "none" },
       boxSizing: "border-box",
       display: "inline-flex",
       alignItems: "center",

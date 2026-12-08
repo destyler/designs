@@ -58,6 +58,16 @@ export const collapsibleRecipe = {
       width: "100%",
     },
     content: {
+      boxSizing: "border-box",
+      "&[data-state=open]": {
+        animation: "rd-element-collapse-in 300ms ease-in-out",
+        _reducedMotion: { animation: "none" },
+      },
+      "&[data-state=closed]:not([hidden])": {
+        animation: "rd-element-collapse-out 300ms ease-in-out",
+        _reducedMotion: { animation: "none" },
+      },
+      _reducedMotion: { animation: "none" },
       paddingBlockStart: "12px",
     },
   },

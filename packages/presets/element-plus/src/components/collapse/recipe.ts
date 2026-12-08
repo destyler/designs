@@ -81,6 +81,8 @@ export const collapseRecipe = {
       },
     },
     itemIndicator: {
+      transition: "transform 300ms",
+      _reducedMotion: { transition: "none" },
       flexShrink: 0,
       "&[data-state=open]": {
         transform: "rotate(180deg)",
@@ -105,6 +107,16 @@ export const collapseRecipe = {
       color: "foreground",
     },
     itemContent: {
+      boxSizing: "border-box",
+      "&[data-state=open]": {
+        animation: "rd-element-collapse-in 300ms ease-in-out",
+        _reducedMotion: { animation: "none" },
+      },
+      "&[data-state=closed]:not([hidden])": {
+        animation: "rd-element-collapse-out 300ms ease-in-out",
+        _reducedMotion: { animation: "none" },
+      },
+      _reducedMotion: { animation: "none" },
       padding: "0 0 25px",
       overflowWrap: "anywhere",
       color: "foreground",

@@ -32,11 +32,20 @@ export const hoverCardRecipe = {
       zIndex: "{zIndex.modal}",
     },
     content: {
+      "&[data-state=open]": {
+        animation: "rd-element-fade-in 300ms cubic-bezier(.55,0,.1,1)",
+        _reducedMotion: { animation: "none" },
+      },
+      "&[data-state=closed]:not([hidden])": {
+        animation: "rd-element-fade-out 300ms cubic-bezier(.55,0,.1,1)",
+        _reducedMotion: { animation: "none" },
+      },
+      _reducedMotion: { animation: "none" },
       boxSizing: "border-box",
       fontFamily: "{fonts.body}",
       overflowWrap: "anywhere",
       zIndex: "{zIndex.modal}",
-      transformOrigin: "var(--transform-origin,center)",
+      transformOrigin: "var(--transform-origin,top)",
       gap: 0,
       maxInlineSize: "100%",
       lineHeight: "20px",

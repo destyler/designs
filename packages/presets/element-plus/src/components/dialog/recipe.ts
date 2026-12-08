@@ -71,6 +71,15 @@ export const dialogRecipe = {
       borderColor: "primary",
     },
     backdrop: {
+      "&[data-state=open]": {
+        animation: "rd-element-fade-in 300ms ease",
+        _reducedMotion: { animation: "none" },
+      },
+      "&[data-state=closed]:not([hidden])": {
+        animation: "rd-element-fade-out 300ms ease",
+        _reducedMotion: { animation: "none" },
+      },
+      _reducedMotion: { animation: "none" },
       position: "fixed",
       inset: 0,
       zIndex: "modal",
@@ -86,6 +95,15 @@ export const dialogRecipe = {
       paddingBlockStart: "15vh",
     },
     content: {
+      "&[data-state=open]": {
+        animation: "rd-element-dialog-in 300ms ease",
+        _reducedMotion: { animation: "none" },
+      },
+      "&[data-state=closed]:not([hidden])": {
+        animation: "rd-element-dialog-out 300ms ease",
+        _reducedMotion: { animation: "none" },
+      },
+      _reducedMotion: { animation: "none" },
       boxSizing: "border-box",
       zIndex: "modal",
       maxWidth: "calc(100vw - 32px)",

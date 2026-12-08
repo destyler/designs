@@ -14,6 +14,11 @@ import { presetShadcn } from "../packages/presets/shadcn/dist/index.js"
 import { presetElementPlus } from "../packages/presets/element-plus/dist/index.js"
 import { readyRecipeContracts } from "../packages/system/dist/index.js"
 const elementPlus = process.argv.includes("--preset=element-plus")
+const motionOnly = process.argv.includes("--motion-only")
+assert.ok(
+  !motionOnly || elementPlus,
+  "Motion tests currently target Element Plus",
+)
 const root = resolve(
   elementPlus
     ? "artifacts/system-catalog-element-plus"
@@ -98,12 +103,14 @@ try {
       viewport: { width: 390, height: 844 },
     })
     const errors: string[] = []
+    // Static style comparisons measure settled states; real motion is tested separately below.
+    if (elementPlus) await page.emulateMedia({ reducedMotion: "reduce" })
     page.on("pageerror", (error) => errors.push(error.message))
     await page.goto("http://127.0.0.1:" + server.address().port + "/")
     await page.waitForFunction(() => Boolean(window.catalogNames))
     const names = await page.evaluate(() => window.catalogNames)
     assert.equal(names.length, 46)
-    for (const name of names) {
+    for (const name of motionOnly ? [] : names) {
       const recipe = name
         .replace(/([A-Z]+)([A-Z][a-z])/g, "$1-$2")
         .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
@@ -272,11 +279,119 @@ try {
         framework + "/" + name + " has no computed style from generated preset",
       )
     }
+    if (elementPlus) {
+      // Use fresh real native components and check live Web Animations, not just CSS strings.
+      await page.emulateMedia({ reducedMotion: "no-preference" })
+      await page.reload()
+      await page.waitForFunction(() => Boolean(window.catalogNames))
+      const mount = async (name: string) => {
+        await page.evaluate(
+          async ({ framework, name }) => window.mountSample(framework, name),
+          { framework, name },
+        )
+      }
+      await mount("Switch")
+      const thumb = page.locator('[data-scope="switch"][data-part="thumb"]')
+      await page.locator('[data-scope="switch"][data-part="control"]').click()
+      await thumb.evaluate((node) => getComputedStyle(node).transform)
+      assert.equal(
+        await thumb.evaluate(
+          (node) => getComputedStyle(node).transitionDuration.split(",")[0],
+        ),
+        "0.3s",
+      )
+      assert.ok(
+        await thumb.evaluate((node) =>
+          node.getAnimations().some((a) => a.playState === "running"),
+        ),
+        framework + " switch thumb must animate",
+      )
+      await page.waitForFunction(
+        () =>
+          !document
+            .querySelector('[data-scope="switch"][data-part="thumb"]')
+            ?.getAnimations()
+            .some((a) => a.playState === "running"),
+      )
+      await mount("Dialog")
+      await page.getByRole("button", { name: "Review settings" }).click()
+      const dialog = page.locator('[data-scope="dialog"][data-part="content"]')
+      await dialog.waitFor({ state: "visible" })
+      assert.equal(
+        await dialog.evaluate((node) => getComputedStyle(node).animationName),
+        "rd-element-dialog-in",
+      )
+      assert.ok(
+        await dialog.evaluate((node) =>
+          node.getAnimations().some((a) => a.playState === "running"),
+        ),
+        framework + " dialog must animate",
+      )
+      await page.waitForFunction(
+        () =>
+          !document
+            .querySelector('[data-scope="dialog"][data-part="content"]')
+            ?.getAnimations()
+            .some((a) => a.playState === "running"),
+      )
+      await dialog.locator('[data-part="close-trigger"]').click()
+      await dialog.waitFor({ state: "hidden" })
+      await page.emulateMedia({ reducedMotion: "reduce" })
+      await page.getByRole("button", { name: "Review settings" }).click()
+      await dialog.waitFor({ state: "visible" })
+      assert.equal(
+        await dialog.evaluate((node) => getComputedStyle(node).animationName),
+        "none",
+      )
+      await dialog.locator('[data-part="close-trigger"]').click()
+      await dialog.waitFor({ state: "hidden" })
+      await page.emulateMedia({ reducedMotion: "no-preference" })
+      await mount("Select")
+      await page.locator('[data-scope="select"][data-part="trigger"]').click()
+      const menu = page.locator('[data-scope="select"][data-part="content"]')
+      await menu.waitFor({ state: "visible" })
+      assert.equal(
+        await menu.evaluate((node) => getComputedStyle(node).animationName),
+        "rd-element-zoom-in",
+      )
+      await page.locator('[data-scope="select"][data-part="trigger"]').click()
+      await menu.waitFor({ state: "hidden" })
+      await mount("Collapsible")
+      await page.getByRole("button", { name: "Advanced settings" }).click()
+      const disclosure = page.locator(
+        '[data-scope="collapsible"][data-part="content"]',
+      )
+      await disclosure.waitFor({ state: "visible" })
+      await page.waitForFunction(() => {
+        const node = document.querySelector(
+          '[data-scope="collapsible"][data-part="content"]',
+        )
+        return (
+          node &&
+          Number.parseFloat(
+            getComputedStyle(node).getPropertyValue("--destyler-height"),
+          ) > 0
+        )
+      })
+      assert.equal(
+        await disclosure.evaluate(
+          (node) => getComputedStyle(node).animationName,
+        ),
+        "rd-element-collapse-in",
+      )
+      await page.getByRole("button", { name: "Advanced settings" }).click()
+      await disclosure.waitFor({ state: "hidden" })
+      console.log(
+        framework +
+          ": switch/dialog/select/disclosure motion and reduced-motion behavior verified",
+      )
+    }
     assert.deepEqual(errors, [], framework + " unexpected browser errors")
-    console.log(
-      framework +
-        ": all 46 native components rendered and affected by generated preset CSS",
-    )
+    if (!motionOnly)
+      console.log(
+        framework +
+          ": all 46 native components rendered and affected by generated preset CSS",
+      )
     await page.close()
   }
 } finally {

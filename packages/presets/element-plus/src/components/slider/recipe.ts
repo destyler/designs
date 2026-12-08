@@ -44,6 +44,9 @@ export const sliderRecipe = {
       borderRadius: "3px",
     },
     thumb: {
+      transition:
+        "transform 200ms cubic-bezier(.645,.045,.355,1), box-shadow 200ms",
+      _reducedMotion: { transition: "none" },
       boxSizing: "border-box",
       width: "var(--rd-slider-thumb)",
       height: "var(--rd-slider-thumb)",

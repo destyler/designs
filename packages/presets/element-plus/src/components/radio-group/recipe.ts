@@ -63,6 +63,7 @@ export const radioGroupRecipe = {
       boxShadow: "none",
       outline: "none",
       transition: "border-color 250ms,background-color 250ms",
+      _reducedMotion: { transition: "none" },
       "@media (hover: hover)": {
         _hover: {
           borderColor: "primary",
