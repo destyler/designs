@@ -61,7 +61,7 @@ export const readyToastGroup = {
   placement: "bottom-end" as const,
   max: MAX_VISIBLE,
   gap: 14,
-  removeDelay: 0,
+  removeDelay: 300,
   pauseOnPageIdle: true,
   // v0.0.5 hard-wires a document listener; [] matches every event, so use a
   // sentinel that no native KeyboardEvent.code can produce instead.

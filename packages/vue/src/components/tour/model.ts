@@ -117,13 +117,29 @@ export function createTourSession() {
       if (status !== "dismissed" || !active) return
       // The core also reports "completed" whenever the final step is
       // dismissed, even by Close. Ready reports completion only on Finish.
-      const { dialog, launcher, finish } = active
-      active = undefined
-      if (dialog.open) dialog.close()
-      if (launcher.isConnected && !launcher.disabled)
-        launcher.focus({ preventScroll: true })
-      // Let the primitive clear its last step before consumer code can re-open.
-      if (onEnd) queueMicrotask(() => onEnd(finish ? "finished" : "dismissed"))
+      const session = active
+      const { dialog, launcher, finish } = session
+      const complete = () => {
+        if (active !== session) return
+        active = undefined
+        dialog.removeAttribute("data-rd-tour-closing")
+        if (dialog.open) dialog.close()
+        if (launcher.isConnected && !launcher.disabled)
+          launcher.focus({ preventScroll: true })
+        // Let the primitive clear its last step before consumer code can re-open.
+        if (onEnd) queueMicrotask(() => onEnd(finish ? "finished" : "dismissed"))
+      }
+      if (!dialog.open || dialog.hasAttribute("data-rd-tour-closing")) {
+        if (!dialog.open) complete()
+        return
+      }
+      // Keep the native modal in the top layer until the preset's exit finishes.
+      // A preset without exit animation (or reduced motion) closes immediately.
+      const before = new Set(dialog.getAnimations())
+      dialog.setAttribute("data-rd-tour-closing", "")
+      const exits = dialog.getAnimations().filter(animation => !before.has(animation) && animation.playState !== "finished")
+      if (exits.length) void Promise.allSettled(exits.map(animation => animation.finished)).then(complete)
+      else complete()
     },
     cancel(event: Pick<Event, "currentTarget" | "preventDefault">) {
       event.preventDefault()
@@ -136,6 +152,7 @@ export function createTourSession() {
     dispose() {
       const dialog = active?.dialog
       active = undefined
+      dialog?.removeAttribute("data-rd-tour-closing")
       if (dialog?.open) dialog.close()
     },
   }

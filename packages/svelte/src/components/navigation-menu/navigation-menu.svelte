@@ -2,6 +2,7 @@
   import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract.js'
   import { NavigationMenu as Primitive } from '@destyler-kit/svelte/navigation-menu'
   import { navigationEscape, navigationFocusOut, navigationLinkClick, navigationLinkKeys, navigationTriggerDirection, prepareNavigationMenu } from './model.js'
+import NavigationContent from './content.svelte'
 import type { NavigationMenuProps } from './types.js'
 
   let { label, items, onValueChange, slotProps, size }: NavigationMenuProps = $props()
@@ -23,7 +24,7 @@ import type { NavigationMenuProps } from './types.js'
               <Primitive.Trigger class={resolveSlotClass(slotProps, 'trigger')} value={item.id} disabled={item.disabled}>
                 {item.label}<span aria-hidden="true">⌄</span>
               </Primitive.Trigger>
-              <Primitive.Content class={resolveSlotClass(slotProps, 'content')} value={item.id}>
+              <NavigationContent class={resolveSlotClass(slotProps, 'content')} value={item.id}>
                 <ul class={resolveSlotClass(slotProps, 'panelLinks', 'rd-navigation-menu-panel-links')} role="list">
                   {#each item.links as link (link.id)}
                     <li>
@@ -32,7 +33,7 @@ import type { NavigationMenuProps } from './types.js'
                     </li>
                   {/each}
                 </ul>
-              </Primitive.Content>
+              </NavigationContent>
             {/if}
           </Primitive.Item>
         {/each}

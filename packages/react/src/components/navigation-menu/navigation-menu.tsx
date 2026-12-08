@@ -1,7 +1,15 @@
 import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
-import { NavigationMenu as Primitive } from '@destyler-kit/react'
+import type { ReactNode } from 'react'
+import { NavigationMenu as Primitive, useNavigationMenuContext, usePresence } from '@destyler-kit/react'
 import { navigationEscape, navigationFocusOut, navigationLinkClick, navigationLinkKeys, navigationTriggerDirection, prepareNavigationMenu } from './model'
 import type { NavigationMenuProps } from './types'
+
+function NavigationContent({ value, className, children }: { value: string; className?: string; children: ReactNode }) {
+  const api = useNavigationMenuContext()
+  const open = api.value === value
+  const presence = usePresence({ present: open })
+  return <div {...api.getContentProps({ value })} {...presence.getPresenceProps()} ref={presence.ref} className={className} inert={!open}>{children}</div>
+}
 
 export function NavigationMenu({ label, items, onValueChange, slotProps, size }: NavigationMenuProps) {
   const entries = prepareNavigationMenu(label, items)
@@ -17,14 +25,14 @@ export function NavigationMenu({ label, items, onValueChange, slotProps, size }:
             <Primitive.Trigger className={resolveSlotClass(slotProps, 'trigger')} value={item.id} disabled={item.disabled}>
               {item.label}<span aria-hidden="true">⌄</span>
             </Primitive.Trigger>
-            <Primitive.Content className={resolveSlotClass(slotProps, 'content')} value={item.id}>
+            <NavigationContent className={resolveSlotClass(slotProps, 'content')} value={item.id}>
               <ul className={resolveSlotClass(slotProps, 'panelLinks', 'rd-navigation-menu-panel-links')} role="list">
                 {item.links.map(link => <li key={link.id}>
                   <a className={resolveSlotClass(slotProps, 'link')} href={link.href} aria-current={link.current ? 'page' : undefined}
                     onClick={event => navigationLinkClick(event, api)} onKeyDown={navigationLinkKeys}>{link.label}</a>
                 </li>)}
               </ul>
-            </Primitive.Content>
+            </NavigationContent>
           </>}
       </Primitive.Item>)}
     </Primitive.List>}</Primitive.Context>

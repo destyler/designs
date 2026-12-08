@@ -5,6 +5,7 @@ import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
 import { FloatingPanel as Primitive } from '@destyler-kit/vue'
 import { connectFloatingPanelFocus, floatingPanelGeometry, floatingPanelText } from './model'
 import type { FloatingPanelProps } from './types'
+import FloatingPanelContent from './content.vue'
 
 const props = withDefaults(defineProps<Omit<FloatingPanelProps, 'onOpenChange'>>(), { open: undefined, defaultOpen: undefined })
 const emit = defineEmits<{ 'update:open': [open: boolean]; openChange: [open: boolean] }>()
@@ -33,14 +34,14 @@ watch([()=>props.rootRef,root],([callback,node],_,onCleanup)=>{const cleanup=att
       :allow-overflow="false" :resizable="false" @open-change="change">
       <Primitive.Trigger :class="resolveSlotClass(props.slotProps, 'trigger', 'rd-button')" aria-haspopup="dialog" :aria-expanded="expanded">{{ text.trigger }}</Primitive.Trigger>
       <Primitive.Positioner :class="resolveSlotClass(props.slotProps, 'positioner')">
-        <Primitive.Content :class="resolveSlotClass(props.slotProps, 'content')" :aria-describedby="hintId">
+        <FloatingPanelContent :class="resolveSlotClass(props.slotProps, 'content')" :aria-describedby="hintId">
           <Primitive.Header :class="resolveSlotClass(props.slotProps, 'header')">
             <Primitive.DragTrigger :class="resolveSlotClass(props.slotProps, 'dragTrigger')"><Primitive.Title :class="resolveSlotClass(props.slotProps, 'title')">{{ text.title }}</Primitive.Title></Primitive.DragTrigger>
             <Primitive.CloseTrigger :class="resolveSlotClass(props.slotProps, 'closeTrigger', 'rd-button')">{{ text.closeLabel }}</Primitive.CloseTrigger>
           </Primitive.Header>
           <p :id="hintId" :class="resolveSlotClass(props.slotProps, 'hint', 'rd-floating-panel-hint')">{{ text.moveHint }}</p>
           <Primitive.Body :class="resolveSlotClass(props.slotProps, 'body')"><slot /></Primitive.Body>
-        </Primitive.Content>
+        </FloatingPanelContent>
       </Primitive.Positioner>
     </Primitive.Root>
   </div>

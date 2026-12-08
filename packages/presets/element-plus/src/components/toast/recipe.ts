@@ -47,7 +47,9 @@ export const toastRecipe = {
       transform: "translate(var(--x,0px), var(--y,0px))",
       zIndex: "var(--z-index,1)",
       "&[data-state=closed]": {
-        visibility: "hidden",
+        pointerEvents: "none",
+        animation: "rd-element-fade-out 300ms ease forwards",
+        _reducedMotion: { animation: "none", visibility: "hidden" },
       },
       position: "relative",
       "&[data-rd-toast-tone]": {

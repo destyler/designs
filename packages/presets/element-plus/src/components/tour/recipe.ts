@@ -89,8 +89,10 @@ export const tourRecipe = {
         animation: "rd-element-fade-in 300ms cubic-bezier(.55,0,.1,1)",
         _reducedMotion: { animation: "none" },
       },
-      "&[data-state=closed]:not([hidden])": {
-        animation: "rd-element-fade-out 300ms cubic-bezier(.55,0,.1,1)",
+      "&[data-rd-tour-closing]": {
+        pointerEvents: "none",
+        animation:
+          "rd-element-fade-out 300ms cubic-bezier(.55,0,.1,1) forwards",
         _reducedMotion: { animation: "none" },
       },
       boxSizing: "border-box",

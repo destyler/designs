@@ -3,6 +3,7 @@ import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-c
 import { computed } from 'vue'
 import { NavigationMenu as Primitive } from '@destyler-kit/vue'
 import { navigationEscape, navigationFocusOut, navigationLinkClick, navigationLinkKeys, navigationTriggerDirection, prepareNavigationMenu } from './model'
+import NavigationContent from './content.vue'
 import type { NavigationMenuProps } from './types'
 
 const props = defineProps<Omit<NavigationMenuProps, 'onValueChange'>>()
@@ -22,14 +23,14 @@ const entries = computed(() => prepareNavigationMenu(props.label, props.items))
             <Primitive.Trigger :class="resolveSlotClass(props.slotProps, 'trigger')" :value="item.id" :disabled="item.disabled">
               {{ item.label }}<span aria-hidden="true">⌄</span>
             </Primitive.Trigger>
-            <Primitive.Content :class="resolveSlotClass(props.slotProps, 'content')" :value="item.id">
+            <NavigationContent :class="resolveSlotClass(props.slotProps, 'content')" :value="item.id">
               <ul :class="resolveSlotClass(props.slotProps, 'panelLinks', 'rd-navigation-menu-panel-links')" role="list">
                 <li v-for="link in item.links" :key="link.id">
                   <a :class="resolveSlotClass(props.slotProps, 'link')" :href="link.href" :aria-current="link.current ? 'page' : undefined"
                     @click="navigationLinkClick($event, api)" @keydown="navigationLinkKeys">{{ link.label }}</a>
                 </li>
               </ul>
-            </Primitive.Content>
+            </NavigationContent>
           </template>
         </Primitive.Item>
       </Primitive.List>

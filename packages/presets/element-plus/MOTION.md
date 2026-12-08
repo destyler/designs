@@ -31,11 +31,16 @@ interaction semantics.
 | Steps | Current step and navigation feedback. |
 | Switch | Track colors and thumb movement. |
 | Tabs | Trigger colors; native panel visibility stays immediate. |
-| Toast | Notification entry and stack geometry transitions. |
+| Toast | Notification entry, visible dismissal fade, and stack geometry transitions. |
 | Toggle, ToggleGroup | Selected/hover state color/border feedback. |
-| Tour | Button feedback and visible tooltip fade. |
+| Tour | Button feedback and visible native-modal entrance/exit fade. |
 | Tree | Branch disclosure indicator. |
 
 Not all upstream components share Destyler's anatomy. The tables distinguish
 static and direct-manipulation interactions from actual animated states; they do
 not assert pixel-identical animation of every upstream state.
+
+The real-catalog browser regression also observes visible animationstart
+events for Menu, Popover, FloatingPanel, NavigationMenu, Tour, HoverCard,
+Tooltip and Toast dismissal in all four frameworks. It verifies that each
+component is hidden after its exit, rather than merely inspecting CSS.

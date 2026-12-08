@@ -4,7 +4,7 @@ import { mkdir, readFile, writeFile, realpath } from "node:fs/promises"
 import { createServer } from "node:http"
 import { resolve, join, extname, sep } from "node:path"
 import { build } from "vite"
-import { chromium } from "playwright"
+import { chromium, type Locator } from "playwright"
 import react from "@vitejs/plugin-react"
 import solid from "vite-plugin-solid"
 import vue from "@vitejs/plugin-vue"
@@ -427,6 +427,43 @@ try {
         await page.waitForFunction(() => Boolean(window.catalogNames))
         await mount(name)
       }
+      const assertVisibleExit = async (
+        content: Locator,
+        scope: string,
+        animation: string,
+        close: () => Promise<void>,
+      ) => {
+        // Wait for entrance to settle and record only actual visible exit frames.
+        await content.evaluate(async (node) => {
+          await Promise.allSettled(node.getAnimations().map((a) => a.finished))
+        })
+        await content.evaluate((node) => {
+          node.setAttribute("data-test-exit-visible", "false")
+          node.addEventListener("animationstart", (event) => {
+            if (event.target !== node) return
+            const rect = node.getBoundingClientRect()
+            if (
+              !node.hidden &&
+              getComputedStyle(node).visibility !== "hidden" &&
+              rect.width > 0 &&
+              rect.height > 0
+            )
+              node.setAttribute("data-test-exit-visible", event.animationName)
+          })
+        })
+        await close()
+        await page.waitForFunction(
+          ({ scope, animation }) =>
+            Array.from(
+              document.querySelectorAll('[data-scope="' + scope + '"]'),
+            ).some(
+              (node) =>
+                node.getAttribute("data-test-exit-visible") === animation,
+            ),
+          { scope, animation },
+        )
+        await content.waitFor({ state: "hidden" })
+      }
       for (const [name, scope, button, animation] of [
         ["Menu", "menu", "Document actions", "rd-element-zoom-in"],
         ["Popover", "popover", "Notification settings", "rd-element-fade-in"],
@@ -461,6 +498,23 @@ try {
           framework + "/" + name + " reduced motion",
         )
         await page.emulateMedia({ reducedMotion: "no-preference" })
+        await assertVisibleExit(
+          content,
+          scope,
+          name === "Menu" ? "rd-element-zoom-out" : "rd-element-fade-out",
+          async () => {
+            if (name === "NavigationMenu")
+              await page
+                .getByRole("button", { name: button, exact: true })
+                .click()
+            else if (name === "FloatingPanel" || name === "Tour")
+              await content
+                .locator('[data-part="close-trigger"]')
+                .first()
+                .click()
+            else await page.keyboard.press("Escape")
+          },
+        )
       }
       for (const [name, scope, role, label] of [
         ["HoverCard", "hover-card", "link", "Studio workspace"],
@@ -479,8 +533,14 @@ try {
           "rd-element-fade-in",
           framework + "/" + name,
         )
-        await page.mouse.move(0, 0)
-        await content.waitFor({ state: "hidden" })
+        await assertVisibleExit(
+          content,
+          scope,
+          "rd-element-fade-out",
+          async () => {
+            await page.mouse.move(0, 0)
+          },
+        )
       }
       await freshMount("Toast")
       await page.getByRole("button", { name: "Show notification" }).click()
@@ -503,6 +563,17 @@ try {
         "none",
       )
       await page.emulateMedia({ reducedMotion: "no-preference" })
+      const closingToast = page
+        .locator('[data-scope="toast"][data-part="root"]')
+        .first()
+      await assertVisibleExit(
+        closingToast,
+        "toast",
+        "rd-element-fade-out",
+        async () => {
+          await closingToast.locator('[data-part="close-trigger"]').click()
+        },
+      )
       await freshMount("Toggle")
       const toggle = page.getByRole("button", { name: "Pin item" })
       await toggle.click()
