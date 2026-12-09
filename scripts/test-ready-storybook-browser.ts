@@ -870,6 +870,61 @@ try {
       failures.map((error) => error.message).join("\n"),
     )
 
+  // Test the actual Storybook canvas, not a separate component fixture.
+  // Real pointer events and rendered intermediate heights are required.
+  for (const preset of ["shadcn", "element-plus"]) {
+    for (const framework of frameworks) {
+      const page = await watchPage()
+      await page.emulateMedia({ reducedMotion: "no-preference" })
+      await page.goto(
+        storyURL(origin, storyId("Collapse", framework)) +
+          "&globals=readyPreset:" +
+          preset,
+      )
+      const host = await assertRendered(page, "Collapse", framework)
+      assert.equal(
+        await page.locator("html").getAttribute("data-rd-preset"),
+        preset,
+      )
+      const triggers = host.locator('[data-part="item-trigger"]')
+      for (const [index, opening] of [
+        [0, false],
+        [0, true],
+        [1, true],
+      ] as const) {
+        const panel = host.locator('[data-part="item-content"]').nth(index)
+        const start = await panel.evaluate(
+          (node) => node.getBoundingClientRect().height,
+        )
+        const sample = panel.evaluate(async (node) => {
+          const heights: number[] = []
+          const start = performance.now()
+          while (performance.now() - start < 850) {
+            await new Promise(requestAnimationFrame)
+            heights.push(node.getBoundingClientRect().height)
+          }
+          return heights
+        })
+        await triggers.nth(index).click()
+        const frames = await sample
+        const end = await panel.evaluate(
+          (node) => node.getBoundingClientRect().height,
+        )
+        const maximum = Math.max(start, end)
+        assert.ok(
+          opening ? start < 2 && end > 20 : start > 20 && end < 2,
+          `${preset}/${framework}: Collapse did not reach its target height`,
+        )
+        assert.ok(
+          new Set(frames.filter((height) => height > 2 && height < maximum - 2))
+            .size >= 3,
+          `${preset}/${framework}: Collapse must paint intermediate heights`,
+        )
+      }
+      await page.close()
+    }
+  }
+
   // A component's initial desktop render is insufficient: validate narrow
   // layout in each native runtime without masking document overflow.
   const mobile = await browser.newContext({
