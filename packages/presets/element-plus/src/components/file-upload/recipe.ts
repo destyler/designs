@@ -21,6 +21,7 @@ export const fileUploadRecipe = {
       fontFamily: "{fonts.body}",
       justifyItems: "start",
       color: "foreground",
+      position: "relative",
     },
     label: {
       lineHeight: "24px",
@@ -97,6 +98,7 @@ export const fileUploadRecipe = {
       padding: 0,
       margin: "10px 0 0",
       listStyle: "none",
+      "&[data-rd-exiting-only]": { display: "contents" },
     },
     item: {
       position: "relative",
@@ -112,7 +114,20 @@ export const fileUploadRecipe = {
       borderRadius: "4px",
       padding: "0 5px 0 4px",
       transition: "background-color 500ms cubic-bezier(.55,0,.1,1)",
-      _reducedMotion: { transition: "none" },
+      // upload.scss's 500ms item transition overrides the common list's 1s.
+      "--rd-file-upload-exit-ms": "500",
+      "&[data-state=open]": {
+        animation: "rd-element-upload-in 500ms cubic-bezier(.55,0,.1,1) both",
+      },
+      "&[data-state=closed]": {
+        animation: "rd-element-upload-out 500ms cubic-bezier(.55,0,.1,1) both",
+        pointerEvents: "none",
+      },
+      _reducedMotion: {
+        transition: "none",
+        "--rd-file-upload-exit-ms": "0",
+        "&[data-state]": { animation: "none" },
+      },
       _hover: { bg: "mutedSurface" },
       _focusWithin: { bg: "mutedSurface" },
     },

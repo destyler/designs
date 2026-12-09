@@ -105,6 +105,7 @@ node scripts/test-element-plus-storybook-collections.ts
 node scripts/test-element-plus-storybook-overlays.ts
 node scripts/test-element-plus-storybook-display.ts
 node scripts/test-element-plus-storybook-extensions.ts
+node scripts/test-element-plus-file-upload-motion.ts
 ```
 
 ## Known anatomy differences to review
@@ -118,6 +119,9 @@ node scripts/test-element-plus-storybook-extensions.ts
   official icon-only variant.
 - Tour: anchored steps and progress dots are not equivalent to Ready's centered
   dialog progress; Toast stacking is intentionally a Ready interaction.
+- FileUpload uses a CSS opt-in exit duration; the native file selection changes
+  immediately, while an inert visual row completes the official 500ms leave motion.
+  Unstyled and Shadcn consumers keep synchronous removal.
 - Carousel uses Kit native smooth scrolling; exact upstream transform timing is
   not promised.
 - InputTag, ColorPicker and Segmented: the Ready API has different controls or

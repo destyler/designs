@@ -263,6 +263,23 @@ try {
                   buffer: Buffer.from("extension audit"),
                 })
                 await part("item-name").waitFor()
+                await part("item").evaluate(async (node) => {
+                  await new Promise<void>((done) =>
+                    requestAnimationFrame(() =>
+                      requestAnimationFrame(() => done()),
+                    ),
+                  )
+                  await Promise.allSettled(
+                    node
+                      .getAnimations({ subtree: true })
+                      .filter(
+                        (animation) =>
+                          animation.effect?.getComputedTiming().iterations !==
+                          Infinity,
+                      )
+                      .map((animation) => animation.finished),
+                  )
+                })
                 const [filename, remove] = await Promise.all([
                   part("item-name").boundingBox(),
                   part("item-delete-trigger").boundingBox(),
@@ -281,6 +298,7 @@ try {
                 })
                 await part("item-delete-trigger").click()
                 await host.getByText("No files selected.").waitFor()
+                await part("item").waitFor({ state: "detached" })
               } else if (family === "Label") {
                 await host.locator("label").click()
                 assert.equal(

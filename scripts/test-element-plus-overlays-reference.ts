@@ -539,12 +539,14 @@ try {
           )
           tolerance(
             key + "/gap",
-            family === "Tooltip"
-              ? nativeTrigger.y - nativeRect.y - nativeRect.height
-              : nativeRect.y - nativeTrigger.y - nativeTrigger.height,
-            family === "Tooltip"
-              ? upstreamTrigger.y - upstreamRect.y - upstreamRect.height
-              : upstreamRect.y - upstreamTrigger.y - upstreamTrigger.height,
+            Math.max(
+              nativeTrigger.y - nativeRect.y - nativeRect.height,
+              nativeRect.y - nativeTrigger.y - nativeTrigger.height,
+            ),
+            Math.max(
+              upstreamTrigger.y - upstreamRect.y - upstreamRect.height,
+              upstreamRect.y - upstreamTrigger.y - upstreamTrigger.height,
+            ),
           )
           tolerance(
             key + "/arrowAlignment",

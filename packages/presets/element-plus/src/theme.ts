@@ -48,6 +48,14 @@ export function createElementPlusTheme(): Preset {
           from: { left: "-100%" },
           to: { left: "100%" },
         },
+        "rd-element-upload-in": {
+          from: { opacity: 0, transform: "translateY(-30px)" },
+          to: { opacity: 1, transform: "translateY(0)" },
+        },
+        "rd-element-upload-out": {
+          from: { opacity: 1, transform: "translateY(0)" },
+          to: { opacity: 0, transform: "translateY(-30px)" },
+        },
         "rd-element-notification-in": {
           // Theme Chalk moves from right:0 + translateX(100%) to the 16px inset.
           // Only the leave transition fades opacity.

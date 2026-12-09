@@ -330,6 +330,33 @@ try {
             .locator(".el-upload-list__item-name")
             .first()
             .waitFor()
+          // File list motion is tested separately against real frames.
+          // Wait for both actual painted entry animations before comparing
+          // settled typography and capturing evidence.
+          await Promise.all(
+            [
+              native.locator(slot("file-upload", "item")).first(),
+              reference.locator(".el-upload-list__item").first(),
+            ].map((item) =>
+              item.evaluate(async (node) => {
+                await new Promise<void>((done) =>
+                  requestAnimationFrame(() =>
+                    requestAnimationFrame(() => done()),
+                  ),
+                )
+                await Promise.allSettled(
+                  node
+                    .getAnimations({ subtree: true })
+                    .filter(
+                      (animation) =>
+                        animation.effect?.getComputedTiming().iterations !==
+                        Infinity,
+                    )
+                    .map((animation) => animation.finished),
+                )
+              }),
+            ),
+          )
           await compare(
             native,
             reference,
@@ -361,6 +388,12 @@ try {
             .locator(slot("file-upload", "item-delete-trigger"))
             .first()
             .click()
+          await native
+            .getByText("No files selected.", { exact: true })
+            .waitFor()
+          await native
+            .locator(slot("file-upload", "item-name"))
+            .waitFor({ state: "detached" })
           await ensure(
             (await native.locator(slot("file-upload", "item-name")).count()) ===
               0,

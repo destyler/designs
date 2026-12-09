@@ -173,6 +173,9 @@ jobs:
       - name: Extensions and disabled controls
         if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
         run: node scripts/test-element-plus-storybook-extensions.ts
+      - name: FileUpload enters and exits without losing selection or focus
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-element-plus-file-upload-motion.ts
       - name: Save real Storybook visual evidence
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -184,6 +187,7 @@ jobs:
             artifacts/storybook-element-plus-overlays/
             artifacts/element-plus-storybook-display/
             artifacts/element-plus-storybook-extensions/
+            artifacts/element-plus-file-upload-motion/
           if-no-files-found: warn
           retention-days: 7
 
