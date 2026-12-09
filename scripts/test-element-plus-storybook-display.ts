@@ -200,6 +200,7 @@ try {
                 (await date("2026-05-14").getAttribute("data-selected")) !==
                   null,
               )
+              await page.waitForTimeout(250)
               await snap(family, "selected")
               await part("next-trigger").click()
               await page.getByText("June 2026", { exact: true }).waitFor()
