@@ -1,6 +1,16 @@
 import type { Recipe } from "@destyler-ui/system"
 import { iconMask } from "../../shared/icons"
 
+// Keep the reference's control heights and desktop widths. On narrow
+// canvases distribute the available horizontal space before wrapping,
+// retaining a 24px minimum hit target for each visible control.
+const compactWidth = (size: "sm" | "md" | "lg") => ({
+  flex: "1 1 24px",
+  minInlineSize: "24px",
+  minWidth: "24px",
+  maxInlineSize: "{sizes.control." + size + "}",
+})
+
 /** Theme Chalk: pagination.scss. */
 export const paginationRecipe = {
   slots: ["root", "prevTrigger", "item", "ellipsis", "nextTrigger"],
@@ -247,7 +257,12 @@ export const paginationRecipe = {
           fontSize: "sm",
           minWidth: "{sizes.control.sm}",
           padding: "0 4px",
-          "@media (max-width:639px)": { fontSize: 0, gap: 0, paddingInline: 0 },
+          "@media (max-width:639px)": {
+            ...compactWidth("sm"),
+            fontSize: 0,
+            gap: 0,
+            paddingInline: 0,
+          },
         },
         nextTrigger: {
           minHeight: "{sizes.control.sm}",
@@ -256,7 +271,12 @@ export const paginationRecipe = {
           fontSize: "sm",
           minWidth: "{sizes.control.sm}",
           padding: "0 4px",
-          "@media (max-width:639px)": { fontSize: 0, gap: 0, paddingInline: 0 },
+          "@media (max-width:639px)": {
+            ...compactWidth("sm"),
+            fontSize: 0,
+            gap: 0,
+            paddingInline: 0,
+          },
         },
         item: {
           minHeight: "{sizes.control.sm}",
@@ -265,11 +285,13 @@ export const paginationRecipe = {
           minWidth: "{sizes.control.sm}",
           fontSize: "sm",
           padding: "0 4px",
+          "@media (max-width:639px)": compactWidth("sm"),
         },
         ellipsis: {
           minBlockSize: "{sizes.control.sm}",
           minInlineSize: "{sizes.control.sm}",
           fontSize: "sm",
+          "@media (max-width:639px)": compactWidth("sm"),
         },
       },
       md: {
@@ -282,7 +304,12 @@ export const paginationRecipe = {
           fontSize: "md",
           minWidth: "{sizes.control.md}",
           padding: "0 4px",
-          "@media (max-width:639px)": { fontSize: 0, gap: 0, paddingInline: 0 },
+          "@media (max-width:639px)": {
+            ...compactWidth("md"),
+            fontSize: 0,
+            gap: 0,
+            paddingInline: 0,
+          },
         },
         nextTrigger: {
           height: "{sizes.control.md}",
@@ -290,13 +317,22 @@ export const paginationRecipe = {
           fontSize: "md",
           minWidth: "{sizes.control.md}",
           padding: "0 4px",
-          "@media (max-width:639px)": { fontSize: 0, gap: 0, paddingInline: 0 },
+          "@media (max-width:639px)": {
+            ...compactWidth("md"),
+            fontSize: 0,
+            gap: 0,
+            paddingInline: 0,
+          },
         },
         item: {
           height: "{sizes.control.md}",
           minHeight: "{sizes.control.md}",
           minWidth: "{sizes.control.md}",
           padding: "0 4px",
+          "@media (max-width:639px)": compactWidth("md"),
+        },
+        ellipsis: {
+          "@media (max-width:639px)": compactWidth("md"),
         },
       },
       lg: {
@@ -310,7 +346,12 @@ export const paginationRecipe = {
           fontSize: "md",
           minWidth: "{sizes.control.lg}",
           padding: "0 4px",
-          "@media (max-width:639px)": { fontSize: 0, gap: 0, paddingInline: 0 },
+          "@media (max-width:639px)": {
+            ...compactWidth("lg"),
+            fontSize: 0,
+            gap: 0,
+            paddingInline: 0,
+          },
         },
         nextTrigger: {
           minHeight: "{sizes.control.lg}",
@@ -319,7 +360,12 @@ export const paginationRecipe = {
           fontSize: "md",
           minWidth: "{sizes.control.lg}",
           padding: "0 4px",
-          "@media (max-width:639px)": { fontSize: 0, gap: 0, paddingInline: 0 },
+          "@media (max-width:639px)": {
+            ...compactWidth("lg"),
+            fontSize: 0,
+            gap: 0,
+            paddingInline: 0,
+          },
         },
         item: {
           minHeight: "{sizes.control.lg}",
@@ -327,10 +373,12 @@ export const paginationRecipe = {
           height: "{sizes.control.lg}",
           minWidth: "{sizes.control.lg}",
           padding: "0 4px",
+          "@media (max-width:639px)": compactWidth("lg"),
         },
         ellipsis: {
           minBlockSize: "{sizes.control.lg}",
           minInlineSize: "{sizes.control.lg}",
+          "@media (max-width:639px)": compactWidth("lg"),
         },
       },
     },

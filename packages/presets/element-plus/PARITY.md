@@ -106,6 +106,11 @@ node scripts/test-element-plus-storybook-overlays.ts
 node scripts/test-element-plus-storybook-display.ts
 node scripts/test-element-plus-storybook-extensions.ts
 node scripts/test-element-plus-file-upload-motion.ts
+node scripts/test-element-plus-storybook-form-edges.ts
+node scripts/test-element-plus-storybook-pagination-sizes.ts
+node scripts/test-element-plus-storybook-collection-densities.ts
+node scripts/test-element-plus-storybook-overlay-edges.ts
+node scripts/test-element-plus-storybook-scenarios.ts
 ```
 
 ## Known anatomy differences to review
@@ -114,11 +119,19 @@ node scripts/test-element-plus-file-upload-motion.ts
   gap. Select, Autocomplete and Menu use preset positioner geometry and
   placement-aware arrows; Kit remains responsible for collision detection.
 - Tabs: active indicator uses Kit geometry; wrapped rows and custom trigger content
-  require separate acceptance from the upstream single-row layout.
+  require separate acceptance from the upstream single-row layout. Tree, Tabs, NavigationMenu, Calendar
+  and Collapse retain the upstream default density; their small and large
+  density variants are Destyler extensions, rather than official upstream sizes.
+  Row/header heights are Tree 24/26/32px, Tabs 32/40/48px,
+  NavigationMenu 48/60/72px, Calendar cells 48/85/100px and Collapse
+  triggers 40/48/56px. Standalone Label uses 12/14/16px text while retaining
+  the upstream default form-label typography.
 - Pagination: Ready offers labeled previous / next controls, distinct from the
-  official icon-only variant.
+  official icon-only variant. On narrow containers, control widths shrink
+  without changing their semantic height or wrapping navigation onto a second row.
 - Tour: anchored steps and progress dots are not equivalent to Ready's centered
-  dialog progress; Toast stacking is intentionally a Ready interaction.
+  dialog progress. Toast uses the official fully visible notification spacing
+  at regular viewport heights, with a compact fallback on short viewports.
 - FileUpload uses a CSS opt-in exit duration; the native file selection changes
   immediately, while an inert visual row completes the official 500ms leave motion.
   Unstyled and Shadcn consumers keep synchronous removal.

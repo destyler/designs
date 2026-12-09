@@ -74,9 +74,15 @@ export const collapsibleRecipe = {
   },
   variants: {
     size: {
-      sm: { trigger: { minHeight: "40px" } },
+      sm: {
+        trigger: { minHeight: "40px", fontSize: "12px" },
+        content: { fontSize: "12px", paddingBottom: "20px" },
+      },
       md: {},
-      lg: { trigger: { minHeight: "56px" } },
+      lg: {
+        trigger: { minHeight: "56px", fontSize: "14px" },
+        content: { fontSize: "14px", paddingBottom: "30px" },
+      },
     },
   },
   defaultVariants: { size: "md" },

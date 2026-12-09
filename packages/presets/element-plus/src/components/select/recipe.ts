@@ -25,6 +25,14 @@ export const selectRecipe = {
       gap: "sm",
       fontFamily: "{fonts.body}",
       color: "foreground",
+      // ElFormItem renders a danger-colored leading asterisk for required
+      // fields. The accessible trigger exposes the resolved requirement.
+      "&:has([data-part=trigger][aria-required=true]) [data-part=label]::before":
+        {
+          content: '"*"',
+          color: "destructive",
+          marginInlineEnd: "4px",
+        },
     },
     trigger: {
       boxSizing: "border-box",
@@ -41,9 +49,10 @@ export const selectRecipe = {
       transition: "box-shadow 200ms cubic-bezier(.645,.045,.355,1)",
       _reducedMotion: { transition: "none" },
       "@media (hover: hover)": {
-        _hover: {
-          boxShadow: "0 0 0 1px {colors.inputHover} inset",
-        },
+        "&:hover:not([data-disabled]):not([data-invalid]):not([aria-invalid=true]):not([data-state=open]):not(:focus)":
+          {
+            boxShadow: "0 0 0 1px {colors.inputHover} inset",
+          },
       },
       _focus: {
         boxShadow: "0 0 0 1px {colors.primary} inset",
@@ -56,7 +65,13 @@ export const selectRecipe = {
       },
       _invalid: {
         boxShadow: "0 0 0 1px {colors.destructive} inset",
+        _focus: {
+          boxShadow: "0 0 0 1px {colors.destructive} inset",
+        },
         _focusVisible: {
+          boxShadow: "0 0 0 1px {colors.destructive} inset",
+        },
+        _open: {
           boxShadow: "0 0 0 1px {colors.destructive} inset",
         },
       },
@@ -89,17 +104,13 @@ export const selectRecipe = {
         color: "disabledText",
       },
     },
+    // ElFormItem keeps the label in the standard text color even when
+    // its child control is invalid or disabled.
     label: {
-      lineHeight: "24px",
-      _disabled: {
-        color: "disabledText",
-      },
+      lineHeight: "22px",
       fontSize: "md",
       fontWeight: "normal",
       color: "text",
-      _invalid: {
-        color: "destructive",
-      },
     },
     valueText: {
       display: "flex",
@@ -288,6 +299,7 @@ export const selectRecipe = {
   variants: {
     size: {
       sm: {
+        label: { fontSize: "sm" },
         trigger: {
           minH: "{sizes.control.sm}",
           h: "{sizes.control.sm}",
@@ -346,14 +358,12 @@ export const selectRecipe = {
       },
     },
     variant: {
-      outline: {
-        trigger: {
-          bg: "controlSurface",
-        },
-      },
+      outline: {},
       filled: {
         trigger: {
-          bg: "mutedSurface",
+          "&:not([data-disabled]):not(:disabled)": {
+            bg: "mutedSurface",
+          },
         },
       },
     },

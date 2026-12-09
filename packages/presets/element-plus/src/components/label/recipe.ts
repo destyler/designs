@@ -27,9 +27,12 @@ export const labelRecipe = {
           fontSize: "md",
         },
       },
+      // Standalone Label exposes an explicit large size beyond the
+      // Theme Chalk form-item's shared default/large label typography.
       lg: {
         root: {
-          fontSize: "md",
+          fontSize: "lg",
+          lineHeight: "24px",
         },
       },
     },

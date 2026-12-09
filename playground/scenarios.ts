@@ -120,8 +120,8 @@ export function scenariosFor(family: Family): Scenario[] {
   const semanticSize = !noSemanticSize.has(family)
   const argTypes = { ...(semanticSize ? { size: choice(sizes, 'Semantic density from the System preset') } : {}), ...controls[family] }
   const description = independentExtensions.has(family)
-    ? 'Destyler extension designed with the Base Nova design language; no direct official shadcn component.'
-    : 'Official Base Nova visual reference with Destyler’s framework-native API.'
+    ? 'Framework-native Destyler component. The Shadcn preset is an independent design for this family, not an official shadcn component. Element Plus has a separate visual reference or extension mapping.'
+    : 'Framework-native Destyler component. Both presets provide independent styling; the Shadcn preset uses its official visual reference and Element Plus has a separate reference or extension mapping.'
   const args = { ...base.args, ...initialValues[family], ...(semanticSize ? { size: 'md' } : {}) }
   const result: Scenario[] = [{ name: 'Default', demo: { ...base, args }, argTypes, description }]
   if (semanticSize) for (const [name, size] of [['Small', 'sm'], ['Large', 'lg']]) result.push({ name, demo: { ...base, args: { ...args, size } }, argTypes, description })

@@ -110,7 +110,10 @@ export const dialogRecipe = {
       boxSizing: "border-box",
       zIndex: "modal",
       maxWidth: "calc(100vw - 32px)",
-      maxHeight: "calc(100dvh - 32px)",
+      // The positioner starts at 15vh, matching Theme Chalk. Reserve that
+      // inset as well as the bottom gutter so short landscape viewports
+      // never clip the dialog's scrollable content.
+      maxHeight: "calc(100dvh - 15vh - 16px)",
       overflowY: "auto",
       fontFamily: "{fonts.body}",
       display: "grid",

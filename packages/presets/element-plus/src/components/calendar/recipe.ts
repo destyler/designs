@@ -254,7 +254,14 @@ export const calendarRecipe = {
     size: {
       sm: { tableCellTrigger: { height: "48px", padding: "4px" } },
       md: {},
-      lg: {},
+      // ElCalendar fixes day height at 85px; sm/lg are Destyler densities.
+      lg: {
+        tableCellTrigger: {
+          height: "100px",
+          padding: "10px",
+          "@media (max-width:639px)": { padding: "6px" },
+        },
+      },
     },
   },
   defaultVariants: { size: "md" },

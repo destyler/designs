@@ -99,6 +99,28 @@ export const collapseRecipe = {
       lineHeight: 1.769230769230769,
     },
   },
-  variants: { size: { sm: {}, md: {}, lg: {} } },
+  // Theme Chalk exposes one native density. Keep md as the exact upstream
+  // style; sm/lg are explicit Destyler density extensions.
+  variants: {
+    size: {
+      sm: {
+        itemTrigger: {
+          minHeight: "40px",
+          lineHeight: "40px",
+          fontSize: "12px",
+        },
+        itemContent: { fontSize: "12px", paddingBottom: "20px" },
+      },
+      md: {},
+      lg: {
+        itemTrigger: {
+          minHeight: "56px",
+          lineHeight: "56px",
+          fontSize: "14px",
+        },
+        itemContent: { fontSize: "14px", paddingBottom: "30px" },
+      },
+    },
+  },
   defaultVariants: { size: "md" },
 } satisfies Recipe

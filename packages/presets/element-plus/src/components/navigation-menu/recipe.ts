@@ -226,9 +226,23 @@ export const navigationMenuRecipe = {
   },
   variants: {
     size: {
-      sm: {},
+      // Element Plus's horizontal menu is 60px (59px item plus border)
+      // by default. sm and lg are Destyler density extensions.
+      sm: {
+        trigger: { height: "47px", minHeight: "47px", fontSize: "sm" },
+        link: { height: "47px", minHeight: "47px", fontSize: "sm" },
+        panelLinks: {
+          "& a": { height: "32px", minHeight: "32px", lineHeight: "32px" },
+        },
+      },
       md: {},
-      lg: {},
+      lg: {
+        trigger: { height: "71px", minHeight: "71px", fontSize: "lg" },
+        link: { height: "71px", minHeight: "71px", fontSize: "lg" },
+        panelLinks: {
+          "& a": { height: "40px", minHeight: "40px", lineHeight: "40px" },
+        },
+      },
     },
   },
   defaultVariants: {

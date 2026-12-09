@@ -179,9 +179,21 @@ export const treeRecipe = {
   },
   variants: {
     size: {
-      sm: { root: { fontSize: "sm" } },
+      // ElTree's reference row is fixed at 26px. Compact and spacious
+      // densities are Destyler extensions, not upstream Tree sizes.
+      sm: {
+        label: { fontSize: "sm" },
+        tree: { fontSize: "sm" },
+        branchControl: { height: "24px", minHeight: "24px" },
+        item: { height: "24px", minHeight: "24px" },
+      },
       md: {},
-      lg: { root: { fontSize: "lg" } },
+      lg: {
+        label: { fontSize: "lg" },
+        tree: { fontSize: "lg" },
+        branchControl: { height: "32px", minHeight: "32px" },
+        item: { height: "32px", minHeight: "32px" },
+      },
     },
   },
   defaultVariants: {

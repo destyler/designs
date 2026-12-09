@@ -157,11 +157,15 @@ export const tabsRecipe = {
   },
   variants: {
     size: {
+      // The official Tab header remains 40px in md. sm and lg are
+      // Destyler density extensions; keep 20px inline padding so the
+      // active underline remains aligned to the label in every density.
       sm: {
+        list: { minHeight: "32px" },
         trigger: {
-          minHeight: "40px",
-          fontSize: "md",
-          height: "40px",
+          minHeight: "32px",
+          fontSize: "sm",
+          height: "32px",
           padding: "0 20px",
         },
         content: {
@@ -180,10 +184,11 @@ export const tabsRecipe = {
         },
       },
       lg: {
+        list: { minHeight: "48px" },
         trigger: {
-          minHeight: "40px",
-          fontSize: "md",
-          height: "40px",
+          minHeight: "48px",
+          fontSize: "lg",
+          height: "48px",
           padding: "0 20px",
         },
         content: {

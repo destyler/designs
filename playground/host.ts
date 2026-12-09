@@ -99,11 +99,11 @@ if (!customElements.get(tag)) customElements.define(tag, ReadyStory)
 // default 100px iframe clips taller controls and hides open overlays. Reserve
 // enough space for the actual content and its expanded interaction state.
 const docsHeight: Record<string, number> = {
-  AspectRatio: 280, AvatarGroup: 180, Calendar: 680, Carousel: 240, Collapse: 420,
+  AspectRatio: 280, AvatarGroup: 180, Calendar: 800, Carousel: 360, Collapse: 420,
   Collapsible: 220, Combobox: 360, Dialog: 420, Dynamic: 240,
   Edit: 200, Fieldset: 220, FileUpload: 280, FloatingPanel: 440,
   HoverCard: 300, Menu: 300, NavigationMenu: 320, Popover: 380,
-  QRCode: 260, RadioGroup: 220, Select: 340, Signature: 360,
+  QRCode: 300, RadioGroup: 220, Select: 340, Signature: 360,
   Splitter: 230, Steps: 340, Toast: 280, Tooltip: 200, Tour: 420,
   Tree: 290,
 }
@@ -153,7 +153,7 @@ export function nativeStory(name: string, framework: Framework, demo: Demo, opti
           language: framework === 'React' || framework === 'Solid' ? 'tsx' : 'html',
         },
         description: {
-          story: `${options.description ? options.description + '\n\n' : ''}[View implementation on GitHub](${getImplementationUrl(name, framework)}). [Public Props](${getImplementationUrl(name, framework).replace(/[^/]+$/, 'types.ts')}). Code is the reproducible example at its initial settings. [Install Ready](${getInstallUrl()}). [Configure the Shadcn preset](https://github.com/destyler/designs/tree/main/packages/system#configuration-and-integration) and import \`virtual:destyler.css\`. Choose Shadcn or Element Plus from the Design preset toolbar; only one preset is active at a time. the native UnoCSS and Tailwind examples remain independent.`,
+          story: `${options.description ? options.description + '\n\n' : ''}[View implementation on GitHub](${getImplementationUrl(name, framework)}). [Public Props](${getImplementationUrl(name, framework).replace(/[^/]+$/, 'types.ts')}). Code is the reproducible example at its initial settings. [Install Ready](${getInstallUrl()}). [Configure the design preset](https://github.com/destyler/designs/tree/main/packages/system#configuration-and-integration) and import \`virtual:destyler.css\`. Choose Shadcn or Element Plus from the Design preset toolbar; only one preset is active at a time. The native UnoCSS and Tailwind examples remain independent.`,
         },
       },
     },

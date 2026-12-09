@@ -12,21 +12,26 @@ export const toastRecipe = {
         insetInlineEnd:
           "calc(env(safe-area-inset-right,0px) + 16px) !important",
       },
-      "&:not([data-rd-toast-expanded]):not(:focus-within) [data-scope=toast][data-part=root][data-sibling][data-mounted][data-state=open]":
-        {
-          transform:
-            "translateY(calc(-14px * var(--index) - var(--first-height) * 0.025 * var(--index)))",
-          inlineSize: "calc(100% - 5% * var(--index))",
-          insetInlineEnd: "calc(2.5% * var(--index))",
-          height: "calc(var(--first-height) * (1 - 0.05 * var(--index)))",
-          "& > :not([data-ghost])": {
-            opacity: 0,
-            pointerEvents: "none",
+      // Theme Chalk notifications have a fully visible 16px vertical gap.
+      // Preserve the compact stack only on short viewports, where three
+      // arbitrary-height messages would otherwise hide controls offscreen.
+      "@media (max-height: 439px)": {
+        "&:not([data-rd-toast-expanded]):not(:focus-within) [data-scope=toast][data-part=root][data-sibling][data-mounted][data-state=open]":
+          {
+            transform:
+              "translateY(calc(-14px * var(--index) - var(--first-height) * 0.025 * var(--index)))",
+            inlineSize: "calc(100% - 5% * var(--index))",
+            insetInlineEnd: "calc(2.5% * var(--index))",
+            height: "calc(var(--first-height) * (1 - 0.05 * var(--index)))",
+            "& > :not([data-ghost])": {
+              opacity: 0,
+              pointerEvents: "none",
+            },
+            "&::before": {
+              opacity: 0,
+            },
           },
-          "&::before": {
-            opacity: 0,
-          },
-        },
+      },
     },
     root: {
       transition:
@@ -44,7 +49,10 @@ export const toastRecipe = {
       alignItems: "start",
       gap: "8px",
       inlineSize: "100%",
-      transform: "translate(var(--x,0px), var(--y,0px))",
+      // Kit already measures a 14px gap. Add the remaining two pixels per
+      // stack index without affecting the shared controller or Shadcn preset.
+      transform:
+        "translate(var(--x,0px), calc(var(--y,0px) - 2px * var(--index,0)))",
       zIndex: "var(--z-index,1)",
       "&[data-state=closed]": {
         pointerEvents: "none",

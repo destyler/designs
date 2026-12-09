@@ -624,9 +624,30 @@ try {
             actualStyle: actualCollapse,
             officialStyle: referenceCollapse,
           })
+          // Official Element Plus exposes only one collapse density. Native
+          // md remains exact; sm/lg intentionally change header and content
+          // density, not their colors, borders, arrow or motion contract.
+          const expectedCollapse =
+            size === "md"
+              ? referenceCollapse
+              : {
+                  ...referenceCollapse,
+                  header: {
+                    ...referenceCollapse.header,
+                    height: size === "sm" ? 41 : 57,
+                    lineHeight: size === "sm" ? "40px" : "56px",
+                    fontSize: size === "sm" ? "12px" : "14px",
+                  },
+                  content: {
+                    ...referenceCollapse.content,
+                    fontSize: size === "sm" ? "12px" : "14px",
+                    lineHeight: size === "sm" ? "21.2308px" : "24.7692px",
+                    paddingBottom: size === "sm" ? "20px" : "30px",
+                  },
+                }
           assert.deepEqual(
             actualCollapse,
-            referenceCollapse,
+            expectedCollapse,
             mode + " Collapse " + framework + " " + size,
           )
           if (size === "md")
@@ -640,10 +661,18 @@ try {
           const actualOpen = await collapseMotion(native, false, true)
           assertCollapseMotion(actualClose)
           assertCollapseMotion(actualOpen)
-          assert.ok(
-            Math.abs(actualOpen.end - officialOpen.end) <= 1,
-            "Expanded panel height must match upstream",
-          )
+          if (size === "md")
+            assert.ok(
+              Math.abs(actualOpen.end - officialOpen.end) <= 1,
+              "Default expanded panel height must match upstream",
+            )
+          else
+            assert.ok(
+              size === "sm"
+                ? actualOpen.end < officialOpen.end
+                : actualOpen.end > officialOpen.end,
+              "Explicit density changes the expanded panel height",
+            )
           results.push({
             family: "Collapse",
             mode,
