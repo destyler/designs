@@ -683,47 +683,66 @@ try {
       })
     }
     for (const framework of ["react", "vue", "svelte", "solid"]) {
-      await page.goto(origin + "/shadcn/")
-      await page.waitForFunction(() => Boolean(window.catalogNames))
-      await page.mouse.move(899, 599)
-      await page.evaluate(
-        (framework) => window.mountSample(framework, "Tooltip", { size: "md" }),
-        framework,
-      )
-      const trigger = page.getByRole("button", { name: "Archive", exact: true })
-      await trigger.hover()
-      const panel = page.locator("[data-scope=tooltip][data-part=content]")
-      await panel.waitFor({ state: "visible" })
-      await page.waitForTimeout(180)
-      const a = await getRect(trigger),
-        b = await getRect(panel)
-      const arrow = page.locator("[data-scope=tooltip][data-part=arrow]")
-      assert.equal(
-        await arrow.count(),
-        1,
-        framework + " Shadcn tooltip arrow slot exists",
-      )
-      assert.equal(
-        await arrow.isVisible(),
-        false,
-        framework + " Shadcn native arrow hidden",
-      )
-      assert.notEqual(
-        await panel.evaluate(
-          (node) => getComputedStyle(node, "::after").content,
-        ),
-        "none",
-      )
-      tolerance("Shadcn/" + framework + "/tooltip-gap", a.y - b.y - b.height, 4)
-      await page.mouse.move(899, 599)
-      await panel.waitFor({ state: "hidden" })
-      results.push({
-        family: "Tooltip",
-        preset: "shadcn",
-        framework,
-        gap: a.y - b.y - b.height,
-        arrowHidden: true,
-      })
+      for (const expectedPlacement of ["top", "bottom"]) {
+        await page.goto(origin + "/shadcn/")
+        await page.waitForFunction(() => Boolean(window.catalogNames))
+        await page.mouse.move(899, 599)
+        await page.evaluate(
+          (framework) =>
+            window.mountSample(framework, "Tooltip", { size: "md" }),
+          framework,
+        )
+        const trigger = page.getByRole("button", {
+          name: "Archive",
+          exact: true,
+        })
+        if (expectedPlacement === "top")
+          await page.locator("#app").evaluate((node) => {
+            node.style.paddingTop = "160px"
+          })
+        await trigger.hover()
+        const panel = page.locator("[data-scope=tooltip][data-part=content]")
+        await panel.waitFor({ state: "visible" })
+        await page.waitForTimeout(180)
+        const a = await getRect(trigger),
+          b = await getRect(panel)
+        const arrow = page.locator("[data-scope=tooltip][data-part=arrow]")
+        assert.equal(
+          await arrow.count(),
+          1,
+          framework + " Shadcn tooltip arrow slot exists",
+        )
+        assert.equal(
+          await arrow.isVisible(),
+          false,
+          framework + " Shadcn native arrow hidden",
+        )
+        assert.notEqual(
+          await panel.evaluate(
+            (node) => getComputedStyle(node, "::after").content,
+          ),
+          "none",
+        )
+        const placement = await panel.getAttribute("data-placement")
+        assert.equal(
+          placement,
+          expectedPlacement,
+          framework + " tooltip placement",
+        )
+        const gap =
+          placement === "top" ? a.y - b.y - b.height : b.y - a.y - a.height
+        tolerance("Shadcn/" + framework + "/tooltip-gap/" + placement, gap, 4)
+        await page.mouse.move(899, 599)
+        await panel.waitFor({ state: "hidden" })
+        results.push({
+          family: "Tooltip",
+          preset: "shadcn",
+          framework,
+          placement,
+          gap,
+          arrowHidden: true,
+        })
+      }
     }
     await page.close()
   }
