@@ -1,7 +1,7 @@
 import type { Recipe } from "@destyler-ui/system"
 import { iconMask } from "../../shared/icons"
 
-/** Theme Chalk: calendar.scss, date-picker-panel.scss. */
+/** Theme Chalk: calendar.scss. Ready uses compact arrows instead of the upstream three-button/date-select header. */
 export const calendarRecipe = {
   slots: [
     "root",
@@ -22,88 +22,90 @@ export const calendarRecipe = {
     root: {
       boxSizing: "border-box",
       minWidth: 0,
-      width: "min(100%, calc(7 * {sizes.control.sm} + 16px))",
-      padding: "8px",
+      width: "100%",
+      fontSize: "md",
       fontFamily: "{fonts.body}",
       color: "foreground",
       bg: "surface",
-      border: "1px solid {colors.hairline}",
-      borderRadius: "{radii.md}",
     },
     view: {
       minWidth: 0,
     },
     header: {
       display: "grid",
-      gridTemplateColumns: "auto minmax(0, 1fr) auto",
+      gridTemplateColumns: "minmax(0, 1fr) auto auto",
       gap: "{spacing.1}",
       alignItems: "center",
-      textAlign: "center",
-      borderBottom: "1px solid {colors.hairline}",
-      paddingBlockEnd: "12px",
+      textAlign: "start",
+      borderBottom: "1px solid {colors.collapseBorder}",
+      padding: "12px 20px",
     },
     month: {
       overflowWrap: "anywhere",
       userSelect: "none",
       fontSize: "{fontSizes.md}",
       color: "foreground",
-      fontWeight: "medium",
+      fontWeight: "normal",
+      gridColumn: "1",
+      gridRow: "1",
     },
     table: {
-      width: "100%",
+      width: "calc(100% - 40px)",
+      margin: "12px 20px 35px",
+      tableLayout: "fixed",
+      borderCollapse: "collapse",
     },
     tableHead: {},
     tableRow: {
       textAlign: "center",
     },
     tableHeader: {
-      fontSize: "0.8rem",
+      fontSize: "md",
       overflow: "hidden",
       textOverflow: "ellipsis",
       userSelect: "none",
-      padding: "8px 0",
+      padding: "12px 0",
       lineHeight: "18px",
       color: "text",
       fontWeight: "normal",
     },
     tableBody: {
-      verticalAlign: "middle",
+      verticalAlign: "top",
     },
     tableCell: {
       padding: 0,
-      border: "1px solid {colors.hairline}",
+      border: "1px solid {colors.collapseBorder}",
+      verticalAlign: "top",
     },
     tableCellTrigger: {
       transition: "background-color 200ms ease, color 200ms ease",
       _reducedMotion: { transition: "none" },
       boxSizing: "border-box",
       display: "inline-flex",
-      alignItems: "center",
-      justifyContent: "center",
-      minHeight: "{sizes.control.sm}",
-      paddingInline: "{spacing.3}",
+      alignItems: "flex-start",
+      justifyContent: "flex-start",
+      height: "85px",
       cursor: "pointer",
       overflowWrap: "anywhere",
-      padding: 0,
+      padding: "8px",
+      textAlign: "start",
       width: "100%",
       userSelect: "none",
       "&[data-outside-range]": {
         color: "placeholder",
       },
       bg: "surface",
-      color: "text",
+      color: "foreground",
       border: 0,
       borderRadius: 0,
       fontWeight: "normal",
-      _selected: {
-        bg: "primarySoft",
-        color: "primary",
-      },
+      _selected: { bg: "primarySoft" },
+      _disabled: { cursor: "not-allowed", color: "disabledText" },
       "&[data-today]": {
         color: "primary",
       },
       "@media (hover: hover)": {
-        _hover: {
+        "&:hover:not([data-disabled])": {
           bg: "primarySoft",
         },
       },
@@ -116,6 +118,8 @@ export const calendarRecipe = {
       },
     },
     prevTrigger: {
+      gridColumn: "2",
+      gridRow: "1",
       transition:
         "color 100ms, background-color 100ms, border-color 100ms, box-shadow 100ms",
       _reducedMotion: { transition: "none" },
@@ -135,7 +139,7 @@ export const calendarRecipe = {
       },
       padding: "5px 11px",
       minWidth: "{sizes.control.sm}",
-      fontSize: "sm",
+      fontSize: 0,
       lineHeight: 1,
       "&::after": {
         content: '""',
@@ -180,6 +184,8 @@ export const calendarRecipe = {
       },
     },
     nextTrigger: {
+      gridColumn: "3",
+      gridRow: "1",
       transition:
         "color 100ms, background-color 100ms, border-color 100ms, box-shadow 100ms",
       _reducedMotion: { transition: "none" },
@@ -199,7 +205,7 @@ export const calendarRecipe = {
       },
       padding: "5px 11px",
       minWidth: "{sizes.control.sm}",
-      fontSize: "sm",
+      fontSize: 0,
       lineHeight: 1,
       "&::after": {
         content: '""',
@@ -246,77 +252,10 @@ export const calendarRecipe = {
   },
   variants: {
     size: {
-      sm: {
-        root: {
-          width: "min(100%, calc(7 * {sizes.control.sm} + 16px))",
-          padding: "{spacing.2}",
-          fontSize: "{fontSizes.sm}",
-        },
-        tableCellTrigger: {
-          minHeight: "{sizes.control.sm}",
-        },
-        prevTrigger: {
-          minHeight: "{sizes.control.sm}",
-          minWidth: "{sizes.control.sm}",
-          height: "{sizes.control.sm}",
-          fontSize: "sm",
-          paddingInline: "11px",
-        },
-        nextTrigger: {
-          minHeight: "{sizes.control.sm}",
-          minWidth: "{sizes.control.sm}",
-          height: "{sizes.control.sm}",
-          fontSize: "sm",
-          paddingInline: "11px",
-        },
-      },
-      md: {
-        root: {
-          fontSize: "{fontSizes.md}",
-        },
-        tableCellTrigger: {
-          minHeight: "{sizes.control.sm}",
-        },
-        prevTrigger: {
-          height: "{sizes.control.md}",
-          minHeight: "{sizes.control.md}",
-          fontSize: "md",
-          paddingInline: "15px",
-        },
-        nextTrigger: {
-          height: "{sizes.control.md}",
-          minHeight: "{sizes.control.md}",
-          fontSize: "md",
-          paddingInline: "15px",
-        },
-      },
-      lg: {
-        root: {
-          width: "min(100%, calc(7 * {sizes.control.lg} + 32px))",
-          padding: "{spacing.4}",
-          fontSize: "{fontSizes.lg}",
-        },
-        tableCellTrigger: {
-          minHeight: "{sizes.control.lg}",
-        },
-        prevTrigger: {
-          minHeight: "{sizes.control.lg}",
-          minWidth: "{sizes.control.lg}",
-          height: "{sizes.control.lg}",
-          fontSize: "md",
-          paddingInline: "19px",
-        },
-        nextTrigger: {
-          minHeight: "{sizes.control.lg}",
-          minWidth: "{sizes.control.lg}",
-          height: "{sizes.control.lg}",
-          fontSize: "md",
-          paddingInline: "19px",
-        },
-      },
+      sm: { tableCellTrigger: { height: "48px", padding: "4px" } },
+      md: {},
+      lg: {},
     },
   },
-  defaultVariants: {
-    size: "md",
-  },
+  defaultVariants: { size: "md" },
 } satisfies Recipe

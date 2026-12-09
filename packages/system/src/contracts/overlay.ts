@@ -35,6 +35,8 @@ export const overlayContracts = {
       "trigger",
       "positioner",
       "content",
+      "arrow",
+      "arrowTip",
       "title",
       "description",
       "closeTrigger",

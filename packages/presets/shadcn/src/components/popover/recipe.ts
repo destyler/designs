@@ -5,6 +5,8 @@ export const popoverRecipe = {
     "trigger",
     "positioner",
     "content",
+    "arrow",
+    "arrowTip",
     "title",
     "description",
     "closeTrigger",
@@ -65,6 +67,9 @@ export const popoverRecipe = {
       },
     },
     positioner: { zIndex: "{zIndex.modal}" },
+    // Base Nova Popover has no arrow; preserve the 4px unadorned gutter.
+    arrow: { display: "none", "--arrow-size": "0px" },
+    arrowTip: { display: "none" },
     content: {
       boxSizing: "border-box",
       border: 0,

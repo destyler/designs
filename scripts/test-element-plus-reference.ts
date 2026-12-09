@@ -5,7 +5,7 @@ import { createHash } from "node:crypto"
 import { createServer } from "node:http"
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { join, resolve, extname, sep } from "node:path"
-import { chromium } from "playwright"
+import { chromium, type Page } from "playwright"
 
 const source = JSON.parse(
   readFileSync("packages/presets/element-plus/UPSTREAM.json", "utf8"),
@@ -56,6 +56,15 @@ window.mountOfficial = (name, size) => {
   const value = ref(name === "Switch" || name === "Checkbox" ? false : name === "RadioGroup" ? "weekly" : name === "Slider" ? 50 : "");
   const model = { get modelValue(){return value.value}, "onUpdate:modelValue": v => value.value=v };
   const samples = {
+    Dialog: () => h("div",null,[h(E.ElButton,{type:"primary",size:size === "sm" ? "small" : size === "lg" ? "large" : "default",onClick:()=>value.value=true},()=>"Review settings"),h(E.ElDialog, {modelValue:Boolean(value.value),title:"Workspace settings", width:size === "sm" ? "320px" : size === "lg" ? "640px" : "50%", "onUpdate:modelValue":v=>value.value=v}, () => [
+      h("div", {style:{lineHeight:1.5}},"Review the settings before returning to your workspace."),
+      h("div", {style:{lineHeight:1.5}},"Only workspace owners can change these settings.")
+    ])]),
+    Collapse: () => h(E.ElCollapse, {modelValue: value.value || ["getting-started"], "onUpdate:modelValue": v => value.value = v}, () => [
+      h(E.ElCollapseItem,{name:"getting-started",title:"Getting started"},()=>"Install Ready and import a component for your framework."),
+      h(E.ElCollapseItem,{name:"themes",title:"Themes"},()=>"Use the shared Ready theme or customize its tokens."),
+      h(E.ElCollapseItem,{name:"next",title:"Coming soon",disabled:true},()=>"This section is unavailable.")
+    ]),
     Avatar: () => h(E.ElAvatar, {size}, () => "AL"),
     Checkbox: () => h(E.ElCheckbox, {...model,size, label:"Email me product updates"}),
     Switch: () => h(E.ElSwitch, {...model,size, activeText:"Email notifications"}),
@@ -214,7 +223,11 @@ try {
       readySelector,
       officialSelector,
       properties,
-    ] of samples) {
+    ] of process.argv.some((arg) =>
+      ["--collapse-only", "--dialog-only"].includes(arg),
+    )
+      ? []
+      : samples) {
       await native.mouse.move(899, 599)
       await officialPage.mouse.move(899, 599)
       await native.evaluate(
@@ -382,6 +395,12 @@ try {
       "Field",
       "Select",
     ] as const) {
+      if (
+        process.argv.some((arg) =>
+          ["--collapse-only", "--dialog-only"].includes(arg),
+        )
+      )
+        break
       const sample = samples.find((entry) => entry[0] === family)!
       const [, readySelector, officialSelector] = sample
       for (const [size, upstreamSize] of [
@@ -426,6 +445,460 @@ try {
           officialStyle,
           mode + " " + family + " " + size,
         )
+      }
+    }
+    if (!process.argv.includes("--dialog-only")) {
+      // Collapse has no upstream size variants. Verify all native consumers and
+      // explicitly compare the header, arrow, content and outer border.
+      await officialPage.evaluate(() => window.mountOfficial("Collapse"))
+      const measureCollapse = async (page: Page, upstream: boolean) =>
+        page.evaluate((upstream) => {
+          const selector = (part: string) =>
+            upstream
+              ? {
+                  root: ".el-collapse",
+                  header: ".el-collapse-item__header",
+                  arrow: ".el-collapse-item__arrow",
+                  content: ".el-collapse-item__content",
+                }[part]
+              : '[data-scope="collapse"][data-part="' + part + '"]'
+          const header = document.querySelectorAll(
+            selector(upstream ? "header" : "item-trigger"),
+          )
+          const root = document.querySelector(selector("root"))!
+          const arrow = document.querySelectorAll(
+            selector(upstream ? "arrow" : "item-indicator"),
+          )
+          const content = document.querySelector(
+            selector(upstream ? "content" : "item-content"),
+          )!
+          const measure = (node: Element, properties: string[]) => {
+            const style = getComputedStyle(node)
+            return Object.fromEntries(
+              properties.map((p) => [
+                p,
+                p === "height" || p === "width"
+                  ? node.getBoundingClientRect()[p]
+                  : style[p],
+              ]),
+            )
+          }
+          return {
+            root: measure(root, ["borderTopColor", "borderBottomColor"]),
+            header: measure(header[1], [
+              "height",
+              "fontSize",
+              "fontWeight",
+              "lineHeight",
+              "paddingRight",
+              "borderBottomWidth",
+              "borderBottomColor",
+              "backgroundColor",
+              "color",
+            ]),
+            disabled: measure(header[2], [
+              "color",
+              "cursor",
+              "backgroundColor",
+            ]),
+            arrow: measure(arrow[1], [
+              "width",
+              "height",
+              "transform",
+              "transitionDuration",
+              "transitionTimingFunction",
+            ]),
+            content: measure(content, [
+              "fontSize",
+              "lineHeight",
+              "paddingBottom",
+              "color",
+            ]),
+          }
+        }, upstream)
+      await officialPage.waitForTimeout(350)
+      const collapseMotion = async (
+        page: Page,
+        upstream: boolean,
+        opening: boolean,
+      ) =>
+        page.evaluate(
+          async ({ upstream, opening }) => {
+            const trigger = document.querySelector<HTMLElement>(
+              upstream
+                ? ".el-collapse-item__header"
+                : '[data-scope="collapse"][data-part="item-trigger"]',
+            )!
+            const root = trigger.closest(
+              upstream
+                ? ".el-collapse-item"
+                : '[data-scope="collapse"][data-part="item"]',
+            )!
+            const arrow = root.querySelector(
+              upstream
+                ? ".el-collapse-item__arrow"
+                : '[data-part="item-indicator"]',
+            )!
+            const panel = () =>
+              root.querySelector(
+                upstream
+                  ? ".el-collapse-item__wrap"
+                  : '[data-part="item-content"]',
+              )
+            const height = () => panel()?.getBoundingClientRect().height ?? 0
+            trigger.focus()
+            await new Promise<void>((resolve) =>
+              requestAnimationFrame(() =>
+                requestAnimationFrame(() => resolve()),
+              ),
+            )
+            const start = height()
+            trigger.click()
+            const frames: number[] = []
+            const startTime = performance.now()
+            await new Promise<void>((resolve) => {
+              const sample = () => {
+                frames.push(height())
+                if (performance.now() - startTime >= 400) resolve()
+                else requestAnimationFrame(sample)
+              }
+              requestAnimationFrame(sample)
+            })
+            const end = height()
+            const intermediate = frames.filter(
+              (h) => h > 2 && h < Math.max(start, end) - 2,
+            )
+            return {
+              start,
+              end,
+              intermediate: intermediate.length,
+              angle: getComputedStyle(arrow).transform,
+              opening,
+            }
+          },
+          { upstream, opening },
+        )
+      const assertCollapseMotion = (
+        motion: Awaited<ReturnType<typeof collapseMotion>>,
+      ) => {
+        assert.ok(
+          motion.intermediate >= 3,
+          "Collapse must render intermediate height frames",
+        )
+        assert.ok(
+          motion.opening
+            ? motion.start < 2 && motion.end > 25
+            : motion.start > 25 && motion.end < 2,
+        )
+        assert.equal(
+          motion.angle,
+          motion.opening ? "matrix(0, 1, -1, 0, 0, 0)" : "none",
+        )
+      }
+      const referenceCollapse = await measureCollapse(officialPage, true)
+      await officialPage.screenshot({
+        path: join(output, mode + "-Collapse-official.png"),
+      })
+      const officialClose = await collapseMotion(officialPage, true, false)
+      const officialOpen = await collapseMotion(officialPage, true, true)
+      assertCollapseMotion(officialClose)
+      assertCollapseMotion(officialOpen)
+      for (const framework of ["react", "vue", "svelte", "solid"]) {
+        for (const size of ["sm", "md", "lg"]) {
+          await native.evaluate(
+            ({ framework, size }) =>
+              window.mountSample(framework, "Collapse", { size }),
+            { framework, size },
+          )
+          await native
+            .locator('[data-scope="collapse"][data-part="item-trigger"]')
+            .first()
+            .waitFor()
+          await native.waitForTimeout(350)
+          const actualCollapse = await measureCollapse(native, false)
+          results.push({
+            family: "Collapse",
+            mode,
+            framework,
+            size,
+            actualStyle: actualCollapse,
+            officialStyle: referenceCollapse,
+          })
+          assert.deepEqual(
+            actualCollapse,
+            referenceCollapse,
+            mode + " Collapse " + framework + " " + size,
+          )
+          if (size === "md")
+            await native.screenshot({
+              path: join(
+                output,
+                mode + "-Collapse-" + framework + "-ready.png",
+              ),
+            })
+          const actualClose = await collapseMotion(native, false, false)
+          const actualOpen = await collapseMotion(native, false, true)
+          assertCollapseMotion(actualClose)
+          assertCollapseMotion(actualOpen)
+          assert.ok(
+            Math.abs(actualOpen.end - officialOpen.end) <= 1,
+            "Expanded panel height must match upstream",
+          )
+          results.push({
+            family: "Collapse",
+            mode,
+            size,
+            framework,
+            state: "animated",
+            actualStyle: { close: actualClose, open: actualOpen },
+            officialStyle: { close: officialClose, open: officialOpen },
+          })
+        }
+      }
+    }
+    if (!process.argv.includes("--collapse-only")) {
+      const measureDialog = async (page: Page, upstream: boolean) =>
+        page.evaluate((upstream) => {
+          const get = (native: string, official: string) =>
+            document.querySelector<HTMLElement>(upstream ? official : native)!
+          const panel = get(
+            '[data-scope="dialog"][data-part="content"]',
+            ".el-dialog",
+          )
+          const title = get(
+            '[data-scope="dialog"][data-part="title"]',
+            ".el-dialog__title",
+          )
+          const close = get(
+            '[data-scope="dialog"][data-part="close-trigger"]',
+            ".el-dialog__headerbtn",
+          )
+          const content = get(
+            '[data-rd-slot="body"],.rd-dialog-body',
+            ".el-dialog__body",
+          )
+          const rect = panel.getBoundingClientRect()
+          const hit = close.getBoundingClientRect()
+          const titleRange = document.createRange()
+          titleRange.selectNodeContents(title)
+          const titleRect = titleRange.getBoundingClientRect()
+          const style = (element: HTMLElement, props: string[]) =>
+            Object.fromEntries(
+              props.map((name) => [name, getComputedStyle(element)[name]]),
+            )
+          return {
+            panel: {
+              ...style(panel, [
+                "backgroundColor",
+                "borderRadius",
+                "boxShadow",
+                "paddingTop",
+                "paddingLeft",
+              ]),
+              width: rect.width,
+              top: rect.top,
+            },
+            title: {
+              ...style(title, [
+                "fontSize",
+                "lineHeight",
+                "color",
+                "fontWeight",
+              ]),
+              x: titleRect.left - rect.left,
+              y: titleRect.top - rect.top,
+            },
+            close: {
+              ...style(close, [
+                "paddingTop",
+                "paddingLeft",
+                "paddingRight",
+                "paddingBottom",
+                "backgroundColor",
+              ]),
+              width: hit.width,
+              height: hit.height,
+              x: hit.left - rect.left,
+              y: hit.top - rect.top,
+              iconWidth: upstream
+                ? getComputedStyle(close.querySelector("i")!).width
+                : getComputedStyle(close, "::after").width,
+            },
+            content: style(content, ["fontSize", "color"]),
+          }
+        }, upstream)
+      const dialogMotion = async (
+        page: Page,
+        upstream: boolean,
+        opening: boolean,
+      ) =>
+        page.evaluate(
+          async ({ upstream, opening }) => {
+            const selector = upstream
+              ? ".el-dialog"
+              : '[data-scope="dialog"][data-part="content"]'
+            const trigger = opening
+              ? Array.from(
+                  document.querySelectorAll<HTMLElement>("button"),
+                ).find(
+                  (button) => button.textContent?.trim() === "Review settings",
+                )
+              : document.querySelector<HTMLElement>(
+                  upstream
+                    ? ".el-dialog__headerbtn"
+                    : '[data-scope="dialog"][data-part="close-trigger"]',
+                )
+            const opacities: number[] = []
+            const positions: number[] = []
+            const tracks: { duration: number; timing: string }[] = []
+            const t0 = performance.now()
+            trigger?.click()
+            await new Promise<void>((resolve) => {
+              const frame = () => {
+                const panel = document.querySelector<HTMLElement>(selector)
+                if (
+                  panel &&
+                  panel.getBoundingClientRect().height > 0 &&
+                  !panel.hidden
+                ) {
+                  let opacity = 1
+                  let node: HTMLElement | null = panel
+                  while (node) {
+                    opacity *= Number(getComputedStyle(node).opacity)
+                    for (const animation of node.getAnimations()) {
+                      const timing = animation.effect?.getComputedTiming()
+                      if (
+                        timing &&
+                        typeof timing.duration === "number" &&
+                        timing.duration > 0
+                      )
+                        tracks.push({
+                          duration: timing.duration,
+                          timing: animation.effect?.getTiming().easing ?? "",
+                        })
+                    }
+                    node = node.parentElement
+                  }
+                  opacities.push(opacity)
+                  positions.push(panel.getBoundingClientRect().top)
+                }
+                if (performance.now() - t0 >= 420) resolve()
+                else requestAnimationFrame(frame)
+              }
+              requestAnimationFrame(frame)
+            })
+            return {
+              opening,
+              visibleFrames: opacities.length,
+              intermediate: opacities.filter(
+                (value) => value > 0.05 && value < 0.95,
+              ).length,
+              travel: positions.length
+                ? Math.max(...positions) - Math.min(...positions)
+                : 0,
+              durations: [...new Set(tracks.map((t) => t.duration))],
+              endingVisible:
+                document
+                  .querySelector<HTMLElement>(selector)
+                  ?.getBoundingClientRect().height > 0,
+            }
+          },
+          { upstream, opening },
+        )
+      const verifyDialogMotion = (
+        motion: Awaited<ReturnType<typeof dialogMotion>>,
+      ) => {
+        assert.ok(
+          motion.intermediate >= 3,
+          "Dialog must visibly fade with intermediate frames",
+        )
+        assert.ok(
+          motion.travel >= 14,
+          "Dialog must move from/to its 20px offset",
+        )
+        assert.ok(
+          motion.durations.includes(300),
+          "Dialog upstream transition lasts 300ms",
+        )
+        assert.equal(Boolean(motion.endingVisible), motion.opening)
+      }
+      for (const size of ["sm", "md", "lg"]) {
+        await officialPage.evaluate(
+          (size) => window.mountOfficial("Dialog", size),
+          size,
+        )
+        await officialPage
+          .getByRole("button", { name: "Review settings", exact: true })
+          .click()
+        await officialPage.locator(".el-dialog").waitFor()
+        await officialPage.waitForTimeout(350)
+        const expected = await measureDialog(officialPage, true)
+        if (size === "md")
+          await officialPage.screenshot({
+            path: join(output, mode + "-Dialog-official.png"),
+          })
+        const officialMotion =
+          size === "md"
+            ? {
+                close: await dialogMotion(officialPage, true, false),
+                open: await dialogMotion(officialPage, true, true),
+              }
+            : undefined
+        if (officialMotion) {
+          verifyDialogMotion(officialMotion.close)
+          verifyDialogMotion(officialMotion.open)
+        }
+        for (const framework of ["react", "vue", "svelte", "solid"]) {
+          await native.evaluate(
+            ({ framework, size }) =>
+              window.mountSample(framework, "Dialog", {
+                size,
+                defaultOpen: false,
+              }),
+            { framework, size },
+          )
+          await native
+            .getByRole("button", { name: "Review settings", exact: true })
+            .click()
+          await native
+            .locator('[data-scope="dialog"][data-part="content"]')
+            .waitFor()
+          await native.waitForTimeout(350)
+          const actual = await measureDialog(native, false)
+          results.push({
+            family: "Dialog",
+            mode,
+            size,
+            framework,
+            actualStyle: actual,
+            officialStyle: expected,
+          })
+          assert.deepEqual(
+            actual,
+            expected,
+            mode + " Dialog " + framework + " " + size,
+          )
+          if (size === "md") {
+            await native.screenshot({
+              path: join(output, mode + "-Dialog-" + framework + "-ready.png"),
+            })
+            const actualMotion = {
+              close: await dialogMotion(native, false, false),
+              open: await dialogMotion(native, false, true),
+            }
+            verifyDialogMotion(actualMotion.close)
+            verifyDialogMotion(actualMotion.open)
+            results.push({
+              family: "Dialog",
+              mode,
+              size,
+              framework,
+              state: "animated",
+              actualStyle: actualMotion,
+              officialStyle: officialMotion,
+            })
+          }
+        }
       }
     }
     assert.deepEqual(errors, [])

@@ -19,7 +19,7 @@ export const switchRecipe = {
       },
       color: "foreground",
       _inputFocus: {
-        outline: "2px solid {colors.primaryLight5}",
+        outline: "2px solid {colors.primary}",
         outlineOffset: "1px",
         _forcedColors: {
           outline: "2px solid Highlight",
@@ -34,7 +34,7 @@ export const switchRecipe = {
       paddingInline: "1px",
       bg: "switchOff",
       border: "1px solid {colors.switchOff}",
-      borderRadius: "999px",
+      borderRadius: "10px",
       _checked: {
         bg: "primary",
         borderColor: "primary",
@@ -63,16 +63,16 @@ export const switchRecipe = {
       transition: "color 200ms",
       _reducedMotion: { transition: "none" },
       overflowWrap: "anywhere",
-      lineHeight: "24px",
+      display: "inline-flex",
+      alignItems: "center",
+      lineHeight: 1,
       userSelect: "none",
       fontSize: "md",
-      fontWeight: "normal",
-      color: "text",
+      fontWeight: "medium",
+      color: "foreground",
+      _checked: { color: "primary" },
       _invalid: {
         color: "destructive",
-      },
-      _disabled: {
-        color: "disabledText",
       },
     },
     description: {
@@ -98,6 +98,7 @@ export const switchRecipe = {
         control: {
           w: "switchTrack.sm",
           h: "switchHeight.sm",
+          borderRadius: "8px",
           "--rd-switch-track": "{sizes.switchTrack.sm}",
           "--rd-switch-thumb": "{sizes.switchThumb.sm}",
         },
@@ -107,6 +108,7 @@ export const switchRecipe = {
         },
         label: {
           fontSize: "sm",
+          minHeight: "{sizes.switchHeight.sm}",
         },
       },
       md: {
@@ -125,6 +127,7 @@ export const switchRecipe = {
         },
         label: {
           fontSize: "md",
+          minHeight: "{sizes.switchHeight.md}",
         },
       },
       lg: {
@@ -134,6 +137,7 @@ export const switchRecipe = {
         control: {
           w: "switchTrack.lg",
           h: "switchHeight.lg",
+          borderRadius: "12px",
           "--rd-switch-track": "{sizes.switchTrack.lg}",
           "--rd-switch-thumb": "{sizes.switchThumb.lg}",
         },
@@ -142,7 +146,8 @@ export const switchRecipe = {
           h: "switchThumb.lg",
         },
         label: {
-          fontSize: "lg",
+          fontSize: "md",
+          minHeight: "{sizes.switchHeight.lg}",
         },
       },
     },

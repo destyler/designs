@@ -5,16 +5,21 @@ export const avatarRecipe = {
   slots: ["root", "image", "fallback", "dot"],
   base: {
     root: {
-      display: "flex",
+      display: "inline-flex",
+      alignItems: "center",
+      justifyContent: "center",
+      boxSizing: "border-box",
       position: "relative",
       userSelect: "none",
       aspectRatio: "1",
-      overflow: "visible",
+      overflow: "hidden",
+      "&:has(.rd-avatar-dot)": { overflow: "visible" },
       flexShrink: 0,
       verticalAlign: "middle",
       fontFamily: "{fonts.body}",
       "&.rd-avatar-group-item": {
-        border: "1px solid {colors.hairline}",
+        border: "1px solid {colors.borderExtraLight}",
+        "&:not(:first-child)": { marginInlineStart: "-8px" },
       },
       "&::after": {
         content: '""',
@@ -22,7 +27,7 @@ export const avatarRecipe = {
         inset: 0,
         pointerEvents: "none",
       },
-      color: "foreground",
+      color: "white",
       bg: "disabledText",
       borderRadius: "50%",
     },
@@ -70,14 +75,14 @@ export const avatarRecipe = {
       sm: {
         root: {
           inlineSize: "{sizes.avatar.sm}",
-          fontSize: "sm",
+          fontSize: "md",
         },
         dot: {
           width: "8px",
           height: "8px",
         },
         fallback: {
-          fontSize: "sm",
+          fontSize: "md",
         },
       },
       md: {
@@ -93,7 +98,7 @@ export const avatarRecipe = {
       lg: {
         root: {
           inlineSize: "{sizes.avatar.lg}",
-          fontSize: "lg",
+          fontSize: "md",
         },
         dot: {
           width: "12px",

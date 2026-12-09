@@ -6,6 +6,8 @@ export const popoverRecipe = {
     "trigger",
     "positioner",
     "content",
+    "arrow",
+    "arrowTip",
     "title",
     "description",
     "closeTrigger",
@@ -69,6 +71,38 @@ export const popoverRecipe = {
     },
     positioner: {
       zIndex: "{zIndex.modal}",
+      "&:has(> [data-part=content][hidden]) > [data-part=arrow]": {
+        display: "none",
+      },
+      "&:has(> [data-part=content][data-state=open]) > [data-part=arrow]": {
+        animation: "rd-element-fade-in 300ms cubic-bezier(.55,0,.1,1)",
+        _reducedMotion: { animation: "none" },
+      },
+      "&:has(> [data-part=content][data-state=closed]:not([hidden])) > [data-part=arrow]":
+        {
+          animation: "rd-element-fade-out 300ms cubic-bezier(.55,0,.1,1)",
+          _reducedMotion: { animation: "none" },
+        },
+    },
+    // Kit adds half the layout arrow height to gutter. A 16px non-interactive
+    // positioner arrow gives Theme Chalk's 12px gap with the existing 4px gutter.
+    // The visible rotated square remains exactly 10px, centered on the seam.
+    arrow: {
+      "--arrow-size": "16px",
+      "--arrow-background": "{colors.popover}",
+      pointerEvents: "none",
+      zIndex: 1,
+    },
+    arrowTip: {
+      boxSizing: "border-box",
+      backgroundColor: "{colors.popover}",
+      width: "10px !important",
+      height: "10px !important",
+      top: "3px !important",
+      left: "3px !important",
+      borderTop: "1px solid {colors.hairline}",
+      borderLeft: "1px solid {colors.hairline}",
+      borderTopLeftRadius: "2px",
     },
     content: {
       "&[data-state=open]": {
@@ -82,15 +116,16 @@ export const popoverRecipe = {
       _reducedMotion: { animation: "none" },
       boxSizing: "border-box",
       fontFamily: "{fonts.body}",
-      overflowWrap: "anywhere",
+      overflowWrap: "break-word",
       zIndex: "{zIndex.modal}",
       transformOrigin: "var(--transform-origin,top)",
       maxBlockSize: "min(26rem, var(--available-height, calc(100vh - 2rem)))",
       overflow: "auto",
       display: "flex",
       flexDirection: "column",
-      gap: "10px",
-      lineHeight: "20px",
+      gap: 0,
+      lineHeight: 1.4,
+      fontSize: "14px",
       border: "1px solid {colors.hairline}",
       borderRadius: "{radii.md}",
       bg: "popover",
@@ -100,19 +135,20 @@ export const popoverRecipe = {
     },
     title: {
       fontSize: "16px",
-      lineHeight: "20px",
-      margin: 0,
+      lineHeight: 1,
+      margin: "0 0 12px",
       color: "foreground",
       fontWeight: "normal",
     },
     description: {
-      fontSize: "sm",
-      lineHeight: 1.5,
-      marginBlockStart: "{spacing.xs}",
+      fontSize: "14px",
+      lineHeight: 1.4,
       margin: 0,
       color: "text",
     },
     closeTrigger: {
+      alignSelf: "flex-start",
+      marginBlockStart: "12px",
       transition:
         "color 100ms, background-color 100ms, border-color 100ms, box-shadow 100ms",
       _reducedMotion: { transition: "none" },
@@ -192,10 +228,10 @@ export const popoverRecipe = {
           paddingInline: "11px",
         },
         content: {
-          padding: "{spacing.sm}",
-          fontSize: "{fontSizes.sm}",
+          padding: "12px",
+          fontSize: "14px",
           inlineSize:
-            "min(16rem, max(0px, var(--available-width, calc(100vw - 2rem))))",
+            "min(150px, max(0px, var(--available-width, calc(100vw - 2rem))))",
         },
       },
       md: {
@@ -214,10 +250,10 @@ export const popoverRecipe = {
           paddingInline: "15px",
         },
         content: {
-          padding: "10px",
-          fontSize: "{fontSizes.md}",
+          padding: "12px",
+          fontSize: "14px",
           inlineSize:
-            "min(18rem, max(0px, var(--available-width, calc(100vw - 2rem))))",
+            "min(150px, max(0px, var(--available-width, calc(100vw - 2rem))))",
         },
       },
       lg: {
@@ -236,8 +272,8 @@ export const popoverRecipe = {
           paddingInline: "19px",
         },
         content: {
-          padding: "{spacing.lg}",
-          fontSize: "{fontSizes.lg}",
+          padding: "12px",
+          fontSize: "14px",
           inlineSize:
             "min(24rem, max(0px, var(--available-width, calc(100vw - 2rem))))",
         },

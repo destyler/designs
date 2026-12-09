@@ -18,6 +18,7 @@ export function Tabs(props: TabsProps & { renderPanel?: (item: TabsItem) => JSX.
       onValueChange={event => { if (event.value !== null) props.onValueChange?.(event.value) }}>
       <Primitive.List class={resolveSlotClass(props.slotProps, 'list')} aria-label={props.label}>
         <For each={props.items}>{item => <Primitive.Trigger class={resolveSlotClass(props.slotProps, 'trigger')} value={item.value} disabled={item.disabled}>{item.label}</Primitive.Trigger>}</For>
+        <Primitive.Indicator class={resolveSlotClass(props.slotProps, 'indicator')} aria-hidden="true" />
       </Primitive.List>
       <For each={props.items}>{item => <Primitive.Content class={resolveSlotClass(props.slotProps, 'content')} value={item.value}>
         {props.renderPanel ? props.renderPanel(item) : item.content}

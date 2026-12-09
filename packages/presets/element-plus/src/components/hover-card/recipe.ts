@@ -43,12 +43,12 @@ export const hoverCardRecipe = {
       _reducedMotion: { animation: "none" },
       boxSizing: "border-box",
       fontFamily: "{fonts.body}",
-      overflowWrap: "anywhere",
+      overflowWrap: "break-word",
       zIndex: "{zIndex.modal}",
       transformOrigin: "var(--transform-origin,top)",
       gap: 0,
       maxInlineSize: "100%",
-      lineHeight: "20px",
+      lineHeight: 1.4,
       "&:not([hidden])": {
         display: "grid",
       },
@@ -63,10 +63,12 @@ export const hoverCardRecipe = {
       color: "foreground",
       fontWeight: "normal",
       fontSize: "16px",
+      lineHeight: 1,
+      marginBlockEnd: "12px",
     },
     description: {
-      fontSize: "md",
-      lineHeight: 1.5,
+      fontSize: "14px",
+      lineHeight: 1.4,
       color: "text",
       margin: 0,
     },
@@ -82,7 +84,7 @@ export const hoverCardRecipe = {
       },
       md: {
         content: {
-          padding: "10px",
+          padding: "12px",
           fontSize: "{fontSizes.md}",
           inlineSize: "min(16rem, calc(100vw - 24px))",
         },

@@ -96,7 +96,7 @@ export const floatingPanelRecipe = {
       bg: "popover",
       color: "text",
       boxShadow: "{shadows.overlay}",
-      padding: "12px",
+      padding: "16px",
     },
     header: {
       display: "flex",
@@ -109,8 +109,9 @@ export const floatingPanelRecipe = {
     },
     title: {
       margin: 0,
-      paddingBlock: "{spacing.xs}",
-      fontSize: "16px",
+      paddingBlock: 0,
+      fontSize: "18px",
+      lineHeight: "24px",
       color: "foreground",
       fontWeight: "normal",
     },

@@ -110,19 +110,12 @@ jobs:
         run: npm run test:system:browser
       - name: Verify native UnoCSS and Tailwind plugins
         run: npm run test:css-plugins && npm run test:css-plugins:browser
-      - name: Verify all 184 native catalog components with generated preset only
-        run: |
-          node scripts/test-system-catalog-browser.ts
-          node scripts/test-system-catalog-browser.ts --preset=element-plus
-          node scripts/test-element-plus-reference.ts
-      - name: Save Element Plus reference comparisons
-        if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: element-plus-reference-comparisons
-          path: artifacts/element-plus-reference/comparisons/
-          if-no-files-found: warn
-          retention-days: 7
+      - name: Verify all 184 native catalog components with generated Shadcn preset only
+        run: node scripts/test-system-catalog-browser.ts
+      - name: Preserve Shadcn native Popover geometry
+        run: node scripts/test-element-plus-overlays-reference.ts --shadcn-arrow-only
+      - name: Preserve Shadcn native Tabs appearance
+        run: node scripts/test-element-plus-tabs-motion.ts --shadcn-only
       - name: Verify internal React composition and packed public API
         run: node scripts/test-react-compound-browser.ts
       - name: Verify Vite, Webpack and Rspack integration builds and watch mode
@@ -141,6 +134,65 @@ jobs:
       - name: Verify packed consumer product theme isolation
         if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
         run: node scripts/test-ready-product-theme-browser.ts
+
+  element-plus:
+    name: Element Plus source, visual and motion comparisons
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out the proposed code
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Build generated System presets
+        run: npm run build:system
+      - name: Install Chromium
+        run: npx --no-install playwright install --with-deps --only-shell chromium
+      - name: Render all native families and check motion
+        id: element_catalog
+        run: node scripts/test-system-catalog-browser.ts --preset=element-plus
+      - name: Official baseline, Collapse and Dialog
+        if: ${{ !cancelled() && steps.element_catalog.outcome == 'success' }}
+        run: node scripts/test-element-plus-reference.ts
+      - name: Form controls and states
+        if: ${{ !cancelled() && steps.element_catalog.outcome == 'success' }}
+        run: node scripts/test-element-plus-forms-reference.ts
+      - name: Collections and menus
+        if: ${{ !cancelled() && steps.element_catalog.outcome == 'success' }}
+        run: node scripts/test-element-plus-collections-reference.ts
+      - name: Native Tabs indicator animation
+        if: ${{ !cancelled() && steps.element_catalog.outcome == 'success' }}
+        run: node scripts/test-element-plus-tabs-motion.ts
+      - name: Display and layout
+        if: ${{ !cancelled() && steps.element_catalog.outcome == 'success' }}
+        run: node scripts/test-element-plus-display-reference.ts
+      - name: Overlays and motion
+        if: ${{ !cancelled() && steps.element_catalog.outcome == 'success' }}
+        run: node scripts/test-element-plus-overlays-reference.ts
+      - name: Mapped controls and independent extensions
+        if: ${{ !cancelled() && steps.element_catalog.outcome == 'success' }}
+        run: node scripts/test-element-plus-extensions-reference.ts
+      - name: Four-framework visual evidence
+        if: ${{ !cancelled() && steps.element_catalog.outcome == 'success' }}
+        run: node scripts/test-element-plus-catalog-evidence.ts --strict
+      - name: Save Element Plus reference comparisons
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: element-plus-reference-comparisons
+          path: |
+            artifacts/element-plus-reference/comparisons/
+            artifacts/element-plus-reference/display-comparisons/
+          if-no-files-found: warn
+          retention-days: 7
 
   ui-packages:
     name: Four named UI package consumers

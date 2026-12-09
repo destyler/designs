@@ -38,7 +38,7 @@ export const selectRecipe = {
       outline: "none",
       font: "inherit",
       paddingInline: "11px",
-      transition: "box-shadow 200ms ease",
+      transition: "box-shadow 200ms cubic-bezier(.645,.045,.355,1)",
       _reducedMotion: { transition: "none" },
       "@media (hover: hover)": {
         _hover: {
@@ -114,15 +114,15 @@ export const selectRecipe = {
       color: "text",
     },
     indicator: {
-      transition: "transform 300ms",
+      transition: "transform 300ms ease",
       _reducedMotion: { transition: "none" },
       position: "relative",
       display: "inline-flex",
       alignItems: "center",
       justifyContent: "center",
       flexShrink: 0,
-      width: "16px",
-      height: "16px",
+      width: "14px",
+      height: "14px",
       fontSize: 0,
       lineHeight: 0,
       "& > span": {
@@ -131,8 +131,8 @@ export const selectRecipe = {
       "&::after": {
         content: '""',
         display: "block",
-        width: "16px",
-        height: "16px",
+        width: "14px",
+        height: "14px",
         backgroundColor: "currentColor",
         maskImage: iconMask("ArrowDown"),
         maskSize: "contain",
@@ -145,6 +145,59 @@ export const selectRecipe = {
       },
       color: "placeholder",
       opacity: 1,
+    },
+    // Kit Select's positioner owns collision geometry, while the scrollable
+    // listbox clips its children. Reserve the official 12px gutter here (Kit
+    // already supplies 4px) and render the non-interactive arrow outside it.
+    positioner: {
+      boxSizing: "border-box",
+      "&:has(> [data-placement^=bottom]:not([hidden]))": {
+        paddingBlockStart: "8px",
+        "&::before": {
+          content: '""',
+          position: "absolute",
+          boxSizing: "border-box",
+          width: "10px",
+          height: "10px",
+          insetBlockStart: "3px",
+          left: "calc(50% - 5px)",
+          transform: "rotate(45deg)",
+          bg: "popover",
+          borderTop: "1px solid {colors.hairline}",
+          borderLeft: "1px solid {colors.hairline}",
+          borderTopLeftRadius: "2px",
+          pointerEvents: "none",
+          zIndex: 1,
+        },
+      },
+      "&:has(> [data-placement^=top]:not([hidden]))": {
+        paddingBlockEnd: "8px",
+        "&::before": {
+          content: '""',
+          position: "absolute",
+          boxSizing: "border-box",
+          width: "10px",
+          height: "10px",
+          insetBlockEnd: "3px",
+          left: "calc(50% - 5px)",
+          transform: "rotate(45deg)",
+          bg: "popover",
+          borderBottom: "1px solid {colors.hairline}",
+          borderRight: "1px solid {colors.hairline}",
+          borderBottomRightRadius: "2px",
+          pointerEvents: "none",
+          zIndex: 1,
+        },
+      },
+      "&:has(> [data-state=open]:not([hidden]))::before": {
+        animation: "rd-element-fade-in 300ms cubic-bezier(.23,1,.32,1)",
+        _reducedMotion: { animation: "none" },
+      },
+      "&:has(> [data-state=closed]:not([hidden]))::before": {
+        animation:
+          "rd-element-fade-out 300ms cubic-bezier(.23,1,.32,1) forwards",
+        _reducedMotion: { animation: "none" },
+      },
     },
     content: {
       "&[data-state=open]": {
@@ -161,7 +214,8 @@ export const selectRecipe = {
       transformOrigin: "var(--transform-origin,top)",
       boxSizing: "border-box",
       minWidth: "var(--reference-width)",
-      maxHeight: "274px",
+      maxHeight:
+        "max(0px, min(274px, calc(var(--available-height, 282px) - 8px)))",
       overflowX: "hidden",
       overflowY: "auto",
       overscrollBehavior: "contain",
@@ -177,6 +231,10 @@ export const selectRecipe = {
     item: {
       display: "flex",
       alignItems: "center",
+      position: "relative",
+      whiteSpace: "nowrap",
+      overflow: "hidden",
+      textOverflow: "ellipsis",
       height: "34px",
       minHeight: "34px",
       padding: "0 32px 0 20px",
@@ -196,35 +254,12 @@ export const selectRecipe = {
       _disabled: {
         color: "placeholder",
         cursor: "not-allowed",
+        bg: "transparent",
       },
     },
-    itemIndicator: {
-      position: "absolute",
-      insetInlineEnd: "8px",
-      top: "50%",
-      transform: "translateY(-50%)",
-      width: "16px",
-      height: "16px",
-      display: "grid",
-      placeItems: "center",
-      fontSize: 0,
-      lineHeight: 0,
-      "& > span": {
-        display: "none",
-      },
-      "&::after": {
-        content: '""',
-        display: "block",
-        width: "16px",
-        height: "16px",
-        backgroundColor: "currentColor",
-        maskImage: iconMask("Check"),
-        maskSize: "contain",
-        maskRepeat: "no-repeat",
-        maskPosition: "center",
-      },
-      color: "primary",
-    },
+    itemText: { minWidth: 0, overflow: "hidden", textOverflow: "ellipsis" },
+    // Element Plus only renders a check icon for multiple selection; Ready Select is single-select.
+    itemIndicator: { display: "none" },
     description: {
       margin: 0,
       textAlign: "center",
@@ -237,8 +272,9 @@ export const selectRecipe = {
     },
     empty: {
       margin: 0,
-      fontSize: "sm",
-      lineHeight: 1.5,
+      textAlign: "center",
+      padding: "10px 0",
+      fontSize: "md",
       color: "secondary",
     },
     error: {

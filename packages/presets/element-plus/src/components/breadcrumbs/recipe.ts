@@ -8,6 +8,7 @@ export const breadcrumbsRecipe = {
       minInlineSize: 0,
       fontFamily: "{fonts.body}",
       color: "foreground",
+      lineHeight: 1,
     },
     list: {
       display: "flex",
@@ -16,19 +17,16 @@ export const breadcrumbsRecipe = {
       listStyle: "none",
       margin: 0,
       padding: 0,
-      gap: "9px",
-      "@media (min-width: 640px)": {
-        gap: "6px",
-      },
+      gap: 0,
     },
     item: {
       display: "inline-flex",
       minInlineSize: 0,
       alignItems: "center",
-      gap: "4px",
+      gap: 0,
     },
     link: {
-      transition: "color 300ms cubic-bezier(.645,.045,.355,1)",
+      transition: "color 200ms cubic-bezier(.645,.045,.355,1)",
       _reducedMotion: { transition: "none" },
       overflowWrap: "anywhere",
       color: "foreground",
@@ -42,11 +40,14 @@ export const breadcrumbsRecipe = {
       "&[data-current=page], &[aria-current=page]": {
         color: "text",
         fontWeight: "normal",
+        cursor: "text",
+        _hover: { color: "text" },
       },
     },
     separator: {
       color: "placeholder",
       fontWeight: "bold",
+      margin: "0 9px",
     },
   },
   variants: {

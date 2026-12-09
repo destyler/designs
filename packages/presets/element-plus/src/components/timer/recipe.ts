@@ -15,7 +15,7 @@ export const timerRecipe = {
       maxInlineSize: "100%",
       fontVariantNumeric: "tabular-nums",
       overflowWrap: "anywhere",
-      fontWeight: "medium",
+      fontWeight: "normal",
       color: "foreground",
     },
     control: {
@@ -138,7 +138,7 @@ export const timerRecipe = {
     size: {
       sm: {
         area: {
-          fontSize: "1rem",
+          fontSize: "16px",
         },
         actionTrigger: {
           minBlockSize: "{sizes.control.sm}",
@@ -157,7 +157,7 @@ export const timerRecipe = {
       },
       md: {
         area: {
-          fontSize: "1.25rem",
+          fontSize: "20px",
         },
         actionTrigger: {
           minBlockSize: "{sizes.control.md}",
@@ -176,7 +176,7 @@ export const timerRecipe = {
       },
       lg: {
         area: {
-          fontSize: "1.5rem",
+          fontSize: "24px",
         },
         actionTrigger: {
           minBlockSize: "{sizes.control.lg}",

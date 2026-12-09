@@ -5,7 +5,7 @@ export const avatarGroupRecipe = {
   slots: ["root", "count"],
   base: {
     root: {
-      display: "flex",
+      display: "inline-flex",
       alignItems: "center",
       fontFamily: "{fonts.body}",
       color: "foreground",
@@ -20,7 +20,7 @@ export const avatarGroupRecipe = {
       fontSize: "md",
       bg: "disabledText",
       color: "white",
-      border: "1px solid {colors.hairline}",
+      border: "1px solid {colors.borderExtraLight}",
       borderRadius: "50%",
       boxShadow: "none",
     },

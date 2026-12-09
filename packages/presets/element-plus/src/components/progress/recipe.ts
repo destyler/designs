@@ -27,7 +27,7 @@ export const progressRecipe = {
     track: {
       position: "relative",
       width: "100%",
-      overflow: "hidden auto",
+      overflow: "hidden",
       boxSizing: "border-box",
       display: "flex",
       alignItems: "center",
@@ -39,10 +39,13 @@ export const progressRecipe = {
       height: "100%",
       _indeterminate: {
         width: "33.33%",
+        position: "absolute",
+        animation: "rd-element-progress-indeterminate 3s infinite",
+        _reducedMotion: { animation: "none", left: 0 },
       },
       bg: "primary",
       borderRadius: "100px",
-      transition: "width 600ms",
+      transition: "width 600ms ease",
       _reducedMotion: { transition: "none" },
     },
   },

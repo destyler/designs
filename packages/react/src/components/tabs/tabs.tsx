@@ -23,6 +23,7 @@ export function Tabs({
       onValueChange={event => { if (event.value !== null) onValueChange?.(event.value) }}>
       <Primitive.List className={resolveSlotClass(slotProps, 'list')} aria-label={label}>
         {items.map(item => <Primitive.Trigger className={resolveSlotClass(slotProps, 'trigger')} key={item.value} value={item.value} disabled={item.disabled}>{item.label}</Primitive.Trigger>)}
+        <Primitive.Indicator className={resolveSlotClass(slotProps, 'indicator')} aria-hidden="true" />
       </Primitive.List>
       {items.map(item => <Primitive.Content className={resolveSlotClass(slotProps, 'content')} key={item.value} value={item.value}>
         {renderPanel ? renderPanel(item) : item.content}

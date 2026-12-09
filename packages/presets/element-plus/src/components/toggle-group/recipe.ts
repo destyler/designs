@@ -1,122 +1,86 @@
 import type { Recipe } from "@destyler-ui/system"
 
-/** Theme Chalk: segmented.scss, button-group.scss. */
+/** Theme Chalk segmented.scss geometry, adapted for multiple independent selections. */
 export const toggleGroupRecipe = {
   slots: ["root", "item"],
   base: {
     root: {
-      display: "flex",
+      display: "inline-flex",
       flexWrap: "wrap",
-      gap: "2px",
-      alignItems: "center",
+      alignItems: "stretch",
       minWidth: 0,
+      maxWidth: "100%",
+      boxSizing: "border-box",
+      minHeight: "32px",
       width: "fit-content",
-      '&[data-orientation="vertical"]': {
-        flexDirection: "column",
-      },
       fontFamily: "{fonts.body}",
-      color: "foreground",
+      color: "text",
       bg: "mutedSurface",
       borderRadius: "{radii.md}",
       padding: "2px",
+      '&[data-orientation="vertical"]': {
+        flexDirection: "column",
+      },
     },
     item: {
-      transition: "background-color 300ms, border-color 300ms, color 300ms",
-      _reducedMotion: { transition: "none" },
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      flex: "1 1 auto",
       boxSizing: "border-box",
       minWidth: 0,
-      maxWidth: "100%",
-      px: "md",
-      _disabled: {
-        cursor: "not-allowed",
-        color: "disabledText",
-        bg: "disabledBg",
-        borderColor: "disabledBorder",
-      },
-      display: "inline-flex",
-      justifyContent: "center",
-      alignItems: "center",
-      cursor: "pointer",
-      overflowWrap: "anywhere",
-      flexShrink: 0,
-      paddingInline: "8px",
-      lineHeight: 1,
-      "&:focus-visible": {
-        zIndex: 10,
-      },
-      gap: "6px",
-      height: "{sizes.control.md}",
-      border: "1px solid {colors.input}",
-      borderRadius: "{radii.md}",
-      bg: "controlSurface",
-      color: "text",
+      border: 0,
+      borderRadius: "2px",
+      padding: "0 11px",
+      minHeight: "28px",
       fontFamily: "{fonts.body}",
-      fontWeight: "medium",
       fontSize: "md",
-      padding: "8px 15px",
-      whiteSpace: "nowrap",
-      boxShadow: "none",
+      fontWeight: "normal",
+      lineHeight: "normal",
+      color: "text",
+      bg: "transparent",
+      cursor: "pointer",
       outline: "none",
-      "@media (hover: hover)": {
-        _hover: {
-          bg: "primarySoft",
-          borderColor: "primaryBorder",
-          color: "primary",
+      transition: "background-color 300ms, color 300ms",
+      _reducedMotion: { transition: "none" },
+      '&:not([data-disabled]):not([disabled]):not([data-state="on"]):not([aria-pressed=true])':
+        {
+          _hover: { bg: "fillDark", color: "foreground" },
+          _active: { bg: "fillDarker" },
         },
-      },
-      _active: {
-        bg: "primarySoft",
-        borderColor: "primary",
-        color: "primary",
-      },
       _focusVisible: {
-        outline: "2px solid {colors.primaryLight5}",
+        zIndex: 10,
+        outline: "2px solid {colors.primary}",
         outlineOffset: "1px",
-        _forcedColors: {
-          outline: "2px solid Highlight",
-        },
+        _forcedColors: { outline: "2px solid Highlight" },
       },
-      _pressed: {
+      _disabled: { cursor: "not-allowed", color: "placeholder" },
+      '&:is([data-state="on"],[aria-pressed=true],[data-selected])': {
         bg: "primary",
-        borderColor: "primary",
         color: "onPrimary",
+        _disabled: { bg: "primaryLight5", color: "onPrimary" },
       },
-      _selected: {
-        bg: "primary",
-        borderColor: "primary",
-        color: "onPrimary",
-      },
+      '&[data-orientation="vertical"]': { padding: "11px" },
     },
   },
   variants: {
     size: {
       sm: {
+        root: { minHeight: "24px", borderRadius: "{radii.sm}" },
         item: {
-          minHeight: "{sizes.control.sm}",
-          fontSize: "sm",
-          height: "{sizes.control.sm}",
-          paddingInline: "11px",
-        },
-      },
-      md: {
-        item: {
-          minHeight: "{sizes.control.md}",
+          minHeight: "20px",
           fontSize: "md",
-          height: "{sizes.control.md}",
-          paddingInline: "15px",
+          borderRadius: "1px",
+          padding: "0 7px",
+          '&[data-orientation="vertical"]': { padding: "7px" },
         },
       },
+      md: {},
       lg: {
-        item: {
-          minHeight: "{sizes.control.lg}",
-          fontSize: "md",
-          height: "{sizes.control.lg}",
-          paddingInline: "19px",
-        },
+        root: { minHeight: "40px" },
+        item: { minHeight: "36px", fontSize: "lg" },
       },
     },
   },
-  defaultVariants: {
-    size: "md",
-  },
+  defaultVariants: { size: "md" },
 } satisfies Recipe

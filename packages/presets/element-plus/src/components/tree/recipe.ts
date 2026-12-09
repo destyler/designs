@@ -37,6 +37,8 @@ export const treeRecipe = {
       },
     },
     tree: {
+      bg: "controlSurface",
+      fontSize: "md",
       listStyle: "none",
       margin: 0,
       padding: 0,
@@ -48,9 +50,10 @@ export const treeRecipe = {
       boxSizing: "border-box",
       display: "flex",
       alignItems: "center",
-      gap: "6px",
+      gap: 0,
       minHeight: "26px",
-      paddingBlock: "{spacing.1}",
+      height: "26px",
+      cursor: "pointer",
       overflowWrap: "anywhere",
       _disabled: {
         color: "disabledText",
@@ -58,20 +61,21 @@ export const treeRecipe = {
       },
       bg: "transparent",
       color: "text",
-      padding: "0 8px",
+      padding: 0,
+      paddingInlineStart: "calc((var(--depth,1) - 1) * 18px)",
       borderRadius: 0,
-      _selected: {
+      _selected: { bg: "primarySoft" },
+      "&:is([data-selected],[aria-selected=true]):is(:hover,:focus-visible)": {
         bg: "primarySoft",
-        color: "primary",
       },
       "@media (hover: hover)": {
         _hover: {
-          bg: "mutedSurface",
+          bg: "highlight",
         },
       },
       _focusVisible: {
-        outline: "2px solid {colors.primaryLight5}",
-        outlineOffset: "1px",
+        bg: "highlight",
+        "&:is([data-selected],[aria-selected=true])": { bg: "primarySoft" },
         _forcedColors: {
           outline: "2px solid Highlight",
         },
@@ -81,8 +85,12 @@ export const treeRecipe = {
       display: "grid",
       placeItems: "center",
       flexShrink: 0,
-      minInlineSize: "20px",
-      minBlockSize: "28px",
+      width: "24px",
+      height: "24px",
+      boxSizing: "border-box",
+      border: 0,
+      padding: "6px",
+      bg: "transparent",
       cursor: "pointer",
       color: "placeholder",
     },
@@ -93,6 +101,19 @@ export const treeRecipe = {
         transform: "rotate(90deg)",
       },
       color: "placeholder",
+      width: "12px",
+      height: "12px",
+      fontSize: 0,
+      display: "grid",
+      placeItems: "center",
+      "&::after": {
+        content: '""',
+        display: "block",
+        width: "12px",
+        height: "12px",
+        bg: "currentColor",
+        clipPath: "polygon(37.5% 18.75%, 75% 50%, 37.5% 81.25%)",
+      },
     },
     branchText: {
       minWidth: 0,
@@ -101,37 +122,49 @@ export const treeRecipe = {
     branchContent: {
       listStyle: "none",
       marginBlock: 0,
-      paddingInlineStart: "14px",
+      paddingInlineStart: 0,
+      // Kit already delegates branch visibility/presence to the Collapsible primitive.
+      "&[data-state=open]": {
+        animation: "rd-element-collapse-in 300ms ease-in-out",
+        _reducedMotion: { animation: "none" },
+      },
+      "&[data-state=closed]:not([hidden])": {
+        animation: "rd-element-collapse-out 300ms ease-in-out",
+        _reducedMotion: { animation: "none" },
+      },
+      _reducedMotion: { animation: "none" },
+      overflow: "hidden",
     },
     item: {
       boxSizing: "border-box",
       display: "flex",
       alignItems: "center",
-      gap: "6px",
+      gap: 0,
       minHeight: "26px",
-      paddingBlock: "{spacing.1}",
+      height: "26px",
+      cursor: "pointer",
       overflowWrap: "anywhere",
       _disabled: {
         color: "disabledText",
         cursor: "not-allowed",
       },
-      paddingInlineStart: "26px",
       bg: "transparent",
       color: "text",
-      padding: "0 8px",
+      padding: 0,
+      paddingInlineStart: "calc(24px + (var(--depth,1) - 1) * 18px)",
       borderRadius: 0,
-      _selected: {
+      _selected: { bg: "primarySoft" },
+      "&:is([data-selected],[aria-selected=true]):is(:hover,:focus-visible)": {
         bg: "primarySoft",
-        color: "primary",
       },
       "@media (hover: hover)": {
         _hover: {
-          bg: "mutedSurface",
+          bg: "highlight",
         },
       },
       _focusVisible: {
-        outline: "2px solid {colors.primaryLight5}",
-        outlineOffset: "1px",
+        bg: "highlight",
+        "&:is([data-selected],[aria-selected=true])": { bg: "primarySoft" },
         _forcedColors: {
           outline: "2px solid Highlight",
         },
@@ -141,41 +174,14 @@ export const treeRecipe = {
       minWidth: 0,
       overflowWrap: "anywhere",
     },
-    itemIndicator: {
-      marginInlineStart: "auto",
-      marginInlineEnd: "6px",
-      color: "primary",
-    },
+    // Ready selection is single; ElTree current-node styling is a row highlight, not a trailing tick.
+    itemIndicator: { display: "none" },
   },
   variants: {
     size: {
-      sm: {
-        root: {
-          fontSize: "{fontSizes.sm}",
-        },
-        item: {
-          minHeight: "{sizes.control.sm}",
-        },
-        branchControl: {
-          minHeight: "{sizes.control.sm}",
-        },
-      },
-      md: {
-        root: {
-          fontSize: "{fontSizes.md}",
-        },
-      },
-      lg: {
-        root: {
-          fontSize: "{fontSizes.lg}",
-        },
-        item: {
-          minHeight: "{sizes.control.lg}",
-        },
-        branchControl: {
-          minHeight: "{sizes.control.lg}",
-        },
-      },
+      sm: { root: { fontSize: "sm" } },
+      md: {},
+      lg: { root: { fontSize: "lg" } },
     },
   },
   defaultVariants: {

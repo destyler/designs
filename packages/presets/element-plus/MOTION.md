@@ -16,25 +16,26 @@ interaction semantics.
 | Carousel | Native movement; arrows and indicators transition. |
 | Checkbox, RadioGroup | Control state color/border feedback; checkbox indicator. |
 | Clipboard, Edit, Dynamic | Input focus and button feedback, matching mapped input/button/tag styles. |
-| ColorPicker, Field, NumberInput, OTPInput | Input focus; number step button feedback. |
+| ColorPicker, Field, NumberInput | Input focus; number step button feedback. |
+| OTPInput | Immediate input outline, matching source (no authored transition). |
 | Collapse, Collapsible | Height animation using Kit's measured height; trigger/indicator feedback. |
 | Combobox, Select, Menu | Dropdown zoom/fade; input/trigger feedback. |
 | Dialog | Overlay fade and vertical dialog entrance/exit. |
 | FloatingPanel | Overlay fade and button feedback; no delayed drag. |
 | HoverCard, Popover, Tooltip | Overlay fade and trigger feedback. |
 | FileUpload | File row/name and action feedback. |
-| NavigationMenu | Menu item state and overlay fade. |
-| Progress | Range-width transition. |
+| NavigationMenu | Menu item state and overlay zoom/fade, as in Theme Chalk. |
+| Progress | Range-width transition and 3s indeterminate motion. |
 | ScrollArea | Scrollbar thumb color/opacity. |
 | Signature, Timer | Button feedback; drawing and elapsed time remain immediate. |
 | Slider | Thumb feedback; direct pointer tracking. |
 | Steps | Current step and navigation feedback. |
 | Switch | Track colors and thumb movement. |
-| Tabs | Trigger colors; native panel visibility stays immediate. |
+| Tabs | Native measured active bar, 300ms cubic-bezier transition; panel visibility immediate. |
 | Toast | Notification entry, visible dismissal fade, and stack geometry transitions. |
 | Toggle, ToggleGroup | Selected/hover state color/border feedback. |
 | Tour | Button feedback and visible native-modal entrance/exit fade. |
-| Tree | Branch disclosure indicator. |
+| Tree | Branch disclosure indicator and measured height enter/exit. |
 
 Not all upstream components share Destyler's anatomy. The tables distinguish
 static and direct-manipulation interactions from actual animated states; they do

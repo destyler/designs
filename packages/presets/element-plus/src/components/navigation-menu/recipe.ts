@@ -1,7 +1,7 @@
 import type { Recipe } from "@destyler-ui/system"
 import { iconMask } from "../../shared/icons"
 
-/** Theme Chalk: menu.scss, sub-menu.scss. */
+/** Theme Chalk: menu.scss (horizontal menu adaptation). */
 export const navigationMenuRecipe = {
   slots: ["root", "list", "item", "trigger", "content", "panelLinks", "link"],
   base: {
@@ -18,11 +18,15 @@ export const navigationMenuRecipe = {
       listStyle: "none",
       padding: 0,
       margin: 0,
-      justifyContent: "center",
-      borderBottom: "1px solid {colors.hairline}",
+      justifyContent: "flex-start",
+      borderBottom: "1px solid {colors.input}",
     },
     item: {
       position: "relative",
+      "&:has([aria-current=page]) > [data-part=trigger]": {
+        color: "primary",
+        borderBottomColor: "{colors.primary}",
+      },
       minInlineSize: 0,
       maxInlineSize: "100%",
     },
@@ -33,7 +37,7 @@ export const navigationMenuRecipe = {
       display: "inline-flex",
       alignItems: "center",
       justifyContent: "center",
-      minHeight: "calc({sizes.control.md} + 4px)",
+      minHeight: "59px",
       paddingInline: "{spacing.3}",
       cursor: "pointer",
       overflowWrap: "anywhere",
@@ -56,6 +60,8 @@ export const navigationMenuRecipe = {
       "& > span[aria-hidden=true]": {
         fontSize: 0,
         lineHeight: 0,
+        transition: "transform 300ms",
+        _reducedMotion: { transition: "none" },
         width: "12px",
         height: "12px",
         display: "grid",
@@ -72,25 +78,26 @@ export const navigationMenuRecipe = {
           maskPosition: "center",
         },
       },
-      height: "56px",
+      height: "59px",
       border: 0,
+      borderBottom: "2px solid transparent",
       borderRadius: 0,
       bg: "transparent",
-      color: "text",
+      color: "foreground",
       fontFamily: "{fonts.body}",
-      fontWeight: "medium",
+      fontWeight: "normal",
       fontSize: "md",
       whiteSpace: "nowrap",
       boxShadow: "none",
       outline: "none",
       "@media (hover: hover)": {
         _hover: {
-          bg: "primarySoft",
+          bg: "controlSurface",
           color: "primary",
         },
       },
       _active: {
-        bg: "primarySoft",
+        bg: "controlSurface",
         borderColor: "primary",
         color: "primary",
       },
@@ -101,10 +108,7 @@ export const navigationMenuRecipe = {
           outline: "2px solid Highlight",
         },
       },
-      _open: {
-        color: "primary",
-        borderBottom: "2px solid {colors.primary}",
-      },
+      _open: { color: "primary" },
     },
     link: {
       transition: "border-color 300ms, background-color 300ms, color 300ms",
@@ -126,15 +130,17 @@ export const navigationMenuRecipe = {
       maxInlineSize: "100%",
       lineHeight: 1,
       textAlign: "start",
+      textDecoration: "none",
       padding: "0 20px",
       gap: "6px",
-      height: "56px",
+      height: "59px",
       border: 0,
+      borderBottom: "2px solid transparent",
       borderRadius: 0,
       bg: "transparent",
-      color: "text",
+      color: "foreground",
       fontFamily: "{fonts.body}",
-      fontWeight: "medium",
+      fontWeight: "normal",
       fontSize: "md",
       whiteSpace: "nowrap",
       boxShadow: "none",
@@ -157,26 +163,28 @@ export const navigationMenuRecipe = {
           outline: "2px solid Highlight",
         },
       },
-      _open: {
+      "&[aria-current=page]": {
         color: "primary",
-        borderBottom: "2px solid {colors.primary}",
+        borderBottomColor: "{colors.primary}",
       },
     },
     content: {
       "&[data-state=open]": {
-        animation: "rd-element-fade-in 300ms cubic-bezier(.55,0,.1,1)",
+        animation: "rd-element-zoom-in 300ms cubic-bezier(.23,1,.32,1)",
         _reducedMotion: { animation: "none" },
       },
       "&[data-state=closed]:not([hidden])": {
-        animation: "rd-element-fade-out 300ms cubic-bezier(.55,0,.1,1)",
+        animation: "rd-element-zoom-out 300ms cubic-bezier(.23,1,.32,1)",
         _reducedMotion: { animation: "none" },
       },
       padding: "5px 0",
       marginBlockStart: "8px",
       position: "absolute",
+      transformOrigin: "top",
       insetBlockStart: "100%",
       insetInlineStart: 0,
       width: "max-content",
+      minInlineSize: "200px",
       maxInlineSize: "min(24rem,calc(100vw - 24px))",
       zIndex: "{zIndex.modal}",
       boxSizing: "border-box",
@@ -198,56 +206,21 @@ export const navigationMenuRecipe = {
       flexDirection: "column",
       "& a": {
         display: "flex",
+        justifyContent: "flex-start",
+        minHeight: "36px",
+        height: "36px",
+        lineHeight: "36px",
+        padding: "0 10px",
+        borderBottom: 0,
+        textDecoration: "none",
       },
     },
   },
   variants: {
     size: {
-      sm: {
-        root: {
-          fontSize: "{fontSizes.sm}",
-        },
-        trigger: {
-          minHeight: "56px",
-          height: "56px",
-          padding: "0 20px",
-        },
-        link: {
-          minHeight: "56px",
-          height: "56px",
-          padding: "0 20px",
-        },
-      },
-      md: {
-        root: {
-          fontSize: "{fontSizes.md}",
-        },
-        trigger: {
-          height: "56px",
-          minHeight: "56px",
-          padding: "0 20px",
-        },
-        link: {
-          height: "56px",
-          minHeight: "56px",
-          padding: "0 20px",
-        },
-      },
-      lg: {
-        root: {
-          fontSize: "{fontSizes.lg}",
-        },
-        trigger: {
-          minHeight: "56px",
-          height: "56px",
-          padding: "0 20px",
-        },
-        link: {
-          minHeight: "56px",
-          height: "56px",
-          padding: "0 20px",
-        },
-      },
+      sm: {},
+      md: {},
+      lg: {},
     },
   },
   defaultVariants: {

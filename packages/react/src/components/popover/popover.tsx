@@ -25,6 +25,9 @@ export function Popover({ trigger, title, description, closeLabel, open, default
           <div className={resolveSlotClass(slotProps, 'body', 'rd-popover-body')}>{children}</div>
           <Primitive.CloseTrigger className={resolveSlotClass(slotProps, 'closeTrigger', 'rd-button')} aria-label={text.closeLabel}>{text.closeLabel}</Primitive.CloseTrigger>
         </Primitive.Content>
+        <Primitive.Arrow className={resolveSlotClass(slotProps, 'arrow')} aria-hidden="true">
+          <Primitive.ArrowTip className={resolveSlotClass(slotProps, 'arrowTip')} />
+        </Primitive.Arrow>
       </Primitive.Positioner>
     </Primitive.Root>
   </div>

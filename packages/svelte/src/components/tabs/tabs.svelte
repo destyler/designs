@@ -22,6 +22,7 @@ import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref.js'
       {#each items as item (item.value)}
         <Primitive.Trigger class={resolveSlotClass(slotProps, 'trigger')} value={item.value} disabled={item.disabled}>{item.label}</Primitive.Trigger>
       {/each}
+      <Primitive.Indicator class={resolveSlotClass(slotProps, 'indicator')} aria-hidden="true" />
     </Primitive.List>
     {#each items as item (item.value)}
       <Primitive.Content class={resolveSlotClass(slotProps, 'content')} value={item.value}>

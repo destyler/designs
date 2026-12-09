@@ -259,7 +259,7 @@ export type DynamicSlot =
   | "hint"
   | "error"
 
-export type TabsSlot = "root" | "list" | "trigger" | "content"
+export type TabsSlot = "root" | "list" | "trigger" | "content" | "indicator"
 export type PaginationSlot =
   | "root"
   | "prevTrigger"
@@ -362,6 +362,8 @@ export type PopoverSlot =
   | "trigger"
   | "positioner"
   | "content"
+  | "arrow"
+  | "arrowTip"
   | "title"
   | "description"
   | "closeTrigger"

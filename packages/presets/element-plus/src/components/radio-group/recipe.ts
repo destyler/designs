@@ -25,7 +25,7 @@ export const radioGroupRecipe = {
     items: {
       display: "flex",
       flexWrap: "wrap",
-      gap: "8px",
+      gap: 0,
     },
     item: {
       position: "relative",
@@ -34,57 +34,60 @@ export const radioGroupRecipe = {
       gap: "8px",
       minWidth: 0,
       cursor: "pointer",
-      _disabled: {
-        opacity: "disabled",
-        cursor: "not-allowed",
-      },
+      userSelect: "none",
+      _disabled: { cursor: "not-allowed" },
       color: "text",
       fontWeight: "medium",
       _radioFocus: {
-        outline: "2px solid {colors.primaryLight5}",
+        outline: "2px solid {colors.primary}",
         outlineOffset: "1px",
         _forcedColors: {
           outline: "2px solid Highlight",
         },
       },
-      "&:has([data-part=item-control][data-state=checked]) [data-part=item-text]":
-        {
-          color: "primary",
-        },
     },
     itemControl: {
       boxSizing: "border-box",
-      display: "grid",
-      placeItems: "center",
+      display: "inline-block",
       flex: "none",
       border: "1px solid {colors.input}",
+      borderRadius: "100%",
+      position: "relative",
       bg: "controlSurface",
       color: "onPrimary",
       boxShadow: "none",
       outline: "none",
-      transition: "border-color 250ms,background-color 250ms",
+      transition: "all 300ms",
       _reducedMotion: { transition: "none" },
+      "&::after": {
+        content: '""',
+        position: "absolute",
+        left: "50%",
+        top: "50%",
+        width: "4px",
+        height: "4px",
+        borderRadius: "100%",
+        bg: "currentColor",
+        transform: "translate(-50%,-50%) scale(0)",
+        transition: "transform 150ms ease-in",
+        _reducedMotion: { transition: "none" },
+      },
       "@media (hover: hover)": {
-        _hover: {
-          borderColor: "primary",
-        },
+        "&:hover:not([data-disabled])": { borderColor: "primary" },
+      },
+      "&[data-focus]:not([data-disabled])": {
+        borderColor: "primary",
       },
       _checked: {
         bg: "primary",
         borderColor: "primary",
-        "&::after": {
-          content: '""',
-          display: "block",
-          width: "4px",
-          height: "4px",
-          borderRadius: "100%",
-          bg: "white",
-        },
+        "&::after": { transform: "translate(-50%,-50%) scale(1)" },
       },
       _disabled: {
         bg: "disabledBg",
-        borderColor: "input",
+        borderColor: "disabledBorder",
         color: "placeholder",
+        _checked: { bg: "disabledBg", borderColor: "disabledBorder" },
       },
       _forcedColors: {
         borderColor: "CanvasText",
@@ -93,12 +96,15 @@ export const radioGroupRecipe = {
           color: "HighlightText",
         },
       },
-      borderRadius: "100%",
-      position: "relative",
     },
     itemText: {
       overflowWrap: "anywhere",
-      lineHeight: 1,
+      lineHeight: "normal",
+      _checked: { color: "primary" },
+      _disabled: {
+        color: "placeholder",
+        _checked: { color: "placeholder" },
+      },
     },
   },
   variants: {
@@ -142,7 +148,7 @@ export const radioGroupRecipe = {
           height: "{sizes.indicator.lg}",
         },
         itemText: {
-          fontSize: "lg",
+          fontSize: "md",
         },
       },
     },
@@ -151,6 +157,7 @@ export const radioGroupRecipe = {
         items: {
           flexDirection: "row",
           alignItems: "center",
+          columnGap: "30px",
         },
       },
       vertical: {

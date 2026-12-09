@@ -31,8 +31,7 @@ export const sliderRecipe = {
       justifyContent: "center",
       cursor: "pointer",
       _disabled: {
-        opacity: "disabled",
-        cursor: "not-allowed",
+        cursor: "default",
       },
     },
     track: {
@@ -41,11 +40,12 @@ export const sliderRecipe = {
     },
     range: {
       bg: "primary",
-      borderRadius: "3px",
+      borderRadius: "3px 0 0 3px",
+      _disabled: { bg: "placeholder" },
     },
     thumb: {
       transition:
-        "transform 200ms cubic-bezier(.645,.045,.355,1), box-shadow 200ms",
+        "scale 200ms ease, border-color 200ms ease, background-color 200ms ease",
       _reducedMotion: { transition: "none" },
       boxSizing: "border-box",
       width: "var(--rd-slider-thumb)",
@@ -53,17 +53,20 @@ export const sliderRecipe = {
       cursor: "grab",
       _dragging: {
         cursor: "grabbing",
+        scale: "1.2",
       },
       _disabled: {
         borderColor: "placeholder",
+        cursor: "not-allowed",
+        scale: "1",
       },
       border: "2px solid {colors.primary}",
       bg: "white",
       borderRadius: "50%",
       boxShadow: "none",
       "@media (hover: hover)": {
-        _hover: {
-          scale: "1.1",
+        "&:hover:not([data-disabled])": {
+          scale: "1.2",
         },
       },
       _focusVisible: {
@@ -81,6 +84,7 @@ export const sliderRecipe = {
         root: {
           "--rd-slider-thumb": "20px",
           "--rd-slider-track": "6px",
+          "--rd-slider-control": "{sizes.control.sm}",
         },
         label: {
           fontSize: "sm",
@@ -90,6 +94,7 @@ export const sliderRecipe = {
         root: {
           "--rd-slider-thumb": "20px",
           "--rd-slider-track": "6px",
+          "--rd-slider-control": "{sizes.control.md}",
         },
         label: {
           fontSize: "md",
@@ -99,6 +104,7 @@ export const sliderRecipe = {
         root: {
           "--rd-slider-thumb": "20px",
           "--rd-slider-track": "6px",
+          "--rd-slider-control": "{sizes.control.lg}",
         },
         label: {
           fontSize: "lg",
@@ -108,7 +114,7 @@ export const sliderRecipe = {
     orientation: {
       horizontal: {
         control: {
-          minHeight: "32px",
+          minHeight: "var(--rd-slider-control)",
           width: "100%",
         },
         track: {
@@ -137,6 +143,7 @@ export const sliderRecipe = {
         },
         range: {
           width: "var(--rd-slider-track)",
+          borderRadius: "0 0 3px 3px",
           insetInlineStart: "calc(50% - var(--rd-slider-track) / 2)",
         },
         thumb: {

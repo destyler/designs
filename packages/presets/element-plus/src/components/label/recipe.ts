@@ -10,7 +10,7 @@ export const labelRecipe = {
       gap: "sm",
       userSelect: "none",
       fontFamily: "{fonts.body}",
-      lineHeight: 1,
+      lineHeight: "22px",
       color: "text",
       fontWeight: "normal",
     },
@@ -29,7 +29,7 @@ export const labelRecipe = {
       },
       lg: {
         root: {
-          fontSize: "lg",
+          fontSize: "md",
         },
       },
     },

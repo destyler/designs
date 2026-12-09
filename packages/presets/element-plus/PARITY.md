@@ -1,0 +1,106 @@
+# Element Plus visual acceptance
+
+Reference: genuine Element Plus 2.14.9 npm archive pinned by `UPSTREAM.json`.
+The tests render the official Vue components alongside the real Ready catalog,
+rather than comparing two authored CSS mocks.
+
+## What counts as evidence
+
+- The reference and Ready use matching content, state, size, viewport and color
+  scheme wherever their public APIs permit it.
+- Compare actual client rectangles, text sizes, colors, borders, padding, focus,
+  selected and disabled states. Save screenshots and measured results.
+- For animated controls, record intermediate visible frames and final state
+  (including close), not merely the existence of a CSS keyframe.
+- React, Vue, Svelte and Solid use their native components; the catalog evidence
+  also reports cross-framework geometry differences.
+- Source-mapped behavior is not a promise that the Kit API, DOM or all possible
+  states are identical. Extensions with no direct official component are judged
+  on the same design vocabulary and native behavior, not fabricated upstream parity.
+
+## Source map
+
+| Ready family | Reference or independent design basis |
+| --- | --- |
+| AspectRatio | Independent layout utility |
+| Avatar, AvatarGroup | Avatar, AvatarGroup |
+| Breadcrumbs | Breadcrumb, BreadcrumbItem |
+| Calendar | Calendar and date-picker day-cell treatments |
+| Carousel | Carousel, CarouselItem |
+| Checkbox | Checkbox |
+| Clipboard | Independent icon/control treatment |
+| Collapse | Collapse, CollapseItem and collapse transition |
+| Collapsible | Independent single disclosure; Collapse styling |
+| ColorPicker | ColorPicker predefine swatch treatment; native control API differs |
+| Combobox | Autocomplete |
+| Dialog | Dialog, Overlay |
+| Dynamic | InputTag |
+| Edit | Independent inline editing; Input / Button |
+| Field | Input, FormItem |
+| Fieldset, Label | FormItem; independent semantic wrappers |
+| FileUpload | Upload list |
+| FloatingPanel | Independent floating surface; Dialog / Popover |
+| HoverCard | Independent hover surface; Popover |
+| Menu | Dropdown, DropdownItem |
+| NavigationMenu | Menu, SubMenu |
+| NumberInput | InputNumber |
+| OTPInput | InputOTP |
+| Pagination | Pagination |
+| Popover | Popover, Popper |
+| Progress | Progress |
+| QRCode | Independent QR canvas/frame |
+| RadioGroup | Radio, RadioGroup |
+| ScrollArea | Scrollbar |
+| Select | Select, Option, SelectDropdown |
+| Separator | Divider |
+| Signature | Independent signature canvas |
+| Slider | Slider |
+| Splitter | Splitter |
+| Steps | Steps, Step |
+| Switch | Switch |
+| Tabs | Tabs, TabPane |
+| Timer | Independent timer controls; Statistic |
+| Toast | Notification visuals; Ready has its own stacking model |
+| Toggle | CheckTag |
+| ToggleGroup | Segmented visuals; Ready supports multi-select |
+| Tooltip | Tooltip, Popper |
+| Tour | Tour visuals; Ready has a different targeting/progress API |
+| Tree | Tree, TreeNode |
+
+## Reproduction and evidence
+
+Run the preset build, then the catalog browser test, then the reference suites.
+The catalog's generated stylesheet is the only style source for Ready.
+
+```sh
+npm run build:system
+node scripts/test-system-catalog-browser.ts --preset=element-plus
+node scripts/test-element-plus-reference.ts
+node scripts/test-element-plus-forms-reference.ts
+node scripts/test-element-plus-collections-reference.ts
+node scripts/test-element-plus-tabs-motion.ts
+node scripts/test-element-plus-display-reference.ts
+node scripts/test-element-plus-overlays-reference.ts
+node scripts/test-element-plus-extensions-reference.ts
+node scripts/test-element-plus-catalog-evidence.ts
+```
+
+The individual suites retain their case-by-case evidence, including clearly
+identified differences. Read the JSON reports alongside the screenshots; a
+passing sampled assertion is not exhaustive certification for a component.
+
+## Known anatomy differences to review
+
+- Popover uses native Kit Arrow and ArrowTip. Select uses its preset positioner
+  padding and placement-aware arrow; Kit remains responsible for placement and
+  collision detection. Tooltip retains its Kit positioning policy.
+- Tabs: active indicator uses Kit geometry; wrapped rows and custom trigger content
+  require separate acceptance from the upstream single-row layout.
+- Pagination: Ready offers labeled previous / next controls, distinct from the
+  official icon-only variant.
+- Tour: anchored steps and progress dots are not equivalent to Ready's centered
+  dialog progress; Toast stacking is intentionally a Ready interaction.
+- Carousel uses Kit native smooth scrolling; exact upstream transform timing is
+  not promised.
+- InputTag, ColorPicker and Segmented: the Ready API has different controls or
+  selection semantics; compare common parts, not nonexistent features.

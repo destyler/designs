@@ -85,7 +85,7 @@ export const collectionContracts = {
   },
   tabs: {
     targets: {},
-    slots: ["root", "list", "trigger", "content"],
+    slots: ["root", "list", "trigger", "content", "indicator"],
     variants: size,
     defaults,
   },

@@ -28,6 +28,7 @@ watch([() => props.rootRef, element], ([callback, node], _, onCleanup) => { cons
       <Primitive.List :class="resolveSlotClass(props.slotProps, 'list')" :aria-label="label">
         <Primitive.Trigger :class="resolveSlotClass(props.slotProps, 'trigger')" v-for="item in items" :key="item.value"
           :value="item.value" :disabled="item.disabled">{{ item.label }}</Primitive.Trigger>
+        <Primitive.Indicator :class="resolveSlotClass(props.slotProps, 'indicator')" aria-hidden="true" />
       </Primitive.List>
       <Primitive.Content :class="resolveSlotClass(props.slotProps, 'content')" v-for="item in items" :key="item.value" :value="item.value">
         <slot name="panel" :item="item">{{ item.content }}</slot>

@@ -8,12 +8,9 @@ export const fieldsetRecipe = {
       minInlineSize: 0,
       display: "flex",
       flexDirection: "column",
-      gap: "16px",
+      gap: "18px",
       margin: 0,
       fontFamily: "{fonts.body}",
-      _disabled: {
-        opacity: "disabled",
-      },
       padding: "16px",
       color: "foreground",
       border: "1px solid {colors.hairline}",
@@ -45,7 +42,7 @@ export const fieldsetRecipe = {
     size: {
       sm: {
         root: {
-          p: 0,
+          padding: "12px",
         },
         legend: {
           fontSize: "sm",
@@ -53,15 +50,16 @@ export const fieldsetRecipe = {
       },
       md: {
         root: {
-          p: 0,
+          padding: "16px",
         },
         legend: {
-          fontSize: "lg",
+          fontSize: "md",
         },
       },
       lg: {
         root: {
-          p: 0,
+          padding: "20px",
+          gap: "22px",
         },
         legend: {
           fontSize: "lg",

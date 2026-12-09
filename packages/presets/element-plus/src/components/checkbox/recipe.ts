@@ -1,5 +1,4 @@
 import type { Recipe } from "@destyler-ui/system"
-import { iconMask } from "../../shared/icons"
 
 /** Theme Chalk: checkbox.scss. */
 export const checkboxRecipe = {
@@ -7,7 +6,9 @@ export const checkboxRecipe = {
   base: {
     root: {
       position: "relative",
-      display: "flex",
+      display: "inline-flex",
+      cursor: "pointer",
+      userSelect: "none",
       alignItems: "center",
       gap: "8px",
       fontFamily: "{fonts.body}",
@@ -17,7 +18,7 @@ export const checkboxRecipe = {
       color: "text",
       fontWeight: "medium",
       _inputFocus: {
-        outline: "2px solid {colors.primaryLight5}",
+        outline: "2px solid {colors.primary}",
         outlineOffset: "1px",
         _forcedColors: {
           outline: "2px solid Highlight",
@@ -29,35 +30,80 @@ export const checkboxRecipe = {
       "&:has(input[aria-invalid=true]) [data-part=control]": {
         borderColor: "destructive",
       },
-      "&:has([data-part=control][data-state=checked]) [data-part=label]": {
-        color: "primary",
-      },
     },
     control: {
       boxSizing: "border-box",
-      display: "grid",
-      placeItems: "center",
+      position: "relative",
+      display: "inline-block",
       flex: "none",
       border: "1px solid {colors.input}",
+      borderRadius: "2px",
       bg: "controlSurface",
       color: "onPrimary",
       boxShadow: "none",
       outline: "none",
-      transition: "border-color 250ms,background-color 250ms",
+      transition:
+        "border-color 250ms cubic-bezier(.71,-.46,.29,1.46),background-color 250ms cubic-bezier(.71,-.46,.29,1.46),outline 250ms cubic-bezier(.71,-.46,.29,1.46)",
       _reducedMotion: { transition: "none" },
+      // Keep the check mark mounted on the control to animate both directions,
+      // independent of the primitives hiding their indicator slot when unchecked.
+      "&::after": {
+        boxSizing: "content-box",
+        content: '""',
+        position: "absolute",
+        left: "50%",
+        top: "50%",
+        width: "3px",
+        height: "7px",
+        border: "1px solid transparent",
+        borderLeft: 0,
+        borderTop: 0,
+        transform: "translate(-45%,-60%) rotate(45deg) scaleY(0)",
+        transformOrigin: "center",
+        transition: "transform 150ms ease-in 50ms",
+        _reducedMotion: { transition: "none" },
+      },
       "@media (hover: hover)": {
-        _hover: {
+        "&:hover:not([data-disabled])": {
           borderColor: "primary",
         },
       },
       _checked: {
         bg: "primary",
         borderColor: "primary",
+        "&::after": {
+          transform: "translate(-45%,-60%) rotate(45deg) scaleY(1)",
+          borderColor: "currentColor",
+        },
+      },
+      _indeterminate: {
+        bg: "primary",
+        borderColor: "primary",
+        "&::before": {
+          content: '""',
+          position: "absolute",
+          display: "block",
+          bg: "currentColor",
+          height: "2px",
+          transform: "scale(.5)",
+          left: 0,
+          right: 0,
+          top: "5px",
+        },
+        "&::after": { display: "none" },
       },
       _disabled: {
         bg: "disabledBg",
         borderColor: "input",
         color: "placeholder",
+        _checked: {
+          bg: "borderExtraLight",
+          borderColor: "input",
+        },
+        _indeterminate: {
+          bg: "borderExtraLight",
+          borderColor: "input",
+        },
       },
       _forcedColors: {
         borderColor: "CanvasText",
@@ -66,11 +112,6 @@ export const checkboxRecipe = {
           color: "HighlightText",
         },
       },
-      borderRadius: "2px",
-      _indeterminate: {
-        bg: "primary",
-        borderColor: "primary",
-      },
     },
     label: {
       lineHeight: 1,
@@ -78,36 +119,22 @@ export const checkboxRecipe = {
       fontSize: "md",
       fontWeight: "medium",
       color: "text",
+      _checked: { color: "primary" },
       _invalid: {
         color: "destructive",
       },
       _disabled: {
-        color: "disabledText",
+        color: "placeholder",
+        _checked: { color: "placeholder" },
       },
     },
+    // Theme Chalk draws the persistent mark as control::after, not an SVG.
     indicator: {
-      transition: "transform 150ms ease-in 50ms",
-      _reducedMotion: { transition: "none" },
-      lineHeight: 1,
-      display: "grid",
-      placeItems: "center",
-      fontSize: "12px",
-      "&::after": {
-        content: '""',
-        display: "block",
-        width: "14px",
-        height: "14px",
-        backgroundColor: "currentColor",
-        maskImage: iconMask("Check"),
-        maskSize: "contain",
-        maskRepeat: "no-repeat",
-        maskPosition: "center",
-      },
-      color: "onPrimary",
+      display: "none",
     },
     description: {
       margin: 0,
-      paddingInlineStart: "24px",
+      paddingInlineStart: "22px",
       fontSize: "sm",
       lineHeight: 1.5,
       color: "secondary",
@@ -129,13 +156,15 @@ export const checkboxRecipe = {
         control: {
           width: "{sizes.indicator.sm}",
           height: "{sizes.indicator.sm}",
-          fontSize: "10px",
           w: "{sizes.indicator.sm}",
           h: "{sizes.indicator.sm}",
+          "&::after": { width: "2px", height: "6px" },
+          _indeterminate: { "&::before": { top: "4px" } },
         },
         label: {
           fontSize: "sm",
         },
+        description: { paddingInlineStart: "20px" },
       },
       md: {
         root: {
@@ -158,7 +187,6 @@ export const checkboxRecipe = {
         control: {
           width: "{sizes.indicator.lg}",
           height: "{sizes.indicator.lg}",
-          fontSize: "18px",
           w: "{sizes.indicator.lg}",
           h: "{sizes.indicator.lg}",
         },
@@ -174,6 +202,9 @@ export const checkboxRecipe = {
             bg: "primary",
             borderColor: "primary",
           },
+          _disabled: {
+            _checked: { bg: "borderExtraLight", borderColor: "input" },
+          },
         },
       },
       outline: {
@@ -182,6 +213,13 @@ export const checkboxRecipe = {
             bg: "controlSurface",
             borderColor: "primary",
             color: "primary",
+          },
+          _disabled: {
+            _checked: {
+              bg: "borderExtraLight",
+              borderColor: "input",
+              color: "placeholder",
+            },
           },
         },
       },

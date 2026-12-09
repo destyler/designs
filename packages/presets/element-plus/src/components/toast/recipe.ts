@@ -8,9 +8,9 @@ export const toastRecipe = {
     region: {
       zIndex: "{zIndex.toast} !important",
       "@media (min-width: 601px)": {
-        bottom: "max(env(safe-area-inset-bottom,0px),24px) !important",
+        bottom: "max(env(safe-area-inset-bottom,0px),16px) !important",
         insetInlineEnd:
-          "calc(env(safe-area-inset-right,0px) + 24px) !important",
+          "calc(env(safe-area-inset-right,0px) + 16px) !important",
       },
       "&:not([data-rd-toast-expanded]):not(:focus-within) [data-scope=toast][data-part=root][data-sibling][data-mounted][data-state=open]":
         {
@@ -52,9 +52,12 @@ export const toastRecipe = {
         _reducedMotion: { animation: "none", visibility: "hidden" },
       },
       position: "relative",
+      "&:not([data-rd-toast-tone]) [data-rd-slot=toast-body]": {
+        marginInlineStart: "13px",
+      },
       "&[data-rd-toast-tone]": {
         gridTemplateColumns: "24px minmax(0,1fr)",
-        alignItems: "center",
+        alignItems: "start",
         columnGap: "13px",
       },
       "&[data-rd-toast-tone=success]::before": {
@@ -108,8 +111,8 @@ export const toastRecipe = {
       padding: 0,
       cursor: "pointer",
       position: "absolute",
-      insetBlockStart: "12px",
-      insetInlineEnd: "8px",
+      insetBlockStart: "14px",
+      insetInlineEnd: "11px",
       width: "24px",
       height: "24px",
       minBlockSize: "24px",
@@ -152,7 +155,7 @@ export const toastRecipe = {
       outline: "none",
       "@media (hover: hover)": {
         _hover: {
-          color: "foreground",
+          color: "text",
         },
       },
       _active: {
@@ -179,7 +182,8 @@ export const toastRecipe = {
       overflowWrap: "anywhere",
       display: "flex",
       flexDirection: "column",
-      gap: "2px",
+      gap: 0,
+      marginInlineEnd: "8px",
     },
   },
   variants: {
@@ -189,8 +193,8 @@ export const toastRecipe = {
           inlineSize: "min(18rem, calc(100vw - 2rem))",
         },
         root: {
-          padding: "{spacing.sm}",
-          fontSize: "{fontSizes.sm}",
+          padding: "14px 26px 14px 13px",
+          fontSize: "14px",
         },
         closeTrigger: {
           minBlockSize: "24px",
@@ -222,8 +226,8 @@ export const toastRecipe = {
           inlineSize: "min(26rem, calc(100vw - 2rem))",
         },
         root: {
-          padding: "{spacing.lg}",
-          fontSize: "{fontSizes.lg}",
+          padding: "14px 26px 14px 13px",
+          fontSize: "14px",
         },
         closeTrigger: {
           minBlockSize: "24px",

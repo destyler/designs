@@ -7,68 +7,67 @@ export const fieldRecipe = {
     root: {
       display: "grid",
       minWidth: 0,
-      gap: "sm",
+      gap: 0,
       fontFamily: "{fonts.body}",
       color: "foreground",
+      "&:has(input[required]) [data-part=label]::before": {
+        content: '"*"',
+        color: "destructive",
+        marginInlineEnd: "4px",
+      },
     },
     label: {
-      lineHeight: "24px",
+      lineHeight: "22px",
+      marginBottom: "8px",
       userSelect: "none",
       overflowWrap: "anywhere",
-      _disabled: {
-        color: "disabledText",
-      },
       fontSize: "md",
       fontWeight: "normal",
       color: "text",
-      _invalid: {
-        color: "destructive",
-      },
     },
     input: {
       boxSizing: "border-box",
       minWidth: 0,
       maxWidth: "100%",
-      px: "md",
-      _disabled: {
-        cursor: "not-allowed",
-        color: "disabledText",
-        bg: "disabledBg",
-        borderColor: "disabledBorder",
-        boxShadow: "0 0 0 1px {colors.disabledBorder} inset",
-      },
       width: "100%",
-      lineHeight: "20px",
-      padding: "4px 10px",
       border: 0,
       borderRadius: "{radii.md}",
       color: "text",
       bg: "controlSurface",
       boxShadow: "0 0 0 1px {colors.input} inset",
       outline: "none",
-      font: "inherit",
-      paddingInline: "11px",
-      transition: "box-shadow 200ms ease",
+      fontFamily: "{fonts.body}",
+      fontSize: "md",
+      lineHeight: "30px",
+      padding: "1px 11px",
+      transition: "box-shadow 200ms cubic-bezier(.645,.045,.355,1)",
       _reducedMotion: { transition: "none" },
       "@media (hover: hover)": {
-        _hover: {
+        "&:hover:not(:disabled)": {
           boxShadow: "0 0 0 1px {colors.inputHover} inset",
         },
       },
       _focus: {
         boxShadow: "0 0 0 1px {colors.primary} inset",
+        "@media (hover: hover)": {
+          _hover: { boxShadow: "0 0 0 1px {colors.primary} inset" },
+        },
       },
       _focusVisible: {
-        boxShadow: "0 0 0 1px {colors.primary} inset",
         _forcedColors: {
           outline: "2px solid Highlight",
         },
       },
       _invalid: {
         boxShadow: "0 0 0 1px {colors.destructive} inset",
-        _focusVisible: {
-          boxShadow: "0 0 0 1px {colors.destructive} inset",
-        },
+        _focus: { boxShadow: "0 0 0 1px {colors.destructive} inset" },
+        _hover: { boxShadow: "0 0 0 1px {colors.destructive} inset" },
+      },
+      _disabled: {
+        cursor: "not-allowed",
+        color: "placeholder",
+        bg: "disabledBg",
+        boxShadow: "0 0 0 1px {colors.disabledBorder} inset",
       },
       "&::placeholder": {
         color: "placeholder",
@@ -76,16 +75,16 @@ export const fieldRecipe = {
       height: "{sizes.control.md}",
     },
     description: {
-      margin: 0,
+      margin: "4px 0 0",
       fontSize: "sm",
       lineHeight: 1.5,
       overflowWrap: "anywhere",
       color: "secondary",
     },
     error: {
-      margin: 0,
+      margin: "2px 0 0",
       fontSize: "sm",
-      lineHeight: 1.5,
+      lineHeight: 1,
       overflowWrap: "anywhere",
       color: "destructive",
     },
@@ -93,36 +92,32 @@ export const fieldRecipe = {
   variants: {
     size: {
       sm: {
+        label: { fontSize: "sm", lineHeight: "22px", marginBottom: "8px" },
         input: {
-          minHeight: "{sizes.control.sm}",
-          fontSize: "sm",
           height: "{sizes.control.sm}",
+          lineHeight: "22px",
+          fontSize: "sm",
           paddingInline: "7px",
-          paddingBlock: 0,
         },
       },
       md: {
+        label: { fontSize: "md", lineHeight: "22px", marginBottom: "8px" },
         input: {
-          minHeight: "{sizes.control.md}",
           height: "{sizes.control.md}",
+          lineHeight: "30px",
           fontSize: "md",
-          lineHeight: "24px",
-          "@media (min-width: 768px)": {
-            fontSize: "md",
-            lineHeight: "20px",
-          },
           paddingInline: "11px",
-          paddingBlock: 0,
         },
       },
       lg: {
+        label: { fontSize: "md", lineHeight: "22px", marginBottom: "8px" },
         input: {
-          minHeight: "{sizes.control.lg}",
-          fontSize: "md",
           height: "{sizes.control.lg}",
+          lineHeight: "38px",
+          fontSize: "md",
           paddingInline: "15px",
-          paddingBlock: 0,
         },
+        error: { marginTop: "4px" },
       },
     },
   },

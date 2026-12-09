@@ -2,7 +2,7 @@ import type { Recipe } from "@destyler-ui/system"
 
 /** Theme Chalk: tabs.scss. */
 export const tabsRecipe = {
-  slots: ["root", "list", "trigger", "content"],
+  slots: ["root", "list", "trigger", "content", "indicator"],
   base: {
     root: {
       display: "flex",
@@ -13,6 +13,7 @@ export const tabsRecipe = {
       "&[data-orientation=vertical]": {
         flexDirection: "row",
         alignItems: "start",
+        gap: "10px",
       },
       color: "foreground",
     },
@@ -21,12 +22,24 @@ export const tabsRecipe = {
       alignItems: "stretch",
       justifyContent: "flex-start",
       boxSizing: "border-box",
-      flexWrap: "wrap",
+      flexWrap: "nowrap",
+      overflowX: "auto",
+      scrollbarWidth: "none",
       gap: 0,
       width: "100%",
       minHeight: "40px",
       padding: 0,
       position: "relative",
+      // Kit reports the measured trigger rect, including padding. Theme Chalk
+      // moves the bar under the label itself, inset by 20px except at the ends.
+      "--rd-tabs-indicator-start": "20px",
+      "--rd-tabs-indicator-end": "20px",
+      "&:has(> [data-part=trigger]:first-child[data-selected])": {
+        "--rd-tabs-indicator-start": "0px",
+      },
+      "&:has(> [data-part=trigger]:last-of-type[data-selected])": {
+        "--rd-tabs-indicator-end": "0px",
+      },
       borderRadius: 0,
       bg: "transparent",
       "&::after": {
@@ -41,6 +54,7 @@ export const tabsRecipe = {
       "&[data-orientation=vertical]": {
         flexDirection: "column",
         width: "fit-content",
+        overflowX: "visible",
         "&::after": {
           height: "100%",
           width: "2px",
@@ -50,14 +64,14 @@ export const tabsRecipe = {
       },
     },
     trigger: {
-      transition:
-        "color 300ms cubic-bezier(.645,.045,.355,1), background-color 300ms",
+      transition: "none",
       _reducedMotion: { transition: "none" },
       boxSizing: "border-box",
       display: "inline-flex",
       alignItems: "center",
       justifyContent: "center",
       gap: "6px",
+      flexShrink: 0,
       height: "40px",
       border: 0,
       borderRadius: 0,
@@ -77,14 +91,9 @@ export const tabsRecipe = {
           color: "primary",
         },
       },
-      _active: {
-        bg: "primarySoft",
-        borderColor: "primary",
-        color: "primary",
-      },
       _focusVisible: {
-        outline: "2px solid {colors.primaryLight5}",
-        outlineOffset: "1px",
+        boxShadow: "0 0 2px 2px {colors.primary} inset",
+        borderRadius: "3px",
         _forcedColors: {
           outline: "2px solid Highlight",
         },
@@ -92,39 +101,51 @@ export const tabsRecipe = {
       _disabled: {
         color: "disabledText",
         cursor: "not-allowed",
+        _hover: { color: "disabledText" },
       },
       minHeight: "40px",
       position: "relative",
-      "&:first-child": { paddingInlineStart: 0 },
-      "&:last-child": { paddingInlineEnd: 0 },
-      _selected: {
-        color: "primary",
-        "&::after": {
-          content: '""',
-          position: "absolute",
-          bottom: 0,
-          left: "20px",
-          right: "20px",
-          height: "2px",
-          bg: "primary",
-          zIndex: 1,
-        },
-        "&:first-child::after": { left: 0 },
-        "&:last-child::after": { right: 0 },
-        "&[data-orientation=vertical]::after": {
-          top: 0,
-          bottom: 0,
-          right: 0,
-          left: "auto",
-          height: "100%",
-          width: "2px",
-        },
+      "&[data-orientation=horizontal]:first-child": { paddingInlineStart: 0 },
+      "&[data-orientation=horizontal]:last-of-type": { paddingInlineEnd: 0 },
+      "&[data-orientation=vertical]": { justifyContent: "flex-end" },
+      _selected: { color: "primary" },
+    },
+    indicator: {
+      pointerEvents: "none",
+      bg: "primary",
+      zIndex: 1,
+      // Native Kit supplies --left / --top / --width / --height and guards the
+      // initial transition. Override only the properties it moves to match
+      // Element Plus's active-bar transform plus dimension interpolation.
+      "--transition-duration": "300ms",
+      "--transition-timing-function": "cubic-bezier(.645,.045,.355,1)",
+      transitionProperty: "width, transform!important",
+      bottom: 0,
+      left: "0!important",
+      width:
+        "max(0px, calc(var(--width,0px) - var(--rd-tabs-indicator-start) - var(--rd-tabs-indicator-end)))",
+      height: "2px",
+      transform:
+        "translateX(calc(var(--left,0px) + var(--rd-tabs-indicator-start)))",
+      "&[data-orientation=vertical]": {
+        transitionProperty: "height, transform!important",
+        top: "0!important",
+        left: "auto!important",
+        bottom: "auto",
+        right: 0,
+        width: "2px",
+        height: "var(--height,0px)",
+        transform: "translateY(var(--top,0px))",
       },
+      _reducedMotion: { "--transition-duration": "0ms" },
+      _forcedColors: { backgroundColor: "Highlight" },
     },
     content: {
       flex: "1",
       minWidth: 0,
       overflowWrap: "anywhere",
+      overflow: "hidden",
+      position: "relative",
       _focusVisible: {
         outline: "2px solid {colors.primaryLight5}",
         outlineOffset: "1px",

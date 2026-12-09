@@ -12,15 +12,13 @@ export const splitterRecipe = {
       overflow: "hidden",
       color: "foreground",
       bg: "surface",
-      border: "1px solid {colors.hairline}",
-      borderRadius: "{radii.md}",
     },
     panel: {
       boxSizing: "border-box",
       minBlockSize: 0,
       minInlineSize: 0,
       overflow: "auto !important",
-      padding: "{spacing.4}",
+      scrollbarWidth: "thin",
     },
     resizeTrigger: {
       appearance: "none",
@@ -28,6 +26,10 @@ export const splitterRecipe = {
       display: "grid",
       placeItems: "center",
       padding: 0,
+      border: 0,
+      bg: "transparent",
+      boxShadow: "none",
+      outline: "none",
       "&::before": {
         content: '""',
         bg: "hairline",
@@ -43,23 +45,21 @@ export const splitterRecipe = {
       },
       zIndex: 1,
       "@media (hover: hover)": {
-        _hover: {
+        "&:hover:not([data-disabled])": {
           "&::before": {
             bg: "primaryLight5",
           },
         },
       },
-      _focusVisible: {
+      "&:focus-visible:not([data-rd-pointer-focus])": {
         outline: "2px solid {colors.primaryLight5}",
         outlineOffset: "1px",
         _forcedColors: {
           outline: "2px solid Highlight",
         },
       },
-      _dragging: {
-        "&::before": {
-          bg: "primary",
-        },
+      "&:active:not([data-disabled])": {
+        "&::before": { bg: "primaryHover" },
       },
     },
   },
@@ -68,16 +68,16 @@ export const splitterRecipe = {
       horizontal: {
         root: {
           '& [data-scope="splitter"][data-part="root"]': {
-            minBlockSize: "calc(8rem - 2px)",
+            minBlockSize: "8rem",
           },
         },
         resizeTrigger: {
           inlineSize: "24px",
           "&::before": {
-            inlineSize: "1px",
+            inlineSize: "2px",
             blockSize: "100%",
           },
-          marginInline: "-11.5px",
+          marginInline: "-11px",
         },
       },
       vertical: {
@@ -91,10 +91,10 @@ export const splitterRecipe = {
             height: "4px",
           },
           "&::before": {
-            blockSize: "1px",
+            blockSize: "2px",
             inlineSize: "100%",
           },
-          marginBlock: "-11.5px",
+          marginBlock: "-11px",
         },
       },
     },

@@ -10,7 +10,8 @@ export const separatorRecipe = {
       flexShrink: 0,
       fontFamily: "{fonts.body}",
       color: "foreground",
-      bg: "hairline",
+      position: "relative",
+      boxSizing: "border-box",
     },
   },
   variants: {
@@ -19,15 +20,19 @@ export const separatorRecipe = {
         root: {
           display: "block",
           height: "1px",
+          width: "100%",
+          borderTop: "1px solid {colors.input}",
           margin: "24px 0",
         },
       },
       vertical: {
         root: {
           display: "inline-block",
-          minBlockSize: "1em",
-          alignSelf: "stretch",
+          height: "1em",
+          verticalAlign: "middle",
+          alignSelf: "center",
           width: "1px",
+          borderInlineStart: "1px solid {colors.input}",
           margin: "0 8px",
         },
       },

@@ -7,12 +7,13 @@ export const otpInputRecipe = {
     root: {
       display: "grid",
       minWidth: 0,
-      gap: "sm",
+      gap: 0,
       fontFamily: "{fonts.body}",
       color: "foreground",
     },
     label: {
-      lineHeight: "24px",
+      lineHeight: "22px",
+      marginBottom: "8px",
       userSelect: "none",
       overflowWrap: "anywhere",
       fontSize: "md",
@@ -26,7 +27,7 @@ export const otpInputRecipe = {
       },
     },
     control: {
-      display: "flex",
+      display: "inline-flex",
       flexWrap: "nowrap",
       gap: "8px",
       alignItems: "center",
@@ -36,60 +37,55 @@ export const otpInputRecipe = {
       boxSizing: "border-box",
       minWidth: 0,
       maxWidth: "100%",
-      px: "xs",
-      _disabled: {
-        cursor: "not-allowed",
-        color: "disabledText",
-        bg: "disabledBg",
-        borderColor: "disabledBorder",
-        boxShadow: "0 0 0 1px {colors.disabledBorder} inset",
-      },
-      position: "relative",
-      lineHeight: "20px",
+      flex: "0 1 auto",
+      lineHeight: 1,
       textAlign: "center",
-      fontVariantNumeric: "tabular-nums",
-      width: "100%",
+      width: "28px",
+      height: "{sizes.control.md}",
       border: 0,
       borderRadius: "{radii.md}",
       color: "text",
-      bg: "controlSurface",
+      bg: "transparent",
       boxShadow: "0 0 0 1px {colors.input} inset",
       outline: "none",
-      font: "inherit",
-      paddingInline: "11px",
-      transition: "box-shadow 200ms ease",
-      _reducedMotion: { transition: "none" },
+      fontFamily: "{fonts.body}",
+      fontSize: "md",
+      padding: 0,
       "@media (hover: hover)": {
-        _hover: {
-          boxShadow: "0 0 0 1px {colors.inputHover} inset",
+        "&:hover:not(:disabled)": {
+          boxShadow: "0 0 0 1px {colors.primaryLight5} inset",
         },
       },
       _focus: {
         boxShadow: "0 0 0 1px {colors.primary} inset",
+        _hover: { boxShadow: "0 0 0 1px {colors.primary} inset" },
       },
       _focusVisible: {
-        boxShadow: "0 0 0 1px {colors.primary} inset",
-        _forcedColors: {
-          outline: "2px solid Highlight",
-        },
+        _forcedColors: { outline: "2px solid Highlight" },
       },
       _invalid: {
         boxShadow: "0 0 0 1px {colors.destructive} inset",
-        _focusVisible: {
-          boxShadow: "0 0 0 1px {colors.destructive} inset",
-        },
+        _focus: { boxShadow: "0 0 0 1px {colors.destructive} inset" },
+        _hover: { boxShadow: "0 0 0 1px {colors.destructive} inset" },
       },
-      "&::placeholder": {
-        color: "placeholder",
+      _disabled: {
+        cursor: "not-allowed",
+        color: "disabledText",
+        bg: "disabledBg",
+        boxShadow: "0 0 0 1px {colors.input} inset",
       },
-      padding: 0,
+      // The upstream outlined input leaves empty digits visually blank.
+      "&::placeholder": { color: "placeholder" },
+      '&[placeholder="○"]::placeholder': { opacity: 0 },
     },
   },
   variants: {
     size: {
       sm: {
+        label: { fontSize: "sm" },
+        control: { gap: "6px" },
         input: {
-          width: "{sizes.control.sm}",
+          width: "20px",
           minHeight: "{sizes.control.sm}",
           height: "{sizes.control.sm}",
           fontSize: "sm",
@@ -97,8 +93,9 @@ export const otpInputRecipe = {
         },
       },
       md: {
+        control: { gap: "8px" },
         input: {
-          width: "{sizes.control.md}",
+          width: "28px",
           minHeight: "{sizes.control.md}",
           height: "{sizes.control.md}",
           fontSize: "md",
@@ -106,8 +103,9 @@ export const otpInputRecipe = {
         },
       },
       lg: {
+        control: { gap: "12px" },
         input: {
-          width: "{sizes.control.lg}",
+          width: "36px",
           minHeight: "{sizes.control.lg}",
           height: "{sizes.control.lg}",
           fontSize: "md",

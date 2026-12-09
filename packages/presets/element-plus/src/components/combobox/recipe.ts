@@ -53,7 +53,7 @@ export const comboboxRecipe = {
       outline: "none",
       font: "inherit",
       paddingInline: "11px",
-      transition: "box-shadow 200ms ease",
+      transition: "box-shadow 200ms cubic-bezier(.645,.045,.355,1)",
       _reducedMotion: { transition: "none" },
       "@media (hover: hover)": {
         _hover: {
@@ -107,6 +107,8 @@ export const comboboxRecipe = {
       _focusVisible: {
         outline: "none",
       },
+      fontFamily: "{fonts.body}",
+      "&::placeholder": { color: "placeholder" },
     },
     clearTrigger: {
       cursor: "pointer",
@@ -134,6 +136,8 @@ export const comboboxRecipe = {
       border: 0,
       bg: "transparent",
       color: "placeholder",
+      width: "14px",
+      height: "14px",
       _focusVisible: {
         outline: "2px solid {colors.primaryLight5}",
         outlineOffset: "1px",
@@ -145,6 +149,7 @@ export const comboboxRecipe = {
     trigger: {
       transition: "transform 300ms",
       _reducedMotion: { transition: "none" },
+      "&[data-state=open]": { transform: "rotate(180deg)" },
       cursor: "pointer",
       _disabled: {
         opacity: "disabled",
@@ -170,6 +175,8 @@ export const comboboxRecipe = {
       border: 0,
       bg: "transparent",
       color: "placeholder",
+      width: "14px",
+      height: "14px",
       _focusVisible: {
         outline: "2px solid {colors.primaryLight5}",
         outlineOffset: "1px",
@@ -190,12 +197,12 @@ export const comboboxRecipe = {
       _reducedMotion: { animation: "none" },
       zIndex: "dropdown",
       boxSizing: "border-box",
-      maxHeight: "274px",
+      maxHeight: "280px",
       position: "relative",
       transformOrigin: "var(--transform-origin,top)",
       overflowY: "auto",
       overscrollBehavior: "contain",
-      padding: "6px 0",
+      padding: "10px 0",
       _empty: {
         padding: 0,
       },
@@ -211,7 +218,7 @@ export const comboboxRecipe = {
       alignItems: "center",
       height: "34px",
       minHeight: "34px",
-      padding: "0 32px 0 20px",
+      padding: "0 20px",
       fontSize: "md",
       lineHeight: "34px",
       color: "text",
@@ -221,20 +228,21 @@ export const comboboxRecipe = {
       _highlighted: {
         bg: "highlight",
       },
-      _selected: {
-        color: "primary",
-        fontWeight: "bold",
-      },
+      _selected: { color: "text" },
       _disabled: {
         color: "placeholder",
         cursor: "not-allowed",
+        bg: "transparent",
       },
     },
-    itemIndicator: {
-      position: "absolute",
-      insetInlineEnd: "8px",
-      color: "primary",
+    itemText: {
+      minWidth: 0,
+      overflow: "hidden",
+      textOverflow: "ellipsis",
+      whiteSpace: "nowrap",
     },
+    // The official autocomplete suggestions have no selection check.
+    itemIndicator: { display: "none" },
     empty: {
       padding: "8px 10px",
       margin: 0,
@@ -258,13 +266,9 @@ export const comboboxRecipe = {
       sm: {
         input: {
           minH: "{sizes.control.sm}",
-          fontSize: "lg",
+          fontSize: "sm",
           height: "{sizes.control.sm}",
-          lineHeight: "24px",
-          "@media (min-width:768px)": {
-            fontSize: "md",
-            lineHeight: "20px",
-          },
+          lineHeight: "{sizes.control.sm}",
           paddingInline: "7px",
         },
         trigger: {
@@ -277,13 +281,9 @@ export const comboboxRecipe = {
       md: {
         input: {
           minH: "{sizes.control.md}",
-          fontSize: "lg",
+          fontSize: "md",
           height: "{sizes.control.md}",
-          lineHeight: "24px",
-          "@media (min-width:768px)": {
-            fontSize: "md",
-            lineHeight: "20px",
-          },
+          lineHeight: "{sizes.control.md}",
           paddingInline: "11px",
         },
         trigger: {
@@ -296,13 +296,9 @@ export const comboboxRecipe = {
       lg: {
         input: {
           minH: "{sizes.control.lg}",
-          fontSize: "lg",
+          fontSize: "md",
           height: "{sizes.control.lg}",
-          lineHeight: "24px",
-          "@media (min-width:768px)": {
-            fontSize: "md",
-            lineHeight: "20px",
-          },
+          lineHeight: "{sizes.control.lg}",
           paddingInline: "15px",
         },
         trigger: {

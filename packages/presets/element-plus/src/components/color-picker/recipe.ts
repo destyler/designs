@@ -1,6 +1,6 @@
 import type { Recipe } from "@destyler-ui/system"
 
-/** Theme Chalk: color-picker.scss, color-picker-panel.scss. */
+/** Theme Chalk: color-picker.scss, color-picker-panel.scss; inline hex/predefine adaptation. */
 export const colorPickerRecipe = {
   slots: [
     "root",
@@ -60,8 +60,8 @@ export const colorPickerRecipe = {
         borderColor: "disabledBorder",
         boxShadow: "0 0 0 1px {colors.disabledBorder} inset",
       },
-      width: "100%",
-      fontFamily: "ui-monospace,monospace",
+      width: "160px",
+      flex: "1 1 100px",
       paddingInline: "11px",
       border: 0,
       borderRadius: "{radii.md}",
@@ -99,28 +99,32 @@ export const colorPickerRecipe = {
     valueSwatch: {
       boxSizing: "border-box",
       border: "1px solid {colors.secondary}",
-      borderRadius: "2px",
+      borderRadius: "{radii.xs}",
     },
     swatchTrigger: {
       boxSizing: "border-box",
       cursor: "pointer",
       padding: 0,
+      backgroundColor: "var(--color)",
       _disabled: {
-        opacity: "disabled",
+        opacity: 0.3,
         cursor: "not-allowed",
       },
-      border: "1px solid {colors.input}",
-      borderRadius: "4px",
+      width: "20px",
+      height: "20px",
+      border: 0,
+      borderRadius: "{radii.md}",
+      transition: "box-shadow 300ms",
+      _reducedMotion: { transition: "none" },
       _focusVisible: {
-        outline: "2px solid {colors.primaryLight5}",
-        outlineOffset: "1px",
+        outline: "2px solid {colors.primary}",
+        outlineOffset: "2px",
         _forcedColors: {
           outline: "2px solid Highlight",
         },
       },
       "&[aria-pressed=true]": {
-        borderColor: "primary",
-        outline: "2px solid {colors.primaryLight5}",
+        boxShadow: "0 0 3px 2px {colors.primary}",
       },
     },
   },
@@ -137,10 +141,6 @@ export const colorPickerRecipe = {
           width: "{sizes.control.sm}",
           height: "{sizes.control.sm}",
         },
-        swatchTrigger: {
-          width: "{sizes.control.sm}",
-          height: "{sizes.control.sm}",
-        },
       },
       md: {
         input: {
@@ -153,10 +153,6 @@ export const colorPickerRecipe = {
           width: "{sizes.control.md}",
           height: "{sizes.control.md}",
         },
-        swatchTrigger: {
-          width: "{sizes.control.md}",
-          height: "{sizes.control.md}",
-        },
       },
       lg: {
         input: {
@@ -166,10 +162,6 @@ export const colorPickerRecipe = {
           paddingInline: "15px",
         },
         valueSwatch: {
-          width: "{sizes.control.lg}",
-          height: "{sizes.control.lg}",
-        },
-        swatchTrigger: {
           width: "{sizes.control.lg}",
           height: "{sizes.control.lg}",
         },

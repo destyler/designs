@@ -28,6 +28,9 @@ import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref.js'
         <div class={resolveSlotClass(slotProps, 'body', 'rd-popover-body')}>{@render children?.()}</div>
         <Primitive.CloseTrigger class={resolveSlotClass(slotProps, 'closeTrigger', 'rd-button')} aria-label={text.closeLabel}>{text.closeLabel}</Primitive.CloseTrigger>
       </Primitive.Content>
+        <Primitive.Arrow class={resolveSlotClass(slotProps, 'arrow')} aria-hidden="true">
+          <Primitive.ArrowTip class={resolveSlotClass(slotProps, 'arrowTip')} />
+        </Primitive.Arrow>
     </Primitive.Positioner>
   </Primitive.Root>
 </div>

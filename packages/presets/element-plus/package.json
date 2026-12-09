@@ -15,7 +15,8 @@
   "files": [
     "dist",
     "ELEMENT-PLUS-NOTICE.md",
-    "UPSTREAM.md"
+    "UPSTREAM.md",
+    "PARITY.md"
   ],
   "peerDependencies": {
     "@destyler-ui/system": "0.0.0"

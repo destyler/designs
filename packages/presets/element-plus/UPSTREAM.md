@@ -8,6 +8,6 @@ Components without a direct counterpart adapt corresponding Element Plus design 
 
 - All 46 Ready component families have independent recipes and use System-generated styles only.
 - The actual Element Plus UMD bundle is verified against the recorded npm integrity. The isolated browser comparison exercises Avatar, Checkbox, Switch, Field, Select, RadioGroup, Slider, Progress and Tabs in light/dark, with checked, focus, open/selected and small/large states (48 measured groups).
-- The four-framework browser catalog separately exercises each of the 46 native families. These are sampled acceptance checks, not exhaustive pixel parity, and native Kit semantics and interaction details may differ (notification stack behavior, selected-item positioning, native labels and extensions).
+- The four-framework browser catalog separately exercises each of the 46 native families. See [PARITY.md](PARITY.md) for the component map and extended actual-render, state and motion acceptance suites. These are sampled acceptance checks, not exhaustive pixel parity, and native Kit semantics and interaction details may differ (notification stack behavior, selected-item positioning, native labels and extensions).
 
 Reproduce with `npm run build:system`, `node scripts/test-system-catalog-browser.ts --preset=element-plus` and `node scripts/test-element-plus-reference.ts`. Storybook has a Design preset selector to switch between independent styles.

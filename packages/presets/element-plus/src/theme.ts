@@ -44,6 +44,10 @@ export function createElementPlusTheme(): Preset {
           from: { height: "var(--destyler-height,auto)", overflow: "hidden" },
           to: { height: 0, paddingBlock: 0, overflow: "hidden" },
         },
+        "rd-element-progress-indeterminate": {
+          from: { left: "-100%" },
+          to: { left: "100%" },
+        },
         "rd-element-notification-in": {
           from: { opacity: 0, translate: "100% 0" },
           to: { opacity: 1, translate: "0 0" },

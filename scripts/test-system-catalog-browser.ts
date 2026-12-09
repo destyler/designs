@@ -27,7 +27,7 @@ const root = resolve(
 await mkdir(root, { recursive: true })
 await writeFile(
   join(root, "index.html"),
-  '<!doctype html><html><meta name="viewport" content="width=device-width"><body><div id="app"></div><script type="module" src="./entry.ts"></script></body></html>',
+  '<!doctype html><html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><body><div id="app"></div><script type="module" src="./entry.ts"></script></body></html>',
 )
 await writeFile(
   join(root, "entry.ts"),
@@ -41,10 +41,10 @@ const loaders = {
   svelte: () => import("../../playground/frameworks/svelte")
 }
 const app = document.getElementById("app")!
-let dispose: (() => void) | undefined
+let dispose: (() => void | Promise<void>) | undefined
 window.catalogNames = Object.keys(catalog)
 window.mountSample = async (framework, name, overrides = {}) => {
-  dispose?.()
+  await dispose?.()
   app.replaceChildren()
   const { mountDemo } = await loaders[framework]()
   dispose = mountDemo(app, name, { ...catalog[name], args: { ...catalog[name].args, ...overrides } })
@@ -84,9 +84,11 @@ const server = createServer(async (req, res) => {
     if (!file.startsWith(dist + sep)) return res.writeHead(404).end()
     res.setHeader(
       "Content-Type",
-      { ".html": "text/html", ".js": "text/javascript", ".css": "text/css" }[
-        extname(file)
-      ] ?? "application/octet-stream",
+      {
+        ".html": "text/html; charset=utf-8",
+        ".js": "text/javascript; charset=utf-8",
+        ".css": "text/css; charset=utf-8",
+      }[extname(file)] ?? "application/octet-stream",
     )
     res.end(await readFile(file))
   } catch {
@@ -472,7 +474,7 @@ try {
           "NavigationMenu",
           "navigation-menu",
           "Resources",
-          "rd-element-fade-in",
+          "rd-element-zoom-in",
         ],
         ["Tour", "tour", "Start workspace tour", "rd-element-fade-in"],
       ]) {
@@ -501,7 +503,9 @@ try {
         await assertVisibleExit(
           content,
           scope,
-          name === "Menu" ? "rd-element-zoom-out" : "rd-element-fade-out",
+          ["Menu", "NavigationMenu"].includes(name)
+            ? "rd-element-zoom-out"
+            : "rd-element-fade-out",
           async () => {
             if (name === "NavigationMenu")
               await page
