@@ -44,7 +44,14 @@ export const collapseRecipe = {
       boxShadow: "none",
       outline: "none",
       transition: "border-bottom-color 300ms",
-      "& > span:first-child": { flex: "auto", textAlign: "left" },
+      "& > span:first-child": {
+        flex: "auto",
+        minWidth: 0,
+        overflow: "hidden",
+        textOverflow: "ellipsis",
+        whiteSpace: "nowrap",
+        textAlign: "left",
+      },
       _open: { borderBottomColor: "transparent" },
       _disabled: { color: "disabledText", cursor: "not-allowed" },
       _focusVisible: {

@@ -84,6 +84,7 @@ node scripts/test-element-plus-display-reference.ts
 node scripts/test-element-plus-overlays-reference.ts
 node scripts/test-element-plus-extensions-reference.ts
 node scripts/test-element-plus-catalog-evidence.ts
+node scripts/test-element-plus-long-content.ts
 ```
 
 The individual suites retain their case-by-case evidence, including clearly
@@ -111,7 +112,18 @@ node scripts/test-element-plus-storybook-pagination-sizes.ts
 node scripts/test-element-plus-storybook-collection-densities.ts
 node scripts/test-element-plus-storybook-overlay-edges.ts
 node scripts/test-element-plus-storybook-scenarios.ts
+node scripts/test-storybook-cross-browser.ts --browser=chromium
+node scripts/test-storybook-cross-browser.ts --browser=firefox
+node scripts/test-storybook-cross-browser.ts --browser=webkit
 ```
+
+The browser matrix uses the pinned Playwright browser engines (Chromium 156,
+Firefox 157 and WebKit 27.2). Recipe styles use CSS @scope; older engines
+without this feature are not covered by the matrix. The long-content suite
+uses real Ready adapters, generated CSS and valid consumer strings at 320px,
+including opened popups. It checks document width rather than hiding global
+overflow; long single-line Select and Tabs text is truncated visually while
+the accessible labels remain unchanged.
 
 ## Known anatomy differences to review
 

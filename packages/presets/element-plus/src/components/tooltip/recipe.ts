@@ -5,11 +5,13 @@ export const tooltipRecipe = {
   slots: ["root", "trigger", "positioner", "content", "arrow", "arrowTip"],
   base: {
     root: {
+      maxInlineSize: "100%",
       display: "inline-block",
       fontFamily: "{fonts.body}",
       color: "foreground",
     },
     trigger: {
+      overflowWrap: "anywhere",
       transition:
         "color 100ms, background-color 100ms, border-color 100ms, box-shadow 100ms",
       _reducedMotion: { transition: "none" },
@@ -27,7 +29,7 @@ export const tooltipRecipe = {
       fontFamily: "{fonts.body}",
       fontSize: "md",
       lineHeight: 1,
-      whiteSpace: "nowrap",
+      whiteSpace: "normal",
       cursor: "pointer",
       _disabled: {
         cursor: "not-allowed",
@@ -36,7 +38,7 @@ export const tooltipRecipe = {
         borderColor: "disabledBorder",
       },
       padding: "8px 15px",
-      height: "{sizes.control.md}",
+      height: "auto",
       border: "1px solid {colors.input}",
       borderRadius: "{radii.md}",
       bg: "controlSurface",
@@ -107,7 +109,7 @@ export const tooltipRecipe = {
       _reducedMotion: { animation: "none" },
       boxSizing: "border-box",
       fontFamily: "{fonts.body}",
-      overflowWrap: "break-word",
+      overflowWrap: "anywhere",
       zIndex: "{zIndex.modal}",
       transformOrigin: "var(--transform-origin,top)",
       lineHeight: "20px",
@@ -130,8 +132,9 @@ export const tooltipRecipe = {
         trigger: {
           minBlockSize: "{sizes.control.sm}",
           fontSize: "sm",
-          height: "{sizes.control.sm}",
+          height: "auto",
           minHeight: "{sizes.control.sm}",
+          paddingBlock: "4px",
           paddingInline: "11px",
         },
         content: {
@@ -145,7 +148,7 @@ export const tooltipRecipe = {
         trigger: {
           minBlockSize: "{sizes.control.md}",
           fontSize: "md",
-          height: "{sizes.control.md}",
+          height: "auto",
           minHeight: "{sizes.control.md}",
           paddingInline: "15px",
         },
@@ -160,7 +163,7 @@ export const tooltipRecipe = {
         trigger: {
           minBlockSize: "{sizes.control.lg}",
           fontSize: "md",
-          height: "{sizes.control.lg}",
+          height: "auto",
           minHeight: "{sizes.control.lg}",
           paddingInline: "19px",
         },

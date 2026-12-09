@@ -62,19 +62,20 @@ export const navigationMenuRecipe = {
       padding: "0 20px",
       gap: "6px",
       "& > span[aria-hidden=true]": {
+        flexShrink: 0,
         fontSize: 0,
         lineHeight: 0,
         transition: "transform 300ms",
         _reducedMotion: { transition: "none" },
         width: "12px",
-        height: "12px",
+        height: "auto",
         display: "grid",
         placeItems: "center",
         "&::after": {
           content: '""',
           display: "block",
           width: "12px",
-          height: "12px",
+          height: "auto",
           backgroundColor: "currentColor",
           maskImage: iconMask("ArrowDown"),
           maskSize: "contain",
@@ -82,7 +83,7 @@ export const navigationMenuRecipe = {
           maskPosition: "center",
         },
       },
-      height: "59px",
+      height: "auto",
       border: 0,
       borderBottom: "2px solid transparent",
       borderRadius: 0,
@@ -91,7 +92,7 @@ export const navigationMenuRecipe = {
       fontFamily: "{fonts.body}",
       fontWeight: "normal",
       fontSize: "md",
-      whiteSpace: "nowrap",
+      whiteSpace: "normal",
       boxShadow: "none",
       outline: "none",
       "@media (hover: hover)": {
@@ -137,7 +138,7 @@ export const navigationMenuRecipe = {
       textDecoration: "none",
       padding: "0 20px",
       gap: "6px",
-      height: "59px",
+      height: "auto",
       border: 0,
       borderBottom: "2px solid transparent",
       borderRadius: 0,
@@ -146,7 +147,7 @@ export const navigationMenuRecipe = {
       fontFamily: "{fonts.body}",
       fontWeight: "normal",
       fontSize: "md",
-      whiteSpace: "nowrap",
+      whiteSpace: "normal",
       boxShadow: "none",
       outline: "none",
       "@media (hover: hover)": {
@@ -229,16 +230,16 @@ export const navigationMenuRecipe = {
       // Element Plus's horizontal menu is 60px (59px item plus border)
       // by default. sm and lg are Destyler density extensions.
       sm: {
-        trigger: { height: "47px", minHeight: "47px", fontSize: "sm" },
-        link: { height: "47px", minHeight: "47px", fontSize: "sm" },
+        trigger: { height: "auto", minHeight: "47px", fontSize: "sm" },
+        link: { height: "auto", minHeight: "47px", fontSize: "sm" },
         panelLinks: {
           "& a": { height: "32px", minHeight: "32px", lineHeight: "32px" },
         },
       },
       md: {},
       lg: {
-        trigger: { height: "71px", minHeight: "71px", fontSize: "lg" },
-        link: { height: "71px", minHeight: "71px", fontSize: "lg" },
+        trigger: { height: "auto", minHeight: "71px", fontSize: "lg" },
+        link: { height: "auto", minHeight: "71px", fontSize: "lg" },
         panelLinks: {
           "& a": { height: "40px", minHeight: "40px", lineHeight: "40px" },
         },

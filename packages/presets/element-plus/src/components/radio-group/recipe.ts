@@ -5,12 +5,14 @@ export const radioGroupRecipe = {
   slots: ["root", "label", "items", "item", "itemControl", "itemText"],
   base: {
     root: {
+      gridTemplateColumns: "minmax(0,1fr)",
       display: "grid",
       gap: "sm",
       fontFamily: "{fonts.body}",
       color: "foreground",
     },
     label: {
+      overflowWrap: "anywhere",
       lineHeight: "24px",
       fontSize: "md",
       fontWeight: "normal",
@@ -28,6 +30,7 @@ export const radioGroupRecipe = {
       gap: 0,
     },
     item: {
+      maxInlineSize: "100%",
       position: "relative",
       display: "inline-flex",
       alignItems: "center",

@@ -15,6 +15,7 @@ export const dialogRecipe = {
   ],
   base: {
     trigger: {
+      overflowWrap: "anywhere",
       transition:
         "color 100ms, background-color 100ms, border-color 100ms, box-shadow 100ms",
       _reducedMotion: { transition: "none" },
@@ -32,7 +33,7 @@ export const dialogRecipe = {
       fontFamily: "{fonts.body}",
       fontSize: "md",
       lineHeight: 1,
-      whiteSpace: "nowrap",
+      whiteSpace: "normal",
       cursor: "pointer",
       _disabled: {
         bg: "primaryLight5",
@@ -40,11 +41,11 @@ export const dialogRecipe = {
         color: "onPrimary",
         cursor: "not-allowed",
       },
-      h: "control.md",
+      h: "auto",
       padding: "8px 15px",
       backgroundClip: "padding-box",
       userSelect: "none",
-      height: "{sizes.control.md}",
+      height: "auto",
       border: "1px solid {colors.input}",
       borderRadius: "{radii.md}",
       bg: "primary",
@@ -98,6 +99,7 @@ export const dialogRecipe = {
       paddingBlockStart: "15vh",
     },
     content: {
+      overflowWrap: "anywhere",
       "&[data-state=open]": {
         animation: "rd-element-dialog-in 300ms ease",
         _reducedMotion: { animation: "none" },
@@ -204,7 +206,7 @@ export const dialogRecipe = {
       fontFamily: "{fonts.body}",
       fontWeight: "normal",
       lineHeight: 1,
-      whiteSpace: "nowrap",
+      whiteSpace: "normal",
       boxShadow: "none",
       outline: "none",
       "@media (hover: hover)": {
@@ -236,8 +238,9 @@ export const dialogRecipe = {
           gap: 0,
         },
         trigger: {
-          height: "{sizes.control.sm}",
+          height: "auto",
           minHeight: "{sizes.control.sm}",
+          paddingBlock: "4px",
           fontSize: "sm",
           paddingInline: "11px",
         },
@@ -250,7 +253,7 @@ export const dialogRecipe = {
           gap: 0,
         },
         trigger: {
-          height: "{sizes.control.md}",
+          height: "auto",
           minHeight: "{sizes.control.md}",
           fontSize: "md",
           paddingInline: "15px",
@@ -264,7 +267,7 @@ export const dialogRecipe = {
           gap: 0,
         },
         trigger: {
-          height: "{sizes.control.lg}",
+          height: "auto",
           minHeight: "{sizes.control.lg}",
           fontSize: "md",
           paddingInline: "19px",

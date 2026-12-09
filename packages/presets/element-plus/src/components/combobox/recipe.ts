@@ -20,6 +20,7 @@ export const comboboxRecipe = {
   ],
   base: {
     root: {
+      gridTemplateColumns: "minmax(0,1fr)",
       display: "grid",
       gap: "sm",
       fontFamily: "{fonts.body}",
@@ -27,6 +28,7 @@ export const comboboxRecipe = {
       color: "foreground",
     },
     label: {
+      overflowWrap: "anywhere",
       lineHeight: "24px",
       fontSize: "md",
       fontWeight: "normal",
@@ -188,6 +190,7 @@ export const comboboxRecipe = {
     // Theme Chalk autocomplete uses a Popper arrow and a 12px gutter. Kit
     // already reserves 6px; keep the arrow outside the scrollable listbox.
     positioner: {
+      maxInlineSize: "min(calc(100vw - 16px), var(--available-width,100vw))",
       boxSizing: "border-box",
       "&:has(> [data-placement^=bottom]:not([hidden]))": {
         paddingBlockStart: "6px",
@@ -238,6 +241,7 @@ export const comboboxRecipe = {
       },
     },
     content: {
+      maxInlineSize: "min(calc(100vw - 16px), var(--available-width,100vw))",
       "&[data-state=open]": {
         animation: "rd-element-zoom-in 300ms cubic-bezier(.23,1,.32,1)",
         _reducedMotion: { animation: "none" },
@@ -315,6 +319,7 @@ export const comboboxRecipe = {
       _reducedMotion: { animation: "none" },
     },
     description: {
+      overflowWrap: "anywhere",
       margin: 0,
       textAlign: "center",
       "@media (min-width: 640px)": {

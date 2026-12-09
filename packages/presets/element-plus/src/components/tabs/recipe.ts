@@ -54,6 +54,7 @@ export const tabsRecipe = {
       "&[data-orientation=vertical]": {
         flexDirection: "column",
         width: "fit-content",
+        maxInlineSize: "100%",
         overflowX: "visible",
         "&::after": {
           height: "100%",
@@ -64,6 +65,13 @@ export const tabsRecipe = {
       },
     },
     trigger: {
+      maxInlineSize: "100%",
+      "& > [data-rd-tab-label]": {
+        minWidth: 0,
+        overflow: "hidden",
+        textOverflow: "ellipsis",
+        whiteSpace: "nowrap",
+      },
       transition: "none",
       _reducedMotion: { transition: "none" },
       boxSizing: "border-box",

@@ -20,12 +20,14 @@ export const selectRecipe = {
   ],
   base: {
     root: {
+      gridTemplateColumns: "minmax(0,1fr)",
       display: "grid",
       gap: "sm",
       fontFamily: "{fonts.body}",
       color: "foreground",
     },
     trigger: {
+      minWidth: 0,
       boxSizing: "border-box",
       fontFamily: "{fonts.body}",
       fontSize: "md",
@@ -71,15 +73,14 @@ export const selectRecipe = {
       "@media (hover: hover)": { _hover: { bg: "controlHover" } },
     },
     label: {
+      overflowWrap: "anywhere",
       fontWeight: "medium",
       lineHeight: 1,
       _invalid: { color: "{colors.destructive}" },
       _disabled: { opacity: "disabled" },
     },
     valueText: {
-      display: "flex",
-      alignItems: "center",
-      gap: "6px",
+      display: "block",
       minWidth: 0,
       overflow: "hidden",
       textOverflow: "ellipsis",
@@ -108,12 +109,17 @@ export const selectRecipe = {
         transform: "translate(-50%,-50%)",
       },
     },
+    positioner: {
+      maxInlineSize: "min(calc(100vw - 16px),var(--available-width,100vw))",
+    },
     content: {
       zIndex: "modal",
       position: "relative",
       transformOrigin: "var(--transform-origin,center)",
       boxSizing: "border-box",
-      minWidth: "max(9rem,var(--reference-width))",
+      minWidth:
+        "min(max(9rem,var(--reference-width)),calc(100vw - 16px),var(--available-width,100vw))",
+      maxInlineSize: "min(calc(100vw - 16px),var(--available-width,100vw))",
       maxHeight: "var(--available-height,calc(100dvh - 2rem))",
       overflowX: "hidden",
       overflowY: "auto",
@@ -144,6 +150,12 @@ export const selectRecipe = {
       _highlighted: { bg: "highlight", color: "accentForeground" },
       _disabled: { opacity: 0.5, pointerEvents: "none" },
     },
+    itemText: {
+      minWidth: 0,
+      overflow: "hidden",
+      textOverflow: "ellipsis",
+      whiteSpace: "nowrap",
+    },
     itemIndicator: {
       position: "absolute",
       insetInlineEnd: "8px",
@@ -160,6 +172,7 @@ export const selectRecipe = {
       "&::after": { ...glyph("M20 6 9 17l-5-5") },
     },
     description: {
+      overflowWrap: "anywhere",
       textStyle: "helper",
       margin: "-8px 0 0",
       textAlign: "center",
@@ -167,6 +180,7 @@ export const selectRecipe = {
     },
     empty: { textStyle: "helper", margin: 0 },
     error: {
+      overflowWrap: "anywhere",
       textStyle: "helper",
       color: "destructive",
       marginBlockStart: "4px",

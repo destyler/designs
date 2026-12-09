@@ -60,6 +60,7 @@ export const switchRecipe = {
       borderRadius: "50%",
     },
     label: {
+      minWidth: 0,
       transition: "color 200ms",
       _reducedMotion: { transition: "none" },
       overflowWrap: "anywhere",
@@ -76,12 +77,14 @@ export const switchRecipe = {
       },
     },
     description: {
+      overflowWrap: "anywhere",
       margin: 0,
       fontSize: "sm",
       lineHeight: 1.5,
       color: "secondary",
     },
     error: {
+      overflowWrap: "anywhere",
       marginBlockStart: "4px",
       fontSize: "sm",
       lineHeight: 1.5,

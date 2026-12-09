@@ -5,6 +5,8 @@ export const checkboxRecipe = {
   slots: ["root", "control", "indicator", "label", "description", "error"],
   base: {
     root: {
+      maxInlineSize: "100%",
+      minWidth: 0,
       position: "relative",
       display: "inline-flex",
       cursor: "pointer",
@@ -114,6 +116,8 @@ export const checkboxRecipe = {
       },
     },
     label: {
+      minWidth: 0,
+      overflowWrap: "anywhere",
       lineHeight: 1,
       userSelect: "none",
       fontSize: "md",
@@ -133,6 +137,7 @@ export const checkboxRecipe = {
       display: "none",
     },
     description: {
+      overflowWrap: "anywhere",
       margin: 0,
       paddingInlineStart: "22px",
       fontSize: "sm",
@@ -140,6 +145,7 @@ export const checkboxRecipe = {
       color: "secondary",
     },
     error: {
+      overflowWrap: "anywhere",
       marginBlockStart: "4px",
       fontSize: "sm",
       lineHeight: 1.5,

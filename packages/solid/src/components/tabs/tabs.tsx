@@ -17,7 +17,7 @@ export function Tabs(props: TabsProps & { renderPanel?: (item: TabsItem) => JSX.
       orientation={props.orientation ?? 'horizontal'} activationMode={props.activationMode ?? 'automatic'} loopFocus composite
       onValueChange={event => { if (event.value !== null) props.onValueChange?.(event.value) }}>
       <Primitive.List class={resolveSlotClass(props.slotProps, 'list')} aria-label={props.label}>
-        <For each={props.items}>{item => <Primitive.Trigger class={resolveSlotClass(props.slotProps, 'trigger')} value={item.value} disabled={item.disabled}>{item.label}</Primitive.Trigger>}</For>
+        <For each={props.items}>{item => <Primitive.Trigger class={resolveSlotClass(props.slotProps, 'trigger')} value={item.value} disabled={item.disabled}><span data-rd-tab-label="">{item.label}</span></Primitive.Trigger>}</For>
         <Primitive.Indicator class={resolveSlotClass(props.slotProps, 'indicator')} aria-hidden="true" />
       </Primitive.List>
       <For each={props.items}>{item => <Primitive.Content class={resolveSlotClass(props.slotProps, 'content')} value={item.value}>

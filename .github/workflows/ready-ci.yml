@@ -79,6 +79,8 @@ jobs:
       - name: Install Chromium for Playwright
         id: browser
         run: npx --no-install playwright install --with-deps --only-shell chromium
+      - name: Exercise both presets on the pinned Chromium engine
+        run: node scripts/test-storybook-cross-browser.ts --browser=chromium
       - name: Compare pinned shadcn source styles
         run: node scripts/test-shadcn-source-parity.ts
       - name: Render actual pinned Base Nova source alongside Destyler
@@ -211,6 +213,42 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
 
+  cross-browser:
+    name: Storybook cross-browser (${{ matrix.browser }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [firefox, webkit]
+    steps:
+      - name: Check out the proposed code
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Build actual Storybook
+        run: npm run build:storybook
+      - name: Install browser and Linux runtime dependencies
+        run: npx --no-install playwright install --with-deps ${{ matrix.browser }}
+      - name: Render both presets in four frameworks and exercise native controls
+        run: node scripts/test-storybook-cross-browser.ts --browser=${{ matrix.browser }}
+      - name: Save cross-browser evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: storybook-cross-browser-${{ matrix.browser }}
+          path: artifacts/storybook-cross-browser/${{ matrix.browser }}/
+          if-no-files-found: warn
+          retention-days: 7
+
   element-plus:
     name: Element Plus source, visual and motion comparisons
     runs-on: ubuntu-24.04
@@ -235,6 +273,9 @@ jobs:
       - name: Render all native families and check motion
         id: element_catalog
         run: node scripts/test-system-catalog-browser.ts --preset=element-plus
+      - name: Long consumer strings in a constrained container
+        if: ${{ !cancelled() && steps.element_catalog.outcome == 'success' }}
+        run: node scripts/test-element-plus-long-content.ts
       - name: Official baseline, Collapse and Dialog
         if: ${{ !cancelled() && steps.element_catalog.outcome == 'success' }}
         run: node scripts/test-element-plus-reference.ts
@@ -267,6 +308,7 @@ jobs:
           path: |
             artifacts/element-plus-reference/comparisons/
             artifacts/element-plus-reference/display-comparisons/
+            artifacts/element-plus-reference/long-content/
           if-no-files-found: warn
           retention-days: 7
 

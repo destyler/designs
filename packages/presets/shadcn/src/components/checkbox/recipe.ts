@@ -5,6 +5,8 @@ export const checkboxRecipe = {
   slots: ["root", "control", "indicator", "label", "description", "error"],
   base: {
     root: {
+      minWidth: 0,
+      maxInlineSize: "100%",
       position: "relative",
       display: "flex",
       alignItems: "center",
@@ -60,6 +62,8 @@ export const checkboxRecipe = {
       boxShadow: "none",
     },
     label: {
+      minWidth: 0,
+      overflowWrap: "anywhere",
       fontWeight: "medium",
       lineHeight: 1,
       userSelect: "none",
@@ -73,11 +77,13 @@ export const checkboxRecipe = {
       "&::after": { ...glyph("M20 6 9 17l-5-5", "14px") },
     },
     description: {
+      overflowWrap: "anywhere",
       textStyle: "helper",
       margin: "4px 0 0",
       paddingInlineStart: "24px",
     },
     error: {
+      overflowWrap: "anywhere",
       textStyle: "helper",
       color: "destructive",
       marginBlockStart: "4px",

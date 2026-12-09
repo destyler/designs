@@ -11,6 +11,7 @@ export const hoverCardRecipe = {
       color: "foreground",
     },
     trigger: {
+      overflowWrap: "anywhere",
       color: "primary",
       textDecoration: "none",
       "@media (hover: hover)": {
@@ -43,7 +44,7 @@ export const hoverCardRecipe = {
       _reducedMotion: { animation: "none" },
       boxSizing: "border-box",
       fontFamily: "{fonts.body}",
-      overflowWrap: "break-word",
+      overflowWrap: "anywhere",
       zIndex: "{zIndex.modal}",
       transformOrigin: "var(--transform-origin,top)",
       gap: 0,

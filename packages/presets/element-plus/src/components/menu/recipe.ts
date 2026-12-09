@@ -35,9 +35,10 @@ export const menuRecipe = {
       padding: "8px 15px",
       fontSize: "md",
       lineHeight: 1,
-      whiteSpace: "nowrap",
+      whiteSpace: "normal",
       paddingInlineEnd: "8px",
       "& > span[aria-hidden=true]": {
+        flexShrink: 0,
         fontSize: 0,
         lineHeight: 0,
         display: "grid",
@@ -56,7 +57,7 @@ export const menuRecipe = {
           maskPosition: "center",
         },
       },
-      height: "{sizes.control.md}",
+      height: "auto",
       border: "1px solid {colors.input}",
       borderRadius: "{radii.md}",
       bg: "controlSurface",
@@ -154,7 +155,7 @@ export const menuRecipe = {
       },
       _reducedMotion: { animation: "none" },
       boxSizing: "border-box",
-      minInlineSize: "min-content",
+      minInlineSize: 0,
       maxInlineSize: "min(24rem, 90vw)",
       maxBlockSize:
         "max(0px,calc(var(--available-height,calc(100dvh - 2rem)) - 8px))",
@@ -173,6 +174,7 @@ export const menuRecipe = {
       fontFamily: "{fonts.body}",
     },
     item: {
+      overflowWrap: "anywhere",
       display: "flex",
       alignItems: "center",
       padding: "5px 16px",
@@ -180,7 +182,7 @@ export const menuRecipe = {
       lineHeight: "22px",
       color: "text",
       cursor: "pointer",
-      whiteSpace: "nowrap",
+      whiteSpace: "normal",
       borderRadius: 0,
       outline: "none",
       _highlighted: {
@@ -206,7 +208,8 @@ export const menuRecipe = {
         },
         trigger: {
           minHeight: "{sizes.control.sm}",
-          height: "{sizes.control.sm}",
+          paddingBlock: "4px",
+          height: "auto",
           fontSize: "sm",
           paddingInline: "11px",
         },
@@ -218,7 +221,7 @@ export const menuRecipe = {
           fontSize: "{fontSizes.md}",
         },
         trigger: {
-          height: "{sizes.control.md}",
+          height: "auto",
           minHeight: "{sizes.control.md}",
           fontSize: "md",
           paddingInline: "15px",
@@ -230,7 +233,7 @@ export const menuRecipe = {
         },
         trigger: {
           minHeight: "{sizes.control.lg}",
-          height: "{sizes.control.lg}",
+          height: "auto",
           fontSize: "md",
           paddingInline: "19px",
         },

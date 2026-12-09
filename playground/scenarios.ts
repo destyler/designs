@@ -74,13 +74,14 @@ const initialValues: Partial<Record<Family, Record<string, unknown>>> = {
 
 // Each named scenario passes real native props. The packed-source check compiles
 // every example separately against all four packages, not only the React types.
+const longIdentifier = 'DesignSystemWorkspaceInternationalizationAccessibilityResponsiveComponentName'
 const variants: Partial<Record<Family, Record<string, Record<string, unknown>>>> = {
   AspectRatio: { Square: { ratio: 1 }, Portrait: { ratio: 3 / 4 } },
   Avatar: { CustomFallback: { fallback: 'DL' }, StatusDot: { dot: 'Online' }, Image: { src: 'data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Crect%20width=%2232%22%20height=%2232%22%20fill=%22%23d4d4d8%22/%3E%3Ccircle%20cx=%2216%22%20cy=%2211%22%20r=%226%22%20fill=%22%2371717a%22/%3E%3Cpath%20d=%22M5%2032A11%2011%200%200%201%2027%2032%22%20fill=%22%2371717a%22/%3E%3C/svg%3E' } },
   AvatarGroup: { Compact: { max: 2 }, All: { max: 5 } },
   Carousel: { Dots: { dots: true } },
   Calendar: { HideOutsideDays: { showOutsideDays: false } },
-  Checkbox: { Checked: { defaultChecked: true }, Disabled: { disabled: true }, Invalid: { error: 'Select this option to continue.' }, Outline: { variant: 'outline' } },
+  Checkbox: { LongContent: { label: longIdentifier, description: 'A long identifier must wrap without pushing the checkbox outside its container.' }, Checked: { defaultChecked: true }, Disabled: { disabled: true }, Invalid: { error: 'Select this option to continue.' }, Outline: { variant: 'outline' } },
   Clipboard: { Empty: { value: '' } },
   Collapse: { Multiple: { multiple: true, defaultValue: ['getting-started', 'themes'] }, Disabled: { disabled: true } },
   Collapsible: { Open: { defaultOpen: true }, Disabled: { disabled: true } },
@@ -93,6 +94,7 @@ const variants: Partial<Record<Family, Record<string, Record<string, unknown>>>>
   Fieldset: { Disabled: { disabled: true } },
   FileUpload: { SingleFile: { maxFiles: 1 }, Disabled: { disabled: true } },
   FloatingPanel: { Open: { defaultOpen: true } },
+  Menu: { LongContent: { trigger: longIdentifier, items: [{ label: longIdentifier, value: 'rename' }, { label: 'Duplicate document', value: 'duplicate' }] } },
   NumberInput: { Decimal: { min: 0, max: 10, step: 0.5, defaultValue: '2.5' }, ReadOnly: { readOnly: true }, Invalid: { error: 'Choose a valid quantity.' }, Disabled: { disabled: true } },
   OTPInput: { Masked: { mask: true }, Disabled: { disabled: true } },
   Pagination: { FirstPage: { defaultPage: 1 }, LastPage: { defaultPage: 9 } },
@@ -101,14 +103,14 @@ const variants: Partial<Record<Family, Record<string, Record<string, unknown>>>>
   QRCode: { Compact: { size: 96 }, Large: { size: 256 } },
   RadioGroup: { Horizontal: { orientation: 'horizontal' }, Disabled: { disabled: true } },
   ScrollArea: { Short: { maxHeight: 48 }, Tall: { maxHeight: 160 } },
-  Select: { Selected: { defaultValue: 'studio' }, Invalid: { error: 'Choose a workspace.' }, Disabled: { disabled: true }, Filled: { variant: 'filled' }, Required: { required: true } },
+  Select: { LongContent: { label: 'Workspace', defaultValue: 'long', options: [{ label: longIdentifier, value: 'long' }, { label: 'Studio', value: 'studio' }] }, Selected: { defaultValue: 'studio' }, Invalid: { error: 'Choose a workspace.' }, Disabled: { disabled: true }, Filled: { variant: 'filled' }, Required: { required: true } },
   Separator: { Vertical: { orientation: 'vertical' } },
   Signature: { Disabled: { disabled: true } },
   Slider: { Vertical: { orientation: 'vertical' }, Disabled: { disabled: true } },
   Splitter: { Vertical: { orientation: 'vertical' }, Disabled: { disabled: true } },
   Steps: { InProgress: { defaultStep: 1 }, Completed: { defaultStep: 3 } },
   Switch: { Checked: { defaultChecked: true }, Disabled: { disabled: true }, Invalid: { error: 'Enable notifications to continue.' } },
-  Tabs: { Vertical: { orientation: 'vertical' }, Manual: { activationMode: 'manual' } },
+  Tabs: { LongContent: { items: [{ value: 'overview', label: longIdentifier, content: 'The active tab stays inside its scrollable list.' }, { value: 'members', label: 'Members', content: 'Manage workspace members.' }] }, Vertical: { orientation: 'vertical' }, Manual: { activationMode: 'manual' } },
   Timer: { CustomLabels: { startLabel: 'Start session', pauseLabel: 'Pause session', resetLabel: 'Reset session' } },
   Toggle: { Pressed: { defaultPressed: true }, Solid: { variant: 'solid' }, Disabled: { disabled: true } },
   ToggleGroup: { Vertical: { orientation: 'vertical' }, MultipleSelected: { defaultValue: ['bold', 'italic'] }, Disabled: { disabled: true } },

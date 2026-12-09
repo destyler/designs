@@ -21,6 +21,7 @@ export const selectRecipe = {
   ],
   base: {
     root: {
+      gridTemplateColumns: "minmax(0,1fr)",
       display: "grid",
       gap: "sm",
       fontFamily: "{fonts.body}",
@@ -107,15 +108,14 @@ export const selectRecipe = {
     // ElFormItem keeps the label in the standard text color even when
     // its child control is invalid or disabled.
     label: {
+      overflowWrap: "anywhere",
       lineHeight: "22px",
       fontSize: "md",
       fontWeight: "normal",
       color: "text",
     },
     valueText: {
-      display: "flex",
-      alignItems: "center",
-      gap: "6px",
+      display: "block",
       minWidth: 0,
       overflow: "hidden",
       textOverflow: "ellipsis",
@@ -161,6 +161,7 @@ export const selectRecipe = {
     // listbox clips its children. Reserve the official 12px gutter here (Kit
     // already supplies 4px) and render the non-interactive arrow outside it.
     positioner: {
+      maxInlineSize: "min(calc(100vw - 16px), var(--available-width,100vw))",
       boxSizing: "border-box",
       "&:has(> [data-placement^=bottom]:not([hidden]))": {
         paddingBlockStart: "8px",
@@ -211,6 +212,7 @@ export const selectRecipe = {
       },
     },
     content: {
+      maxInlineSize: "min(calc(100vw - 16px), var(--available-width,100vw))",
       "&[data-state=open]": {
         animation: "rd-element-zoom-in 300ms cubic-bezier(.23,1,.32,1)",
         _reducedMotion: { animation: "none" },
@@ -224,7 +226,8 @@ export const selectRecipe = {
       position: "relative",
       transformOrigin: "var(--transform-origin,top)",
       boxSizing: "border-box",
-      minWidth: "var(--reference-width)",
+      minWidth:
+        "min(var(--reference-width),calc(100vw - 16px),var(--available-width,100vw))",
       maxHeight:
         "max(0px, min(274px, calc(var(--available-height, 282px) - 8px)))",
       overflowX: "hidden",
@@ -272,6 +275,7 @@ export const selectRecipe = {
     // Element Plus only renders a check icon for multiple selection; Ready Select is single-select.
     itemIndicator: { display: "none" },
     description: {
+      overflowWrap: "anywhere",
       margin: 0,
       textAlign: "center",
       "@media (min-width: 640px)": {
@@ -289,6 +293,7 @@ export const selectRecipe = {
       color: "secondary",
     },
     error: {
+      overflowWrap: "anywhere",
       marginBlockStart: "4px",
       fontSize: "sm",
       lineHeight: 1.5,

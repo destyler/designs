@@ -20,7 +20,7 @@ import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref.js'
     onValueChange={event => { if (event.value !== null) onValueChange?.(event.value) }}>
     <Primitive.List class={resolveSlotClass(slotProps, 'list')} aria-label={label}>
       {#each items as item (item.value)}
-        <Primitive.Trigger class={resolveSlotClass(slotProps, 'trigger')} value={item.value} disabled={item.disabled}>{item.label}</Primitive.Trigger>
+        <Primitive.Trigger class={resolveSlotClass(slotProps, 'trigger')} value={item.value} disabled={item.disabled}><span data-rd-tab-label="">{item.label}</span></Primitive.Trigger>
       {/each}
       <Primitive.Indicator class={resolveSlotClass(slotProps, 'indicator')} aria-hidden="true" />
     </Primitive.List>
