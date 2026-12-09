@@ -118,7 +118,10 @@ export const dynamicRecipe = {
       lineHeight: 1,
       outline: "none",
       cursor: "pointer",
-      _hover: { bg: "info", color: "onPrimary" },
+      "&:hover:where(:not(:disabled,[data-disabled],[aria-disabled=true]))": {
+        bg: "info",
+        color: "onPrimary",
+      },
       _disabled: { cursor: "not-allowed", color: "disabledText" },
       _focusVisible: {
         outline: "2px solid {colors.primary}",
@@ -164,7 +167,10 @@ export const dynamicRecipe = {
       cursor: "pointer",
       transition: "background-color 100ms, color 100ms",
       _reducedMotion: { transition: "none" },
-      _hover: { bg: "primarySoft", color: "primary" },
+      "&:hover:where(:not(:disabled,[data-disabled],[aria-disabled=true]))": {
+        bg: "primarySoft",
+        color: "primary",
+      },
       _disabled: { cursor: "not-allowed", color: "disabledText" },
       _focusVisible: {
         outline: "2px solid {colors.primary}",
@@ -193,7 +199,10 @@ export const dynamicRecipe = {
       cursor: "pointer",
       transition: "background-color 100ms, color 100ms",
       _reducedMotion: { transition: "none" },
-      _hover: { bg: "primarySoft", color: "primary" },
+      "&:hover:where(:not(:disabled,[data-disabled],[aria-disabled=true]))": {
+        bg: "primarySoft",
+        color: "primary",
+      },
       _disabled: { cursor: "not-allowed", color: "disabledText" },
       _focusVisible: {
         outline: "2px solid {colors.primary}",

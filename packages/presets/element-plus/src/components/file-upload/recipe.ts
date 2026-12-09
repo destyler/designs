@@ -70,13 +70,13 @@ export const fileUploadRecipe = {
       boxShadow: "none",
       outline: "none",
       "@media (hover: hover)": {
-        _hover: {
+        "&:hover:where(:not(:disabled,[data-disabled],[aria-disabled=true]))": {
           bg: "primaryHover",
           borderColor: "primaryHover",
           color: "onPrimary",
         },
       },
-      _active: {
+      "&:active:where(:not(:disabled,[data-disabled],[aria-disabled=true]))": {
         bg: "primaryActive",
         borderColor: "primaryActive",
         color: "onPrimary",
@@ -157,7 +157,10 @@ export const fileUploadRecipe = {
         maskRepeat: "no-repeat",
         maskPosition: "center",
       },
-      _hover: { opacity: 1, color: "primary" },
+      "&:hover:where(:not(:disabled,[data-disabled],[aria-disabled=true]))": {
+        opacity: 1,
+        color: "primary",
+      },
       _disabled: { cursor: "not-allowed", color: "disabledText" },
       _focusVisible: {
         opacity: 1,

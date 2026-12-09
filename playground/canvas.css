@@ -28,3 +28,15 @@ destyler-ready-story .rd-component.rd-input:not([data-scope]) { box-sizing: bord
 
 /* Aspect ratio is unstyled; only this sample supplies a visible demonstration surface. */
 destyler-ready-story[data-ready-story="AspectRatio"] [data-scope="aspect-ratio"][data-part="content"] { display: grid; place-items: center; background: var(--rd-system-colors--mutedSurface); border-radius: var(--rd-system-radii--lg); }
+
+/* Element Plus uses full calendar day cells (85px tall), whereas the Shadcn
+   date picker is deliberately compact. Keep the same responsive page margin. */
+html[data-rd-preset="element-plus"] destyler-ready-story[data-ready-story="Calendar"] { width: min(36rem, calc(100vw - 3rem)); }
+
+/* The vertical divider belongs between adjacent labels, not on a row of its own. */
+destyler-ready-story[data-ready-story="Separator"] > div:has([data-orientation="vertical"]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+destyler-ready-story[data-ready-story="Separator"] > div:has([data-orientation="vertical"]) > p { margin: 0; }

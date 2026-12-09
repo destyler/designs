@@ -5,7 +5,7 @@ import { createHash } from "node:crypto"
 import { createServer } from "node:http"
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { join, resolve, extname, sep } from "node:path"
-import { chromium, type Page } from "playwright"
+import { chromium, type Page, type Locator } from "playwright"
 
 const source = JSON.parse(
   readFileSync("packages/presets/element-plus/UPSTREAM.json", "utf8"),
@@ -69,7 +69,7 @@ window.mountOfficial=(name,size)=>{
  Carousel:()=>h(E.ElCarousel,{height:({sm:200,md:300,lg:400}[size])+"px",autoplay:false,loop:false,arrow:"always",trigger:"click"},()=>slides.map(v=>h(E.ElCarouselItem,{style:{padding:"12px",background:"var(--el-fill-color-light)",color:"var(--el-text-color-regular)",fontSize:"14px",lineHeight:"1.5",borderRadius:"4px"}},()=>v))),
  Steps:()=>h(E.ElSteps,{active:step.value,direction:"vertical"},()=>[["Profile","Add your name."],["Preferences","Choose how you work."],["Review","Check your settings."]].map(([title,description])=>h(E.ElStep,{title,description}))),
  Separator:()=>h("div",null,[h("div",null,"Workspace details"),h(E.ElDivider),h("div",null,"Notification preferences")]),
- ScrollArea:()=>h(E.ElScrollbar,{maxHeight:76,always:true,style:{fontSize:"14px",lineHeight:"1.5",color:"var(--el-text-color-primary)"}},()=>copy),
+ ScrollArea:()=>h(E.ElScrollbar,{maxHeight:76,style:{fontSize:"14px",lineHeight:"1.5",color:"var(--el-text-color-primary)"}},()=>copy),
  Splitter:()=>h("div",{style:{height:"128px"}},[h(E.ElSplitter,null,()=>[h(E.ElSplitterPanel,{size:"35%"},()=>"Files and folders"),h(E.ElSplitterPanel,null,()=>"Selected file details")])]),
  Calendar:()=>h(E.ElCalendar,{modelValue:date.value,"onUpdate:modelValue":v=>date.value=v}),
  Slider:()=>h(E.ElSlider,{modelValue:slider.value,"onUpdate:modelValue":v=>slider.value=v,size:avatarSize||undefined}),
@@ -142,6 +142,68 @@ const metrics = async (
     },
     { properties, pseudo },
   )
+}
+// Observe actual hover transition frames instead of comparing the hidden
+// upstream bar as though always=true were its default.
+const scrollbarFade = async (page: Page, root: Locator, bar: Locator) => {
+  const opacity = (node: Element) => {
+    const css = getComputedStyle(node)
+    return css.display === "none" ? 0 : Number(css.opacity)
+  }
+  assert.equal(await bar.evaluate(opacity), 0, "idle scrollbar is hidden")
+  const sample = async (enter: boolean) => {
+    await bar.evaluate((node) => {
+      const samples: { value: number; duration: string }[] = []
+      const collect = () => {
+        const css = getComputedStyle(node)
+        samples.push({
+          value: css.display === "none" ? 0 : Number(css.opacity),
+          duration: css.transitionDuration,
+        })
+        if (Reflect.get(window, "scrollbarSampling"))
+          requestAnimationFrame(collect)
+      }
+      Reflect.set(window, "scrollbarFrames", samples)
+      Reflect.set(window, "scrollbarSampling", true)
+      collect()
+    })
+    if (enter) await root.hover()
+    else await page.mouse.move(899, 739)
+    const handle = await bar.elementHandle()
+    await page.waitForFunction(
+      ({ node, enter }) => {
+        const css = getComputedStyle(node)
+        return (
+          (css.display === "none" ? 0 : Number(css.opacity)) === (enter ? 1 : 0)
+        )
+      },
+      { node: handle, enter },
+    )
+    const frames = await bar.evaluate(() => {
+      Reflect.set(window, "scrollbarSampling", false)
+      return Reflect.get(window, "scrollbarFrames") as {
+        value: number
+        duration: string
+      }[]
+    })
+    const intermediate = frames.filter(
+      ({ value }) => value > 0.02 && value < 0.98,
+    )
+    assert.ok(
+      new Set(intermediate.map(({ value }) => value)).size >= 2,
+      "scrollbar must fade through intermediate frames",
+    )
+    assert.ok(
+      intermediate.every(
+        ({ duration }) => duration === (enter ? "0.34s" : "0.12s"),
+      ),
+      "scrollbar fade duration must match Theme Chalk",
+    )
+  }
+  await sample(true)
+  await sample(false)
+  await sample(true)
+  // Retain the visible hover state for the source geometry comparisons.
 }
 const compare = (
   actual: Record<string, string>,
@@ -394,6 +456,13 @@ try {
           { family: sample.family, size },
         )
         await officialPage.waitForTimeout(500)
+        if (sample.family === "ScrollArea") {
+          await scrollbarFade(
+            officialPage,
+            officialPage.locator(".el-scrollbar"),
+            officialPage.locator(".el-scrollbar__bar.is-vertical"),
+          )
+        }
         const upstream = await Promise.all(
           sample.slots.map((slot) =>
             metrics(
@@ -427,6 +496,16 @@ try {
             },
           )
           await native.waitForTimeout(500)
+          if (sample.family === "ScrollArea") {
+            await scrollbarFade(
+              native,
+              native.locator(scopes("scroll-area", "root")),
+              native.locator(
+                scopes("scroll-area", "scrollbar") +
+                  "[data-orientation=vertical]",
+              ),
+            )
+          }
           for (const [index, slot] of sample.slots.entries())
             compare(
               await metrics(native, slot.ready, slot.props, slot.readyPseudo),

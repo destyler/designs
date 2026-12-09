@@ -19,6 +19,12 @@ export const colorPickerRecipe = {
       fontFamily: "{fonts.body}",
       justifyItems: "start",
       color: "foreground",
+      // Kit's disabled root carries the state; the plain label/value swatch
+      // do not. Theme Chalk fades the color sample to 30%.
+      _disabled: {
+        "& > label[for]": { color: "disabledText" },
+        '& [data-part="swatch"]': { opacity: 0.3 },
+      },
     },
     label: {
       lineHeight: "24px",
@@ -73,7 +79,7 @@ export const colorPickerRecipe = {
       transition: "box-shadow 200ms ease",
       _reducedMotion: { transition: "none" },
       "@media (hover: hover)": {
-        _hover: {
+        "&:hover:where(:not(:disabled,[data-disabled],[aria-disabled=true]))": {
           boxShadow: "0 0 0 1px {colors.inputHover} inset",
         },
       },

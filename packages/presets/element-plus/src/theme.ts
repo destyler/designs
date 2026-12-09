@@ -49,8 +49,10 @@ export function createElementPlusTheme(): Preset {
           to: { left: "100%" },
         },
         "rd-element-notification-in": {
-          from: { opacity: 0, translate: "100% 0" },
-          to: { opacity: 1, translate: "0 0" },
+          // Theme Chalk moves from right:0 + translateX(100%) to the 16px inset.
+          // Only the leave transition fades opacity.
+          from: { translate: "calc(100% + 16px) 0" },
+          to: { translate: "0 0" },
         },
       },
       semanticTokens: semanticTokens,

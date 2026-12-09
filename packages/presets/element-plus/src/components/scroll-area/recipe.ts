@@ -11,6 +11,18 @@ export const scrollAreaRecipe = {
       fontFamily: "{fonts.body}",
       color: "foreground",
       overflow: "hidden",
+      // ElScrollbar's default is not always-visible. Keep the underlying
+      // Kit bar mounted so the fade has intermediate frames; preserve keyboard
+      // access, touch visibility, and the active drag outside the scroll area.
+      "@media (hover: hover)": {
+        '&:is(:hover,:has(:focus-visible),:has([data-dragging])) [data-scope="scroll-area"][data-part="scrollbar"]:not([hidden])':
+          {
+            opacity: 1,
+            pointerEvents: "auto",
+            transitionDuration: "340ms",
+            _reducedMotion: { transitionDuration: "0ms" },
+          },
+      },
     },
     viewport: {
       width: "100%",
@@ -37,6 +49,12 @@ export const scrollAreaRecipe = {
       borderRadius: "4px",
       boxSizing: "border-box",
       bg: "transparent",
+      "@media (hover: hover)": {
+        opacity: 0,
+        pointerEvents: "none",
+        transition: "opacity 120ms ease-out",
+        _reducedMotion: { transition: "none" },
+      },
     },
     thumb: {
       transition: "background-color 300ms",

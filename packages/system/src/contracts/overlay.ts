@@ -86,7 +86,7 @@ export const overlayContracts = {
   },
   tooltip: {
     targets: { root: ":scope" },
-    slots: ["root", "trigger", "positioner", "content"],
+    slots: ["root", "trigger", "positioner", "content", "arrow", "arrowTip"],
     ...sized,
   },
   tour: {

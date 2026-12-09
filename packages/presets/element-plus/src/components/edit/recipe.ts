@@ -44,6 +44,7 @@ export const editRecipe = {
       "&[data-placeholder-shown]": {
         color: "placeholder",
       },
+      _disabled: { color: "disabledText", cursor: "not-allowed" },
     },
     input: {
       boxSizing: "border-box",
@@ -69,7 +70,7 @@ export const editRecipe = {
       transition: "box-shadow 200ms ease",
       _reducedMotion: { transition: "none" },
       "@media (hover: hover)": {
-        _hover: {
+        "&:hover:where(:not(:disabled,[data-disabled],[aria-disabled=true]))": {
           boxShadow: "0 0 0 1px {colors.inputHover} inset",
         },
       },
@@ -133,13 +134,13 @@ export const editRecipe = {
       boxShadow: "none",
       outline: "none",
       "@media (hover: hover)": {
-        _hover: {
+        "&:hover:where(:not(:disabled,[data-disabled],[aria-disabled=true]))": {
           bg: "primarySoft",
           borderColor: "primaryBorder",
           color: "primary",
         },
       },
-      _active: {
+      "&:active:where(:not(:disabled,[data-disabled],[aria-disabled=true]))": {
         bg: "primarySoft",
         borderColor: "primary",
         color: "primary",
@@ -186,13 +187,13 @@ export const editRecipe = {
       boxShadow: "none",
       outline: "none",
       "@media (hover: hover)": {
-        _hover: {
+        "&:hover:where(:not(:disabled,[data-disabled],[aria-disabled=true]))": {
           bg: "primaryHover",
           borderColor: "primaryHover",
           color: "onPrimary",
         },
       },
-      _active: {
+      "&:active:where(:not(:disabled,[data-disabled],[aria-disabled=true]))": {
         bg: "primaryActive",
         borderColor: "primaryActive",
         color: "onPrimary",
@@ -240,13 +241,13 @@ export const editRecipe = {
       boxShadow: "none",
       outline: "none",
       "@media (hover: hover)": {
-        _hover: {
+        "&:hover:where(:not(:disabled,[data-disabled],[aria-disabled=true]))": {
           bg: "primarySoft",
           borderColor: "primaryBorder",
           color: "primary",
         },
       },
-      _active: {
+      "&:active:where(:not(:disabled,[data-disabled],[aria-disabled=true]))": {
         bg: "primarySoft",
         borderColor: "primary",
         color: "primary",

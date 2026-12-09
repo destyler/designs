@@ -38,7 +38,6 @@ export const paginationRecipe = {
         fontSize: 0,
         gap: 0,
         paddingInline: 0,
-        minWidth: "{sizes.control.md}",
       },
       "&::before": {
         content: '""',
@@ -65,12 +64,12 @@ export const paginationRecipe = {
       boxShadow: "none",
       outline: "none",
       "@media (hover: hover)": {
-        _hover: {
+        "&:hover:not(:disabled,[data-disabled],[aria-disabled=true])": {
           color: "primary",
           bg: "transparent",
         },
       },
-      _active: {
+      "&:active:not(:disabled,[data-disabled],[aria-disabled=true])": {
         color: "primary",
       },
       _focusVisible: {
@@ -123,12 +122,12 @@ export const paginationRecipe = {
       boxShadow: "none",
       outline: "none",
       "@media (hover: hover)": {
-        _hover: {
+        "&:hover:not(:disabled,[data-disabled],[aria-disabled=true])": {
           color: "primary",
           bg: "transparent",
         },
       },
-      _active: {
+      "&:active:not(:disabled,[data-disabled],[aria-disabled=true])": {
         color: "primary",
       },
       _focusVisible: {
@@ -172,7 +171,6 @@ export const paginationRecipe = {
         fontSize: 0,
         gap: 0,
         paddingInline: 0,
-        minWidth: "{sizes.control.md}",
       },
       "&::after": {
         content: '""',
@@ -199,12 +197,12 @@ export const paginationRecipe = {
       boxShadow: "none",
       outline: "none",
       "@media (hover: hover)": {
-        _hover: {
+        "&:hover:not(:disabled,[data-disabled],[aria-disabled=true])": {
           color: "primary",
           bg: "transparent",
         },
       },
-      _active: {
+      "&:active:not(:disabled,[data-disabled],[aria-disabled=true])": {
         color: "primary",
       },
       _focusVisible: {
@@ -249,6 +247,7 @@ export const paginationRecipe = {
           fontSize: "sm",
           minWidth: "{sizes.control.sm}",
           padding: "0 4px",
+          "@media (max-width:639px)": { fontSize: 0, gap: 0, paddingInline: 0 },
         },
         nextTrigger: {
           minHeight: "{sizes.control.sm}",
@@ -257,6 +256,7 @@ export const paginationRecipe = {
           fontSize: "sm",
           minWidth: "{sizes.control.sm}",
           padding: "0 4px",
+          "@media (max-width:639px)": { fontSize: 0, gap: 0, paddingInline: 0 },
         },
         item: {
           minHeight: "{sizes.control.sm}",
@@ -282,6 +282,7 @@ export const paginationRecipe = {
           fontSize: "md",
           minWidth: "{sizes.control.md}",
           padding: "0 4px",
+          "@media (max-width:639px)": { fontSize: 0, gap: 0, paddingInline: 0 },
         },
         nextTrigger: {
           height: "{sizes.control.md}",
@@ -289,6 +290,7 @@ export const paginationRecipe = {
           fontSize: "md",
           minWidth: "{sizes.control.md}",
           padding: "0 4px",
+          "@media (max-width:639px)": { fontSize: 0, gap: 0, paddingInline: 0 },
         },
         item: {
           height: "{sizes.control.md}",
@@ -308,6 +310,7 @@ export const paginationRecipe = {
           fontSize: "md",
           minWidth: "{sizes.control.lg}",
           padding: "0 4px",
+          "@media (max-width:639px)": { fontSize: 0, gap: 0, paddingInline: 0 },
         },
         nextTrigger: {
           minHeight: "{sizes.control.lg}",
@@ -316,6 +319,7 @@ export const paginationRecipe = {
           fontSize: "md",
           minWidth: "{sizes.control.lg}",
           padding: "0 4px",
+          "@media (max-width:639px)": { fontSize: 0, gap: 0, paddingInline: 0 },
         },
         item: {
           minHeight: "{sizes.control.lg}",

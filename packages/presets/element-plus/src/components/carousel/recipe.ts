@@ -63,7 +63,10 @@ export const carouselRecipe = {
       border: 0,
       borderRadius: "50%",
       bg: "rgba(31,45,61,.11)",
-      color: "white",
+      // Ready's default slide is a neutral surface rather than a photo.
+      // Keep the stock circular overlay and arrow geometry, but derive the
+      // glyph from the theme's contrasting text color in both color modes.
+      color: "text",
       fontSize: 0,
       cursor: "pointer",
       pointerEvents: "auto",
@@ -120,6 +123,9 @@ export const carouselRecipe = {
         width: "30px",
         height: "2px",
         bg: "white",
+        // Keep the reference's white bar while making it visible against
+        // a light, neutral slide instead of assuming a photographic image.
+        boxShadow: "0 0 0 1px rgba(31,45,61,.9)",
         opacity: 0.48,
         transition: "opacity 300ms ease",
         _reducedMotion: { transition: "none" },
@@ -150,7 +156,10 @@ export const carouselRecipe = {
       border: 0,
       borderRadius: "50%",
       bg: "rgba(31,45,61,.11)",
-      color: "white",
+      // Ready's default slide is a neutral surface rather than a photo.
+      // Keep the stock circular overlay and arrow geometry, but derive the
+      // glyph from the theme's contrasting text color in both color modes.
+      color: "text",
       fontSize: 0,
       cursor: "pointer",
       pointerEvents: "auto",

@@ -21,6 +21,11 @@ export const signatureRecipe = {
       minInlineSize: 0,
       fontFamily: "{fonts.body}",
       color: "foreground",
+      _disabled: {
+        '& > [data-scope="signature"][data-part="label"]': {
+          color: "disabledText",
+        },
+      },
     },
     label: {
       fontSize: "md",
@@ -49,6 +54,8 @@ export const signatureRecipe = {
       "&[data-disabled]": {
         cursor: "not-allowed",
         touchAction: "auto !important",
+        bg: "disabledBg",
+        borderColor: "disabledBorder",
       },
       bg: "surface",
       color: "foreground",
@@ -116,13 +123,13 @@ export const signatureRecipe = {
       boxShadow: "none",
       outline: "none",
       "@media (hover: hover)": {
-        _hover: {
+        "&:hover:where(:not(:disabled,[data-disabled],[aria-disabled=true]))": {
           bg: "primarySoft",
           borderColor: "primaryBorder",
           color: "primary",
         },
       },
-      _active: {
+      "&:active:where(:not(:disabled,[data-disabled],[aria-disabled=true]))": {
         bg: "primarySoft",
         borderColor: "primary",
         color: "primary",

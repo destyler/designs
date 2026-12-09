@@ -16,7 +16,7 @@ export function Tooltip(props: TooltipProps) {
     <Primitive.Root open={open()} interactive closeOnEscape={false} closeOnClick={false} closeOnPointerDown={false} closeOnScroll={false}
       lazyMount={false} unmountOnExit={false} positioning={tooltipPositioning}>
       <Primitive.Trigger type="button" class={resolveSlotClass(props.slotProps, 'trigger', 'rd-button')}>{copy().trigger}</Primitive.Trigger>
-      <Primitive.Positioner class={resolveSlotClass(props.slotProps, 'positioner')}><Primitive.Content class={resolveSlotClass(props.slotProps, 'content')}>{copy().text}</Primitive.Content></Primitive.Positioner>
+      <Primitive.Positioner class={resolveSlotClass(props.slotProps, 'positioner')}><Primitive.Content class={resolveSlotClass(props.slotProps, 'content')}>{copy().text}</Primitive.Content><Primitive.Arrow class={resolveSlotClass(props.slotProps, 'arrow')} aria-hidden="true"><Primitive.ArrowTip class={resolveSlotClass(props.slotProps, 'arrowTip')} /></Primitive.Arrow></Primitive.Positioner>
     </Primitive.Root>
   </div>
 }

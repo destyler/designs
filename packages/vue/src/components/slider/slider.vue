@@ -44,9 +44,13 @@ function onChange(event: { value: number[] }) {
         <Primitive.Track :class="slotClass('track')"
           ><Primitive.Range :class="slotClass('range')"
         /></Primitive.Track>
-        <Primitive.Thumb :class="slotClass('thumb')" :index="0"
-          ><Primitive.HiddenInput :disabled="disabled"
-        /></Primitive.Thumb>
+        <Primitive.Thumb :class="slotClass('thumb')" :index="0">
+          <Primitive.HiddenInput :disabled="disabled" />
+          <Primitive.ValueText
+            :class="slotClass('valueText')"
+            aria-hidden="true"
+          />
+        </Primitive.Thumb>
       </Primitive.Control>
     </div>
   </Primitive.Root>

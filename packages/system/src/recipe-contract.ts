@@ -121,6 +121,7 @@ export const readyRecipeContracts = {
       "track",
       "range",
       "thumb",
+      "valueText",
     ],
     variants: {
       size: ["sm", "md", "lg"],
@@ -375,7 +376,13 @@ export type ToastSlot =
   | "closeTrigger"
   | "region"
   | "body"
-export type TooltipSlot = "root" | "trigger" | "positioner" | "content"
+export type TooltipSlot =
+  | "root"
+  | "trigger"
+  | "positioner"
+  | "content"
+  | "arrow"
+  | "arrowTip"
 export type HoverCardSlot =
   | "root"
   | "trigger"

@@ -2,7 +2,8 @@
 
 Reference: genuine Element Plus 2.14.9 npm archive pinned by `UPSTREAM.json`.
 The tests render the official Vue components alongside the real Ready catalog,
-rather than comparing two authored CSS mocks.
+rather than comparing two authored CSS mocks. The separate real Storybook
+checks exercise the same built Canvas and Docs entries users review in previews.
 
 ## What counts as evidence
 
@@ -89,11 +90,28 @@ The individual suites retain their case-by-case evidence, including clearly
 identified differences. Read the JSON reports alongside the screenshots; a
 passing sampled assertion is not exhaustive certification for a component.
 
+## Actual Storybook acceptance
+
+The production Storybook build is also tested independently of the catalog
+fixtures. These tests exercise pointer and keyboard events, light and dark
+presets, small viewports, visible intermediate animation frames, disabled
+states, popup geometry and the user-facing Docs nested iframe preset relay.
+
+```sh
+npm run build:storybook
+npm run test:storybook
+node scripts/test-storybook-element-plus-forms.ts
+node scripts/test-element-plus-storybook-collections.ts
+node scripts/test-element-plus-storybook-overlays.ts
+node scripts/test-element-plus-storybook-display.ts
+node scripts/test-element-plus-storybook-extensions.ts
+```
+
 ## Known anatomy differences to review
 
-- Popover uses native Kit Arrow and ArrowTip. Select uses its preset positioner
-  padding and placement-aware arrow; Kit remains responsible for placement and
-  collision detection. Tooltip retains its Kit positioning policy.
+- Popover and Tooltip use native Kit Arrow and ArrowTip with the official 12px
+  gap. Select, Autocomplete and Menu use preset positioner geometry and
+  placement-aware arrows; Kit remains responsible for collision detection.
 - Tabs: active indicator uses Kit geometry; wrapped rows and custom trigger content
   require separate acceptance from the upstream single-row layout.
 - Pagination: Ready offers labeled previous / next controls, distinct from the

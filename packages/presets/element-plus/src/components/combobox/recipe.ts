@@ -185,6 +185,58 @@ export const comboboxRecipe = {
         },
       },
     },
+    // Theme Chalk autocomplete uses a Popper arrow and a 12px gutter. Kit
+    // already reserves 6px; keep the arrow outside the scrollable listbox.
+    positioner: {
+      boxSizing: "border-box",
+      "&:has(> [data-placement^=bottom]:not([hidden]))": {
+        paddingBlockStart: "6px",
+        "&::before": {
+          content: '""',
+          position: "absolute",
+          boxSizing: "border-box",
+          width: "10px",
+          height: "10px",
+          insetBlockStart: "1px",
+          left: "calc(50% - 5px)",
+          transform: "rotate(45deg)",
+          bg: "popover",
+          borderTop: "1px solid {colors.hairline}",
+          borderLeft: "1px solid {colors.hairline}",
+          borderTopLeftRadius: "2px",
+          pointerEvents: "none",
+          zIndex: 1,
+        },
+      },
+      "&:has(> [data-placement^=top]:not([hidden]))": {
+        paddingBlockEnd: "6px",
+        "&::before": {
+          content: '""',
+          position: "absolute",
+          boxSizing: "border-box",
+          width: "10px",
+          height: "10px",
+          insetBlockEnd: "1px",
+          left: "calc(50% - 5px)",
+          transform: "rotate(45deg)",
+          bg: "popover",
+          borderBottom: "1px solid {colors.hairline}",
+          borderRight: "1px solid {colors.hairline}",
+          borderBottomRightRadius: "2px",
+          pointerEvents: "none",
+          zIndex: 1,
+        },
+      },
+      "&:has(> [data-state=open]:not([hidden]))::before": {
+        animation: "rd-element-fade-in 300ms cubic-bezier(.23,1,.32,1)",
+        _reducedMotion: { animation: "none" },
+      },
+      "&:has(> [data-state=closed]:not([hidden]))::before": {
+        animation:
+          "rd-element-fade-out 300ms cubic-bezier(.23,1,.32,1) forwards",
+        _reducedMotion: { animation: "none" },
+      },
+    },
     content: {
       "&[data-state=open]": {
         animation: "rd-element-zoom-in 300ms cubic-bezier(.23,1,.32,1)",
@@ -197,7 +249,8 @@ export const comboboxRecipe = {
       _reducedMotion: { animation: "none" },
       zIndex: "dropdown",
       boxSizing: "border-box",
-      maxHeight: "280px",
+      maxHeight:
+        "max(0px, min(280px, calc(var(--available-height, 286px) - 6px)))",
       position: "relative",
       transformOrigin: "var(--transform-origin,top)",
       overflowY: "auto",
@@ -205,6 +258,8 @@ export const comboboxRecipe = {
       padding: "10px 0",
       _empty: {
         padding: 0,
+        border: 0,
+        boxShadow: "none",
       },
       border: "1px solid {colors.hairline}",
       borderRadius: "{radii.md}",
@@ -243,12 +298,21 @@ export const comboboxRecipe = {
     },
     // The official autocomplete suggestions have no selection check.
     itemIndicator: { display: "none" },
+    // The accessible status is outside the listbox; give it the same
+    // surface when no options are present, without a second empty border.
     empty: {
-      padding: "8px 10px",
+      boxSizing: "border-box",
+      padding: "10px 20px",
       margin: 0,
-      fontSize: "sm",
+      border: "1px solid {colors.hairline}",
+      borderRadius: "{radii.md}",
+      bg: "popover",
+      boxShadow: "{shadows.overlay}",
+      fontSize: "md",
       lineHeight: 1.5,
       color: "secondary",
+      animation: "rd-element-zoom-in 300ms cubic-bezier(.23,1,.32,1)",
+      _reducedMotion: { animation: "none" },
     },
     description: {
       margin: 0,

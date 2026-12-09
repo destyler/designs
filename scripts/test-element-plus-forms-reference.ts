@@ -6,6 +6,7 @@ import { createServer } from "node:http"
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { join, resolve, extname, sep } from "node:path"
 import { chromium, type Locator, type Page } from "playwright"
+import { mountCatalogSample } from "./catalog-mount.ts"
 
 const source = JSON.parse(
   readFileSync("packages/presets/element-plus/UPSTREAM.json", "utf8"),
@@ -48,7 +49,7 @@ assert.ok(
 )
 
 const upstreamHtml =
-  '<!doctype html><html><head><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="/upstream.css"><link rel="stylesheet" href="/upstream-dark.css"></head><body><div id="app" style="width:min(320px,100%)"></div><script src="/vue.js"></script><script src="/upstream.js"></script><script>' +
+  '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="/upstream.css"><link rel="stylesheet" href="/upstream-dark.css"></head><body><div id="app" style="width:min(320px,100%)"></div><script src="/vue.js"></script><script src="/upstream.js"></script><script>' +
   `
 const {h,createApp,ref} = Vue;
 const E = ElementPlus;
@@ -319,8 +320,16 @@ try {
       viewport: { width: 900, height: 600 },
     })
     const ref = await browser.newPage({ viewport: { width: 900, height: 600 } })
-    let expectedNativeNavigation = true
-    let expectedReferenceNavigation = true
+    const expectedNavigations = new Map<Page, string>()
+    async function navigateFixture(page: Page, url: string) {
+      expectedNavigations.set(page, new URL(url).href)
+      try {
+        const response = await page.goto(url, { waitUntil: "load" })
+        assert.ok(response?.ok(), "Could not load " + url)
+      } finally {
+        expectedNavigations.delete(page)
+      }
+    }
     for (const [page, kind] of [
       [native, "Ready"],
       [ref, "Element Plus"],
@@ -331,12 +340,10 @@ try {
       })
       page.on("framenavigated", (frame) => {
         if (frame !== page.mainFrame()) return
-        if (
-          page === native
-            ? expectedNativeNavigation
-            : expectedReferenceNavigation
-        )
+        if (frame.url() === expectedNavigations.get(page)) {
+          expectedNavigations.delete(page)
           return
+        }
         const event = kind + " unexpected navigation: " + frame.url()
         unexpectedNavigations.push(event)
         console.error(event)
@@ -345,8 +352,7 @@ try {
     // A catalog state is independently loaded just like a Storybook iframe.
     // All clicks/transitions within that state execute on its real component DOM.
     const setupNative = async () => {
-      expectedNativeNavigation = true
-      await native.goto(origin)
+      await navigateFixture(native, origin)
       await native.waitForFunction(() =>
         Boolean(Reflect.get(window, "catalogNames")),
       )
@@ -357,10 +363,9 @@ try {
           "min(320px,100%)"
         document.body.style.backgroundColor = "var(--rd-system-colors--surface)"
       }, mode)
-      expectedNativeNavigation = false
     }
     await setupNative()
-    await ref.goto(origin + "/upstream")
+    await navigateFixture(ref, origin + "/upstream")
     await ref.waitForFunction(
       () => typeof Reflect.get(window, "mountOfficialForm") === "function",
     )
@@ -369,7 +374,6 @@ try {
       document.body.style.backgroundColor = "var(--el-bg-color)"
       document.body.style.fontFamily = "var(--el-font-family)"
     }, mode)
-    expectedReferenceNavigation = false
     for (const framework of selectedFrameworks) {
       for (const [size, upstreamSize] of sizes) {
         for (const family of selectedFamilies) {
@@ -387,15 +391,7 @@ try {
                 : {}),
               ...(family === "RadioGroup" ? { orientation: "horizontal" } : {}),
             }
-            await native.evaluate(
-              async ({ framework, family, options }) =>
-                await Reflect.get(window, "mountSample")(
-                  framework,
-                  family,
-                  options,
-                ),
-              { framework, family, options },
-            )
+            await mountCatalogSample(native, { framework, family, options })
             await ref.evaluate(
               ({ family, upstreamSize, state }) =>
                 Reflect.get(window, "mountOfficialForm")(

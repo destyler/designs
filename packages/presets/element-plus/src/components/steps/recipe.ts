@@ -126,13 +126,13 @@ export const stepsRecipe = {
       boxShadow: "none",
       outline: "none",
       "@media (hover: hover)": {
-        _hover: {
+        "&:hover:not(:disabled,[data-disabled],[aria-disabled=true])": {
           bg: "primarySoft",
           borderColor: "primaryBorder",
           color: "primary",
         },
       },
-      _active: {
+      "&:active:not(:disabled,[data-disabled],[aria-disabled=true])": {
         bg: "primarySoft",
         borderColor: "primary",
         color: "primary",
@@ -178,13 +178,13 @@ export const stepsRecipe = {
       boxShadow: "none",
       outline: "none",
       "@media (hover: hover)": {
-        _hover: {
+        "&:hover:not(:disabled,[data-disabled],[aria-disabled=true])": {
           bg: "primaryHover",
           borderColor: "primaryHover",
           color: "onPrimary",
         },
       },
-      _active: {
+      "&:active:not(:disabled,[data-disabled],[aria-disabled=true])": {
         bg: "primaryActive",
         borderColor: "primaryActive",
         color: "onPrimary",

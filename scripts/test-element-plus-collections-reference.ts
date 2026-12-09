@@ -6,6 +6,7 @@ import { createServer } from "node:http"
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { join, resolve, extname, sep } from "node:path"
 import { chromium, type Page, type Locator } from "playwright"
+import { mountCatalogSample } from "./catalog-mount.ts"
 
 const source = JSON.parse(
   readFileSync("packages/presets/element-plus/UPSTREAM.json", "utf8"),
@@ -46,7 +47,7 @@ assert.ok(
   "Run catalog browser tests with --preset=element-plus first",
 )
 const upstreamHtml = `
-<!doctype html><html><head><meta name="viewport" content="width=device-width">
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <link rel="stylesheet" href="/upstream.css"><link rel="stylesheet" href="/upstream-dark.css"></head>
 <body><div id="app" style="width:min(400px,100%)"></div><script src="/vue.js"></script><script src="/upstream.js"></script><script>
 const { h, createApp, ref } = Vue;
@@ -97,7 +98,7 @@ const server = createServer((req, res) => {
   try {
     const path = (req.url ?? "/").split("?")[0]
     if (path === "/upstream") {
-      res.setHeader("Content-Type", "text/html")
+      res.setHeader("Content-Type", "text/html; charset=utf-8")
       res.end(upstreamHtml)
       return
     }
@@ -109,9 +110,11 @@ const server = createServer((req, res) => {
     }
     res.setHeader(
       "Content-Type",
-      { ".html": "text/html", ".js": "text/javascript", ".css": "text/css" }[
-        extname(file)
-      ] ?? "application/octet-stream",
+      {
+        ".html": "text/html; charset=utf-8",
+        ".js": "text/javascript; charset=utf-8",
+        ".css": "text/css; charset=utf-8",
+      }[extname(file)] ?? "application/octet-stream",
     )
     res.end(readFileSync(file))
   } catch {
@@ -170,7 +173,7 @@ const knownDifferences = {
     "Ready keeps its accessible field label; the Element Plus preset now reserves 12px total popup gutter and placement-aware decorative arrow using Kit collision geometry.",
   Combobox:
     "Ready adds a label, clear trigger and dropdown trigger; upstream autocomplete is input-only.",
-  Menu: "Ready default trigger includes a chevron and anchors the popup to the trigger start; upstream sample is a caller-supplied button and centered popup with arrow.",
+  Menu: "Ready default trigger includes a chevron, while the upstream sample uses a caller-supplied button. The preset uses the official 12px popup gutter and arrow; narrow panels center on their trigger while wider panels retain safe start alignment.",
   NavigationMenu:
     "Ready exposes a navigation landmark with anchor links and Escape; upstream horizontal ElMenu uses menu-item selection.",
   Tabs: "The comparison targets line-style Tabs; Element Plus supports additional card types outside the current API.",
@@ -203,25 +206,21 @@ const setup = async (mode: string, framework: string, family: Family) => {
   await native.setViewportSize({ width: 900, height: 600 })
   await officialPage.mouse.move(899, 599)
   await native.mouse.move(899, 599)
-  await officialPage.goto(origin + "/upstream")
-  await native.goto(origin)
+  await navigateFixture(officialPage, origin + "/upstream")
+  await navigateFixture(native, origin)
   await native.waitForFunction(() => Boolean(window.catalogNames))
   await officialPage.evaluate((mode) => {
     document.documentElement.classList.toggle("dark", mode === "dark")
     document.body.style.backgroundColor = "var(--el-bg-color)"
     document.body.style.fontFamily = "var(--el-font-family)"
   }, mode)
-  await native.evaluate(
-    async ({ mode, framework, family }) => {
-      document.documentElement.dataset.rdTheme =
-        mode === "dark" ? "dark" : "default"
-      document.querySelector<HTMLElement>("#app")!.style.width =
-        "min(400px,100%)"
-      document.body.style.backgroundColor = "var(--rd-system-colors--surface)"
-      await window.mountSample(framework, family)
-    },
-    { mode, framework, family },
-  )
+  await native.evaluate((mode) => {
+    document.documentElement.dataset.rdTheme =
+      mode === "dark" ? "dark" : "default"
+    document.querySelector<HTMLElement>("#app")!.style.width = "min(400px,100%)"
+    document.body.style.backgroundColor = "var(--rd-system-colors--surface)"
+  }, mode)
+  await mountCatalogSample(native, { framework, family })
   await officialPage.evaluate((family) => window.mountOfficial(family), family)
 }
 type MotionEvent = {
@@ -298,8 +297,27 @@ const officialPage = await browser.newPage({
 })
 const native = await browser.newPage({ viewport: { width: 900, height: 600 } })
 const errors: string[] = []
+const expectedNavigations = new Map<Page, string>()
+async function navigateFixture(page: Page, url: string) {
+  expectedNavigations.set(page, new URL(url).href)
+  try {
+    const response = await page.goto(url, { waitUntil: "load" })
+    assert.ok(response?.ok(), "Could not load " + url)
+  } finally {
+    expectedNavigations.delete(page)
+  }
+}
 for (const page of [officialPage, native]) {
   page.on("pageerror", (e) => errors.push(e.message))
+  page.on("framenavigated", (frame) => {
+    if (frame !== page.mainFrame()) return
+    const expected = expectedNavigations.get(page)
+    if (frame.url() === expected) {
+      expectedNavigations.delete(page)
+      return
+    }
+    errors.push("Unexpected main-frame navigation: " + frame.url())
+  })
 }
 try {
   for (const mode of ["light", "dark"])

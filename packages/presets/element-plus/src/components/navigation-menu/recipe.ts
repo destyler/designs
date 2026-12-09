@@ -20,9 +20,13 @@ export const navigationMenuRecipe = {
       margin: 0,
       justifyContent: "flex-start",
       borderBottom: "1px solid {colors.input}",
+      // On very narrow canvases individual anchor edges may be outside the
+      // space available for a 200px popup. Anchor the panel to the whole row.
+      "@media (max-width:359px)": { position: "relative" },
     },
     item: {
       position: "relative",
+      "@media (max-width:359px)": { position: "static" },
       "&:has([aria-current=page]) > [data-part=trigger]": {
         color: "primary",
         borderBottomColor: "{colors.primary}",
@@ -91,12 +95,12 @@ export const navigationMenuRecipe = {
       boxShadow: "none",
       outline: "none",
       "@media (hover: hover)": {
-        _hover: {
+        "&:hover:not(:disabled,[data-disabled],[aria-disabled=true])": {
           bg: "controlSurface",
           color: "primary",
         },
       },
-      _active: {
+      "&:active:not(:disabled,[data-disabled],[aria-disabled=true])": {
         bg: "controlSurface",
         borderColor: "primary",
         color: "primary",
@@ -146,12 +150,12 @@ export const navigationMenuRecipe = {
       boxShadow: "none",
       outline: "none",
       "@media (hover: hover)": {
-        _hover: {
+        "&:hover:not(:disabled,[data-disabled],[aria-disabled=true])": {
           bg: "primarySoft",
           color: "primary",
         },
       },
-      _active: {
+      "&:active:not(:disabled,[data-disabled],[aria-disabled=true])": {
         bg: "primarySoft",
         borderColor: "primary",
         color: "primary",
@@ -186,6 +190,10 @@ export const navigationMenuRecipe = {
       width: "max-content",
       minInlineSize: "200px",
       maxInlineSize: "min(24rem,calc(100vw - 24px))",
+      "@media (max-width:359px)": {
+        minInlineSize: "min(200px,100%)",
+        maxInlineSize: "100%",
+      },
       zIndex: "{zIndex.modal}",
       boxSizing: "border-box",
       border: "1px solid {colors.hairline}",

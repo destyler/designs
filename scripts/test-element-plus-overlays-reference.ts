@@ -176,7 +176,7 @@ const mapped: Record<
       ],
     ],
     limitations: [
-      "Primitive placement uses the framework-neutral gutter, not Floating UI's Element Plus default offset. Compare content styles rather than absolute coordinates.",
+      "Kit Arrow has a 16px layout square to reproduce Element Plus's 12px popper gap and a visible 10px tip; Kit remains responsible for collision handling.",
     ],
   },
   Popover: {
@@ -426,9 +426,9 @@ try {
         )
       const upstreamRect = await getRect(upstreamPanel)
       const upstreamArrow =
-        family === "Popover"
+        family === "Popover" || family === "Tooltip"
           ? await reference
-              .locator(".el-popover .el-popper__arrow")
+              .locator(config.official + " .el-popper__arrow")
               .first()
               .evaluate((node) => {
                 const style = getComputedStyle(node, "::before")
@@ -442,7 +442,7 @@ try {
               })
           : null
       const upstreamTrigger =
-        family === "Popover"
+        family === "Popover" || family === "Tooltip"
           ? await getRect(
               reference.getByRole("button", {
                 name: config.button,
@@ -508,11 +508,14 @@ try {
         }
         const nativeRect = await getRect(nativePanel)
         let nativeArrow = null
-        if (family === "Popover") {
-          const arrow = native.locator("[data-scope=popover][data-part=arrow]")
+        if (family === "Popover" || family === "Tooltip") {
+          const scope = family.toLowerCase()
+          const arrow = native.locator(
+            "[data-scope=" + scope + "][data-part=arrow]",
+          )
           await arrow.waitFor({ state: "visible" })
           const tip = native.locator(
-            "[data-scope=popover][data-part=arrow-tip]",
+            "[data-scope=" + scope + "][data-part=arrow-tip]",
           )
           nativeArrow = await tip.evaluate((node) => {
             const style = getComputedStyle(node)
@@ -536,8 +539,12 @@ try {
           )
           tolerance(
             key + "/gap",
-            nativeRect.y - nativeTrigger.y - nativeTrigger.height,
-            upstreamRect.y - upstreamTrigger.y - upstreamTrigger.height,
+            family === "Tooltip"
+              ? nativeTrigger.y - nativeRect.y - nativeRect.height
+              : nativeRect.y - nativeTrigger.y - nativeTrigger.height,
+            family === "Tooltip"
+              ? upstreamTrigger.y - upstreamRect.y - upstreamRect.height
+              : upstreamRect.y - upstreamTrigger.y - upstreamTrigger.height,
           )
           tolerance(
             key + "/arrowAlignment",
@@ -570,17 +577,21 @@ try {
           ),
         })
         const nativeClose = summary(await close(native, family, config, false))
-        if (family === "Popover")
+        if (family === "Popover" || family === "Tooltip")
           await native
-            .locator("[data-scope=popover][data-part=arrow]")
+            .locator(
+              "[data-scope=" + family.toLowerCase() + "][data-part=arrow]",
+            )
             .waitFor({ state: "hidden" })
         if (family === "Toast") {
           assert.ok(
-            nativeOpen.distinctHorizontalPositions >= 2,
+            nativeOpen.distinctHorizontalPositions >= 2 &&
+              nativeOpen.intermediateOpacity === 0,
             key + " real sliding enter frames",
           )
           assert.ok(
-            upstreamOpen.distinctHorizontalPositions >= 2,
+            upstreamOpen.distinctHorizontalPositions >= 2 &&
+              upstreamOpen.intermediateOpacity === 0,
             key + " upstream sliding enter frames",
           )
         } else if (family !== "Tour") {
@@ -669,6 +680,49 @@ try {
         arrowHidden: true,
       })
     }
+    for (const framework of ["react", "vue", "svelte", "solid"]) {
+      await page.goto(origin + "/shadcn/")
+      await page.waitForFunction(() => Boolean(window.catalogNames))
+      await page.mouse.move(899, 599)
+      await page.evaluate(
+        (framework) => window.mountSample(framework, "Tooltip", { size: "md" }),
+        framework,
+      )
+      const trigger = page.getByRole("button", { name: "Archive", exact: true })
+      await trigger.hover()
+      const panel = page.locator("[data-scope=tooltip][data-part=content]")
+      await panel.waitFor({ state: "visible" })
+      await page.waitForTimeout(180)
+      const a = await getRect(trigger),
+        b = await getRect(panel)
+      const arrow = page.locator("[data-scope=tooltip][data-part=arrow]")
+      assert.equal(
+        await arrow.count(),
+        1,
+        framework + " Shadcn tooltip arrow slot exists",
+      )
+      assert.equal(
+        await arrow.isVisible(),
+        false,
+        framework + " Shadcn native arrow hidden",
+      )
+      assert.notEqual(
+        await panel.evaluate(
+          (node) => getComputedStyle(node, "::after").content,
+        ),
+        "none",
+      )
+      tolerance("Shadcn/" + framework + "/tooltip-gap", a.y - b.y - b.height, 4)
+      await page.mouse.move(899, 599)
+      await panel.waitFor({ state: "hidden" })
+      results.push({
+        family: "Tooltip",
+        preset: "shadcn",
+        framework,
+        gap: a.y - b.y - b.height,
+        arrowHidden: true,
+      })
+    }
     await page.close()
   }
 } finally {
@@ -683,7 +737,7 @@ assert.deepEqual(errors, [])
 assert.deepEqual(mismatches, [])
 console.log(
   shadcnOnly
-    ? "Shadcn Popover: " +
+    ? "Shadcn overlays: " +
         results.length +
         " real hidden-arrow and unchanged-gutter checks passed."
     : "Element Plus overlays: " +

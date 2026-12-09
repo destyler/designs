@@ -2,7 +2,16 @@ import type { Recipe } from "@destyler-ui/system"
 
 /** Theme Chalk: slider.scss. */
 export const sliderRecipe = {
-  slots: ["root", "label", "controlWrap", "control", "track", "range", "thumb"],
+  slots: [
+    "root",
+    "label",
+    "controlWrap",
+    "control",
+    "track",
+    "range",
+    "thumb",
+    "valueText",
+  ],
   base: {
     root: {
       display: "grid",
@@ -43,7 +52,51 @@ export const sliderRecipe = {
       borderRadius: "3px 0 0 3px",
       _disabled: { bg: "placeholder" },
     },
+    // Kit ValueText tracks the true value during dragging and keyboard
+    // changes. Theme Chalk uses a dark 12px tooltip above the thumb.
+    valueText: {
+      position: "absolute",
+      bottom: "calc(100% + 11px)",
+      left: "50%",
+      transform: "translateX(-50%) scale(var(--rd-slider-value-scale,1))",
+      transformOrigin: "bottom center",
+      zIndex: "dropdown",
+      boxSizing: "border-box",
+      fontFamily: "{fonts.body}",
+      lineHeight: "20px",
+      fontSize: "sm",
+      fontWeight: "normal",
+      minWidth: "max-content",
+      padding: "5px 11px",
+      bg: "foreground",
+      color: "surface",
+      border: "1px solid {colors.foreground}",
+      borderRadius: "{radii.md}",
+      pointerEvents: "none",
+      opacity: 0,
+      visibility: "hidden",
+      transition: "opacity 300ms cubic-bezier(.55,0,.1,1), visibility 300ms",
+      _reducedMotion: { transition: "none" },
+      "&::after": {
+        content: '""',
+        position: "absolute",
+        width: "10px",
+        height: "10px",
+        bottom: "-5px",
+        left: "calc(50% - 5px)",
+        transform: "rotate(45deg)",
+        bg: "foreground",
+        borderBottomRightRadius: "2px",
+        pointerEvents: "none",
+      },
+    },
     thumb: {
+      "&:not([data-disabled]):is(:hover,[data-dragging],:focus-visible) > [data-part=value-text]":
+        {
+          visibility: "visible",
+          opacity: 1,
+        },
+
       transition:
         "scale 200ms ease, border-color 200ms ease, background-color 200ms ease",
       _reducedMotion: { transition: "none" },
@@ -54,6 +107,7 @@ export const sliderRecipe = {
       _dragging: {
         cursor: "grabbing",
         scale: "1.2",
+        "--rd-slider-value-scale": "0.8333333333",
       },
       _disabled: {
         borderColor: "placeholder",
@@ -67,6 +121,7 @@ export const sliderRecipe = {
       "@media (hover: hover)": {
         "&:hover:not([data-disabled])": {
           scale: "1.2",
+          "--rd-slider-value-scale": "0.8333333333",
         },
       },
       _focusVisible: {

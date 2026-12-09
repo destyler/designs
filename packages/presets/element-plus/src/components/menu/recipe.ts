@@ -66,13 +66,13 @@ export const menuRecipe = {
       boxShadow: "none",
       outline: "none",
       "@media (hover: hover)": {
-        _hover: {
+        "&:hover:not(:disabled,[data-disabled],[aria-disabled=true])": {
           bg: "primarySoft",
           borderColor: "primaryBorder",
           color: "primary",
         },
       },
-      _active: {
+      "&:active:not(:disabled,[data-disabled],[aria-disabled=true])": {
         bg: "primarySoft",
         borderColor: "primary",
         color: "primary",
@@ -85,8 +85,63 @@ export const menuRecipe = {
         },
       },
     },
+    // Kit's 4px gutter plus 8px of padding gives Theme Chalk's 12px
+    // gutter. Keep the arrow outside the scrollable menu content, and
+    // align it toward the trigger rather than the popup's leading edge.
     positioner: {
       zIndex: "{zIndex.modal}",
+      boxSizing: "border-box",
+      // Menu's unstyled Kit placement is start-aligned. When the panel is
+      // narrower than its trigger, center it within that same safe anchor
+      // interval without changing Shadcn or shifting a wider panel offscreen.
+      "&:has(> [data-placement$=-start])": {
+        translate: "max(0px,calc((var(--reference-width,100%) - 100%) / 2)) 0",
+        "&:dir(rtl)": {
+          translate:
+            "min(0px,calc((100% - var(--reference-width,100%)) / 2)) 0",
+        },
+      },
+      "&:has(> [data-placement^=bottom])": {
+        paddingBlockStart: "8px",
+      },
+      "&:has(> [data-placement^=top])": {
+        paddingBlockEnd: "8px",
+      },
+      "&:has(> [data-placement^=bottom]:not([hidden]))::before, &:has(> [data-placement^=top]:not([hidden]))::before":
+        {
+          content: '""',
+          position: "absolute",
+          boxSizing: "border-box",
+          width: "10px",
+          height: "10px",
+          insetInlineStart:
+            "max(10px,min(calc(50% - 5px),calc(var(--reference-width,100%) / 2 - 5px)))",
+          transform: "rotate(45deg)",
+          bg: "popover",
+          pointerEvents: "none",
+          zIndex: 1,
+        },
+      "&:has(> [data-placement^=bottom]:not([hidden]))::before": {
+        insetBlockStart: "3px",
+        borderTop: "1px solid {colors.hairline}",
+        borderLeft: "1px solid {colors.hairline}",
+        borderTopLeftRadius: "2px",
+      },
+      "&:has(> [data-placement^=top]:not([hidden]))::before": {
+        insetBlockEnd: "3px",
+        borderBottom: "1px solid {colors.hairline}",
+        borderRight: "1px solid {colors.hairline}",
+        borderBottomRightRadius: "2px",
+      },
+      "&:has(> [data-state=open]:not([hidden]))::before": {
+        animation: "rd-element-fade-in 300ms cubic-bezier(.23,1,.32,1)",
+        _reducedMotion: { animation: "none" },
+      },
+      "&:has(> [data-state=closed]:not([hidden]))::before": {
+        animation:
+          "rd-element-fade-out 300ms cubic-bezier(.23,1,.32,1) forwards",
+        _reducedMotion: { animation: "none" },
+      },
     },
     content: {
       "&[data-state=open]": {
@@ -101,7 +156,8 @@ export const menuRecipe = {
       boxSizing: "border-box",
       minInlineSize: "min-content",
       maxInlineSize: "min(24rem, 90vw)",
-      maxBlockSize: "var(--available-height,calc(100dvh - 2rem))",
+      maxBlockSize:
+        "max(0px,calc(var(--available-height,calc(100dvh - 2rem)) - 8px))",
       overflowX: "hidden",
       overflowY: "auto",
       outline: "none",

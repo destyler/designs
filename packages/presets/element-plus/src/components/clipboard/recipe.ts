@@ -57,7 +57,7 @@ export const clipboardRecipe = {
       transition: "box-shadow 200ms ease",
       _reducedMotion: { transition: "none" },
       "@media (hover: hover)": {
-        _hover: {
+        "&:hover:where(:not(:disabled,[data-disabled],[aria-disabled=true]))": {
           boxShadow: "0 0 0 1px {colors.inputHover} inset",
         },
       },
@@ -117,13 +117,13 @@ export const clipboardRecipe = {
       boxShadow: "none",
       outline: "none",
       "@media (hover: hover)": {
-        _hover: {
+        "&:hover:where(:not(:disabled,[data-disabled],[aria-disabled=true]))": {
           bg: "primaryHover",
           borderColor: "primaryHover",
           color: "onPrimary",
         },
       },
-      _active: {
+      "&:active:where(:not(:disabled,[data-disabled],[aria-disabled=true]))": {
         bg: "primaryActive",
         borderColor: "primaryActive",
         color: "onPrimary",

@@ -99,7 +99,7 @@ if (!customElements.get(tag)) customElements.define(tag, ReadyStory)
 // default 100px iframe clips taller controls and hides open overlays. Reserve
 // enough space for the actual content and its expanded interaction state.
 const docsHeight: Record<string, number> = {
-  AspectRatio: 280, AvatarGroup: 180, Calendar: 420, Carousel: 240, Collapse: 420,
+  AspectRatio: 280, AvatarGroup: 180, Calendar: 680, Carousel: 240, Collapse: 420,
   Collapsible: 220, Combobox: 360, Dialog: 420, Dynamic: 240,
   Edit: 200, Fieldset: 220, FileUpload: 280, FloatingPanel: 440,
   HoverCard: 300, Menu: 300, NavigationMenu: 320, Popover: 380,

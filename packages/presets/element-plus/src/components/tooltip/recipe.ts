@@ -2,7 +2,7 @@ import type { Recipe } from "@destyler-ui/system"
 
 /** Theme Chalk: tooltip.scss, popper.scss. */
 export const tooltipRecipe = {
-  slots: ["root", "trigger", "positioner", "content"],
+  slots: ["root", "trigger", "positioner", "content", "arrow", "arrowTip"],
   base: {
     root: {
       display: "inline-block",
@@ -66,6 +66,34 @@ export const tooltipRecipe = {
     },
     positioner: {
       zIndex: "{zIndex.modal}",
+      "&:has(> [data-part=content][hidden]) > [data-part=arrow]": {
+        display: "none",
+      },
+      "&:has(> [data-part=content][data-state=open]) > [data-part=arrow]": {
+        animation: "rd-element-fade-in 300ms cubic-bezier(.55,0,.1,1)",
+        _reducedMotion: { animation: "none" },
+      },
+      "&:has(> [data-part=content][data-state=closed]:not([hidden])) > [data-part=arrow]":
+        {
+          animation: "rd-element-fade-out 300ms cubic-bezier(.55,0,.1,1)",
+          _reducedMotion: { animation: "none" },
+        },
+    },
+    // Theme Chalk's visible 10px diamond leaves a 12px trigger-to-panel gap.
+    // Kit computes gutter (4px) plus half the 16px layout arrow.
+    arrow: {
+      "--arrow-size": "16px",
+      "--arrow-background": "{colors.foreground}",
+      pointerEvents: "none",
+      zIndex: 1,
+    },
+    arrowTip: {
+      backgroundColor: "{colors.foreground}",
+      width: "10px !important",
+      height: "10px !important",
+      top: "3px !important",
+      left: "3px !important",
+      borderTopLeftRadius: "2px",
     },
     content: {
       "&[data-state=open]": {
@@ -88,32 +116,6 @@ export const tooltipRecipe = {
       alignItems: "center",
       gap: "6px",
       position: "relative",
-      "&::after": {
-        content: '""',
-        position: "absolute",
-        width: "10px",
-        height: "10px",
-        left: "50%",
-        top: "-5px",
-        transform: "translateX(-50%) rotate(45deg)",
-        pointerEvents: "none",
-        bg: "foreground",
-      },
-      '&[data-placement^="top"]::after': {
-        top: "auto",
-        bottom: "-5px",
-      },
-      '&[data-placement^="left"]::after': {
-        left: "auto",
-        right: "-5px",
-        top: "50%",
-        transform: "translateY(-50%) rotate(45deg)",
-      },
-      '&[data-placement^="right"]::after': {
-        left: "-5px",
-        top: "50%",
-        transform: "translateY(-50%) rotate(45deg)",
-      },
       bg: "foreground",
       color: "surface",
       border: "1px solid {colors.foreground}",

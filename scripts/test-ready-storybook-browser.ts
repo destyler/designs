@@ -1002,6 +1002,71 @@ try {
     await notice(canvas).waitFor()
   }
 
+  // Docs uses nested isolated iframes. Storybook does not pass toolbar
+  // globals to their URLs, so enforce the actual design preset there as well.
+  // Test the public manager entry and real toolbar actions, not a fixture.
+  for (const framework of frameworks) {
+    await manager.goto(
+      `${origin}/?path=/docs/${framework}-collapse--docs&globals=readyPreset:element-plus;readyTheme:default`,
+    )
+    const docs = manager.frameLocator("#storybook-preview-iframe")
+    const example = docs
+      .frameLocator(`iframe[src*="id=${framework}-collapse--default"]`)
+      .first()
+    await example
+      .locator('html[data-rd-preset="element-plus"][data-rd-theme="default"]')
+      .waitFor()
+    const trigger = example
+      .locator('[data-ready-story="Collapse"] [data-part="item-trigger"]')
+      .first()
+    const panel = example
+      .locator('[data-ready-story="Collapse"] [data-part="item-content"]')
+      .first()
+    await trigger.waitFor()
+    const initialHeight = await panel.evaluate(
+      (node) => node.getBoundingClientRect().height,
+    )
+    const heights = panel.evaluate(async (node) => {
+      const frames: number[] = []
+      const deadline = performance.now() + 850
+      while (performance.now() < deadline) {
+        await new Promise(requestAnimationFrame)
+        frames.push(node.getBoundingClientRect().height)
+      }
+      return frames
+    })
+    await trigger.click()
+    assert.ok(
+      new Set(
+        (await heights).filter(
+          (height) => height > 2 && height < initialHeight - 2,
+        ),
+      ).size >= 3,
+      `Element Plus Docs/${framework}: real collapse animation missing`,
+    )
+    await manager
+      .getByRole("button", { name: "Color mode Light", exact: true })
+      .click()
+    await manager.getByText("Dark", { exact: true }).click()
+    await example
+      .locator('html[data-rd-preset="element-plus"][data-rd-theme="dark"]')
+      .waitFor()
+    await manager
+      .getByRole("button", { name: "Design preset Element Plus", exact: true })
+      .click()
+    await manager.getByText("Shadcn", { exact: true }).click()
+    await example
+      .locator('html[data-rd-preset="shadcn"][data-rd-theme="dark"]')
+      .waitFor()
+    await manager
+      .getByRole("button", { name: "Design preset Shadcn", exact: true })
+      .click()
+    await manager.getByText("Element Plus", { exact: true }).click()
+    await example
+      .locator('html[data-rd-preset="element-plus"][data-rd-theme="dark"]')
+      .waitFor()
+  }
+
   assert.deepEqual(
     errors,
     [],
