@@ -95,7 +95,7 @@ export const overlayContracts = {
       header: ".rd-tour-head",
       actions: ".rd-tour-actions",
       progress: '[data-scope="tour"][data-part="progress-text"]',
-      indicator: '[data-rd-slot=tour-indicator]',
+      indicator: "[data-rd-slot=tour-indicator]",
       backTrigger: "[data-rd-slot=tour-back]",
       nextTrigger: "[data-rd-slot=tour-next]",
     },
