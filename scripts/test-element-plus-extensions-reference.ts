@@ -134,7 +134,15 @@ async function mount(
       window.mountSample(
         framework,
         name,
-        name === "QRCode" || name === "AspectRatio" ? {} : { size },
+        name === "ColorPicker"
+          ? {
+              size,
+              defaultValue: "#2563EB",
+              presets: ["#2563EB", "#7C3AED", "#0F766E"],
+            }
+          : name === "QRCode" || name === "AspectRatio"
+            ? {}
+            : { size },
       ),
     { framework, name, size },
   )
@@ -436,13 +444,60 @@ try {
         await attempt(ctx + "/ColorPicker", async () => {
           await mount(native, framework, "ColorPicker", size)
           await mountOfficial(reference, "ColorPicker", size)
+          await native.locator(slot("color-picker", "trigger")).click()
           await reference.locator(".el-color-picker").click()
           await reference
             .locator(".el-color-predefine__color-selector")
             .first()
             .waitFor()
           await reference.waitForTimeout(350)
+          await compare(
+            native,
+            reference,
+            ctx + "/ColorPicker/popup",
+            slot("color-picker", "content"),
+            ".el-color-picker__panel",
+            [
+              "width",
+              "height",
+              "borderRadius",
+              "backgroundColor",
+              "borderTopColor",
+            ],
+          )
           const swatch = slot("color-picker", "swatch-trigger")
+          await compare(
+            native,
+            reference,
+            ctx + "/ColorPicker/trigger",
+            slot("color-picker", "trigger"),
+            ".el-color-picker__trigger",
+            ["width", "height", "borderRadius"],
+          )
+          await compare(
+            native,
+            reference,
+            ctx + "/ColorPicker/saturation",
+            slot("color-picker", "area"),
+            ".el-color-svpanel",
+            ["width", "height"],
+          )
+          await compare(
+            native,
+            reference,
+            ctx + "/ColorPicker/hue",
+            slot("color-picker", "channel-slider") + '[data-channel="hue"]',
+            ".el-color-hue-slider",
+            ["width", "height"],
+          )
+          await compare(
+            native,
+            reference,
+            ctx + "/ColorPicker/input",
+            ".rd-color-hex",
+            ".el-color-picker-panel__footer .el-input",
+            ["width", "height"],
+          )
           await compare(
             native,
             reference,
@@ -474,6 +529,15 @@ try {
             ).toUpperCase() === "#7C3AED",
             ctx + "/ColorPicker/preset commit",
           )
+          await native.getByRole("button", { name: "OK", exact: true }).click()
+          await native.locator(slot("color-picker", "trigger")).click()
+          await ensure(
+            (
+              await native.locator(".rd-color-hex").inputValue()
+            ).toUpperCase() === "#7C3AED",
+            ctx + "/ColorPicker/confirmed value",
+          )
+          await native.keyboard.press("Escape")
           await reference.keyboard.press("Escape")
         })
         await attempt(ctx + "/Clipboard", async () => {
@@ -745,6 +809,11 @@ try {
       ] as Fixture[]) {
         if (focusFamilies && !focusFamilies.includes(family)) continue
         await mount(native, framework, family)
+        if (family === "ColorPicker") {
+          await native.locator(slot("color-picker", "trigger")).click()
+          await native.locator(slot("color-picker", "content")).waitFor()
+          await native.waitForTimeout(350)
+        }
         await native.screenshot({
           path: join(
             output,
@@ -759,6 +828,7 @@ try {
               .locator(".el-color-predefine__color-selector")
               .first()
               .waitFor()
+            await reference.waitForTimeout(350)
           }
           await reference.screenshot({
             path: join(output, `${mode}-${family}-official.png`),

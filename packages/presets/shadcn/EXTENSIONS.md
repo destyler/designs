@@ -13,7 +13,7 @@ Use each framework's component-local `types.ts` for the exact interface.
 | Extension | Design vocabulary | Independent acceptance |
 | --- | --- | --- |
 | Clipboard | Input + primary button; subdued status | Actual clipboard success/failure, read-only/selectable text, empty value disabled |
-| ColorPicker | Input + square swatches; visible selected ring | Opaque hex input, preset selection, controlled value and disabled selection |
+| ColorPicker | Square trigger + popup, color plane and hue/alpha channels | Draft, confirmation, cancellation, clear, controlled value and disabled selection |
 | Dynamic | Input group + compact chip badges | Tag limits, addition/removal, rejection feedback, keyboard navigation; initial tags are not a controlled prop |
 | Edit | Input + outline/primary actions | Edit/commit/cancel, focus return, IME and max length; default value is initial-only |
 | FileUpload | Primary picker + flat outline remove action | Accepted/rejected selection, limits and removal; this is a client file picker, not a server uploader |

@@ -338,6 +338,7 @@ async function interaction(page: Page, family: Family) {
       )
       break
     case "ColorPicker":
+      await part("trigger").click()
       await button("Select #7C3AED").click()
       await waitUntil(
         async () =>
@@ -345,6 +346,7 @@ async function interaction(page: Page, family: Family) {
           "true",
         "selected color",
       )
+      await button("OK").click()
       break
     case "Dynamic": {
       const input = section.getByRole("textbox")

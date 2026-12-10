@@ -9,10 +9,15 @@ export interface ColorPickerProps {
   size?: ReadySize
   slotProps?: ReadySlotProps<ColorPickerSlot>
   label: string
-  /** An opaque color in #RRGGBB format, when controlled. */
+  /** A committed #RRGGBB color (or #RRGGBBAA with showAlpha); empty clears it. */
   value?: string
   defaultValue?: string
   presets?: readonly string[]
+  /** Enable the opacity channel and eight-digit hex colors. */
+  showAlpha?: boolean
+  clearable?: boolean
   disabled?: boolean
   onValueChange?: (hex: string) => void
+  /** A draft color while editing the popover, before confirmation. */
+  onActiveChange?: (hex: string) => void
 }

@@ -81,7 +81,7 @@ export const forms = {
     child: 'These settings apply only to this workspace.',
   },
   ColorPicker: {
-    args: { label: 'Accent color', defaultValue: '#2563EB', presets: ['#2563EB', '#7C3AED', '#0F766E'] },
+    args: { label: 'Accent color', defaultValue: '#409EFF' },
   },
   Combobox: {
     args: {

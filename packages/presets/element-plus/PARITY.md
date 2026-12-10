@@ -32,7 +32,7 @@ checks exercise the same built Canvas and Docs entries users review in previews.
 | Clipboard | Independent icon/control treatment |
 | Collapse | Collapse, CollapseItem and collapse transition |
 | Collapsible | Independent single disclosure; Collapse styling |
-| ColorPicker | ColorPicker predefine swatch treatment; native control API differs |
+| ColorPicker | ColorPicker / ColorPickerPanel popup, saturation-brightness plane, vertical hue, optional alpha, predefine and footer |
 | Combobox | Autocomplete |
 | Dialog | Dialog, Overlay |
 | Dynamic | InputTag |
@@ -149,5 +149,5 @@ the accessible labels remain unchanged.
   Unstyled and Shadcn consumers keep synchronous removal.
 - Carousel uses Kit native smooth scrolling; exact upstream transform timing is
   not promised.
-- InputTag, ColorPicker and Segmented: the Ready API has different controls or
-  selection semantics; compare common parts, not nonexistent features.
+- InputTag and Segmented: the Ready API has different controls or selection semantics.
+- ColorPicker has draft/confirm/clear/cancel semantics and the official panel geometry at desktop widths. Below 342px it contracts to the viewport; Ready uses canonical uppercase hex (eight digits with showAlpha), not every Element Plus color format.

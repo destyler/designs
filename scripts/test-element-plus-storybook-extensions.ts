@@ -180,10 +180,7 @@ try {
                 await checkDisabled(page, host, key)
                 if (family === "ColorPicker") {
                   assert.equal((await paint(part("swatch"))).opacity, "0.3")
-                  assert.equal(
-                    (await paint(host.locator("label"))).color,
-                    (await paint(host.locator("input"))).color,
-                  )
+                  assert.equal(await part("trigger").isDisabled(), true)
                 } else if (family === "Edit") {
                   assert.equal(
                     (await paint(part("preview"))).color,
@@ -209,10 +206,11 @@ try {
                   "design-system-demo",
                 )
               } else if (family === "ColorPicker") {
-                await part("swatch-trigger").nth(1).click()
+                await part("trigger").click()
+                await part("content").waitFor()
                 assert.equal(
                   await host.locator("input").inputValue(),
-                  "#7C3AED",
+                  "#409EFF",
                 )
                 await host.locator("input").fill("#123456")
                 await host.locator("input").press("Enter")
@@ -226,6 +224,17 @@ try {
                   ring.shadow.includes("64, 158, 255"),
                   `${key}: input focus disappeared`,
                 )
+                await host
+                  .getByRole("button", { name: "OK", exact: true })
+                  .click()
+                await part("content").waitFor({ state: "hidden" })
+                await part("trigger").click()
+                assert.equal(
+                  await host.locator("input").inputValue(),
+                  "#123456",
+                )
+                await host.locator("input").press("Escape")
+                await part("content").waitFor({ state: "hidden" })
               } else if (family === "Dynamic") {
                 const input = part("input")
                 await input.fill("New tag")

@@ -95,46 +95,83 @@ const noSubmit = async (page) =>
 const normalizeText = (text) => text.trim()
 const verifier = {
   async "color-picker"(page) {
-    const input = page.getByRole("textbox", { name: "Accent", exact: true })
-    const locked = page.getByRole("textbox", {
+    const trigger = page.getByRole("button", { name: "Accent", exact: true })
+    const lockedTrigger = page.getByRole("button", {
       name: "Locked value",
       exact: true,
     })
-    const disabled = page.getByRole("textbox", {
+    const disabled = page.getByRole("button", {
       name: "Disabled color",
       exact: true,
     })
-    assert.equal(await input.inputValue(), "#112233")
+    const input = page.getByRole("textbox", {
+      name: "Accent hex value",
+      exact: true,
+    })
+    const locked = page.getByRole("textbox", {
+      name: "Locked value hex value",
+      exact: true,
+    })
+    const ok = () => page.getByRole("button", { name: "OK", exact: true })
+    const open = async (button, field) => {
+      await button.press("Enter")
+      await field.waitFor()
+      await page.waitForFunction(
+        (node) => document.activeElement === node,
+        await field.elementHandle(),
+      )
+    }
+    const waitValue = async (field, value) => {
+      await page.waitForFunction(({ node, value }) => node.value === value, {
+        node: await field.elementHandle(),
+        value,
+      })
+    }
+
     assert.equal(await disabled.isDisabled(), true)
+    await open(trigger, input)
+    await input.waitFor()
+    assert.equal(await input.inputValue(), "#112233")
     await input.fill("#aA00bB")
-    await page.keyboard.press("Enter")
+    await input.press("Enter")
+    assert.deepEqual(await log(page), [], "editing does not commit")
+    await waitValue(input, "#AA00BB")
+    await ok().press("Enter")
     await waitForLog(page, ["#AA00BB"])
-    assert.equal(await input.inputValue(), "#AA00BB")
-    assert.ok(await active(input))
-    await noSubmit(page)
+    await open(trigger, input)
     await input.fill("invalid")
-    await page.keyboard.press("Enter")
-    assert.equal(await input.inputValue(), "#AA00BB")
+    await input.press("Enter")
+    await waitValue(input, "#AA00BB")
     await input.fill("#123ABC")
-    await page.keyboard.press("Escape")
-    assert.equal(await input.inputValue(), "#AA00BB")
+    await input.press("Escape")
+    await input.waitFor({ state: "hidden" })
+    await open(trigger, input)
+    await waitValue(input, "#AA00BB")
     const button = page.getByRole("button", {
       name: "Select #2277CC",
       exact: true,
     })
     await button.focus()
     await page.keyboard.press("Space")
-    await waitForLog(page, ["#AA00BB", "#2277CC"])
-    assert.equal(await input.inputValue(), "#2277CC")
+    await waitValue(input, "#2277CC")
     assert.equal(await button.getAttribute("aria-pressed"), "true")
-    await locked.fill("#ABCD10")
-    await page.keyboard.press("Enter")
-    await waitForLog(page, ["#AA00BB", "#2277CC", "#ABCD10"])
-    assert.equal(
-      await locked.inputValue(),
-      "#123456",
-      "control that did not accept proposal stays authoritative",
+    assert.deepEqual(await log(page), ["#AA00BB"])
+    await ok().press("Enter")
+    await waitForLog(page, ["#AA00BB", "#2277CC"])
+    await input.waitFor({ state: "hidden" })
+    await page.waitForFunction(() =>
+      document.activeElement?.matches(
+        '[data-scope="color-picker"][data-part="trigger"]',
+      ),
     )
+    await open(lockedTrigger, locked)
+    await locked.fill("#ABCD10")
+    await locked.press("Enter")
+    await ok().press("Enter")
+    await waitForLog(page, ["#AA00BB", "#2277CC", "#ABCD10"])
+    await open(lockedTrigger, locked)
+    await waitValue(locked, "#123456")
+    await locked.press("Escape")
     await noSubmit(page)
   },
   async signature(page) {

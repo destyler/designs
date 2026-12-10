@@ -81,6 +81,9 @@ jobs:
         run: npx --no-install playwright install --with-deps --only-shell chromium
       - name: Exercise both presets on the pinned Chromium engine
         run: node scripts/test-storybook-cross-browser.ts --browser=chromium
+
+      - name: ColorPicker popup, draft and channels
+        run: node scripts/test-storybook-color-picker.ts --browser=chromium
       - name: Compare pinned shadcn source styles
         run: node scripts/test-shadcn-source-parity.ts
       - name: Render actual pinned Base Nova source alongside Destyler
@@ -240,6 +243,9 @@ jobs:
         run: npx --no-install playwright install --with-deps ${{ matrix.browser }}
       - name: Render both presets in four frameworks and exercise native controls
         run: node scripts/test-storybook-cross-browser.ts --browser=${{ matrix.browser }}
+
+      - name: ColorPicker popup, draft and channels
+        run: node scripts/test-storybook-color-picker.ts --browser=${{ matrix.browser }}
       - name: Save cross-browser evidence
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
