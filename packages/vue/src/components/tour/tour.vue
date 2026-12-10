@@ -13,7 +13,7 @@ const steps = prepareTour(props.steps);
 const session = createTourSession();
 const dialog = ref<HTMLDialogElement>();
 onBeforeUnmount(session.dispose);
-const api = useTour(tourOptions(steps, ({ status }) => session.status(status, outcome => emit('end', outcome))));
+const api = useTour(tourOptions(steps, ({ status }) => session.status(status, outcome => emit('end', outcome)), session.stepChanged));
 const step = computed(() => api.value.step ?? steps[0]);
 const action = computed(() => api.value.lastStep
   ? api.value.getActionTriggerProps({ action: { label: 'Finish', action: ({ dismiss }) => session.finish(dismiss) } })

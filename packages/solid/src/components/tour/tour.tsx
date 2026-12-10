@@ -10,7 +10,7 @@ export function Tour(props: TourProps) {
   const session = createTourSession();
   let dialog: HTMLDialogElement | undefined;
   onCleanup(session.dispose);
-  const api = useTour(tourOptions(steps, ({ status }) => session.status(status, props.onEnd)));
+  const api = useTour(tourOptions(steps, ({ status }) => session.status(status, props.onEnd), session.stepChanged));
   const step = createMemo(() => api().step ?? steps[0]);
   const action = () => api().lastStep
     ? api().getActionTriggerProps({ action: { label: 'Finish', action: ({ dismiss }) => session.finish(dismiss) } })

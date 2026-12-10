@@ -12,7 +12,7 @@ import type { TourProps } from './types.js';
   const session = createTourSession();
   let dialog: HTMLDialogElement | undefined = $state();
   onDestroy(session.dispose);
-  const api = useTour(() => ({ id, ...tourOptions(steps, ({ status }) => session.status(status, props.onEnd)) }));
+  const api = useTour(() => ({ id, ...tourOptions(steps, ({ status }) => session.status(status, props.onEnd), session.stepChanged) }));
   const step = $derived(api().step ?? steps[0]);
   const action = $derived(api().lastStep
     ? api().getActionTriggerProps({ action: { label: 'Finish', action: ({ dismiss }) => session.finish(dismiss) } })

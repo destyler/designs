@@ -61,15 +61,17 @@ const longStories = ["Checkbox", "Select", "Menu", "Tabs"].map((family) => ({
   family,
   scenario: "LongContent",
 }))
-const stories = process.argv.includes("--long-only")
-  ? longStories
-  : [
-      ...Object.keys(catalog).map((family) => ({
-        family,
-        scenario: "Default",
-      })),
-      ...longStories,
-    ]
+const stories = process.argv.includes("--focus-only")
+  ? ["Tour", "ToggleGroup"].map((family) => ({ family, scenario: "Default" }))
+  : process.argv.includes("--long-only")
+    ? longStories
+    : [
+        ...Object.keys(catalog).map((family) => ({
+          family,
+          scenario: "Default",
+        })),
+        ...longStories,
+      ]
 try {
   for (const framework of frameworks) {
     const page = await browser.newPage({
@@ -167,6 +169,62 @@ try {
             await option.click()
             await page.getByRole("listbox").waitFor({ state: "hidden" })
             assert.ok((await trigger.innerText()).includes("Studio"))
+          }
+          if (family === "Tour") {
+            const trigger = host.getByRole("button", {
+              name: "Start workspace tour",
+            })
+            const dialog = host.locator("dialog")
+            const next = dialog.getByRole("button", {
+              name: "Next",
+              exact: true,
+            })
+            const back = dialog.locator('[data-rd-slot="tour-back"]')
+            await trigger.focus()
+            await trigger.press("Enter")
+            await dialog.waitFor()
+            await page.waitForFunction(() =>
+              Boolean(document.activeElement?.closest("dialog")),
+            )
+            await next.focus()
+            await next.press("Enter")
+            await dialog
+              .getByText("Invite teammates", { exact: true })
+              .waitFor()
+            await back.focus()
+            await back.press("Enter")
+            await dialog
+              .getByText("Find your projects", { exact: true })
+              .waitFor()
+            assert.ok(await back.isDisabled())
+            await page.waitForFunction(() => {
+              const focused = document.activeElement
+              return (
+                focused?.matches('[data-rd-slot="tour-next"]:not(:disabled)') &&
+                Boolean(focused.closest("dialog[open]"))
+              )
+            })
+            await page.keyboard.press("Escape")
+            await dialog.waitFor({ state: "hidden" })
+            await page.waitForFunction(
+              (node) => document.activeElement === node,
+              await trigger.elementHandle(),
+            )
+          }
+          if (family === "ToggleGroup") {
+            const items = host.locator(
+              '[data-scope="toggle-group"][data-part="item"]',
+            )
+            const current = items.nth(1)
+            const next = items.nth(2)
+            const value = await next.getAttribute("aria-pressed")
+            await current.focus()
+            await current.press("ArrowRight")
+            await page.waitForFunction(
+              (node) => document.activeElement === node,
+              await next.elementHandle(),
+            )
+            assert.equal(await next.getAttribute("aria-pressed"), value)
           }
           if (family === "Field") {
             const input = host.getByRole("textbox")

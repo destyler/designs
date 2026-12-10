@@ -38,10 +38,12 @@ export function tourLabel(label: string) {
 export function tourOptions(
   steps: ReturnType<typeof prepareTour>,
   onStatusChange: (details: { status: string }) => void,
+  onStepChange: () => void,
 ) {
   const context = {
     steps,
     onStatusChange,
+    onStepChange,
     keyboardNavigation: false,
     closeOnInteractOutside: false,
     closeOnEscape: false,
@@ -105,6 +107,36 @@ export function createTourSession() {
       active = { dialog, launcher, finish: false }
       start()
     },
+    stepChanged() {
+      const session = active
+      if (!session) return
+      const { dialog } = session
+      // A Back action can disable the focused button at the first step.
+      // Let the framework commit the new step before repairing native focus.
+      requestAnimationFrame(() => {
+        if (
+          active !== session ||
+          !dialog.open ||
+          dialog.hasAttribute("data-rd-tour-closing")
+        )
+          return
+        const focused = dialog.ownerDocument.activeElement
+        if (
+          focused &&
+          dialog.contains(focused) &&
+          !focused.matches(":disabled")
+        )
+          return
+        const target =
+          dialog.querySelector<HTMLButtonElement>(
+            '[data-rd-slot="tour-next"]:not(:disabled)',
+          ) ??
+          dialog.querySelector<HTMLButtonElement>(
+            '[data-scope="tour"][data-part="close-trigger"]:not(:disabled)',
+          )
+        target?.focus({ preventScroll: true })
+      })
+    },
     finish(dismissStep: () => void) {
       if (!active) return
       active.finish = true
@@ -127,7 +159,8 @@ export function createTourSession() {
         if (launcher.isConnected && !launcher.disabled)
           launcher.focus({ preventScroll: true })
         // Let the primitive clear its last step before consumer code can re-open.
-        if (onEnd) queueMicrotask(() => onEnd(finish ? "finished" : "dismissed"))
+        if (onEnd)
+          queueMicrotask(() => onEnd(finish ? "finished" : "dismissed"))
       }
       if (!dialog.open || dialog.hasAttribute("data-rd-tour-closing")) {
         if (!dialog.open) complete()
@@ -137,8 +170,16 @@ export function createTourSession() {
       // A preset without exit animation (or reduced motion) closes immediately.
       const before = new Set(dialog.getAnimations())
       dialog.setAttribute("data-rd-tour-closing", "")
-      const exits = dialog.getAnimations().filter(animation => !before.has(animation) && animation.playState !== "finished")
-      if (exits.length) void Promise.allSettled(exits.map(animation => animation.finished)).then(complete)
+      const exits = dialog
+        .getAnimations()
+        .filter(
+          (animation) =>
+            !before.has(animation) && animation.playState !== "finished",
+        )
+      if (exits.length)
+        void Promise.allSettled(
+          exits.map((animation) => animation.finished),
+        ).then(complete)
       else complete()
     },
     cancel(event: Pick<Event, "currentTarget" | "preventDefault">) {

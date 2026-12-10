@@ -342,11 +342,10 @@ try {
                 )
                 if (family === "ToggleGroup") {
                   await target.press("ArrowRight")
-                  assert.equal(
-                    await part("item")
-                      .nth(2)
-                      .evaluate((node) => node === document.activeElement),
-                    true,
+                  // The core roving-focus machine schedules DOM focus in RAF.
+                  await page.waitForFunction(
+                    (node) => node === document.activeElement,
+                    await part("item").nth(2).elementHandle(),
                   )
                 }
               }
