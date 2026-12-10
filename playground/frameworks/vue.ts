@@ -2,7 +2,7 @@ import { createApp, h, ref, shallowRef, watch, type VNodeChild, type Component }
 import * as components from '../../packages/vue/src'
 import { componentFor, controlledProps, initialControlledValue, mountedDemo, type DemoArgs, type Mount } from '../demo-types'
 
-export const mountDemo: Mount = (target, name, { args, child, slots, action, controlled }) => {
+export const mountDemo: Mount = (target, name, { args, child, slots, action, controlled, anchors }) => {
   const Component = componentFor<Component>(components, name)
   const controller = action ? components.createToastController() : undefined
   const current = shallowRef<DemoArgs>({ ...args })
@@ -16,6 +16,7 @@ export const mountDemo: Mount = (target, name, { args, child, slots, action, con
         const forId = name === 'Label' ? current.value.for as string | undefined : undefined
         return [
           name === 'Separator' && h('p', 'Workspace details'),
+          anchors && h('div', { class: 'rd-demo-anchors' }, anchors.map(anchor => h('button', { type: 'button', id: anchor.id, class: 'rd-component rd-button', key: anchor.id }, anchor.label))),
           h(Component, { ...current.value, ...controlledProps(controlled, value.value, next => { value.value = next }, true), ...(controller ? { controller } : {}) }, provided),
           controlled && h('output', { 'aria-label': 'Current value' }, String(value.value)),
           name === 'Separator' && h('p', 'Notification preferences'),

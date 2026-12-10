@@ -62,7 +62,12 @@ export type {
   ToastMessage,
 } from "./components/toast"
 export { Tour } from "./components/tour"
-export type { TourProps, TourStep, TourOutcome } from "./components/tour"
+export type {
+  TourProps,
+  TourStep,
+  TourPlacement,
+  TourOutcome,
+} from "./components/tour"
 export { createToastController } from "./components/toast/model"
 export { Clipboard } from "./components/clipboard"
 export type { ClipboardProps } from "./components/clipboard"

@@ -65,7 +65,7 @@ checks exercise the same built Canvas and Docs entries users review in previews.
 | Toggle              | CheckTag                                                                                                              |
 | ToggleGroup         | Segmented visuals; Ready supports multi-select                                                                        |
 | Tooltip             | Tooltip, Popper                                                                                                       |
-| Tour                | Tour visuals; Ready has a different targeting/progress API                                                            |
+| Tour                | Tour anchored/centered steps, spotlight, arrow and indicators                                                         |
 | Tree                | Tree, TreeNode                                                                                                        |
 
 ## Reproduction and evidence
@@ -144,9 +144,8 @@ comparison, behavioral gaps and acceptance requirements.
 - Pagination: Ready offers labeled previous / next controls, distinct from the
   official icon-only variant. On narrow containers, control widths shrink
   without changing their semantic height or wrapping navigation onto a second row.
-- Tour: anchored steps and progress dots are not equivalent to Ready's centered
-  dialog progress. Toast uses the official fully visible notification spacing
-  at regular viewport heights, with a compact fallback on short viewports.
+- Tour: Ready accepts optional selector/resolver targets and preferred placement; a missing target at launch falls back to centered text. The highlighted target remains interactive in anchored steps. The existing no-target native dialog remains supported; step progress also retains accessible text. A target that disappears during a run is dismissed by the Kit not-found lifecycle. Anchored overlays stay within recipe scope, so transformed or clipping ancestor containers are not yet an official parity guarantee.
+- Toast uses the official fully visible notification spacing at regular viewport heights, with a compact fallback on short viewports.
 - FileUpload uses a CSS opt-in exit duration; the native file selection changes
   immediately, while an inert visual row completes the official 500ms leave motion.
   Unstyled and Shadcn consumers keep synchronous removal.

@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import * as components from '../../packages/react/src'
 import { componentFor, controlledProps, initialControlledValue, mountedDemo, type DemoArgs, type Mount } from '../demo-types'
 
-export const mountDemo: Mount = (target, name, { args, child, slots, action, controlled }) => {
+export const mountDemo: Mount = (target, name, { args, child, slots, action, controlled, anchors }) => {
   const Component = componentFor<ComponentType<Record<string, unknown>>>(components, name)
   const root = createRoot(target)
   const controller = action ? components.createToastController() : undefined
@@ -18,6 +18,7 @@ export const mountDemo: Mount = (target, name, { args, child, slots, action, con
     if (forId) Object.assign(props, { for: undefined, htmlFor: forId })
     return <>
       {name === 'Separator' && <p>Workspace details</p>}
+      {anchors && <div className="rd-demo-anchors">{anchors.map(anchor => <button type="button" id={anchor.id} className="rd-component rd-button" key={anchor.id}>{anchor.label}</button>)}</div>}
       {createElement(Component, props, content)}
       {controlled && <output aria-label="Current value">{String(value)}</output>}
       {name === 'Separator' && <p>Notification preferences</p>}

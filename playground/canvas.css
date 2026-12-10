@@ -40,3 +40,6 @@ destyler-ready-story[data-ready-story="Separator"] > div:has([data-orientation="
   justify-content: center;
 }
 destyler-ready-story[data-ready-story="Separator"] > div:has([data-orientation="vertical"]) > p { margin: 0; }
+
+/* Consumer-owned buttons are tour targets, not packaged component styles. */
+destyler-ready-story .rd-demo-anchors { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }

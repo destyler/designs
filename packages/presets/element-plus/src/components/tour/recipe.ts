@@ -14,8 +14,62 @@ export const tourRecipe = {
     "description",
     "backTrigger",
     "nextTrigger",
+    "positioner",
+    "backdrop",
+    "spotlight",
+    "arrow",
+    "arrowTip",
+    "indicator",
   ],
   base: {
+    positioner: {
+      zIndex: "{zIndex.modal}",
+      "&[data-type=dialog]": {
+        position: "fixed",
+        inset: 0,
+        display: "grid",
+        placeItems: "center",
+        pointerEvents: "none",
+      },
+    },
+    backdrop: {
+      position: "fixed !important",
+      inset: 0,
+      zIndex: "{zIndex.modal}",
+      bg: "{colors.backdrop}",
+      transition: "clip-path 300ms ease",
+      "&[data-state=open]": {
+        animation: "rd-element-fade-in 300ms cubic-bezier(.55,0,.1,1)",
+      },
+      "&[data-rd-tour-closing]": {
+        pointerEvents: "none",
+        animation:
+          "rd-element-fade-out 300ms cubic-bezier(.55,0,.1,1) forwards",
+      },
+      _reducedMotion: { transition: "none", animation: "none" },
+    },
+    spotlight: {
+      position: "fixed !important",
+      zIndex: "calc({zIndex.modal} + 1)",
+      pointerEvents: "none",
+      transition:
+        "left 300ms ease, top 300ms ease, width 300ms ease, height 300ms ease",
+      _reducedMotion: { transition: "none" },
+    },
+    arrow: {
+      "--arrow-size": "10px",
+      "--arrow-background": "{colors.surface}",
+      pointerEvents: "none",
+      zIndex: 1,
+      animation: "rd-element-fade-in 300ms cubic-bezier(.55,0,.1,1)",
+      "&[data-rd-tour-closing]": {
+        animation:
+          "rd-element-fade-out 300ms cubic-bezier(.55,0,.1,1) forwards",
+      },
+      _reducedMotion: { animation: "none" },
+    },
+    arrowTip: { borderTopLeftRadius: "2px" },
+
     trigger: {
       transition:
         "color 100ms, background-color 100ms, border-color 100ms, box-shadow 100ms",
@@ -84,7 +138,15 @@ export const tourRecipe = {
       paddingBlockStart: "12px",
     },
     content: {
-      "&[open]": {
+      "&[data-rd-anchored-tour]": {
+        position: "relative",
+        inset: "auto",
+        margin: 0,
+        maxInlineSize: "calc(100vw - 16px)",
+        pointerEvents: "auto",
+        zIndex: "calc({zIndex.modal} + 1)",
+      },
+      "&:is([open],[data-rd-anchored-tour])": {
         display: "grid",
         gridTemplateColumns: "1fr auto",
       },
@@ -108,7 +170,8 @@ export const tourRecipe = {
       inset: 0,
       margin: "auto",
       blockSize: "fit-content",
-      maxBlockSize: "calc(100% - 2rem)",
+      maxBlockSize: "calc(100dvh - 2rem)",
+      maxInlineSize: "100vw",
       overflow: "auto",
       border: 0,
       outline: "none",
@@ -123,9 +186,27 @@ export const tourRecipe = {
       gridRow: "3",
       alignSelf: "center",
       marginBlockStart: "12px",
-      fontSize: "12px",
-      lineHeight: "{lineHeights.normal}",
-      color: "secondary",
+      display: "flex",
+      alignItems: "center",
+      gap: "6px",
+      "& > [data-rd-slot=tour-progress-text]": {
+        position: "absolute",
+        width: "1px",
+        height: "1px",
+        padding: 0,
+        margin: "-1px",
+        overflow: "hidden",
+        clipPath: "inset(50%)",
+        whiteSpace: "nowrap",
+      },
+    },
+    indicator: {
+      width: "6px",
+      height: "6px",
+      flexShrink: 0,
+      borderRadius: "50%",
+      bg: "infoLight9",
+      "&[data-current]": { bg: "primary" },
     },
     closeTrigger: {
       position: "absolute",
@@ -173,7 +254,7 @@ export const tourRecipe = {
       gridColumn: "1 / -1",
       gridRow: "2",
       margin: 0,
-      lineHeight: "normal",
+      lineHeight: "16px",
       fontSize: "14px",
       // Theme Chalk's undefined tour-text-color falls back to document text.
       color: "{colors.black}",
@@ -318,7 +399,7 @@ export const tourRecipe = {
         content: {
           padding: "12px",
           fontSize: "14px",
-          inlineSize: "min(22rem, calc(100% - 2rem))",
+          inlineSize: "min(22rem, 100vw)",
         },
       },
       md: {
@@ -346,7 +427,7 @@ export const tourRecipe = {
         content: {
           padding: "12px",
           fontSize: "14px",
-          inlineSize: "min(520px, calc(100% - 2rem))",
+          inlineSize: "min(520px, 100vw)",
         },
       },
       lg: {
@@ -374,7 +455,7 @@ export const tourRecipe = {
         content: {
           padding: "12px",
           fontSize: "14px",
-          inlineSize: "min(34rem, calc(100% - 2rem))",
+          inlineSize: "min(34rem, 100vw)",
         },
       },
     },

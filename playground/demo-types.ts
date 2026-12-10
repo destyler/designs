@@ -6,6 +6,8 @@ export type Demo = {
   slots?: Record<string, string>
   action?: { label: string; message: ToastMessage }
   wide?: boolean
+  /** Consumer-owned targets displayed beside a guided tour. */
+  anchors?: readonly { id: string; label: string }[]
   /** Real consumer-owned state and change callback, not a static value prop. */
   controlled?: ControlledDemo
   /** Consumer layout example, not a component prop. */

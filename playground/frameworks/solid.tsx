@@ -4,7 +4,7 @@ import { render } from 'solid-js/web'
 import * as components from '../../packages/solid/src'
 import { componentFor, controlledProps, initialControlledValue, mountedDemo, type DemoArgs, type Mount } from '../demo-types'
 
-export const mountDemo: Mount = (target, name, { args, child, slots, action, controlled }) => {
+export const mountDemo: Mount = (target, name, { args, child, slots, action, controlled, anchors }) => {
   const DemoComponent = componentFor<Component>(components, name)
   const controller = action ? components.createToastController() : undefined
   const [current, setCurrent] = createSignal<DemoArgs>({ ...args })
@@ -13,6 +13,7 @@ export const mountDemo: Mount = (target, name, { args, child, slots, action, con
 
   const dispose = render(() => <>
     {name === 'Separator' && <p>Workspace details</p>}
+    {anchors && <div class="rd-demo-anchors">{anchors.map(anchor => <button type="button" id={anchor.id} class="rd-component rd-button">{anchor.label}</button>)}</div>}
     {createComponent(DemoComponent, mergeProps(current, slots ?? {}, () => controlledProps(controlled, value(), setValue), {
       ...(controller ? { controller } : {}),
       get children() { return typeof child === 'string' ? child : child ? <components.Field {...child.args} /> : undefined },

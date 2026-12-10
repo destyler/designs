@@ -35,6 +35,7 @@
 {/snippet}
 
 {#if name === 'Separator'}<p>Workspace details</p>{/if}
+{#if demo.anchors}<div class="rd-demo-anchors">{#each demo.anchors as anchor (anchor.id)}<button type="button" id={anchor.id} class="rd-component rd-button">{anchor.label}</button>{/each}</div>{/if}
 <DemoComponent {...$args} {...controlled} {...slots} {...controller ? { controller } : {}} {...demo.child ? { children: content } : {}} />
 {#if demo.controlled}<output aria-label="Current value">{String(value)}</output>{/if}
 {#if name === 'Separator'}<p>Notification preferences</p>{/if}

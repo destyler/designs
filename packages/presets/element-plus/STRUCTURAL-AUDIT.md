@@ -19,7 +19,7 @@ FloatingPanel is an independent extension, but its actual tiny viewport geometry
 
 ## First correction batch
 
-Progress: 64 official paired geometry and text cases passed. Select: 16 native popup and keyboard cases passed; 16 existing i18n/SSR tests also passed. Combobox: 24 real animated exit groups with 443 visible closed frames passed, including 239 intermediate opacity frames; filtered panels held 56px and empty panels held 43px throughout exit. FloatingPanel: 24 actual tiny-window, drag, resize and focus scenarios passed. All four adapters passed type checks. Production CI is tracked separately. Tour and Calendar remain open until independently verified.
+Progress: 64 official paired geometry and text cases passed. Select: 16 native popup and keyboard cases passed; 16 existing i18n/SSR tests also passed. Combobox: 24 real animated exit groups with 443 visible closed frames passed, including 239 intermediate opacity frames; filtered panels held 56px and empty panels held 43px throughout exit. FloatingPanel: 24 actual tiny-window, drag, resize and focus scenarios passed. All four adapters passed type checks. Production CI is tracked separately. Calendar remains open. Tour is a separate correction batch: the extended real Storybook matrix passed 16/16 anchored and centered groups (four frameworks × two themes × two viewport widths), including moving targets, spotlight gap, dots, click-through, mixed modal focus trap, missing target fallback, actual exit animation and cleanup. Eight Shadcn anchored/centered smoke groups, eight existing real Storybook overlay groups and four existing native Tour regressions also passed.
 
 ## Other observed default or policy differences
 

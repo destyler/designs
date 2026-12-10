@@ -405,6 +405,12 @@ export type TourSlot =
   | "description"
   | "backTrigger"
   | "nextTrigger"
+  | "positioner"
+  | "backdrop"
+  | "spotlight"
+  | "arrow"
+  | "arrowTip"
+  | "indicator"
 
 export type ClipboardSlot =
   | "root"

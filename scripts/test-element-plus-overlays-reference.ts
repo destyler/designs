@@ -289,7 +289,7 @@ const mapped: Record<
       ],
     ],
     limitations: [
-      "Official Tour supports target highlighting, hollow mask and indicator dots; Ready uses a modal dialog and accessible text progress. Preserve Ready's fade transition independently, not claiming official timing equivalence.",
+      "This no-target centered fixture retains the native dialog and accessible text progress. Anchored target highlighting, hollow mask and indicator dots are checked separately through actual framework-native Storybook interactions.",
     ],
   },
 }

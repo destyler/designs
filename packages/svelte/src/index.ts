@@ -68,6 +68,7 @@ export { Tour } from "./components/tour/index.js"
 export type {
   TourProps,
   TourStep,
+  TourPlacement,
   TourOutcome,
 } from "./components/tour/index.js"
 export { createToastController } from "./components/toast/model.js"

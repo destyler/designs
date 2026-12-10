@@ -84,6 +84,7 @@ export function getUsageSource(name: string, framework: Framework, demo: Demo): 
     ? `${opening}>\n${indent(children.join('\n'), 2)}\n</${name}>`
     : `${opening}${attributes.length > 2 ? '' : ' '}/>`
   const markup = name === 'Separator' ? ['<p>Workspace details</p>', preview, '<p>Notification preferences</p>'] : [preview]
+  if (demo.anchors) markup.unshift(`<div ${classAttribute}="rd-demo-anchors">\n${indent(demo.anchors.map(anchor => `<button type="button" id="${attrText(anchor.id)}" ${classAttribute}="rd-component rd-button">${text(anchor.label)}</button>`).join('\n'), 2)}\n</div>`)
   if (name === 'Label') markup.push(`<input id="${attrText(String(args[labelKey]))}" ${classAttribute}="rd-component rd-input" />`)
 
   const setup: string[] = []

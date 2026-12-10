@@ -205,6 +205,9 @@ jobs:
       - name: FloatingPanel fits native draggable geometry to viewport
         if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
         run: node scripts/test-element-plus-floating-panel-geometry.ts --route
+      - name: Tour anchored target, spotlight and modal fallback
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-ready-tour-anchored-browser.ts
       - name: Render every named Element Plus story at mobile width
         if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
         run: node scripts/test-element-plus-storybook-scenarios.ts
@@ -229,6 +232,7 @@ jobs:
             artifacts/storybook-select-empty/
             artifacts/element-plus-combobox-exit/
             artifacts/floating-panel-geometry/
+            artifacts/tour-anchored-storybook/
           if-no-files-found: warn
           retention-days: 7
 

@@ -131,6 +131,7 @@ export type {
 export type { TooltipProps } from "./components/tooltip/types.js"
 export type {
   TourStep,
+  TourPlacement,
   TourOutcome,
   TourProps,
 } from "./components/tour/types.js"

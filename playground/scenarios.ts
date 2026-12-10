@@ -133,6 +133,13 @@ export function scenariosFor(family: Family): Scenario[] {
       scenarioControls.value = number('Current progress in configured range', overrides.min, overrides.max)
     result.push({ name, demo: { ...base, args: { ...args, ...overrides } }, argTypes: scenarioControls, description })
   }
+  if (family === 'Tour') result.push({
+    name: 'Anchored', demo: { ...base, anchors: [{ id: 'tour-projects', label: 'Projects' }, { id: 'tour-invite', label: 'Invite' }], args: { ...args, steps: [
+      { id: 'projects', target: '#tour-projects', placement: 'bottom', title: 'Find your projects', description: 'All your projects are in the workspace.' },
+      { id: 'invite', target: '#tour-invite', placement: 'top', title: 'Invite teammates', description: 'Share a workspace with the people you work with.' },
+      { id: 'done', title: 'Ready to work', description: 'You can start using your workspace.' },
+    ] } }, argTypes, description,
+  })
   if (family === 'Select' || family === 'Checkbox') result.push({
     name: 'Controlled', demo: { ...base, args: { ...args, ...(family === 'Select' ? { value: 'studio' } : { checked: false }) }, controlled: family === 'Select' ? 'select' : 'checkbox' }, argTypes,
     description: 'Controlled native consumer example; interaction updates framework-local state. Changing size or disabled preserves the selected value.',
