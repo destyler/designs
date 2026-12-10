@@ -99,11 +99,11 @@ const variants: Partial<Record<Family, Record<string, Record<string, unknown>>>>
   OTPInput: { Masked: { mask: true }, Disabled: { disabled: true } },
   Pagination: { FirstPage: { defaultPage: 1 }, LastPage: { defaultPage: 9 } },
   Popover: { Open: { defaultOpen: true } },
-  Progress: { Indeterminate: { value: null }, Complete: { value: 100 } },
+  Progress: { Indeterminate: { value: null }, Complete: { value: 100 }, CustomRange: { min: 20, max: 80, value: 35 } },
   QRCode: { Compact: { size: 96 }, Large: { size: 256 } },
   RadioGroup: { Horizontal: { orientation: 'horizontal' }, Disabled: { disabled: true } },
   ScrollArea: { Short: { maxHeight: 48 }, Tall: { maxHeight: 160 } },
-  Select: { LongContent: { label: 'Workspace', defaultValue: 'long', options: [{ label: longIdentifier, value: 'long' }, { label: 'Studio', value: 'studio' }] }, Selected: { defaultValue: 'studio' }, Invalid: { error: 'Choose a workspace.' }, Disabled: { disabled: true }, Filled: { variant: 'filled' }, Required: { required: true } },
+  Select: { Empty: { options: [], emptyMessage: 'No workspaces available' }, LongContent: { label: 'Workspace', defaultValue: 'long', options: [{ label: longIdentifier, value: 'long' }, { label: 'Studio', value: 'studio' }] }, Selected: { defaultValue: 'studio' }, Invalid: { error: 'Choose a workspace.' }, Disabled: { disabled: true }, Filled: { variant: 'filled' }, Required: { required: true } },
   Separator: { Vertical: { orientation: 'vertical' } },
   Signature: { Disabled: { disabled: true } },
   Slider: { Vertical: { orientation: 'vertical' }, Disabled: { disabled: true } },
@@ -129,6 +129,8 @@ export function scenariosFor(family: Family): Scenario[] {
   if (semanticSize) for (const [name, size] of [['Small', 'sm'], ['Large', 'lg']]) result.push({ name, demo: { ...base, args: { ...args, size } }, argTypes, description })
   for (const [name, overrides] of Object.entries(variants[family] ?? {})) {
     const scenarioControls = Object.fromEntries(Object.entries(argTypes).filter(([key]) => key !== 'value' || overrides.value !== null))
+    if (family === 'Progress' && typeof overrides.min === 'number' && typeof overrides.max === 'number')
+      scenarioControls.value = number('Current progress in configured range', overrides.min, overrides.max)
     result.push({ name, demo: { ...base, args: { ...args, ...overrides } }, argTypes: scenarioControls, description })
   }
   if (family === 'Select' || family === 'Checkbox') result.push({

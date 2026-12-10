@@ -193,6 +193,18 @@ jobs:
       - name: Overlay edge states and concurrent notifications
         if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
         run: node scripts/test-element-plus-storybook-overlay-edges.ts
+      - name: Progress line anatomy against pinned upstream
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-element-plus-storybook-progress-reference.ts
+      - name: Select empty popup and accessibility
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-storybook-select-empty.ts
+      - name: Combobox keeps filtered results stable through exit motion
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-element-plus-combobox-exit.ts
+      - name: FloatingPanel fits native draggable geometry to viewport
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-element-plus-floating-panel-geometry.ts --route
       - name: Render every named Element Plus story at mobile width
         if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
         run: node scripts/test-element-plus-storybook-scenarios.ts
@@ -213,6 +225,10 @@ jobs:
             artifacts/element-plus-reference/storybook-pagination-sizes/
             artifacts/element-plus-reference/storybook-collection-densities/
             artifacts/element-plus-storybook-overlay-edges/
+            artifacts/element-plus-storybook-progress/
+            artifacts/storybook-select-empty/
+            artifacts/element-plus-combobox-exit/
+            artifacts/floating-panel-geometry/
           if-no-files-found: warn
           retention-days: 7
 
@@ -251,7 +267,9 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: storybook-cross-browser-${{ matrix.browser }}
-          path: artifacts/storybook-cross-browser/${{ matrix.browser }}/
+          path: |
+            artifacts/storybook-cross-browser/${{ matrix.browser }}/
+            artifacts/color-picker-storybook/${{ matrix.browser }}/
           if-no-files-found: warn
           retention-days: 7
 

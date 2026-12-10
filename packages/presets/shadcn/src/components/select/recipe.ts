@@ -110,6 +110,19 @@ export const selectRecipe = {
       },
     },
     positioner: {
+      // The visual message shares the popup surface without being a listbox option.
+      "&:has(> .rd-empty)": {
+        display: "grid",
+        gridTemplateAreas: '"popup"',
+        gridTemplateColumns: "minmax(0,1fr)",
+        "& > [data-part=content], & > .rd-empty": { gridArea: "popup" },
+      },
+      "&:has(> [data-part=content][data-state=open]) > .rd-empty:not([hidden])":
+        {
+          animation: "rd-shadcn-enter 100ms ease-out",
+          _reducedMotion: { animation: "none" },
+        },
+
       maxInlineSize: "min(calc(100vw - 16px),var(--available-width,100vw))",
     },
     content: {
@@ -178,7 +191,21 @@ export const selectRecipe = {
       textAlign: "center",
       "@media (min-width: 640px)": { textAlign: "start" },
     },
-    empty: { textStyle: "helper", margin: 0 },
+    empty: {
+      textStyle: "helper",
+      margin: 0,
+      boxSizing: "border-box",
+      minWidth: 0,
+      minHeight: "36px",
+      display: "grid",
+      alignContent: "center",
+      textAlign: "center",
+      overflowWrap: "anywhere",
+      padding: "8px 12px",
+      pointerEvents: "none",
+      zIndex: "modal",
+      transformOrigin: "var(--transform-origin,center)",
+    },
     error: {
       overflowWrap: "anywhere",
       textStyle: "helper",

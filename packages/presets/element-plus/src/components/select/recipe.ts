@@ -161,6 +161,26 @@ export const selectRecipe = {
     // listbox clips its children. Reserve the official 12px gutter here (Kit
     // already supplies 4px) and render the non-interactive arrow outside it.
     positioner: {
+      // The message is a non-option and remains outside the semantic listbox.
+      // Both siblings share a grid cell so the real popup surface encloses it.
+      "&:has(> .rd-empty)": {
+        display: "grid",
+        gridTemplateAreas: '"popup"',
+        gridTemplateColumns: "minmax(0,1fr)",
+        "& > [data-part=content]": { gridArea: "popup", padding: 0 },
+        "& > .rd-empty": { gridArea: "popup" },
+      },
+      "&:has(> [data-part=content][data-state=open]) > .rd-empty:not([hidden])":
+        {
+          animation: "rd-element-zoom-in 300ms cubic-bezier(.23,1,.32,1)",
+          _reducedMotion: { animation: "none" },
+        },
+      "&:has(> [data-part=content][data-state=closed]) > .rd-empty:not([hidden])":
+        {
+          animation: "rd-element-zoom-out 300ms cubic-bezier(.23,1,.32,1)",
+          _reducedMotion: { animation: "none" },
+        },
+
       maxInlineSize: "min(calc(100vw - 16px), var(--available-width,100vw))",
       boxSizing: "border-box",
       "&:has(> [data-placement^=bottom]:not([hidden]))": {
@@ -287,10 +307,20 @@ export const selectRecipe = {
     },
     empty: {
       margin: 0,
+      boxSizing: "border-box",
+      minWidth: 0,
+      minHeight: "42px",
+      display: "grid",
+      alignContent: "center",
       textAlign: "center",
-      padding: "10px 0",
+      overflowWrap: "anywhere",
+      padding: "10px 8px",
       fontSize: "md",
+      lineHeight: "20px",
       color: "secondary",
+      pointerEvents: "none",
+      zIndex: "modal",
+      transformOrigin: "var(--transform-origin,top)",
     },
     error: {
       overflowWrap: "anywhere",

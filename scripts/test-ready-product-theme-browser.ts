@@ -635,7 +635,7 @@ try {
         tabs: ["root", "list", "trigger", "content"],
         pagination: ["root", "prevTrigger", "item", "ellipsis", "nextTrigger"],
         collapsible: ["root", "trigger", "content"],
-        progress: ["root", "label", "track", "range"],
+        progress: ["root", "label", "track", "range", "valueText"],
         breadcrumbs: ["root", "list", "item", "separator", "link"],
         avatar: ["root", "fallback"],
         separator: ["root"],

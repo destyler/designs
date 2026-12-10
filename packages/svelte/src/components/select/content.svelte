@@ -3,7 +3,7 @@
   import { useSelectContext } from '@destyler-kit/svelte/select'
   import { untrack, type Snippet } from 'svelte'
 
-  let { class: className, children }: { class?: string; children?: Snippet } = $props()
+  let { class: className, children, describedBy }: { class?: string; children?: Snippet; describedBy?: string } = $props()
   const presence = usePresenceContext()
   const select = useSelectContext()
   let element: HTMLDivElement | null = $state(null)
@@ -15,7 +15,7 @@
 
 {#if !presence().unmounted}
   <div {...select().getContentProps()} {...presence().getPresenceProps()}
-    bind:this={element} class={className} inert={!select().open}>
+    bind:this={element} class={className} aria-describedby={describedBy} inert={!select().open}>
     {@render children?.()}
   </div>
 {/if}

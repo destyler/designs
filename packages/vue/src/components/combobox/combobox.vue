@@ -6,8 +6,16 @@ import {
   createListCollection,
   useFieldContext,
 } from "@destyler-kit/vue"
-import { comboboxOptions, comboboxPosition, comboboxText, comboboxTranslations, filterCombobox, selectedCombobox } from "./model"
-import type { ComboboxProps } from "./types"
+import {
+  comboboxOptions,
+  comboboxPosition,
+  comboboxText,
+  comboboxTranslations,
+  filterCombobox,
+  selectedCombobox,
+} from "./model"
+import type { ComboboxOption, ComboboxProps } from "./types"
+import EmptyStatus from "./empty-status.vue"
 import { describeField } from "../../hooks/field-api"
 
 const props = withDefaults(
@@ -26,6 +34,7 @@ const {
 const local = ref(props.defaultValue ?? "")
 const query = ref<string | null>(null)
 const open = ref(false)
+const exitItems = ref<readonly ComboboxOption[] | null>(null)
 const highlight = ref<string | null>(null)
 const id = useId()
 const field = useFieldContext()
@@ -43,6 +52,8 @@ const selected = computed(() =>
   selectedCombobox(options.value, props.value ?? local.value),
 )
 const items = computed(() => filterCombobox(options.value, query.value))
+// Keep the popup's last painted items until presence has finished exiting.
+const visibleItems = computed(() => exitItems.value ?? items.value)
 const collection = computed(() => createListCollection({ items: items.value }))
 // Vue's v0.0.5 declaration only allows a string or omission. The core uses
 // null to clear the previous highlight; omission would retain a stale key.
@@ -55,6 +66,7 @@ const primitiveHighlight = computed(
 const valueKeys = computed(() => (selected.value ? [selected.value.value] : []))
 function change({ value }: { value: string[] }) {
   const next = value[0] ?? ""
+  if (open.value) exitItems.value ??= items.value
   if (props.value === undefined) local.value = next
   query.value = null
   emit("update:value", next)
@@ -71,8 +83,12 @@ function inputChange({ inputValue }: { inputValue: string }) {
   query.value = inputValue
 }
 function openChange({ open: next }: { open: boolean }) {
+  if (next) exitItems.value = null
+  else {
+    exitItems.value ??= items.value
+    query.value = null
+  }
   open.value = next
-  if (!next) query.value = null
 }
 </script>
 
@@ -117,10 +133,12 @@ function openChange({ open: next }: { open: boolean }) {
         <Primitive.Content
           :class="slotClass('content')"
           :aria-label="text.label"
+          :inert="!open"
+          :aria-hidden="!open"
         >
           <Primitive.Item
             :class="slotClass('item')"
-            v-for="item in items"
+            v-for="item in visibleItems"
             :key="item.value"
             :item="item"
           >
@@ -134,14 +152,12 @@ function openChange({ open: next }: { open: boolean }) {
             >
           </Primitive.Item>
         </Primitive.Content>
-        <p
-          v-if="open && !items.length"
-          role="status"
-          aria-live="polite"
+        <EmptyStatus
+          v-if="!visibleItems.length"
+          :open="open"
+          :message="text.emptyMessage"
           :class="slotClass('empty', 'rd-combobox-empty')"
-        >
-          {{ text.emptyMessage }}
-        </p>
+        />
       </Primitive.Positioner>
     </Primitive.Root>
     <p

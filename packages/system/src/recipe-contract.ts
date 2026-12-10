@@ -39,8 +39,12 @@ export const readyRecipeContracts = {
     defaults: { size: "md", variant: "outline" },
   },
   progress: {
-    targets: { root: ":scope", label: ".rd-progress-label" },
-    slots: ["root", "track", "range", "label"],
+    targets: {
+      root: ":scope",
+      label: ".rd-progress-label",
+      valueText: ".rd-progress-value",
+    },
+    slots: ["root", "track", "range", "label", "valueText"],
     variants: { size: ["sm", "md", "lg"] },
     defaults: { size: "md" },
   },
@@ -268,7 +272,7 @@ export type PaginationSlot =
   | "ellipsis"
   | "nextTrigger"
 export type CollapsibleSlot = "root" | "trigger" | "content"
-export type ProgressSlot = "root" | "track" | "range" | "label"
+export type ProgressSlot = (typeof readyRecipeContracts.progress.slots)[number]
 export type BreadcrumbsSlot = "root" | "list" | "item" | "separator" | "link"
 export type AvatarGroupSlot =
   (typeof readyRecipeContracts)["avatar-group"]["slots"][number]

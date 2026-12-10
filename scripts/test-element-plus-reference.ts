@@ -172,7 +172,7 @@ const samples = [
     "Progress",
     "[data-scope=progress][data-part=track]",
     ".el-progress-bar__outer",
-    ["height", "borderRadius", "backgroundColor"],
+    ["width", "height", "borderRadius", "backgroundColor"],
   ],
   [
     "Tabs",
@@ -275,6 +275,54 @@ try {
               " != " +
               officialStyle[property],
           )
+      if (family === "Progress") {
+        const textStyle = async (locator) =>
+          locator.evaluate((node) => {
+            const css = getComputedStyle(node)
+            return {
+              text: node.textContent,
+              width: node.getBoundingClientRect().width,
+              fontSize: css.fontSize,
+              lineHeight: css.lineHeight,
+              color: css.color,
+              minWidth: css.minWidth,
+            }
+          })
+        const actualValue = await textStyle(
+          native.locator(".rd-progress-value"),
+        )
+        const officialValue = await textStyle(
+          officialPage.locator(".el-progress__text"),
+        )
+        assert.deepEqual(actualValue, officialValue, mode + " Progress percent")
+        const actualBox = (await actual.boundingBox())!
+        const valueBox = (await native
+          .locator(".rd-progress-value")
+          .boundingBox())!
+        const referenceBox = (await reference.boundingBox())!
+        const officialBox = (await officialPage
+          .locator(".el-progress__text")
+          .boundingBox())!
+        assert.equal(
+          valueBox.x - (actualBox.x + actualBox.width),
+          officialBox.x - (referenceBox.x + referenceBox.width),
+        )
+        assert.ok(
+          Math.abs(
+            valueBox.y +
+              valueBox.height / 2 -
+              actualBox.y -
+              actualBox.height / 2,
+          ) < 1,
+        )
+        results.push({
+          family,
+          mode,
+          state: "value",
+          actualStyle: actualValue,
+          officialStyle: officialValue,
+        })
+      }
       if (family === "Checkbox" || family === "Switch") {
         await actual.click()
         await reference.click()

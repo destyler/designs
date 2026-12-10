@@ -1,5 +1,9 @@
 import { resolveFieldApi } from "../../hooks/field-api"
-import { resolveSingleSelection, toSingleSelection, validateSelectOptions } from "./model"
+import {
+  resolveSingleSelection,
+  toSingleSelection,
+  validateSelectOptions,
+} from "./model"
 import { validateAccessibleText } from "../../utils/accessible-text"
 import type { SelectProps } from "./types"
 import { HiddenSelect } from "./hidden-select"
@@ -13,10 +17,26 @@ import {
 import {
   Select as Primitive,
   useFieldContext,
+  usePresenceContext,
   createListCollection,
 } from "@destyler-kit/solid"
 import { createSlotRecipe } from "../../styled-system/create-slot-recipe"
 import { createNativeControlRef } from "../../hooks/create-component-refs"
+
+// Keep the described-by node mounted, but never model it as a listbox option.
+function EmptyMessage(props: { id: string; class?: string; message: string }) {
+  const presence = usePresenceContext()
+  return (
+    <p
+      id={props.id}
+      class={props.class}
+      hidden={presence().presenceProps.hidden}
+      aria-hidden="true"
+    >
+      {props.message}
+    </p>
+  )
+}
 
 export function Select(props: SelectProps) {
   const emptyMessage = createMemo(() =>
@@ -117,13 +137,11 @@ export function Select(props: SelectProps) {
             {props.description}
           </p>
         )}
-        {props.options.length === 0 && (
-          <span id={emptyId} class={slotClass("empty", "rd-empty")}>
-            {emptyMessage()}
-          </span>
-        )}
         <Primitive.Positioner class={slotClass("positioner")}>
-          <Primitive.Content class={slotClass("content")}>
+          <Primitive.Content
+            class={slotClass("content")}
+            aria-describedby={props.options.length === 0 ? emptyId : undefined}
+          >
             {props.options.map((option) => (
               <Primitive.Item class={slotClass("item")} item={option}>
                 <Primitive.ItemText class={slotClass("itemText")}>
@@ -135,6 +153,13 @@ export function Select(props: SelectProps) {
               </Primitive.Item>
             ))}
           </Primitive.Content>
+          {props.options.length === 0 && (
+            <EmptyMessage
+              id={emptyId}
+              class={slotClass("empty", "rd-empty")}
+              message={emptyMessage()}
+            />
+          )}
         </Primitive.Positioner>
         <HiddenSelect
           descriptionId={api().text.hasDescription ? descriptionId : undefined}

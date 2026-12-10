@@ -2,7 +2,11 @@
 import { useSlotRecipe } from "../../styled-system/use-slot-recipe"
 import { useNativeControlRef } from "../../hooks/use-component-refs"
 import { resolveFieldApi } from "../../hooks/field-api"
-import { resolveSingleSelection, toSingleSelection, validateSelectOptions } from "./model"
+import {
+  resolveSingleSelection,
+  toSingleSelection,
+  validateSelectOptions,
+} from "./model"
 import { validateAccessibleText } from "../../utils/accessible-text"
 import { ref, computed, nextTick, watchPostEffect, useId } from "vue"
 import {
@@ -11,6 +15,7 @@ import {
   useFieldContext,
 } from "@destyler-kit/vue"
 import HiddenSelect from "./hidden-select.vue"
+import EmptyMessage from "./empty-message.vue"
 import type { SelectProps } from "./types"
 
 const props = withDefaults(defineProps<Omit<SelectProps, "onValueChange">>(), {
@@ -124,15 +129,10 @@ function validateText() {
       >
         {{ description }}
       </p>
-      <p
-        v-if="options.length === 0"
-        :class="slotClass('empty', 'rd-empty')"
-        :id="emptyId"
-      >
-        {{ emptyMessage ?? "No options available" }}
-      </p>
       <Select.Positioner :class="slotClass('positioner')"
-        ><Select.Content :class="slotClass('content')"
+        ><Select.Content
+          :class="slotClass('content')"
+          :aria-describedby="options.length === 0 ? emptyId : undefined"
           ><Select.Item
             :class="slotClass('item')"
             v-for="item in options"
@@ -147,7 +147,13 @@ function validateText() {
               >✓</Select.ItemIndicator
             ></Select.Item
           ></Select.Content
-        ></Select.Positioner
+        >
+        <EmptyMessage
+          v-if="options.length === 0"
+          :class="slotClass('empty', 'rd-empty')"
+          :id="emptyId"
+          >{{ emptyMessage ?? "No options available" }}</EmptyMessage
+        > </Select.Positioner
       ><HiddenSelect
         :value="current"
         :options="options"

@@ -112,3 +112,75 @@ export function connectFloatingPanelFocus(root: HTMLElement) {
     document.removeEventListener("focusin", rememberFocus)
   }
 }
+
+type FloatingPanelLayout = typeof floatingPanelGeometry
+
+/**
+ * The primitive clamps motion using its own size, not the CSS max-width.
+ * Keep its geometry in sync with the actual viewport, including first mount
+ * and subsequent resizes, so the panel cannot move past a negative limit.
+ */
+export function createFloatingPanelLayout(
+  onLayout: (layout: FloatingPanelLayout) => void,
+) {
+  let current = floatingPanelGeometry
+  let win: Window | null = null
+  function fit(position = current.position, force = false) {
+    const width = (win?.visualViewport?.width || win?.innerWidth) ?? Infinity
+    const height = (win?.visualViewport?.height || win?.innerHeight) ?? Infinity
+    const size = {
+      width: Math.min(
+        floatingPanelGeometry.size.width,
+        Math.max(1, width - 16),
+      ),
+      height: Math.min(
+        floatingPanelGeometry.size.height,
+        Math.max(1, height - 16),
+      ),
+    }
+    const next = {
+      x: Math.max(0, Math.min(position.x, width - size.width)),
+      y: Math.max(0, Math.min(position.y, height - size.height)),
+    }
+    // A primitive may reset its internal rectangle on close or resize. If it
+    // reports an out-of-bounds rectangle, reassert the fitted controlled one.
+    if (
+      !force &&
+      next.x === position.x &&
+      next.y === position.y &&
+      next.x === current.position.x &&
+      next.y === current.position.y &&
+      size.width === current.size.width &&
+      size.height === current.size.height
+    )
+      return
+    current = { position: next, size, gridSize: floatingPanelGeometry.gridSize }
+    onLayout(current)
+  }
+  return {
+    connect(root: HTMLElement) {
+      const owner = root.ownerDocument.defaultView
+      if (!owner) return () => {}
+      win = owner
+      const resize = () => fit()
+      resize()
+      owner.addEventListener("resize", resize)
+      owner.visualViewport?.addEventListener("resize", resize)
+      return () => {
+        owner.removeEventListener("resize", resize)
+        owner.visualViewport?.removeEventListener("resize", resize)
+        if (win === owner) win = null
+      }
+    },
+    position({ position }: { position: FloatingPanelLayout["position"] }) {
+      fit(position)
+    },
+    size({ size }: { size: FloatingPanelLayout["size"] }) {
+      fit(
+        current.position,
+        size.width !== current.size.width ||
+          size.height !== current.size.height,
+      )
+    },
+  }
+}

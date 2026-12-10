@@ -21,52 +21,52 @@ checks exercise the same built Canvas and Docs entries users review in previews.
 
 ## Source map
 
-| Ready family | Reference or independent design basis |
-| --- | --- |
-| AspectRatio | Independent layout utility |
-| Avatar, AvatarGroup | Avatar, AvatarGroup |
-| Breadcrumbs | Breadcrumb, BreadcrumbItem |
-| Calendar | Calendar and date-picker day-cell treatments |
-| Carousel | Carousel, CarouselItem |
-| Checkbox | Checkbox |
-| Clipboard | Independent icon/control treatment |
-| Collapse | Collapse, CollapseItem and collapse transition |
-| Collapsible | Independent single disclosure; Collapse styling |
-| ColorPicker | ColorPicker / ColorPickerPanel popup, saturation-brightness plane, vertical hue, optional alpha, predefine and footer |
-| Combobox | Autocomplete |
-| Dialog | Dialog, Overlay |
-| Dynamic | InputTag |
-| Edit | Independent inline editing; Input / Button |
-| Field | Input, FormItem |
-| Fieldset, Label | FormItem; independent semantic wrappers |
-| FileUpload | Upload list |
-| FloatingPanel | Independent floating surface; Dialog / Popover |
-| HoverCard | Independent hover surface; Popover |
-| Menu | Dropdown, DropdownItem |
-| NavigationMenu | Menu, SubMenu |
-| NumberInput | InputNumber |
-| OTPInput | InputOTP |
-| Pagination | Pagination |
-| Popover | Popover, Popper |
-| Progress | Progress |
-| QRCode | Independent QR canvas/frame |
-| RadioGroup | Radio, RadioGroup |
-| ScrollArea | Scrollbar |
-| Select | Select, Option, SelectDropdown |
-| Separator | Divider |
-| Signature | Independent signature canvas |
-| Slider | Slider |
-| Splitter | Splitter |
-| Steps | Steps, Step |
-| Switch | Switch |
-| Tabs | Tabs, TabPane |
-| Timer | Independent timer controls; Statistic |
-| Toast | Notification visuals; Ready has its own stacking model |
-| Toggle | CheckTag |
-| ToggleGroup | Segmented visuals; Ready supports multi-select |
-| Tooltip | Tooltip, Popper |
-| Tour | Tour visuals; Ready has a different targeting/progress API |
-| Tree | Tree, TreeNode |
+| Ready family        | Reference or independent design basis                                                                                 |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| AspectRatio         | Independent layout utility                                                                                            |
+| Avatar, AvatarGroup | Avatar, AvatarGroup                                                                                                   |
+| Breadcrumbs         | Breadcrumb, BreadcrumbItem                                                                                            |
+| Calendar            | Calendar and date-picker day-cell treatments                                                                          |
+| Carousel            | Carousel, CarouselItem                                                                                                |
+| Checkbox            | Checkbox                                                                                                              |
+| Clipboard           | Independent icon/control treatment                                                                                    |
+| Collapse            | Collapse, CollapseItem and collapse transition                                                                        |
+| Collapsible         | Independent single disclosure; Collapse styling                                                                       |
+| ColorPicker         | ColorPicker / ColorPickerPanel popup, saturation-brightness plane, vertical hue, optional alpha, predefine and footer |
+| Combobox            | Autocomplete                                                                                                          |
+| Dialog              | Dialog, Overlay                                                                                                       |
+| Dynamic             | InputTag                                                                                                              |
+| Edit                | Independent inline editing; Input / Button                                                                            |
+| Field               | Input, FormItem                                                                                                       |
+| Fieldset, Label     | FormItem; independent semantic wrappers                                                                               |
+| FileUpload          | Upload list                                                                                                           |
+| FloatingPanel       | Independent floating surface; Dialog / Popover                                                                        |
+| HoverCard           | Independent hover surface; Popover                                                                                    |
+| Menu                | Dropdown, DropdownItem                                                                                                |
+| NavigationMenu      | Menu, SubMenu                                                                                                         |
+| NumberInput         | InputNumber                                                                                                           |
+| OTPInput            | InputOTP                                                                                                              |
+| Pagination          | Pagination                                                                                                            |
+| Popover             | Popover, Popper                                                                                                       |
+| Progress            | Progress                                                                                                              |
+| QRCode              | Independent QR canvas/frame                                                                                           |
+| RadioGroup          | Radio, RadioGroup                                                                                                     |
+| ScrollArea          | Scrollbar                                                                                                             |
+| Select              | Select, Option, SelectDropdown                                                                                        |
+| Separator           | Divider                                                                                                               |
+| Signature           | Independent signature canvas                                                                                          |
+| Slider              | Slider                                                                                                                |
+| Splitter            | Splitter                                                                                                              |
+| Steps               | Steps, Step                                                                                                           |
+| Switch              | Switch                                                                                                                |
+| Tabs                | Tabs, TabPane                                                                                                         |
+| Timer               | Independent timer controls; Statistic                                                                                 |
+| Toast               | Notification visuals; Ready has its own stacking model                                                                |
+| Toggle              | CheckTag                                                                                                              |
+| ToggleGroup         | Segmented visuals; Ready supports multi-select                                                                        |
+| Tooltip             | Tooltip, Popper                                                                                                       |
+| Tour                | Tour visuals; Ready has a different targeting/progress API                                                            |
+| Tree                | Tree, TreeNode                                                                                                        |
 
 ## Reproduction and evidence
 
@@ -127,6 +127,9 @@ the accessible labels remain unchanged.
 
 ## Known anatomy differences to review
 
+See [Structural audit](STRUCTURAL-AUDIT.md) for the subsequent direct reference
+comparison, behavioral gaps and acceptance requirements.
+
 - Popover and Tooltip use native Kit Arrow and ArrowTip with the official 12px
   gap. Select, Autocomplete and Menu use preset positioner geometry and
   placement-aware arrows; Kit remains responsible for collision detection.
@@ -151,3 +154,5 @@ the accessible labels remain unchanged.
   not promised.
 - InputTag and Segmented: the Ready API has different controls or selection semantics.
 - ColorPicker has draft/confirm/clear/cancel semantics and the official panel geometry at desktop widths. Below 342px it contracts to the viewport; Ready uses canonical uppercase hex (eight digits with showAlpha), not every Element Plus color format.
+
+- Progress line mode displays the normalized percentage beside the track (5px gap and 50px value area). Ready's required label stays accessible; null progress omits both percentage and aria-valuenow. Shadcn preserves its original visible label and layout. Non-line/status/striped progress are not claimed as upstream-equivalent.

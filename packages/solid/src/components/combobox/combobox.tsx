@@ -4,15 +4,47 @@ import {
   Combobox as Primitive,
   createListCollection,
 } from "@destyler-kit/solid/combobox"
+import { usePresenceContext } from "@destyler-kit/solid/presence"
 import { useFieldContext } from "@destyler-kit/solid/field"
-import { comboboxOptions, comboboxPosition, comboboxText, comboboxTranslations, filterCombobox, selectedCombobox } from "./model"
-import type { ComboboxProps } from "./types"
+import {
+  comboboxOptions,
+  comboboxPosition,
+  comboboxText,
+  comboboxTranslations,
+  filterCombobox,
+  selectedCombobox,
+} from "./model"
+import type { ComboboxOption, ComboboxProps } from "./types"
 import { describeField } from "../../hooks/field-api"
+
+function EmptyStatus(props: {
+  open: boolean
+  message: string
+  className?: string
+}) {
+  const presence = usePresenceContext()
+  return (
+    <Show when={presence().present}>
+      <p
+        role="status"
+        aria-live={props.open ? "polite" : "off"}
+        aria-hidden={!props.open}
+        data-state={props.open ? "open" : "closed"}
+        class={props.className}
+      >
+        {props.message}
+      </p>
+    </Show>
+  )
+}
 
 export function Combobox(props: ComboboxProps) {
   const [local, setLocal] = createSignal(props.defaultValue ?? "")
   const [query, setQuery] = createSignal<string | null>(null)
   const [open, setOpen] = createSignal(false)
+  const [exitItems, setExitItems] = createSignal<
+    readonly ComboboxOption[] | null
+  >(null)
   const [highlight, setHighlight] = createSignal<string | null>(null)
   const id = createUniqueId()
   const field = useFieldContext()
@@ -25,10 +57,13 @@ export function Combobox(props: ComboboxProps) {
     selectedCombobox(options(), props.value ?? local()),
   )
   const items = createMemo(() => filterCombobox(options(), query()))
+  // Do not replace the fading list when the selected input value resets.
+  const visibleItems = createMemo(() => exitItems() ?? items())
   const collection = createMemo(() => createListCollection({ items: items() }))
   const value = createMemo(() => (selected() ? [selected()!.value] : []))
   function change(keys: string[]) {
     const next = keys[0] ?? ""
+    if (open()) setExitItems((previous) => previous ?? items())
     if (props.value === undefined) setLocal(next)
     setQuery(null)
     props.onValueChange?.(next)
@@ -61,8 +96,12 @@ export function Combobox(props: ComboboxProps) {
         onInputValueChange={(details) => setQuery(details.inputValue)}
         onValueChange={(details) => change(details.value)}
         onOpenChange={({ open: next }) => {
+          if (next) setExitItems(null)
+          else {
+            setExitItems((previous) => previous ?? items())
+            setQuery(null)
+          }
           setOpen(next)
-          if (!next) setQuery(null)
         }}
       >
         <Primitive.Label class={slotClass("label")}>
@@ -87,8 +126,10 @@ export function Combobox(props: ComboboxProps) {
           <Primitive.Content
             class={slotClass("content")}
             aria-label={text().label}
+            inert={!open()}
+            aria-hidden={!open()}
           >
-            <For each={items()}>
+            <For each={visibleItems()}>
               {(item) => (
                 <Primitive.Item class={slotClass("item")} item={item}>
                   <Primitive.ItemText class={slotClass("itemText")}>
@@ -104,14 +145,12 @@ export function Combobox(props: ComboboxProps) {
               )}
             </For>
           </Primitive.Content>
-          <Show when={open() && !items().length}>
-            <p
-              role="status"
-              aria-live="polite"
-              class={slotClass("empty", "rd-combobox-empty")}
-            >
-              {text().emptyMessage}
-            </p>
+          <Show when={!visibleItems().length}>
+            <EmptyStatus
+              open={open()}
+              message={text().emptyMessage}
+              className={slotClass("empty", "rd-combobox-empty")}
+            />
           </Show>
         </Primitive.Positioner>
       </Primitive.Root>

@@ -98,7 +98,9 @@ export const comboboxRecipe = {
       minWidth: 0,
       paddingInline: "11px",
       _disabled: {
-        opacity: "disabled",
+        color: "placeholder",
+        WebkitTextFillColor: "{colors.placeholder}",
+        opacity: 1,
         cursor: "not-allowed",
       },
       border: 0,
@@ -315,7 +317,15 @@ export const comboboxRecipe = {
       fontSize: "md",
       lineHeight: 1.5,
       color: "secondary",
-      animation: "rd-element-zoom-in 300ms cubic-bezier(.23,1,.32,1)",
+      transformOrigin: "var(--transform-origin,top)",
+      "&[data-state=open]": {
+        animation: "rd-element-zoom-in 300ms cubic-bezier(.23,1,.32,1)",
+        _reducedMotion: { animation: "none" },
+      },
+      "&[data-state=closed]": {
+        animation: "rd-element-zoom-out 300ms cubic-bezier(.23,1,.32,1)",
+        _reducedMotion: { animation: "none" },
+      },
       _reducedMotion: { animation: "none" },
     },
     description: {

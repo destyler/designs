@@ -2,31 +2,42 @@ import type { Recipe } from "@destyler-ui/system"
 
 /** Theme Chalk: progress.scss. */
 export const progressRecipe = {
-  slots: ["root", "track", "range", "label"],
+  slots: ["root", "track", "range", "label", "valueText"],
   base: {
     root: {
-      display: "grid",
-      gap: "8px",
+      position: "relative",
+      display: "flex",
+      gap: "5px",
+      alignItems: "center",
       fontFamily: "{fonts.body}",
-      flexWrap: "wrap",
+      lineHeight: 1,
       color: "foreground",
+      minWidth: 0,
     },
+    // Element Plus's line Progress has no visible heading; Ready retains the
+    // user-provided accessible name on the progressbar, unlike a plain percent.
     label: {
+      position: "absolute",
+      width: "1px",
+      height: "1px",
+      padding: 0,
+      margin: 0,
+      overflow: "hidden",
+      whiteSpace: "nowrap",
+      clipPath: "inset(50%)",
+    },
+    valueText: {
       display: "block",
-      fontSize: "md",
+      minWidth: "50px",
+      flexShrink: 0,
       fontWeight: "normal",
-      lineHeight: "24px",
+      lineHeight: 1,
       color: "text",
-      _invalid: {
-        color: "destructive",
-      },
-      _disabled: {
-        color: "disabledText",
-      },
     },
     track: {
       position: "relative",
-      width: "100%",
+      flex: "1 1 0%",
+      minWidth: 0,
       overflow: "hidden",
       boxSizing: "border-box",
       display: "flex",
@@ -55,25 +66,19 @@ export const progressRecipe = {
         track: {
           height: "{sizes.progressTrack.sm}",
         },
-        label: {
-          fontSize: "sm",
-        },
+        valueText: { fontSize: "13.6px" },
       },
       md: {
         track: {
           height: "{sizes.progressTrack.md}",
         },
-        label: {
-          fontSize: "md",
-        },
+        valueText: { fontSize: "14.4px" },
       },
       lg: {
         track: {
           height: "{sizes.progressTrack.lg}",
         },
-        label: {
-          fontSize: "lg",
-        },
+        valueText: { fontSize: "15.2px" },
       },
     },
   },

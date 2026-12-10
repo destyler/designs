@@ -3,7 +3,7 @@
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref.js'
   import { untrack, type Snippet } from 'svelte'
   import { FloatingPanel as Primitive } from '@destyler-kit/svelte/floating-panel'
-  import { connectFloatingPanelFocus, floatingPanelGeometry, floatingPanelText } from './model.js'
+  import { connectFloatingPanelFocus, createFloatingPanelLayout, floatingPanelGeometry, floatingPanelText } from './model.js'
 import type { FloatingPanelProps } from './types.js'
 
   let { trigger, title, moveHint, closeLabel, open, defaultOpen, onOpenChange, children, slotProps, rootProps, rootRef, size }:
@@ -14,8 +14,11 @@ import type { FloatingPanelProps } from './types.js'
   const hintId = `${id}-movement`
   let localOpen = $state(untrack(() => defaultOpen ?? false))
   const expanded = $derived(open ?? localOpen)
+  let geometry = $state.raw(floatingPanelGeometry)
+  const layout = createFloatingPanelLayout(next => { geometry = next })
   let root: HTMLDivElement
   $effect(() => connectFloatingPanelFocus(root))
+  $effect(() => layout.connect(root))
   function change({ open: next }: { open: boolean }) {
     if (open === undefined) localOpen = next
     onOpenChange?.(next)
@@ -25,7 +28,7 @@ import type { FloatingPanelProps } from './types.js'
 </script>
 
 <div class={readyRoot.className} {...readyRoot.attributes} {...resolveRecipeApi("floating-panel", { size })} bind:this={root}>
-  <Primitive.Root {...floatingPanelGeometry} {ids} open={expanded} closeOnEscape allowOverflow={false} resizable={false} onOpenChange={change}>
+  <Primitive.Root {...geometry} {ids} open={expanded} closeOnEscape allowOverflow={false} resizable={false} onPositionChange={layout.position} onSizeChange={layout.size} onOpenChange={change}>
     <Primitive.Trigger class={resolveSlotClass(slotProps, 'trigger', 'rd-button')} aria-haspopup="dialog" aria-expanded={expanded}>{text.trigger}</Primitive.Trigger>
     <Primitive.Positioner class={resolveSlotClass(slotProps, 'positioner')}>
       <Primitive.Content class={resolveSlotClass(slotProps, 'content')} aria-describedby={hintId}>
