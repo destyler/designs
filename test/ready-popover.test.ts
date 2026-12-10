@@ -144,7 +144,17 @@ if (process.argv[2] === "--worker") {
       )
       trigger.focus()
       trigger.click()
-      await settle()
+      await eventually(
+        () => !hidden() && content().contains(document.activeElement),
+        "reopened dialog focuses its content before pointer dismissal",
+      )
+      // The Kit dismissable layer installs the pointer listener on the next
+      // animation frame; await both frames rather than assume a wall-clock delay.
+      await new Promise<void>((resolve) =>
+        win.requestAnimationFrame(() =>
+          win.requestAnimationFrame(() => resolve()),
+        ),
+      )
       outside.dispatchEvent(
         new win.PointerEvent("pointerdown", {
           bubbles: true,
@@ -153,8 +163,7 @@ if (process.argv[2] === "--worker") {
         }),
       )
       outside.focus()
-      await settle()
-      assert.equal(hidden(), true, "outside pointer dismisses")
+      await eventually(hidden, "outside pointer dismisses")
       assert.equal(document.activeElement, outside)
       trigger.focus()
       trigger.click()
