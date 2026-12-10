@@ -416,14 +416,22 @@ const cases: {
     family: "colorpicker",
     scenario: "custom-presets",
     async run(page) {
+      const trigger = visible(page, "color-picker", "trigger")
       const input = page.getByRole("textbox")
+      await trigger.click()
+      await input.waitFor()
       assert.equal(await input.inputValue(), "#525252")
       await input.fill("garbage")
       await input.press("Enter")
       assert.equal(await input.inputValue(), "#525252")
       await input.fill("#1234")
       await input.press("Escape")
+      await input.waitFor({ state: "hidden" })
+      await trigger.click()
+      await input.waitFor()
       assert.equal(await input.inputValue(), "#525252")
+      await input.press("Escape")
+      await input.waitFor({ state: "hidden" })
     },
   },
   {

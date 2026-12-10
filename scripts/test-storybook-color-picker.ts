@@ -100,8 +100,10 @@ try {
             await part("content").waitFor({ state: "hidden" })
             const trigger = await part("trigger").boundingBox()
             assert.ok(
-              trigger && trigger.height === trigger.width,
-              "trigger not square",
+              trigger &&
+                Math.abs(trigger.height - trigger.width) <= 0.5 &&
+                Math.abs(trigger.width - 32) <= 0.5,
+              `trigger must be 32 × 32 CSS pixels: ${JSON.stringify(trigger)}`,
             )
             await open()
             await checkBounds()

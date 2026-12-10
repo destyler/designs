@@ -51,6 +51,10 @@ export const colorPickerRecipe = {
     control: { display: "inline-flex", flexShrink: 0 },
     trigger: {
       boxSizing: "border-box",
+      flex: "none",
+      minWidth: 0,
+      minHeight: 0,
+      aspectRatio: "1 / 1",
       display: "inline-flex",
       alignItems: "center",
       justifyContent: "center",
