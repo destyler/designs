@@ -150,7 +150,23 @@ const cases: {
             ).length === 2,
         )
       await page.mouse.move(0, 0)
-      await page.waitForTimeout(700)
+      // The primitive removes its exiting actor after 300ms, then reflows
+      // the remaining cards. Wait for the exact painted gap, not a fixed
+      // sleep that may sample the final few pixels of a transition under load.
+      await page.waitForFunction(
+        () => {
+          const rows = [
+            ...document.querySelectorAll("[data-scope=toast][data-part=root]"),
+          ]
+            .map((node) => node.getBoundingClientRect())
+            .sort((a, b) => a.y - b.y)
+          return (
+            rows.length === 2 && Math.abs(rows[1].y - rows[0].bottom - 16) <= 1
+          )
+        },
+        undefined,
+        { timeout: 2500 },
+      )
       const remaining = await stack(page)
       assert.equal(remaining.length, 2)
       assert.ok(Math.abs(remaining[1].y - remaining[0].bottom - 16) <= 1)
@@ -197,6 +213,48 @@ const cases: {
       assert.ok(await trigger.evaluate((n) => n === document.activeElement))
     },
   },
+  ...(["element-plus", "shadcn"] as const).map((preset) => ({
+    family: "popover",
+    scenario: "content-only",
+    width: 360,
+    height: 640,
+    preset,
+    async run(page: Page) {
+      const trigger = button(page, "Notification settings")
+      await trigger.focus()
+      await page.keyboard.press("Enter")
+      const panel = page.getByRole("dialog", { name: "Notification settings" })
+      await panel.waitFor()
+      assert.equal(await panel.locator("[data-part=title]").count(), 0)
+      assert.equal(await panel.locator("[data-part=close-trigger]").count(), 0)
+      assert.ok(
+        await panel
+          .textContent()
+          .then((text) => text?.includes("You can dismiss this popover")),
+      )
+      // Wait until the nonmodal dialog owns focus (there is no focusable child)
+      // and its dismissal layer has mounted; then exercise the actual key.
+      await page.waitForFunction(() => {
+        const content = document.querySelector(
+          '[data-scope="popover"][data-part="content"][data-state="open"]',
+        )
+        return content?.contains(document.activeElement)
+      })
+      await settled(page)
+      await page.keyboard.press("Escape")
+      await panel.waitFor({ state: "hidden" })
+      assert.ok(
+        await trigger.evaluate((node) => node === document.activeElement),
+      )
+      await trigger.click()
+      await panel.waitFor()
+      // Kit installs its dismissal layer on the next frame; wait for the
+      // actual open transition before exercising pointer-outside dismissal.
+      await settled(page)
+      await page.mouse.click(1, 1)
+      await panel.waitFor({ state: "hidden" })
+    },
+  })),
   {
     family: "popover",
     scenario: "default",

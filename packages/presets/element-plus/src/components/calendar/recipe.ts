@@ -1,7 +1,7 @@
 import type { Recipe } from "@destyler-ui/system"
 import { iconMask } from "../../shared/icons"
 
-/** Theme Chalk: calendar.scss. Ready uses compact arrows instead of the upstream three-button/date-select header. */
+/** Theme Chalk: calendar.scss, button-group.scss. Select navigation uses the upstream three-button header. */
 export const calendarRecipe = {
   slots: [
     "root",
@@ -17,6 +17,8 @@ export const calendarRecipe = {
     "tableCellTrigger",
     "header",
     "month",
+    "controller",
+    "todayTrigger",
   ],
   base: {
     root: {
@@ -37,6 +39,12 @@ export const calendarRecipe = {
       gap: "{spacing.1}",
       alignItems: "center",
       textAlign: "start",
+      "&[data-rd-navigation=select]": {
+        display: "flex",
+        justifyContent: "space-between",
+        flexWrap: "wrap",
+        gap: "8px",
+      },
       borderBottom: "1px solid {colors.collapseBorder}",
       padding: "12px 20px",
     },
@@ -249,6 +257,71 @@ export const calendarRecipe = {
         },
       },
     },
+    // Native selection mode exposes the real three-button controller. The
+    // compact browse-only arrows remain unchanged for existing consumers.
+    controller: {
+      display: "inline-flex",
+      maxInlineSize: "100%",
+      flexWrap: "wrap",
+      "& > button:is([data-scope=calendar],.rd-calendar-today)": {
+        boxSizing: "border-box",
+        display: "inline-flex",
+        alignItems: "center",
+        justifyContent: "center",
+        fontFamily: "{fonts.body}",
+        fontSize: "12px",
+        fontWeight: "medium",
+        lineHeight: 1,
+        height: "24px",
+        minHeight: "24px",
+        minWidth: 0,
+        padding: "5px 11px",
+        gap: 0,
+        bg: "controlSurface",
+        color: "text",
+        border: "1px solid {colors.input}",
+        borderRadius: 0,
+        cursor: "pointer",
+        whiteSpace: "nowrap",
+        transition: "color 100ms, background-color 100ms, border-color 100ms",
+        _reducedMotion: { transition: "none" },
+        "&::after": { display: "none" },
+        "&:not(:first-child)": { marginInlineStart: "-1px" },
+        "&:first-child": {
+          borderStartStartRadius: "{radii.md}",
+          borderEndStartRadius: "{radii.md}",
+        },
+        "&:last-child": {
+          borderStartEndRadius: "{radii.md}",
+          borderEndEndRadius: "{radii.md}",
+        },
+        "&:disabled": {
+          cursor: "not-allowed",
+          color: "disabledText",
+          bg: "disabledBg",
+          borderColor: "disabledBorder",
+        },
+        "&:hover:not(:disabled)": {
+          bg: "primarySoft",
+          borderColor: "primaryBorder",
+          color: "primary",
+          position: "relative",
+          zIndex: 1,
+        },
+        "&:focus-visible:not(:disabled)": {
+          outline: "2px solid {colors.primaryLight5}",
+          outlineOffset: "1px",
+          position: "relative",
+          zIndex: 1,
+          _forcedColors: { outline: "2px solid Highlight" },
+        },
+        "@media (max-width:359px)": {
+          fontSize: "11px",
+          paddingInline: "6px",
+        },
+      },
+    },
+    todayTrigger: {},
   },
   variants: {
     size: {

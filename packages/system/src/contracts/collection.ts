@@ -7,6 +7,8 @@ export const collectionContracts = {
       root: ":scope",
       header: ".rd-calendar-header",
       month: ".rd-calendar-month",
+      controller: ".rd-calendar-controller",
+      todayTrigger: ".rd-calendar-today",
     },
     slots: [
       "root",
@@ -22,6 +24,8 @@ export const collectionContracts = {
       "tableCellTrigger",
       "header",
       "month",
+      "controller",
+      "todayTrigger",
     ],
     variants: size,
     defaults,

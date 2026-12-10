@@ -16,6 +16,11 @@ export type PaginationProps = ReadyRecipeOptions & {
   page?: number
   /** Initial uncontrolled, one-based page. Defaults to 1. */
   defaultPage?: number
+  /** Opt into Element Plus-style pager windows (odd 5–21), with interactive
+   * ellipses jumping pagerCount - 2 pages. Omit to retain the compact static ellipses. */
+  pagerCount?: number
+  /** Disable all page-changing controls. */
+  disabled?: boolean
   previousLabel?: string
   nextLabel?: string
   /** Called when the user requests a different page. */

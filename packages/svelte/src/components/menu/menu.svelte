@@ -1,21 +1,27 @@
 <script lang="ts">
   import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract.js'
+  import { onDestroy } from 'svelte'
   import { Menu as Primitive } from '@destyler-kit/svelte/menu'
-  import { allowMenuTab, emitMenuSelection, matchMenuClick, menuPosition, prepareMenu, preserveMenuOutsideFocus } from './model.js'
+  import { allowMenuTab, createMenuHoverIntent, emitMenuSelection, matchMenuClick, menuPosition, prepareMenu, preserveMenuOutsideFocus } from './model.js'
 import type { MenuProps } from './types.js'
 
-  let { trigger, items, onSelect, onOpenChange, slotProps, size }: MenuProps = $props()
+  let { trigger, items, onSelect, onOpenChange, slotProps, size, triggerMode }: MenuProps = $props()
   const id = $props.id()
+  const intent = createMenuHoverIntent()
+  $effect(() => intent.mode(triggerMode))
+  onDestroy(intent.dispose)
   const entries = $derived(prepareMenu(trigger, items, id))
 </script>
 
 <Primitive.Root positioning={menuPosition} closeOnSelect loopFocus
   onSelect={event => emitMenuSelection(entries, event.value, onSelect)}
-  onOpenChange={event => onOpenChange?.(event.open)} onFocusOutside={preserveMenuOutsideFocus}>
+  onOpenChange={event => { intent.changed(event.open); onOpenChange?.(event.open) }} onFocusOutside={event => { if (!intent.outside(event)) preserveMenuOutsideFocus(event) }}>
   <Primitive.Context>
     {#snippet render(api)}
       <!-- svelte-ignore a11y_no_static_element_interactions (captures bubbled primitive menu events) -->
-      <div class={resolveSlotClass(slotProps, 'root', 'rd-component rd-menu')} {...resolveRecipeApi("menu", { size })} onclickcapture={event => matchMenuClick(event, api())} onkeydowncapture={allowMenuTab}>
+      <div class={resolveSlotClass(slotProps, 'root', 'rd-component rd-menu')} {...resolveRecipeApi("menu", { size })} onpointerenter={event => intent.enter(event, api())} onpointerleave={event => intent.leave(event, api())}
+        onpointerdowncapture={intent.pointerDown} onfocusin={intent.focus}
+        onclickcapture={event => { intent.click(event); matchMenuClick(event, api()) }} onkeydowncapture={event => { intent.keyboard(); allowMenuTab(event) }}>
         <Primitive.Trigger class={resolveSlotClass(slotProps, 'trigger')} disabled={entries.every(item => item.disabled)}>
           {trigger}<span aria-hidden="true">⌄</span>
         </Primitive.Trigger>

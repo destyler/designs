@@ -36,6 +36,46 @@ Progress: 64 official paired geometry and text cases passed. Select: 16 native p
 | ScrollArea            | Ready defaults vertical; upstream supports both axes. Ready already exposes both.                                                                 | Add horizontal/both native stories, verify actual scrolling.                                                   |
 | AvatarGroup           | Upstream has optional tooltip for collapsed avatars; Ready currently static +N.                                                                   | Optional capability, not a broken default.                                                                     |
 
+## Second correction batch: behavior is a component API
+
+The style preset is not allowed to switch a framework adapter's behavior. The
+following are explicit opt-in capabilities, so existing click/browse defaults
+continue to work with both presets. The Storybook named scenarios exercise each
+new public prop in its native framework rather than substituting an upstream
+component.
+
+- Calendar: `navigationMode="select"` selects the target month's first available
+  date, enables selectable outside days by default, and exposes Previous Month,
+  Today and Next Month with localized labels. The default remains browse-only;
+  `allowOutsideDays` can override the selection policy. Controlled rejection
+  does not change the displayed month. Date-only UTC and disabled date/range
+  constraints remain intentional differences from upstream local-day semantics.
+- Pagination: `pagerCount` (odd 5–21) adds the upstream numeric window and native
+  interactive quick-jump controls (offset pagerCount−2), focus when a jump
+  disappears, the pinned SVG glyphs and disabled state. Omission retains the
+  compact static ellipses. At 320px 11 controls fit without reducing the 24px hit
+  target; at very narrow widths they wrap instead of overflowing.
+- Tree: `expandOnClickNode` opts into row-click disclosure plus selection.
+  Disabled nodes remain entirely noninteractive by Ready contract, an intentional
+  difference from upstream disabled-checkbox semantics.
+- Menu and NavigationMenu: `triggerMode="hover"` uses the respective 150ms and
+  300ms pointer delays; cancellation, panel-gap traversal, click/touch and
+  keyboard focus are verified. NavigationMenu also supports optional
+  `activeId`/`defaultActiveId` selection ownership while preserving native href
+  navigation. Passive hover does not steal ambient focus, deliberately preserving
+  keyboard accessibility even when the upstream dropdown may focus an item.
+- Toast: the Element Plus preset now measures intrinsic stack height; fitting
+  notices retain 84px reference-height cards, 16px gaps, and normal motion.
+  True overflow uses a scrollable container with a visible thin native scrollbar,
+  preserving close controls, widths and right inset. Long text and resize are
+  measured, not approximated by a viewport-height breakpoint. The Shadcn
+  compact-stack behavior remains unchanged.
+- Popover: optional heading and `showClose=false` allow the ordinary content-only
+  surface without compromising the dialog accessible name, Escape, outside
+  dismissal or focus restoration. The prior titled/close-button form is still
+  supported. Width/placement and other optional upstream capabilities are still
+  separate backlog.
+
 ## Evidence and limits
 
 - Direct rendered comparison: Tour, Calendar, Progress, Select empty, Tree,

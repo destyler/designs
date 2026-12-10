@@ -1,5 +1,6 @@
 import type { Recipe } from "@destyler-ui/system"
 import { iconMask } from "../../shared/icons"
+import { quickJumpIcon } from "./quick-jump-icons"
 
 // Keep the reference's control heights and desktop widths. On narrow
 // canvases distribute the available horizontal space before wrapping,
@@ -158,6 +159,10 @@ export const paginationRecipe = {
         fontWeight: "bold",
         cursor: "default",
       },
+      "&[aria-current=page]:disabled": {
+        color: "secondary",
+        cursor: "not-allowed",
+      },
     },
     nextTrigger: {
       boxSizing: "border-box",
@@ -242,6 +247,46 @@ export const paginationRecipe = {
       paddingInline: "4px",
       color: "foreground",
       fontSize: "md",
+      // The opt-in pager uses this existing visual slot as a native button.
+      // Passive ellipses retain their original presentation.
+      "&[data-rd-jump]": {
+        appearance: "none",
+        boxSizing: "border-box",
+        border: 0,
+        borderRadius: "{radii.xs}",
+        bg: "controlSurface",
+        color: "foreground",
+        cursor: "pointer",
+        padding: "0 4px",
+        fontSize: 0,
+        lineHeight: 1,
+        "&::before": {
+          content: '""',
+          display: "block",
+          width: "14px",
+          height: "14px",
+          backgroundColor: "currentColor",
+          maskImage: quickJumpIcon("MoreFilled"),
+          maskSize: "contain",
+          maskRepeat: "no-repeat",
+          maskPosition: "center",
+        },
+        "&:not(:disabled):is(:hover,:focus-visible)": { color: "primary" },
+        '&[data-rd-jump="previous"]:not(:disabled):is(:hover,:focus-visible)::before':
+          {
+            maskImage: quickJumpIcon("DArrowLeft"),
+          },
+        '&[data-rd-jump="next"]:not(:disabled):is(:hover,:focus-visible)::before':
+          {
+            maskImage: quickJumpIcon("DArrowRight"),
+          },
+        _focusVisible: {
+          outline: "1px solid {colors.primary}",
+          outlineOffset: "-1px",
+          _forcedColors: { outline: "2px solid Highlight" },
+        },
+        _disabled: { cursor: "not-allowed", color: "placeholder" },
+      },
     },
   },
   variants: {
@@ -291,6 +336,7 @@ export const paginationRecipe = {
           minBlockSize: "{sizes.control.sm}",
           minInlineSize: "{sizes.control.sm}",
           fontSize: "sm",
+          "&[data-rd-jump]::before": { width: "12px", height: "12px" },
           "@media (max-width:639px)": compactWidth("sm"),
         },
       },

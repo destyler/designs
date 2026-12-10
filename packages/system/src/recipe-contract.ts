@@ -281,20 +281,7 @@ export type AvatarSlot =
 export type SeparatorSlot = "root"
 export type AspectRatioSlot = "root" | "content"
 
-export type CalendarSlot =
-  | "root"
-  | "view"
-  | "prevTrigger"
-  | "nextTrigger"
-  | "table"
-  | "tableHead"
-  | "tableRow"
-  | "tableHeader"
-  | "tableBody"
-  | "tableCell"
-  | "tableCellTrigger"
-  | "header"
-  | "month"
+export type CalendarSlot = (typeof readyRecipeContracts.calendar.slots)[number]
 export type CarouselSlot =
   | "root"
   | "itemGroup"

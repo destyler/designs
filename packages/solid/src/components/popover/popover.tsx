@@ -19,11 +19,11 @@ export function Popover(props: PopoverProps & { children?: JSX.Element }) {
       positioning={popoverPositioning} ids={ids} onOpenChange={event => props.onOpenChange?.(event.open)}>
       <Primitive.Trigger class={resolveSlotClass(props.slotProps, 'trigger', 'rd-button')}>{text().trigger}</Primitive.Trigger>
       <Primitive.Positioner class={resolveSlotClass(props.slotProps, 'positioner')}>
-        <Primitive.Content class={resolveSlotClass(props.slotProps, 'content')} aria-labelledby={ids.title} aria-describedby={text().description ? ids.description : undefined}>
-          <Primitive.Title class={resolveSlotClass(props.slotProps, 'title')}>{text().title}</Primitive.Title>
+        <Primitive.Content class={resolveSlotClass(props.slotProps, 'content')} aria-labelledby={text().title ? ids.title : undefined} aria-label={text().title ? undefined : text().trigger} aria-describedby={text().description ? ids.description : undefined}>
+          <Show when={text().title}>{title => <Primitive.Title class={resolveSlotClass(props.slotProps, 'title')}>{title()}</Primitive.Title>}</Show>
           <Show when={text().description}>{description => <Primitive.Description class={resolveSlotClass(props.slotProps, 'description')}>{description()}</Primitive.Description>}</Show>
           <div class={resolveSlotClass(props.slotProps, 'body', 'rd-popover-body')}>{props.children}</div>
-          <Primitive.CloseTrigger class={resolveSlotClass(props.slotProps, 'closeTrigger', 'rd-button')} aria-label={text().closeLabel}>{text().closeLabel}</Primitive.CloseTrigger>
+          <Show when={props.showClose !== false}><Primitive.CloseTrigger class={resolveSlotClass(props.slotProps, 'closeTrigger', 'rd-button')} aria-label={text().closeLabel}>{text().closeLabel}</Primitive.CloseTrigger></Show>
         </Primitive.Content>
         <Primitive.Arrow class={resolveSlotClass(props.slotProps, 'arrow')} aria-hidden="true">
           <Primitive.ArrowTip class={resolveSlotClass(props.slotProps, 'arrowTip')} />

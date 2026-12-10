@@ -208,6 +208,18 @@ jobs:
       - name: Tour anchored target, spotlight and modal fallback
         if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
         run: node scripts/test-ready-tour-anchored-browser.ts
+      - name: Calendar month selection, adjacent days and controlled ownership
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-storybook-calendar-navigation.ts
+      - name: Pagination quick jumps and Tree branch interaction
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-element-plus-storybook-pager-tree-reference.ts
+      - name: Menu pointer intent, focus and navigation selection
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-element-plus-menu-behavior.ts
+      - name: Toast real intrinsic stack fit, overflow and focus
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-ready-toast-intrinsic-browser.ts
       - name: Render every named Element Plus story at mobile width
         if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
         run: node scripts/test-element-plus-storybook-scenarios.ts
@@ -233,6 +245,10 @@ jobs:
             artifacts/element-plus-combobox-exit/
             artifacts/floating-panel-geometry/
             artifacts/tour-anchored-storybook/
+            artifacts/storybook-calendar-navigation/
+            artifacts/menu-behavior/
+            artifacts/element-plus-storybook-pager-tree/
+            artifacts/toast-intrinsic-storybook/
           if-no-files-found: warn
           retention-days: 7
 

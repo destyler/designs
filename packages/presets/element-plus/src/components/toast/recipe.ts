@@ -12,25 +12,36 @@ export const toastRecipe = {
         insetInlineEnd:
           "calc(env(safe-area-inset-right,0px) + 16px) !important",
       },
-      // Theme Chalk notifications have a fully visible 16px vertical gap.
-      // Preserve the compact stack only on short viewports, where three
-      // arbitrary-height messages would otherwise hide controls offscreen.
-      "@media (max-height: 439px)": {
-        "&:not([data-rd-toast-expanded]):not(:focus-within) [data-scope=toast][data-part=root][data-sibling][data-mounted][data-state=open]":
-          {
-            transform:
-              "translateY(calc(-14px * var(--index) - var(--first-height) * 0.025 * var(--index)))",
-            inlineSize: "calc(100% - 5% * var(--index))",
-            insetInlineEnd: "calc(2.5% * var(--index))",
-            height: "calc(var(--first-height) * (1 - 0.05 * var(--index)))",
-            "& > :not([data-ghost])": {
-              opacity: 0,
-              pointerEvents: "none",
-            },
-            "&::before": {
-              opacity: 0,
-            },
-          },
+      // Keep Theme Chalk's full 16px separation. Switch to actual scroll
+      // layout only when the measured intrinsic stack cannot fit. Unlike
+      // compacting siblings, scrolling preserves all content and controls.
+      rowGap: "16px",
+      "--rd-toast-stack-top-inset": "16px",
+      "&[data-rd-toast-overflow]": {
+        flexDirection: "column-reverse !important",
+        maxBlockSize:
+          "max(0px,calc(100dvh - max(env(safe-area-inset-bottom,0px),16px) - var(--rd-toast-stack-top-inset)))",
+        overflowY: "auto",
+        overflowX: "hidden",
+        overscrollBehavior: "contain",
+        // Max-content includes a classical scrollbar gutter without
+        // shrinking the cards. Keep the cards' regular right inset while
+        // the gutter extends into the available outer margin.
+        inlineSize: "max-content !important",
+        insetInlineEnd:
+          "max(0px,calc(env(safe-area-inset-right,0px) + 16px - var(--rd-toast-scrollbar-width,0px))) !important",
+        scrollbarWidth: "thin",
+        scrollbarColor: "{colors.secondary} transparent",
+        pointerEvents: "auto !important",
+        "& [data-scope=toast][data-part=root]": {
+          position: "relative !important",
+          flexShrink: 0,
+          transform: "none",
+        },
+        // The primitive's invisible hover bridges deliberately extend beyond
+        // each absolute card. A scroll region already receives pointer events
+        // across its gaps, so don't let those bridges inflate scroll bounds.
+        "& [data-ghost]": { display: "none" },
       },
     },
     root: {

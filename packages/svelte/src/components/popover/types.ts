@@ -10,9 +10,12 @@ export interface PopoverProps extends ReadyRootOptions {
   size?: ReadySize
   slotProps?: ReadySlotProps<PopoverSlot>
   trigger: string
-  title: string
+  /** Optional visual heading; the trigger names the dialog when omitted. */
+  title?: string
   description?: string
   closeLabel?: string
+  /** Show the explicit close button. Defaults to true; Escape and outside dismissal still work when false. */
+  showClose?: boolean
   open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void

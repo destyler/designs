@@ -40,7 +40,7 @@ export function getUsageSource(name: string, framework: Framework, demo: Demo): 
     ? `:${vuePropName(key)}="${attrText(expression)}"`
     : `${key}={${expression}}`
   const attributesFor = (component: string, values: Record<string, unknown>): string[] => {
-    return Object.entries(values).map(([key, value]) => {
+    return Object.entries(values).filter(([, value]) => value !== undefined).map(([key, value]) => {
       if (typeof value === 'string') {
         return `${vue ? vuePropName(key) : key}="${attrText(value)}"`
       }

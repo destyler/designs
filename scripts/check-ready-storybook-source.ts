@@ -115,7 +115,9 @@ try {
           opening !== undefined,
           `${name} ${componentName}: missing component markup`,
         )
-        for (const key of Object.keys(args)) {
+        for (const key of Object.keys(args).filter(
+          (key) => args[key] !== undefined,
+        )) {
           const prop =
             componentName === "Label" && name === "React" && key === "for"
               ? "htmlFor"

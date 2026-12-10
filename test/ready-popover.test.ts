@@ -211,6 +211,34 @@ if (process.argv[2] === "--worker") {
   )
   await dispose()
   initiallyOpen.remove()
+  const contentOnly = document.createElement("div")
+  document.body.append(contentOnly)
+  const simpleChanges: boolean[] = []
+  const simpleDispose = run(contentOnly, {
+    trigger: "More information",
+    showClose: false,
+    ownership: "uncontrolled",
+    onOpenChange: (open: boolean) => simpleChanges.push(open),
+  })
+  await settle()
+  const simpleTrigger = contentOnly.querySelector<HTMLButtonElement>(
+    "[data-part=trigger]",
+  )!
+  simpleTrigger.focus()
+  simpleTrigger.click()
+  await settle()
+  const simpleDialog = contentOnly.querySelector<HTMLElement>("[role=dialog]")!
+  assert.equal(simpleDialog.hidden, false)
+  assert.equal(simpleDialog.getAttribute("aria-label"), "More information")
+  assert.equal(simpleDialog.hasAttribute("aria-labelledby"), false)
+  assert.equal(simpleDialog.querySelector("[data-part=title]"), null)
+  assert.equal(simpleDialog.querySelector("[data-part=close-trigger]"), null)
+  await key("Escape")
+  assert.equal(simpleDialog.hidden, true)
+  assert.equal(document.activeElement, simpleTrigger)
+  assert.deepEqual(simpleChanges, [true, false])
+  await simpleDispose()
+  contentOnly.remove()
   await verify("uncontrolled")
   await verify("veto")
   await verify("accept")

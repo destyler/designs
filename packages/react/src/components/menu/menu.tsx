@@ -1,17 +1,22 @@
 import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
-import { useId } from 'react'
+import { useEffect, useId, useState } from 'react'
 import { Menu as Primitive } from '@destyler-kit/react'
-import { allowMenuTab, emitMenuSelection, matchMenuClick, menuPosition, prepareMenu, preserveMenuOutsideFocus } from './model'
+import { allowMenuTab, createMenuHoverIntent, emitMenuSelection, matchMenuClick, menuPosition, prepareMenu, preserveMenuOutsideFocus } from './model'
 import type { MenuProps } from './types'
 
-export function Menu({ trigger, items, onSelect, onOpenChange, slotProps, size }: MenuProps) {
+export function Menu({ trigger, items, onSelect, onOpenChange, slotProps, size, triggerMode }: MenuProps) {
   const id = useId()
+  const [intent] = useState(createMenuHoverIntent)
+  useEffect(() => intent.dispose, [intent])
+  useEffect(() => intent.mode(triggerMode), [intent, triggerMode])
   const entries = prepareMenu(trigger, items, id)
   return <Primitive.Root positioning={menuPosition} closeOnSelect loopFocus
     onSelect={event => emitMenuSelection(entries, event.value, onSelect)}
-    onOpenChange={event => onOpenChange?.(event.open)} onFocusOutside={preserveMenuOutsideFocus}>
+    onOpenChange={event => { intent.changed(event.open); onOpenChange?.(event.open) }} onFocusOutside={event => { if (!intent.outside(event)) preserveMenuOutsideFocus(event) }}>
     <Primitive.Context>{api => <div className={resolveSlotClass(slotProps, 'root', 'rd-component rd-menu')} {...resolveRecipeApi("menu", { size })}
-      onClickCapture={event => matchMenuClick(event, api)} onKeyDownCapture={allowMenuTab}>
+      onPointerEnter={event => intent.enter(event, api)} onPointerLeave={event => intent.leave(event, api)}
+      onPointerDownCapture={intent.pointerDown} onFocusCapture={intent.focus}
+      onClickCapture={event => { intent.click(event); matchMenuClick(event, api) }} onKeyDownCapture={event => { intent.keyboard(); allowMenuTab(event) }}>
       <Primitive.Trigger className={resolveSlotClass(slotProps, 'trigger')} disabled={entries.every(item => item.disabled)}>
         {trigger}<span aria-hidden="true">⌄</span>
       </Primitive.Trigger>

@@ -17,6 +17,9 @@ export interface TreeProps extends ReadyRootOptions, ReadyRecipeOptions {
   label: string
   /** Static-shaped tree of at most 250 nodes and eight levels. */
   items: readonly TreeNode[]
+  /** Expand/collapse when clicking a branch row, in addition to selecting it.
+   * Defaults to false (arrow-only expansion); true matches Element Plus row-click policy. */
+  expandOnClickNode?: boolean
   expandedValue?: readonly string[]
   defaultExpandedValue?: readonly string[]
   /** Ready Tree supports single selection: provide zero or one value. */

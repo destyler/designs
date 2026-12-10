@@ -7,7 +7,7 @@ import type { PopoverProps } from './types'
 
 export type { PopoverProps } from './types'
 
-export function Popover({ trigger, title, description, closeLabel, open, defaultOpen, onOpenChange, children, slotProps, rootProps, rootRef, size }: PopoverProps & { children?: ReactNode }) {
+export function Popover({ trigger, title, description, closeLabel, showClose = true, open, defaultOpen, onOpenChange, children, slotProps, rootProps, rootRef, size }: PopoverProps & { children?: ReactNode }) {
   const text = popoverText(trigger, title, closeLabel, description)
   const id = useId()
   const ids = { title: `${id}-title`, description: `${id}-description` }
@@ -19,11 +19,11 @@ export function Popover({ trigger, title, description, closeLabel, open, default
       positioning={popoverPositioning} ids={ids} onOpenChange={event => onOpenChange?.(event.open)}>
       <Primitive.Trigger className={resolveSlotClass(slotProps, 'trigger', 'rd-button')}>{text.trigger}</Primitive.Trigger>
       <Primitive.Positioner className={resolveSlotClass(slotProps, 'positioner')}>
-        <Primitive.Content className={resolveSlotClass(slotProps, 'content')} aria-labelledby={ids.title} aria-describedby={text.description ? ids.description : undefined}>
-          <Primitive.Title className={resolveSlotClass(slotProps, 'title')}>{text.title}</Primitive.Title>
+        <Primitive.Content className={resolveSlotClass(slotProps, 'content')} aria-labelledby={text.title ? ids.title : undefined} aria-label={text.title ? undefined : text.trigger} aria-describedby={text.description ? ids.description : undefined}>
+          {text.title && <Primitive.Title className={resolveSlotClass(slotProps, 'title')}>{text.title}</Primitive.Title>}
           {text.description && <Primitive.Description className={resolveSlotClass(slotProps, 'description')}>{text.description}</Primitive.Description>}
           <div className={resolveSlotClass(slotProps, 'body', 'rd-popover-body')}>{children}</div>
-          <Primitive.CloseTrigger className={resolveSlotClass(slotProps, 'closeTrigger', 'rd-button')} aria-label={text.closeLabel}>{text.closeLabel}</Primitive.CloseTrigger>
+          {showClose && <Primitive.CloseTrigger className={resolveSlotClass(slotProps, 'closeTrigger', 'rd-button')} aria-label={text.closeLabel}>{text.closeLabel}</Primitive.CloseTrigger>}
         </Primitive.Content>
         <Primitive.Arrow className={resolveSlotClass(slotProps, 'arrow')} aria-hidden="true">
           <Primitive.ArrowTip className={resolveSlotClass(slotProps, 'arrowTip')} />
