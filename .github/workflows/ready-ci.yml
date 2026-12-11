@@ -220,6 +220,15 @@ jobs:
       - name: Toast real intrinsic stack fit, overflow and focus
         if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
         run: node scripts/test-ready-toast-intrinsic-browser.ts
+      - name: Combobox fresh focus, clear and selection restoration
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-storybook-combobox-focus.ts
+      - name: AvatarGroup overflow and OTP gap entry
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-element-plus-avatar-otp-behavior.ts
+      - name: ScrollArea dual-axis controls and locked Core diagnostics
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-element-plus-storybook-scrollarea-axes.ts
       - name: Render every named Element Plus story at mobile width
         if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
         run: node scripts/test-element-plus-storybook-scenarios.ts
@@ -249,6 +258,9 @@ jobs:
             artifacts/menu-behavior/
             artifacts/element-plus-storybook-pager-tree/
             artifacts/toast-intrinsic-storybook/
+            artifacts/storybook-combobox-focus/
+            artifacts/avatar-otp-behavior/
+            artifacts/element-plus-storybook-scrollarea-axes/
           if-no-files-found: warn
           retention-days: 7
 

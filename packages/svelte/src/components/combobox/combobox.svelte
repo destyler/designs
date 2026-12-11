@@ -1,15 +1,17 @@
 <script lang="ts">
   import { createSlotRecipe } from '../../styled-system/create-slot-recipe.svelte.js'
   import { createRootRef } from '../../hooks/create-component-refs.svelte.js'
-  import { untrack } from 'svelte'
+  import { onDestroy, untrack } from 'svelte'
   import { Combobox as Primitive, createListCollection } from '@destyler-kit/svelte/combobox'
   import { useFieldContext } from '@destyler-kit/svelte/field'
-  import { comboboxOptions, comboboxPosition, comboboxText, comboboxTranslations, filterCombobox, selectedCombobox } from './model.js'
+  import { comboboxOptions, comboboxPosition, comboboxText, comboboxTranslations, createComboboxFocusIntent, filterCombobox, selectedCombobox } from './model.js'
   import type { ComboboxOption, ComboboxProps } from './types.js'
   import EmptyStatus from './empty-status.svelte'
   import { describeField } from '../../hooks/field-api.js'
 
-  let { label, options, value, defaultValue, disabled, description, placeholder, emptyMessage, onValueChange, slotProps, size, rootProps, rootRef }: ComboboxProps = $props()
+  let { label, options, value, defaultValue, disabled, readOnly, openOnFocus, description, placeholder, emptyMessage, onValueChange, slotProps, size, rootProps, rootRef }: ComboboxProps = $props()
+  const intent = createComboboxFocusIntent()
+  onDestroy(intent.dispose)
   let local = $state(untrack(() => defaultValue ?? ''))
   let query = $state<string | null>(null)
   let open = $state(false)
@@ -49,14 +51,18 @@
 <div bind:this={element} class={recipe.root.className} {...recipe.root.attributes} {...recipe.root.recipe}>
   <Primitive.Root class={recipe.slotClass('root')} {collection} value={valueKeys} inputValue={query ?? selected?.label ?? ''}
     highlightedValue={items.some(item => item.value === highlight) ? highlight : null}
-    onHighlightChange={({ highlightedValue }) => highlight = highlightedValue} {disabled} {placeholder} selectionBehavior="preserve" positioning={comboboxPosition} translations={comboboxTranslations}
+    onHighlightChange={({ highlightedValue }) => highlight = highlightedValue} {disabled} {readOnly} openOnClick={openOnFocus} {placeholder} selectionBehavior="preserve" positioning={comboboxPosition} translations={comboboxTranslations}
     onInputValueChange={details => query = details.inputValue} onValueChange={details => change(details.value)}
     onOpenChange={openChange}>
     <Primitive.Label class={recipe.slotClass('label')}>{text.label}</Primitive.Label>
     <Primitive.Control class={recipe.slotClass('control')}>
-      <Primitive.Input class={recipe.slotClass('input')} aria-describedby={descriptionProps.describedBy} />
-      <Primitive.ClearTrigger class={recipe.slotClass('clearTrigger')} tabindex={0}><span aria-hidden="true">×</span></Primitive.ClearTrigger>
-      <Primitive.Trigger class={recipe.slotClass('trigger')}><span aria-hidden="true">⌄</span></Primitive.Trigger>
+      <Primitive.Context>
+        {#snippet render(api)}
+          <Primitive.Input class={recipe.slotClass('input')} aria-describedby={descriptionProps.describedBy} onfocus={event => intent.focus(event, openOnFocus, api().setOpen)} />
+        {/snippet}
+      </Primitive.Context>
+      <Primitive.ClearTrigger class={recipe.slotClass('clearTrigger')} tabindex={0} onpointerdowncapture={event => openOnFocus && intent.suppress(event)} onclickcapture={event => openOnFocus && intent.suppress(event)}><span aria-hidden="true">×</span></Primitive.ClearTrigger>
+      <Primitive.Trigger class={recipe.slotClass('trigger')} onpointerdowncapture={event => openOnFocus && intent.suppress(event)} onclickcapture={event => openOnFocus && intent.suppress(event)}><span aria-hidden="true">⌄</span></Primitive.Trigger>
     </Primitive.Control>
     <Primitive.Positioner class={recipe.slotClass('positioner')}>
       <Primitive.Content class={recipe.slotClass('content')} aria-label={text.label} inert={!open} aria-hidden={!open}>

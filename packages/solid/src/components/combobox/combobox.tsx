@@ -1,5 +1,12 @@
 import { createSlotRecipe } from "../../styled-system/create-slot-recipe"
-import { createMemo, createSignal, createUniqueId, For, Show } from "solid-js"
+import {
+  createMemo,
+  createSignal,
+  createUniqueId,
+  For,
+  onCleanup,
+  Show,
+} from "solid-js"
 import {
   Combobox as Primitive,
   createListCollection,
@@ -11,6 +18,7 @@ import {
   comboboxPosition,
   comboboxText,
   comboboxTranslations,
+  createComboboxFocusIntent,
   filterCombobox,
   selectedCombobox,
 } from "./model"
@@ -39,6 +47,8 @@ function EmptyStatus(props: {
 }
 
 export function Combobox(props: ComboboxProps) {
+  const intent = createComboboxFocusIntent()
+  onCleanup(intent.dispose)
   const [local, setLocal] = createSignal(props.defaultValue ?? "")
   const [query, setQuery] = createSignal<string | null>(null)
   const [open, setOpen] = createSignal(false)
@@ -89,6 +99,8 @@ export function Combobox(props: ComboboxProps) {
           setHighlight(highlightedValue)
         }
         disabled={props.disabled}
+        readOnly={props.readOnly}
+        openOnClick={props.openOnFocus}
         placeholder={props.placeholder}
         selectionBehavior="preserve"
         positioning={comboboxPosition}
@@ -108,17 +120,34 @@ export function Combobox(props: ComboboxProps) {
           {text().label}
         </Primitive.Label>
         <Primitive.Control class={slotClass("control")}>
-          <Primitive.Input
-            class={slotClass("input")}
-            aria-describedby={description().describedBy}
-          />
+          <Primitive.Context>
+            {(api) => (
+              <Primitive.Input
+                class={slotClass("input")}
+                aria-describedby={description().describedBy}
+                onFocus={(event) =>
+                  intent.focus(event, props.openOnFocus, api().setOpen)
+                }
+              />
+            )}
+          </Primitive.Context>
           <Primitive.ClearTrigger
             class={slotClass("clearTrigger")}
             tabIndex={0}
+            on:pointerdown={(event) =>
+              props.openOnFocus && intent.suppress(event)
+            }
+            on:click={(event) => props.openOnFocus && intent.suppress(event)}
           >
             <span aria-hidden="true">×</span>
           </Primitive.ClearTrigger>
-          <Primitive.Trigger class={slotClass("trigger")}>
+          <Primitive.Trigger
+            class={slotClass("trigger")}
+            on:pointerdown={(event) =>
+              props.openOnFocus && intent.suppress(event)
+            }
+            on:click={(event) => props.openOnFocus && intent.suppress(event)}
+          >
             <span aria-hidden="true">⌄</span>
           </Primitive.Trigger>
         </Primitive.Control>

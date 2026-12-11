@@ -33,7 +33,9 @@ if (process.argv[2] === "--worker") {
     globalThis[key] = win[key].bind(win)
   globalThis.window = win
   globalThis.document = win.document
-  const { run, popoverText } = await import(pathToFileURL(process.argv[3]))
+  const { run, popoverText, popoverWidth, popoverPositioning } = await import(
+    pathToFileURL(process.argv[3])
+  )
   const settle = () => new Promise((resolve) => setTimeout(resolve, 65))
   const eventually = async (predicate, message) => {
     const deadline = Date.now() + 3000
@@ -199,6 +201,12 @@ if (process.argv[2] === "--worker") {
     popoverText("Trigger", "Title", undefined, " ").description,
     undefined,
   )
+  assert.equal(popoverWidth(undefined), undefined)
+  assert.match(popoverWidth(260), /^min\(260px,/)
+  for (const width of [0, -1, Infinity, NaN])
+    assert.throws(() => popoverWidth(width), /positive and finite/)
+  assert.equal(popoverPositioning("top-start").placement, "top-start")
+  assert.throws(() => popoverPositioning("diagonal"), /invalid placement/)
   const initiallyOpen = document.createElement("div")
   document.body.append(initiallyOpen)
   const dispose = run(initiallyOpen, {
@@ -289,7 +297,7 @@ if (process.argv[2] !== "--worker")
             entry,
             code +
               `
-export { popoverText } from '${root}artifacts/ready-source/react/components/popover/model.ts'`,
+export { popoverText, popoverWidth, popoverPositioning } from '${root}artifacts/ready-source/react/components/popover/model.ts'`,
           )
           const { build } = await import("vite")
           await build({

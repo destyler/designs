@@ -8,7 +8,8 @@ interaction semantics.
 
 | Families | Motion policy |
 | --- | --- |
-| AspectRatio, Avatar, AvatarGroup, Fieldset, Label, QRCode, Separator | Static: no matching interactive transition in the mapped upstream anatomy. |
+| AspectRatio, Avatar, Fieldset, Label, QRCode, Separator | Static: no matching interactive transition in the mapped upstream anatomy. |
+| AvatarGroup | Static avatars and count by default; optional overflow tooltip uses 300ms Theme Chalk fade with reduced-motion support. |
 | Pagination | Static native page buttons; Theme Chalk does not animate the page change. |
 | Splitter | Direct pointer tracking; no delayed pane movement. |
 | Breadcrumbs | Link color. |

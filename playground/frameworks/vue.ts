@@ -2,12 +2,13 @@ import { createApp, h, ref, shallowRef, watch, type VNodeChild, type Component }
 import * as components from '../../packages/vue/src'
 import { componentFor, controlledProps, initialControlledValue, mountedDemo, type DemoArgs, type Mount } from '../demo-types'
 
-export const mountDemo: Mount = (target, name, { args, child, slots, action, controlled, anchors }) => {
+export const mountDemo: Mount = (target, name, { args, child, slots, action, controlled, anchors, scrollContent }) => {
   const Component = componentFor<Component>(components, name)
   const controller = action ? components.createToastController() : undefined
   const current = shallowRef<DemoArgs>({ ...args })
   const provided: Record<string, () => VNodeChild> = Object.fromEntries(Object.entries(slots ?? {}).map(([key, value]) => [key, () => value]))
-  if (child) provided.default = () => typeof child === 'string' ? child : h(components.Field, child.args)
+  if (scrollContent) provided.default = () => h('div', { 'data-demo-scroll-content': '', style: { width: `${scrollContent.width}px`, height: `${scrollContent.height}px`, display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', placeItems: 'center' } }, scrollContent.items.map(item => h('span', { key: item }, item)))
+  else if (child) provided.default = () => typeof child === 'string' ? child : h(components.Field, child.args)
   const app = createApp({
     setup() {
       const value = ref(initialControlledValue(controlled, args))

@@ -5,7 +5,7 @@ import {
   useComboboxRecipeProps,
 } from "./slots"
 import { useSlotRecipe } from "../../styled-system/use-slot-recipe"
-import { useId, useMemo, useState } from "react"
+import { useEffect, useId, useMemo, useState } from "react"
 import {
   createListCollection,
   useFieldContext,
@@ -16,6 +16,7 @@ import {
   comboboxPosition,
   comboboxText,
   comboboxTranslations,
+  createComboboxFocusIntent,
   filterCombobox,
   selectedCombobox,
 } from "./model"
@@ -37,6 +38,8 @@ function EmptyStatus({ open, message }: { open: boolean; message: string }) {
 }
 
 export function Combobox(props: ComboboxProps) {
+  const [intent] = useState(createComboboxFocusIntent)
+  useEffect(() => intent.dispose, [intent])
   const [local, setLocal] = useState(props.defaultValue ?? "")
   const [query, setQuery] = useState<string | null>(null)
   const [open, setOpen] = useState(false)
@@ -91,6 +94,8 @@ export function Combobox(props: ComboboxProps) {
             setHighlight(highlightedValue)
           }
           disabled={props.disabled}
+          readOnly={props.readOnly}
+          openOnClick={props.openOnFocus}
           placeholder={props.placeholder}
           selectionBehavior="preserve"
           positioning={comboboxPosition}
@@ -108,11 +113,35 @@ export function Combobox(props: ComboboxProps) {
         >
           <Parts.Label>{label}</Parts.Label>
           <Parts.Control>
-            <Parts.Input aria-describedby={description.describedBy} />
-            <Parts.ClearTrigger tabIndex={0}>
+            <Parts.Context>
+              {(api) => (
+                <Parts.Input
+                  aria-describedby={description.describedBy}
+                  onFocus={(event) =>
+                    intent.focus(event, props.openOnFocus, api.setOpen)
+                  }
+                />
+              )}
+            </Parts.Context>
+            <Parts.ClearTrigger
+              tabIndex={0}
+              onPointerDownCapture={(event) =>
+                props.openOnFocus && intent.suppress(event)
+              }
+              onClickCapture={(event) =>
+                props.openOnFocus && intent.suppress(event)
+              }
+            >
               <span aria-hidden="true">×</span>
             </Parts.ClearTrigger>
-            <Parts.Trigger>
+            <Parts.Trigger
+              onPointerDownCapture={(event) =>
+                props.openOnFocus && intent.suppress(event)
+              }
+              onClickCapture={(event) =>
+                props.openOnFocus && intent.suppress(event)
+              }
+            >
               <span aria-hidden="true">⌄</span>
             </Parts.Trigger>
           </Parts.Control>

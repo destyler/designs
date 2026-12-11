@@ -213,6 +213,44 @@ const cases: {
       assert.ok(await trigger.evaluate((n) => n === document.activeElement))
     },
   },
+  ...(["element-plus", "shadcn"] as const).flatMap((preset) =>
+    [
+      { scenario: "custom-width", width: 900, requested: 260 },
+      { scenario: "preferred-top", width: 900, requested: undefined },
+      { scenario: "custom-width-narrow", width: 320, requested: 480 },
+    ].map(({ scenario, width, requested }) => ({
+      family: "popover",
+      scenario,
+      width,
+      height: 640,
+      preset,
+      async run(page: Page) {
+        const trigger = button(page, "Notification settings")
+        await trigger.click()
+        const panel = visible(page, "popover", "content")
+        await panel.waitFor()
+        await settled(page)
+        const bounds = await box(panel)
+        const anchor = await box(trigger)
+        if (scenario === "preferred-top") {
+          assert.match(
+            (await panel.getAttribute("data-placement")) ?? "",
+            /^top/,
+          )
+          assert.ok(bounds.y + bounds.height < anchor.y)
+        }
+        if (requested === 260) assert.ok(Math.abs(bounds.width - 260) <= 1)
+        if (requested === 480)
+          assert.ok(bounds.width < 480 && bounds.width >= 250)
+        assert.ok(bounds.x >= 0 && bounds.x + bounds.width <= width + 1)
+        await page.keyboard.press("Escape")
+        await panel.waitFor({ state: "hidden" })
+        assert.ok(
+          await trigger.evaluate((node) => node === document.activeElement),
+        )
+      },
+    })),
+  ),
   ...(["element-plus", "shadcn"] as const).map((preset) => ({
     family: "popover",
     scenario: "content-only",

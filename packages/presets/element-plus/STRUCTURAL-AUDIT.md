@@ -76,6 +76,47 @@ component.
   supported. Width/placement and other optional upstream capabilities are still
   separate backlog.
 
+## Third correction batch: focus, overflow, input, and placement
+
+- Combobox: `openOnFocus` is explicit opt-in for the selection-only local-options
+  component; the original default remains unchanged. Fresh input focus opens
+  all options, but internal focus restoration after clear/close does not reopen
+  it. `readOnly` and disabled suppress interaction. The real 40-case matrix
+  covers four frameworks and both presets, including Escape/selection, click,
+  Tab, clear, and filtering. The prior 24-group filtered exit motion still passes.
+  This is not a free-text asynchronous Autocomplete.
+- AvatarGroup: optional `showOverflowTooltip` shows all hidden avatars in a
+  positioned hover/focus/touch tooltip. The ordinary static +N remains the
+  default. Actual reference and local interaction tests check geometry, theme,
+  keyboard Escape and touch.
+- OTPInput: optional `entryMode: 'first-empty'` redirects valid insertion to
+  an earlier empty slot; positional editing remains default. Existing filled
+  cells are not automatically redirected when there is no earlier gap.
+  Controlled veto, paste, invalid input and composition are exercised.
+- Popover: `placement` requests a preferred side/alignment (collision-aware),
+  and `width` specifies a positive finite pixel size constrained to available
+  viewport space. The 72-case real browser matrix covers both presets,
+  framework variants, custom width, preferred top, narrow width, and existing
+  Escape/content-only behavior.
+- ScrollArea: horizontal and dual-axis stories use real 400px content in a
+  200px consumer viewport. Ready now supplies the proper axis to the Kit thumb
+  in adapters with explicit orientation; no duplicate vertical thumb identity.
+  A dedicated diagnostic gate exercises navigation, pointer capture, resize and
+  motion on the locked dependency. Core 0.3.7 still has a reproduced defect:
+  95px physical travel yields only 190px of 200px scroll on a 190px track, and
+  descendant-width/transform overflow can leave the bar stale. A separate
+  isolated candidate fixes measured endpoint travel and direct-child/animation
+  refresh (12 strict browser groups), but is not shipped by this PR. The
+  strict diagnostic flags are reserved for testing the updated dependency.
+  Track-click semantics and deeper nested/RTL cases remain distinct.
+- NumberInput: the current Core has a reproduced reversed boundary guard
+  (controlled veto at min/max suppresses repeats), and its 300/50ms cadence
+  differs from the upstream immediate tick and first repeat at ~700ms.
+  An isolated candidate at Core layer provides explicit timing/leave options
+  and repairs direction/cancellation, with 18 deterministic tests. It is not
+  part of the Ready packages; integration needs an approved Core/Kit release.
+  Do not duplicate timers across the framework adapters.
+
 ## Evidence and limits
 
 - Direct rendered comparison: Tour, Calendar, Progress, Select empty, Tree,

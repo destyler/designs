@@ -14,8 +14,8 @@ const options = computed(() => scrollAreaOptions(props))
     <Primitive.Viewport :class="resolveSlotClass(props.slotProps, 'viewport')" role="region" :aria-label="options.label" :style="options.style" :data-rd-orientation="options.orientation">
       <Primitive.Content :class="resolveSlotClass(props.slotProps, 'content')"><slot /></Primitive.Content>
     </Primitive.Viewport>
-    <Primitive.Scrollbar v-if="options.orientation !== 'horizontal'" orientation="vertical" :class="resolveSlotClass(props.slotProps,'scrollbar')"><Primitive.Thumb :class="resolveSlotClass(props.slotProps,'thumb')"/></Primitive.Scrollbar>
-    <Primitive.Scrollbar v-if="options.orientation !== 'vertical'" orientation="horizontal" :class="resolveSlotClass(props.slotProps,'scrollbar')"><Primitive.Thumb :class="resolveSlotClass(props.slotProps,'thumb')"/></Primitive.Scrollbar>
+    <Primitive.Scrollbar v-if="options.orientation !== 'horizontal'" orientation="vertical" :class="resolveSlotClass(props.slotProps,'scrollbar')"><Primitive.Thumb orientation="vertical" :class="resolveSlotClass(props.slotProps,'thumb')"/></Primitive.Scrollbar>
+    <Primitive.Scrollbar v-if="options.orientation !== 'vertical'" orientation="horizontal" :class="resolveSlotClass(props.slotProps,'scrollbar')"><Primitive.Thumb orientation="horizontal" :class="resolveSlotClass(props.slotProps,'thumb')"/></Primitive.Scrollbar>
     <Primitive.Corner v-if="options.orientation === 'both'" :class="resolveSlotClass(props.slotProps,'corner')"/>
   </Primitive.Root>
 </template>

@@ -16,6 +16,22 @@ export interface PopoverProps extends ReadyRootOptions {
   closeLabel?: string
   /** Show the explicit close button. Defaults to true; Escape and outside dismissal still work when false. */
   showClose?: boolean
+  /** Preferred placement; collision handling may flip it. Defaults to bottom. */
+  placement?:
+    | "top"
+    | "top-start"
+    | "top-end"
+    | "bottom"
+    | "bottom-start"
+    | "bottom-end"
+    | "left"
+    | "left-start"
+    | "left-end"
+    | "right"
+    | "right-start"
+    | "right-end"
+  /** Custom panel width in CSS pixels, constrained to available viewport space. */
+  width?: number
   open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void

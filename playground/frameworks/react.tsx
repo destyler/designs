@@ -3,11 +3,11 @@ import { createRoot } from 'react-dom/client'
 import * as components from '../../packages/react/src'
 import { componentFor, controlledProps, initialControlledValue, mountedDemo, type DemoArgs, type Mount } from '../demo-types'
 
-export const mountDemo: Mount = (target, name, { args, child, slots, action, controlled, anchors }) => {
+export const mountDemo: Mount = (target, name, { args, child, slots, action, controlled, anchors, scrollContent }) => {
   const Component = componentFor<ComponentType<Record<string, unknown>>>(components, name)
   const root = createRoot(target)
   const controller = action ? components.createToastController() : undefined
-  const content = typeof child === 'string' ? child : child ? createElement(components.Field, child.args) : undefined
+  const content = scrollContent ? <div data-demo-scroll-content style={{ width: scrollContent.width, height: scrollContent.height, display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', placeItems: 'center' }}>{scrollContent.items.map(item => <span key={item}>{item}</span>)}</div> : typeof child === 'string' ? child : child ? createElement(components.Field, child.args) : undefined
 
   function Consumer({ next }: { next: DemoArgs }) {
     const requested = initialControlledValue(controlled, next)

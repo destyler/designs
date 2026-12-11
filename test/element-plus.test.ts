@@ -70,7 +70,6 @@ test("Element Plus motion audit distinguishes interactive and static families", 
   const staticFamilies = [
     "aspect-ratio",
     "avatar",
-    "avatar-group",
     "fieldset",
     "label",
     "otp-input",
@@ -87,6 +86,18 @@ test("Element Plus motion audit distinguishes interactive and static families", 
     .map(([name]) => name)
     .sort()
   assert.deepEqual(actualStatic, staticFamilies)
+  // AvatarGroup remains static unless the optional overflow tooltip mounts.
+  const overflow = recipes["avatar-group"].base!
+  assert.doesNotMatch(
+    JSON.stringify(overflow.root),
+    /"(?:animation|transition)":/,
+  )
+  assert.doesNotMatch(
+    JSON.stringify(overflow.count),
+    /"(?:animation|transition)":/,
+  )
+  assert.match(JSON.stringify(overflow.content), /rd-element-fade-in/)
+  assert.match(JSON.stringify(overflow.content), /rd-element-fade-out/)
   const css = createSystem({ presets: [presetElementPlus()] }).generateCSS()
   assert.match(css, /@keyframes rd-element-dialog-out/)
   assert.match(css, /@keyframes rd-element-collapse-out/)

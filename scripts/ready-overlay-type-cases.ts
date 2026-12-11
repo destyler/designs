@@ -20,7 +20,11 @@ const pop:Pop={...popShape,onOpenChange(open){const b:boolean=open}};
 const tip:Tip=tipShape;
 const card:Card=cardShape;
 const actions:Actions={...actionShape,onSelect(value){const id:string=value}};
-const noPopoverTitle:Pop={trigger:'Open',showClose:false};
+const noPopoverTitle:Pop={trigger:'Open',showClose:false,placement:'top-start',width:260};
+// @ts-expect-error width is a CSS pixel number
+const badPopoverWidth:Pop={trigger:'Open',width:'wide'};
+// @ts-expect-error placement must be a valid preferred side/alignment
+const badPopoverPlacement:Pop={trigger:'Open',placement:'diagonal'};
 // @ts-expect-error a popover needs a named trigger
 const noPopoverTrigger:Pop={title:'Details'};
 // @ts-expect-error showClose is a boolean

@@ -70,7 +70,15 @@ export function getUsageSource(name: string, framework: Framework, demo: Demo): 
   if (jsx) for (const [key, value] of Object.entries(demo.slots ?? {})) attributes.push(binding(key, literal(value)))
 
   const children: string[] = []
-  if (typeof demo.child === 'string') children.push(text(demo.child))
+  if (demo.scrollContent) {
+    const { width, height, items } = demo.scrollContent
+    const style = { width: `${width}px`, height: `${height}px`, display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', placeItems: 'center' }
+    const css = Object.entries(style).map(([key, value]) => `${key.replace(/[A-Z]/g, c => '-' + c.toLowerCase())}: ${value}`).join('; ')
+    const attribute = framework === 'React' ? `style={${literal(style)}}` : `style="${css}"`
+    children.push(`<div data-demo-scroll-content ${attribute}>
+${indent(items.map(item => `<span>${text(item)}</span>`).join('\n'), 2)}
+</div>`)
+  } else if (typeof demo.child === 'string') children.push(text(demo.child))
   else if (demo.child) children.push(`<${demo.child.component} ${attributesFor(demo.child.component, demo.child.args).join(' ')} />`)
   if (!jsx) for (const [key, value] of Object.entries(demo.slots ?? {})) {
     // Vue's named slots and Svelte 5's named snippets are aliased by their public prop names.

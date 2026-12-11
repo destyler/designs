@@ -38,7 +38,7 @@ const controls: Partial<Record<Family, Record<string, Control>>> = {
   Collapse: { collapsible: bool('Allow closing the active item'), disabled: bool('Disable interaction') },
   Collapsible: { disabled: bool('Disable interaction') },
   ColorPicker: { disabled: bool('Disable interaction'), showAlpha: bool('Enable opacity'), clearable: bool('Allow clearing') },
-  Combobox: { disabled: bool('Disable interaction'), placeholder: text('Search placeholder') },
+  Combobox: { disabled: bool('Disable interaction'), readOnly: bool('Read-only input'), openOnFocus: bool('Open suggestions when focusing the input'), placeholder: text('Search placeholder') },
   Dynamic: { disabled: bool('Disable interaction') },
   Edit: { disabled: bool('Disable interaction') },
   Field: { disabled: bool('Disable interaction'), readOnly: bool('Read-only field'), required: bool('Required field'), placeholder: text('Input placeholder') },
@@ -49,12 +49,12 @@ const controls: Partial<Record<Family, Record<string, Control>>> = {
   NumberInput: { disabled: bool('Disable interaction'), required: bool('Required field'), readOnly: bool('Read-only field') },
   Pagination: { count: number('Total items', 0, 1000, 10), disabled: bool('Disable all pagination controls'), pagerCount: number('Odd maximum number of numeric pages', 5, 21, 2) },
   Tree: { expandOnClickNode: bool('Expand or collapse by clicking a branch row') },
-  OTPInput: { mask: bool('Mask digits'), disabled: bool('Disable interaction') },
-  Popover: { showClose: bool('Show a close button') },
+  OTPInput: { entryMode: choice(['positional','first-empty'], 'Choose how editing skips earlier empty cells'), mask: bool('Mask digits'), disabled: bool('Disable interaction') },
+  Popover: { showClose: bool('Show a close button'), width: number('Custom panel width in CSS pixels', 80, 480, 10), placement: choice(['top','top-start','top-end','bottom','bottom-start','bottom-end','left','left-start','left-end','right','right-start','right-end'], 'Preferred collision-aware placement') },
   Progress: { value: number('Current progress', 0, 100) },
   QRCode: { size: number('Square dimensions in CSS pixels (not semantic size)', 96, 512, 8) },
   RadioGroup: { disabled: bool('Disable interaction'), orientation: choice(['vertical', 'horizontal'], 'Item orientation') },
-  ScrollArea: { maxHeight: number('Maximum height in CSS pixels', 48, 240, 8) },
+  ScrollArea: { maxHeight: number('Maximum height in CSS pixels', 48, 400, 8), orientation: choice(['vertical', 'horizontal', 'both'], 'Enabled scroll axes') },
   Select: { disabled: bool('Disable interaction'), required: bool('Required field'), variant: choice(['outline', 'filled'], 'Visual variant'), placeholder: text('Selection placeholder') },
   Separator: { orientation: choice(['horizontal', 'vertical'], 'Separator orientation') },
   Signature: { disabled: bool('Disable drawing') },
@@ -65,6 +65,7 @@ const controls: Partial<Record<Family, Record<string, Control>>> = {
   ToggleGroup: { disabled: bool('Disable interaction'), orientation: choice(['horizontal', 'vertical'], 'Item orientation') },
 }
 const initialValues: Partial<Record<Family, Record<string, unknown>>> = {
+  ScrollArea: { orientation: 'vertical' },
   Avatar: { fallback: 'AL' }, Carousel: { dots: false }, Breadcrumbs: { separator: '/' }, Calendar: { showOutsideDays: true },
   Checkbox: { variant: 'solid', disabled: false, required: false }, Collapse: { disabled: false },
   Collapsible: { disabled: false }, ColorPicker: { disabled: false, showAlpha: false, clearable: true }, Combobox: { disabled: false },
@@ -83,7 +84,7 @@ const longIdentifier = 'DesignSystemWorkspaceInternationalizationAccessibilityRe
 const variants: Partial<Record<Family, Record<string, Record<string, unknown>>>> = {
   AspectRatio: { Square: { ratio: 1 }, Portrait: { ratio: 3 / 4 } },
   Avatar: { CustomFallback: { fallback: 'DL' }, StatusDot: { dot: 'Online' }, Image: { src: 'data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Crect%20width=%2232%22%20height=%2232%22%20fill=%22%23d4d4d8%22/%3E%3Ccircle%20cx=%2216%22%20cy=%2211%22%20r=%226%22%20fill=%22%2371717a%22/%3E%3Cpath%20d=%22M5%2032A11%2011%200%200%201%2027%2032%22%20fill=%22%2371717a%22/%3E%3C/svg%3E' } },
-  AvatarGroup: { Compact: { max: 2 }, All: { max: 5 } },
+  AvatarGroup: { Compact: { max: 2 }, OverflowTooltip: { max: 2, showOverflowTooltip: true }, All: { max: 5 } },
   Carousel: { Dots: { dots: true } },
   Calendar: { HideOutsideDays: { showOutsideDays: false }, SelectionNavigation: { navigationMode: 'select' }, ControlledVeto: { navigationMode: 'select', value: '2026-05-15' }, LocalizedNavigation: { navigationMode: 'select', locale: 'zh-CN', previousMonthLabel: '上个月', todayLabel: '今天', nextMonthLabel: '下个月' }, ConstrainedNavigation: { navigationMode: 'select', min: '2026-05-10', max: '2026-06-15', disabledDates: ['2026-06-01'] } },
   Checkbox: { LongContent: { label: longIdentifier, description: 'A long identifier must wrap without pushing the checkbox outside its container.' }, Checked: { defaultChecked: true }, Disabled: { disabled: true }, Invalid: { error: 'Select this option to continue.' }, Outline: { variant: 'outline' } },
@@ -91,7 +92,7 @@ const variants: Partial<Record<Family, Record<string, Record<string, unknown>>>>
   Collapse: { Multiple: { multiple: true, defaultValue: ['getting-started', 'themes'] }, Disabled: { disabled: true } },
   Collapsible: { Open: { defaultOpen: true }, Disabled: { disabled: true } },
   ColorPicker: { Empty: { defaultValue: '' }, Transparency: { showAlpha: true, defaultValue: '#27AE60CC' }, Predefined: { presets: ['#2563EB', '#7C3AED', '#0F766E'], defaultValue: '#2563EB' }, CustomPresets: { presets: ['#171717', '#525252', '#A3A3A3'], defaultValue: '#525252' }, Disabled: { disabled: true }, NonClearable: { clearable: false } },
-  Combobox: { Selected: { defaultValue: 'ada' }, Disabled: { disabled: true } },
+  Combobox: { Selected: { defaultValue: 'ada' }, Disabled: { disabled: true }, FocusOpen: { openOnFocus: true }, FocusOpenDisabled: { openOnFocus: true, disabled: true }, FocusOpenReadOnly: { openOnFocus: true, readOnly: true, defaultValue: 'ada' }, FocusOpenSelected: { openOnFocus: true, defaultValue: 'ada' } },
   Dialog: { Open: { defaultOpen: true } },
   Dynamic: { Empty: { defaultValue: [] }, TagLimit: { maxTags: 2 }, Disabled: { disabled: true } },
   Edit: { Empty: { defaultValue: '', placeholder: 'Enter a name' }, Disabled: { disabled: true } },
@@ -101,7 +102,7 @@ const variants: Partial<Record<Family, Record<string, Record<string, unknown>>>>
   FloatingPanel: { Open: { defaultOpen: true } },
   Menu: { Hover: { triggerMode: 'hover' }, LongContent: { trigger: longIdentifier, items: [{ label: longIdentifier, value: 'rename' }, { label: 'Duplicate document', value: 'duplicate' }] } },
   NumberInput: { Decimal: { min: 0, max: 10, step: 0.5, defaultValue: '2.5' }, ReadOnly: { readOnly: true }, Invalid: { error: 'Choose a valid quantity.' }, Disabled: { disabled: true } },
-  OTPInput: { Masked: { mask: true }, Disabled: { disabled: true } },
+  OTPInput: { Masked: { mask: true }, Disabled: { disabled: true }, FirstEmpty: { entryMode: 'first-empty', defaultValue: ['1','','3'] }, FirstEmptyControlled: { entryMode: 'first-empty', value: ['1','','3'] }, PositionalGap: { defaultValue: ['1','','3'] } },
   NavigationMenu: { ActiveSelection: { defaultActiveId: 'overview' }, ActiveControlled: { activeId: 'overview' }, Hover: { triggerMode: 'hover', defaultActiveId: 'overview', items: [
     { id: 'overview', label: 'Overview', href: '#overview', current: true },
     { id: 'resources', label: 'Resources', links: [{ id: 'design', label: 'Design', href: '#design' }, { id: 'engineering', label: 'Engineering', href: '#engineering' }] },
@@ -109,7 +110,7 @@ const variants: Partial<Record<Family, Record<string, Record<string, unknown>>>>
     { id: 'unavailable', label: 'Unavailable', disabled: true, links: [{ id: 'locked', label: 'Locked', href: '#locked' }] },
   ] } },
   Pagination: { FirstPage: { defaultPage: 1 }, LastPage: { defaultPage: 9 }, FastJump: { count: 200, defaultPage: 10, pagerCount: 7 }, FastJumpNearStart: { count: 200, defaultPage: 3, pagerCount: 7 }, FastJumpNearEnd: { count: 200, defaultPage: 17, pagerCount: 7 }, FastJumpDisabled: { count: 200, defaultPage: 10, pagerCount: 7, disabled: true }, FastJumpControlledVeto: { count: 200, page: 10, pagerCount: 7 } },
-  Popover: { Open: { defaultOpen: true }, ContentOnly: { title: undefined, description: undefined, showClose: false } },
+  Popover: { Open: { defaultOpen: true }, CustomWidth: { width: 260 }, PreferredTop: { placement: 'top' }, CustomWidthNarrow: { width: 480 }, ContentOnly: { title: undefined, description: undefined, showClose: false } },
   Progress: { Indeterminate: { value: null }, Complete: { value: 100 }, CustomRange: { min: 20, max: 80, value: 35 } },
   QRCode: { Compact: { size: 96 }, Large: { size: 256 } },
   RadioGroup: { Horizontal: { orientation: 'horizontal' }, Disabled: { disabled: true } },
@@ -160,6 +161,12 @@ export function scenariosFor(family: Family): Scenario[] {
     description: 'A 240px consumer layout container; width is CSS on the wrapper, not an invented component prop.',
   })
   if (family === 'ScrollArea') result.push({
+    name: 'Horizontal', demo: { ...base, child: undefined, args: { ...args, orientation: 'horizontal', maxHeight: 200 }, frame: { width: 200 }, scrollContent: { width: 400, height: 80, items: ['First column', 'Second column'] } }, argTypes,
+    description: 'Scroll horizontally through wider consumer content without vertical scrolling.',
+  }, {
+    name: 'Both', demo: { ...base, child: undefined, args: { ...args, orientation: 'both', maxHeight: 200 }, frame: { width: 200 }, scrollContent: { width: 400, height: 400, items: ['Top left', 'Top right', 'Bottom left', 'Bottom right'] } }, argTypes,
+    description: 'Two independent axes in a 200px viewport; both scrollbars and the corner are available.',
+  }, {
     name: 'CustomHeight', demo: { ...base, args: { ...args, maxHeight: 192 }, frame: { width: 240, height: 220 } }, argTypes,
     description: 'A fixed-height consumer container with the public maxHeight prop (192 CSS px).',
   })

@@ -1,11 +1,27 @@
 import type { Recipe } from "@destyler-ui/system"
 
 export const avatarGroupRecipe = {
-  slots: ["root", "count"],
+  slots: ["root", "count", "positioner", "content", "arrow", "arrowTip"],
   base: {
-    root: { display: "flex", alignItems: "center", fontFamily: "{fonts.body}" },
+    root: {
+      display: "flex",
+      alignItems: "center",
+      fontFamily: "{fonts.body}",
+      "& > .rd-avatar-group-overflow": { display: "contents" },
+    },
     count: {
       position: "relative",
+      "&:is(button)": {
+        boxSizing: "border-box",
+        padding: 0,
+        fontFamily: "inherit",
+        fontWeight: "normal",
+        cursor: "pointer",
+        _focusVisible: {
+          outline: "2px solid {colors.ring}",
+          outlineOffset: "2px",
+        },
+      },
       display: "flex",
       flexShrink: 0,
       alignItems: "center",
@@ -17,6 +33,30 @@ export const avatarGroupRecipe = {
       marginInlineStart: "-8px",
       fontSize: "md",
     },
+    positioner: {
+      zIndex: "{zIndex.modal}",
+      "&:has(> [data-part=content][hidden]) > [data-part=arrow]": {
+        display: "none",
+      },
+    },
+    content: {
+      boxSizing: "border-box",
+      display: "flex",
+      flexWrap: "wrap",
+      alignItems: "center",
+      gap: "4px",
+      maxInlineSize: "min(calc(100vw - 16px), var(--available-width, 100vw))",
+      padding: "6px 10px",
+      bg: "foreground",
+      color: "surface",
+      borderRadius: "{radii.md}",
+    },
+    arrow: {
+      "--arrow-size": "8px",
+      "--arrow-background": "{colors.foreground}",
+      pointerEvents: "none",
+    },
+    arrowTip: { backgroundColor: "{colors.foreground}" },
   },
   variants: {
     size: {

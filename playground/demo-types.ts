@@ -10,6 +10,8 @@ export type Demo = {
   anchors?: readonly { id: string; label: string }[]
   /** Real consumer-owned state and change callback, not a static value prop. */
   controlled?: ControlledDemo
+  /** Fixed-size consumer content demonstrating independent scroll axes. */
+  scrollContent?: { width: number; height: number; items: readonly string[] }
   /** Consumer layout example, not a component prop. */
   frame?: { width?: number; height?: number }
 }

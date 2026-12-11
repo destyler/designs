@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useSlotRecipe } from "../../styled-system/use-slot-recipe"
-import { computed, ref, useId } from "vue"
+import { computed, onBeforeUnmount, ref, useId } from "vue"
 import {
   Combobox as Primitive,
   createListCollection,
@@ -11,6 +11,7 @@ import {
   comboboxPosition,
   comboboxText,
   comboboxTranslations,
+  createComboboxFocusIntent,
   filterCombobox,
   selectedCombobox,
 } from "./model"
@@ -20,7 +21,7 @@ import { describeField } from "../../hooks/field-api"
 
 const props = withDefaults(
   defineProps<Omit<ComboboxProps, "onValueChange">>(),
-  { disabled: undefined },
+  { disabled: undefined, readOnly: undefined },
 )
 const emit = defineEmits<{
   "update:value": [value: string]
@@ -31,6 +32,8 @@ const {
   root: readyRoot,
   slotClass,
 } = useSlotRecipe("combobox", props, "rd-component rd-combobox")
+const intent = createComboboxFocusIntent()
+onBeforeUnmount(intent.dispose)
 const local = ref(props.defaultValue ?? "")
 const query = ref<string | null>(null)
 const open = ref(false)
@@ -106,6 +109,8 @@ function openChange({ open: next }: { open: boolean }) {
       :highlighted-value="primitiveHighlight"
       @highlight-change="highlightChange"
       :disabled="disabled"
+      :read-only="readOnly"
+      :open-on-click="openOnFocus"
       :placeholder="placeholder"
       selection-behavior="preserve"
       :positioning="comboboxPosition"
@@ -118,14 +123,24 @@ function openChange({ open: next }: { open: boolean }) {
         text.label
       }}</Primitive.Label>
       <Primitive.Control :class="slotClass('control')">
-        <Primitive.Input
-          :class="slotClass('input')"
-          :aria-describedby="description.describedBy"
-        />
-        <Primitive.ClearTrigger :class="slotClass('clearTrigger')" :tabindex="0"
+        <Primitive.Context v-slot="api">
+          <Primitive.Input
+            :class="slotClass('input')"
+            :aria-describedby="description.describedBy"
+            @focus="intent.focus($event, openOnFocus, api.setOpen)"
+          />
+        </Primitive.Context>
+        <Primitive.ClearTrigger
+          :class="slotClass('clearTrigger')"
+          :tabindex="0"
+          @pointerdown.capture="openOnFocus && intent.suppress($event)"
+          @click.capture="openOnFocus && intent.suppress($event)"
           ><span aria-hidden="true">×</span></Primitive.ClearTrigger
         >
-        <Primitive.Trigger :class="slotClass('trigger')"
+        <Primitive.Trigger
+          :class="slotClass('trigger')"
+          @pointerdown.capture="openOnFocus && intent.suppress($event)"
+          @click.capture="openOnFocus && intent.suppress($event)"
           ><span aria-hidden="true">⌄</span></Primitive.Trigger
         >
       </Primitive.Control>

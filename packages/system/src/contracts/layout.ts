@@ -21,8 +21,12 @@ export const layoutContracts = {
     targets: {
       root: ":scope",
       count: ".rd-avatar-group-count",
+      positioner: '[data-scope="tooltip"][data-part="positioner"]',
+      content: '[data-scope="tooltip"][data-part="content"]',
+      arrow: '[data-scope="tooltip"][data-part="arrow"]',
+      arrowTip: '[data-scope="tooltip"][data-part="arrow-tip"]',
     },
-    slots: ["root", "count"],
+    slots: ["root", "count", "positioner", "content", "arrow", "arrowTip"],
     variants: { size: ["sm", "md", "lg"] },
     defaults: { size: "md" },
   },
