@@ -7,11 +7,11 @@
 import type { NumberInputProps } from './types.js'
   import { describeField } from '../../hooks/field-api.js'
 
-  let { label, description, error, name, form, value, defaultValue, min, max, step, disabled, required, readOnly, onValueChange, slotProps, size, rootProps, rootRef }: NumberInputProps = $props()
+  let { label, description, error, name, form, value, defaultValue, min, max, step, spinOnPress, spinDelay, spinInterval, stopSpinOnPointerLeave, disabled, required, readOnly, onValueChange, slotProps, size, rootProps, rootRef }: NumberInputProps = $props()
   const field = useFieldContext()
   const id = $props.id()
   let root: HTMLDivElement
-  const options = $derived(numberInputOptions({ label, min, max, step }))
+  const options = $derived(numberInputOptions({ label, min, max, step, spinOnPress, spinDelay, spinInterval, stopSpinOnPointerLeave }))
   const text = $derived(describeField(id, description, error, field?.()?.ariaDescribedby))
   $effect(() => { root?.querySelector('input')?.setCustomValidity(error ?? '') })
   const recipe = createSlotRecipe('number-input', () => ({ rootProps, slotProps, size }))

@@ -226,9 +226,12 @@ jobs:
       - name: AvatarGroup overflow and OTP gap entry
         if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
         run: node scripts/test-element-plus-avatar-otp-behavior.ts
-      - name: ScrollArea dual-axis controls and locked Core diagnostics
+      - name: NumberInput trusted pointer spin timing and cancellation
         if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
-        run: node scripts/test-element-plus-storybook-scrollarea-axes.ts
+        run: node scripts/test-storybook-number-input-spin.ts
+      - name: ScrollArea dual-axis endpoints and overflow refresh
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-element-plus-storybook-scrollarea-axes.ts --require-endpoints --require-overflow-refresh
       - name: Render every named Element Plus story at mobile width
         if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
         run: node scripts/test-element-plus-storybook-scenarios.ts
@@ -260,6 +263,7 @@ jobs:
             artifacts/toast-intrinsic-storybook/
             artifacts/storybook-combobox-focus/
             artifacts/avatar-otp-behavior/
+            artifacts/storybook-number-input-spin/
             artifacts/element-plus-storybook-scrollarea-axes/
           if-no-files-found: warn
           retention-days: 7

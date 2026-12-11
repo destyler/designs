@@ -1,10 +1,9 @@
 /**
  * Actual native ScrollArea axis behavior from built Storybook.
- * Core 0.3.7 has a known drag geometry and overflow-refresh gap; these
- * measurements are reported explicitly. --require-endpoints and
- * --require-overflow-refresh make the respective regressions strict for a
- * future Core release, or an isolated candidate build. No recipe compensates
- * for dependency behavior.
+ * Core 0.3.7 reproduced a drag geometry and overflow-refresh gap.
+ * The CI gate now requires both regressions to pass with Core 0.3.8;
+ * the diagnostic flags remain available for deliberate baseline comparison.
+ * No recipe compensates for dependency behavior.
  */
 import assert from "node:assert/strict"
 import { mkdir, readFile, writeFile } from "node:fs/promises"

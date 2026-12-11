@@ -46,7 +46,7 @@ const controls: Partial<Record<Family, Record<string, Control>>> = {
   FileUpload: { disabled: bool('Disable file selection'), maxFiles: number('Maximum files', 1, 10) },
   Menu: { triggerMode: choice(['click', 'hover'], 'Open with click or pointer hover') },
   NavigationMenu: { triggerMode: choice(['click', 'hover'], 'Open with click or pointer hover') },
-  NumberInput: { disabled: bool('Disable interaction'), required: bool('Required field'), readOnly: bool('Read-only field') },
+  NumberInput: { disabled: bool('Disable interaction'), required: bool('Required field'), readOnly: bool('Read-only field'), spinOnPress: bool('Repeat on hold'), spinDelay: number('Delay before repeat interval (ms)', 0, 1000, 50), spinInterval: number('Repeat interval (ms)', 25, 500, 25), stopSpinOnPointerLeave: bool('Stop repeating when the pressed trigger is left') },
   Pagination: { count: number('Total items', 0, 1000, 10), disabled: bool('Disable all pagination controls'), pagerCount: number('Odd maximum number of numeric pages', 5, 21, 2) },
   Tree: { expandOnClickNode: bool('Expand or collapse by clicking a branch row') },
   OTPInput: { entryMode: choice(['positional','first-empty'], 'Choose how editing skips earlier empty cells'), mask: bool('Mask digits'), disabled: bool('Disable interaction') },
@@ -101,7 +101,7 @@ const variants: Partial<Record<Family, Record<string, Record<string, unknown>>>>
   FileUpload: { SingleFile: { maxFiles: 1 }, Disabled: { disabled: true } },
   FloatingPanel: { Open: { defaultOpen: true } },
   Menu: { Hover: { triggerMode: 'hover' }, LongContent: { trigger: longIdentifier, items: [{ label: longIdentifier, value: 'rename' }, { label: 'Duplicate document', value: 'duplicate' }] } },
-  NumberInput: { Decimal: { min: 0, max: 10, step: 0.5, defaultValue: '2.5' }, ReadOnly: { readOnly: true }, Invalid: { error: 'Choose a valid quantity.' }, Disabled: { disabled: true } },
+  NumberInput: { Decimal: { min: 0, max: 10, step: 0.5, defaultValue: '2.5' }, LongPress: { spinDelay: 600, spinInterval: 100, stopSpinOnPointerLeave: false, max: 100 }, LongPressControlledVeto: { spinDelay: 600, spinInterval: 100, stopSpinOnPointerLeave: false, value: '10' }, SingleStep: { spinOnPress: false }, ReadOnly: { readOnly: true }, Invalid: { error: 'Choose a valid quantity.' }, Disabled: { disabled: true } },
   OTPInput: { Masked: { mask: true }, Disabled: { disabled: true }, FirstEmpty: { entryMode: 'first-empty', defaultValue: ['1','','3'] }, FirstEmptyControlled: { entryMode: 'first-empty', value: ['1','','3'] }, PositionalGap: { defaultValue: ['1','','3'] } },
   NavigationMenu: { ActiveSelection: { defaultActiveId: 'overview' }, ActiveControlled: { activeId: 'overview' }, Hover: { triggerMode: 'hover', defaultActiveId: 'overview', items: [
     { id: 'overview', label: 'Overview', href: '#overview', current: true },
@@ -143,7 +143,12 @@ export function scenariosFor(family: Family): Scenario[] {
     const scenarioControls = Object.fromEntries(Object.entries(argTypes).filter(([key]) => key !== 'value' || overrides.value !== null))
     if (family === 'Progress' && typeof overrides.min === 'number' && typeof overrides.max === 'number')
       scenarioControls.value = number('Current progress in configured range', overrides.min, overrides.max)
-    result.push({ name, demo: { ...base, args: { ...args, ...overrides } }, argTypes: scenarioControls, description })
+    result.push({
+      name, demo: { ...base, args: { ...args, ...overrides } }, argTypes: scenarioControls,
+      description: family === 'NumberInput' && name.startsWith('LongPress')
+        ? 'Opt in to the Element Plus repeat cadence through public props: press changes immediately, first repeat after 700 ms, then every 100 ms; leaving the trigger does not stop the original pointer. This behavior is independent of the visual preset.'
+        : description,
+    })
   }
   if (family === 'Tour') result.push({
     name: 'Anchored', demo: { ...base, anchors: [{ id: 'tour-projects', label: 'Projects' }, { id: 'tour-invite', label: 'Invite' }], args: { ...args, steps: [

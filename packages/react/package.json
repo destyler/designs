@@ -210,7 +210,7 @@
   },
   "sideEffects": false,
   "peerDependencies": {
-    "@destyler-kit/react": "0.0.9",
+    "@destyler-kit/react": "0.0.10",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
