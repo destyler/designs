@@ -1,6 +1,5 @@
 import type { Recipe } from "@destyler-ui/system"
 import { iconMask } from "../../shared/icons"
-import { quickJumpIcon } from "./quick-jump-icons"
 
 // Keep the reference's control heights and desktop widths. On narrow
 // canvases distribute the available horizontal space before wrapping,
@@ -266,7 +265,7 @@ export const paginationRecipe = {
           width: "14px",
           height: "14px",
           backgroundColor: "currentColor",
-          maskImage: quickJumpIcon("MoreFilled"),
+          maskImage: iconMask("MoreFilled"),
           maskSize: "contain",
           maskRepeat: "no-repeat",
           maskPosition: "center",
@@ -274,11 +273,11 @@ export const paginationRecipe = {
         "&:not(:disabled):is(:hover,:focus-visible)": { color: "primary" },
         '&[data-rd-jump="previous"]:not(:disabled):is(:hover,:focus-visible)::before':
           {
-            maskImage: quickJumpIcon("DArrowLeft"),
+            maskImage: iconMask("DArrowLeft"),
           },
         '&[data-rd-jump="next"]:not(:disabled):is(:hover,:focus-visible)::before':
           {
-            maskImage: quickJumpIcon("DArrowRight"),
+            maskImage: iconMask("DArrowRight"),
           },
         _focusVisible: {
           outline: "1px solid {colors.primary}",
