@@ -45,7 +45,9 @@ export function Switch(props: SwitchProps) {
           {validateAccessibleText(props.label, "Switch", "label")}
         </Primitive.Label>
         <Primitive.HiddenInput
-          ref={input}
+          ref={(element) => {
+            input = element
+          }}
           role="switch"
           aria-describedby={text().describedBy}
         />

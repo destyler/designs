@@ -7,6 +7,10 @@ export const solidPackedCases = [
   "avatar",
   "clipboard",
   "floating-panel",
+  "color-picker",
+  "form-validity",
+  "tour",
+  "root-ref",
 ] as const
 
 type Case = (typeof solidPackedCases)[number]
@@ -60,6 +64,77 @@ export async function checkSolidPackedInteraction(page: Page, test: Case) {
       await page.evaluate(() => navigator.clipboard.readText()),
       "packed-solid-copy",
     )
+  } else if (test === "color-picker") {
+    const trigger = host.locator(
+      '[data-scope="color-picker"][data-part="trigger"]',
+    )
+    const panel = host.getByRole("dialog", { name: "Packed color color panel" })
+    await trigger.click()
+    const input = host.getByRole("textbox", { name: "Packed color hex value" })
+    await input.fill("#123456")
+    await host.locator('[data-rd-slot="color-picker-confirm-trigger"]').click()
+    await page.waitForFunction(
+      () =>
+        document.querySelector("[data-packed-color]")?.textContent ===
+        "#123456",
+    )
+    await panel.waitFor({ state: "hidden" })
+    await trigger.click()
+    assert.equal(await input.inputValue(), "#123456")
+    await input.fill("#ABCDEF")
+    await page.getByRole("button", { name: "Clear packed errors" }).click()
+    await panel.waitFor({ state: "hidden" })
+    assert.equal(
+      await host.locator("[data-packed-color]").textContent(),
+      "#123456",
+    )
+  } else if (test === "form-validity") {
+    const inputs = [
+      host.locator('[data-scope="number-input"][data-part="input"]'),
+      host.locator('input[role="switch"]'),
+    ]
+    for (const input of inputs) {
+      assert.equal(
+        await input.evaluate(
+          (element: HTMLInputElement) => element.validity.customError,
+        ),
+        true,
+      )
+      assert.equal(
+        await input.evaluate(
+          (element: HTMLInputElement) => element.validationMessage,
+        ),
+        "Packed error",
+      )
+    }
+    await host.getByRole("button", { name: "Clear packed errors" }).click()
+    for (const input of inputs) {
+      assert.equal(
+        await input.evaluate(
+          (element: HTMLInputElement) => element.validity.customError,
+        ),
+        false,
+      )
+    }
+  } else if (test === "tour") {
+    const trigger = host.getByRole("button", { name: "Packed tour" })
+    await trigger.click()
+    const dialog = host.locator("dialog[open]")
+    await dialog.waitFor({ state: "visible" })
+    await dialog.getByRole("button", { name: "Finish" }).click()
+    await page.waitForFunction(
+      () =>
+        document.querySelector("[data-packed-tour]")?.textContent ===
+        "finished",
+    )
+    await dialog.waitFor({ state: "hidden" })
+    await trigger.and(page.locator(":focus")).waitFor()
+  } else if (test === "root-ref") {
+    assert.equal(await host.locator("[data-packed-ref]").textContent(), "DIV")
+    await host
+      .getByRole("button", { name: "Unmount packed breadcrumb" })
+      .click()
+    assert.equal(await host.locator("[data-packed-ref]").textContent(), "null")
   } else {
     await page.setViewportSize({ width: 240, height: 300 })
     const trigger = host.getByRole("button", { name: "Packed open notes" })

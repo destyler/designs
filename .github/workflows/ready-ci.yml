@@ -420,6 +420,8 @@ jobs:
         run: |
           node scripts/test-ready-clean-consumer-browser.ts "$(cat artifacts/ui-consumer-evidence.txt)"
           node scripts/test-ready-clean-consumer-browser.ts "$(cat artifacts/ui-consumer-element-plus-evidence.txt)"
+          node scripts/test-ready-clean-consumer-browser.ts "$(cat artifacts/ui-consumer-evidence.txt)/solid/hydrated" solid
+          node scripts/test-ready-clean-consumer-browser.ts "$(cat artifacts/ui-consumer-element-plus-evidence.txt)/solid/hydrated" solid
       - name: Save the four private preview packages for review
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

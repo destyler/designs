@@ -5,7 +5,7 @@ import assert from "node:assert/strict"
 import { execFileSync } from "node:child_process"
 import { cp, mkdir, readFile, writeFile } from "node:fs/promises"
 import { join, resolve } from "node:path"
-const [directory, framework, output, mode] = process.argv.slice(2)
+const [directory, framework, output, mode, preset] = process.argv.slice(2)
 const ui = mode === "--ui"
 const name = ui
   ? `@destyler-ui/${framework}`
@@ -54,6 +54,12 @@ assert.match(html,/checked/);assert.match(html,/Studio/);assert.match(html,/Open
     .replace("</>, document.getElementById('app')!)", "</>}")
   assert.ok(app.includes("export default function App()"))
   await write("hydration/App.tsx", app)
+  if (ui) {
+    await cp(
+      join(consumer, "packed-solid-interactions.tsx"),
+      join(hydration, "packed-solid-interactions.tsx"),
+    )
+  }
   await write(
     "hydration/client.tsx",
     `import {hydrate} from 'solid-js/web'
@@ -161,6 +167,6 @@ await cp(join(consumer, "dist-hydrate"), join(hydrated, framework, "dist"), {
 })
 await writeFile(
   join(hydrated, "results.json"),
-  JSON.stringify([{ framework, build: "pass", types: "pass" }]),
+  JSON.stringify([{ framework, preset, build: "pass", types: "pass" }]),
 )
 console.log("PASS compiler SSR and generated hydration fixture")

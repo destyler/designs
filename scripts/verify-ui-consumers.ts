@@ -245,6 +245,7 @@ void [Checkbox,Select,Dialog,check,focus,component,invalid,subpath]
           framework,
           cwd,
           "--ui",
+          preset,
         ],
         root,
       ),

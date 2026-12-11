@@ -222,7 +222,9 @@ export function ColorPicker(props: ColorPickerProps) {
           )}
           <div data-rd-slot="color-picker-footer" class={slot("footer")}>
             <input
-              ref={input}
+              ref={(element) => {
+                input = element
+              }}
               class={slot("input", "rd-color-hex")}
               aria-label={model().label + " hex value"}
               type="text"
