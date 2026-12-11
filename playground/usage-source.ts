@@ -2,7 +2,7 @@ import { initialControlledValue, type Demo } from './demo-types.ts'
 import type { Framework } from './host'
 
 const packageName = '@destyler-ui'
-const implementationRevision = '2816d2653e88875df108552ab652b9a9e1ee9eef'
+const implementationRevision = 'e7d9ce99e67bc2821c92aa0e7c5b950f66c7c471'
 const indent = (code: string, spaces: number) => code.split('\n').map(line => line ? ' '.repeat(spaces) + line : line).join('\n')
 const literal = (value: unknown) => JSON.stringify(value, null, 2)
 const attrText = (value: string) => text(value).replace(/"/g, '&quot;')
