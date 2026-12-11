@@ -99,23 +99,24 @@ component.
   framework variants, custom width, preferred top, narrow width, and existing
   Escape/content-only behavior.
 - ScrollArea: horizontal and dual-axis stories use real 400px content in a
-  200px consumer viewport. Ready now supplies the proper axis to the Kit thumb
-  in adapters with explicit orientation; no duplicate vertical thumb identity.
-  A dedicated diagnostic gate exercises navigation, pointer capture, resize and
-  motion on the locked dependency. Core 0.3.7 still has a reproduced defect:
-  95px physical travel yields only 190px of 200px scroll on a 190px track, and
-  descendant-width/transform overflow can leave the bar stale. A separate
-  isolated candidate fixes measured endpoint travel and direct-child/animation
-  refresh (12 strict browser groups), but is not shipped by this PR. The
-  strict diagnostic flags are reserved for testing the updated dependency.
-  Track-click semantics and deeper nested/RTL cases remain distinct.
-- NumberInput: the current Core has a reproduced reversed boundary guard
-  (controlled veto at min/max suppresses repeats), and its 300/50ms cadence
-  differs from the upstream immediate tick and first repeat at ~700ms.
-  An isolated candidate at Core layer provides explicit timing/leave options
-  and repairs direction/cancellation, with 18 deterministic tests. It is not
-  part of the Ready packages; integration needs an approved Core/Kit release.
-  Do not duplicate timers across the framework adapters.
+  200px consumer viewport. Previously Core 0.3.7 moved only 190 of 200px at
+  the physical thumb endpoint and could leave direct-child resize or
+  transform overflow stale. Released Kit 0.0.10 / Core 0.3.8 is now locked
+  in this candidate. The strict real Storybook gate (48 result groups,
+  four frameworks, light/dark, 360/900px width, Chromium 156) reports zero
+  dependency gaps: both thumb endpoints reach 200px and overflow refresh
+  passes. Track-click semantics and deep nested/RTL cases remain distinct.
+- NumberInput: Kit 0.0.10 / Core 0.3.8 provide native spin policy controls,
+  repair the previous controlled-boundary guard and stop on release/cancel.
+  Ready exposes `spinOnPress`, `spinDelay`, `spinInterval` and
+  `stopSpinOnPointerLeave` in each framework. The explicit Long Press
+  story uses 600/100ms and false for leave, independently of visual preset;
+  omitted props retain 300/50ms and stop on leave. Real trusted Chromium
+  mouse tests passed 32/32 across four frameworks and both presets:
+  measured first repeats at 711–731ms for the opt-in story and 355–384ms
+  for the default, with release/leave, controlled ownership and single-step
+  behavior covered. No framework-local timer or CSS behavioral workaround.
+  Full cross-engine parity of this new test is not claimed.
 
 ## Evidence and limits
 
