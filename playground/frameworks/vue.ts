@@ -1,8 +1,9 @@
 import { createApp, h, ref, shallowRef, watch, type VNodeChild, type Component } from 'vue'
+import { TooltipComposition } from './tooltip-composition-vue'
 import * as components from '../../packages/vue/src'
 import { componentFor, controlledProps, initialControlledValue, mountedDemo, type DemoArgs, type Mount } from '../demo-types'
 
-export const mountDemo: Mount = (target, name, { args, child, slots, action, controlled, anchors, scrollContent }) => {
+export const mountDemo: Mount = (target, name, { args, child, slots, action, controlled, anchors, scrollContent, tooltipComposition }) => {
   const Component = componentFor<Component>(components, name)
   const controller = action ? components.createToastController() : undefined
   const current = shallowRef<DemoArgs>({ ...args })
@@ -14,6 +15,7 @@ export const mountDemo: Mount = (target, name, { args, child, slots, action, con
       const value = ref(initialControlledValue(controlled, args))
       watch(() => initialControlledValue(controlled, current.value), requested => { value.value = requested })
       return () => {
+        if (tooltipComposition) return h(TooltipComposition)
         const forId = name === 'Label' ? current.value.for as string | undefined : undefined
         return [
           name === 'Separator' && h('p', 'Workspace details'),

@@ -173,6 +173,27 @@ for (const match of markdown.matchAll(
   files++
 }
 if (files < 3) throw Error("Documented consumer source blocks are missing")
+if (ui && framework === "solid") {
+  // The public tarball preserves JSX until the consumer compiler can bind refs.
+  // This fixture uses real root/subpath component exports and catches mount
+  // policies accidentally erased by the package bundler.
+  await writeFile(
+    join(cwd, "packed-solid-interactions.tsx"),
+    await readFile(
+      join(root, "scripts/fixtures/solid-packed-interactions.tsx"),
+    ),
+  )
+  const source = await readFile(join(cwd, "main.tsx"), "utf8")
+  const marker = "</>, document.getElementById('app')!)"
+  if (!source.includes(marker))
+    throw Error("Solid quickstart mount marker missing")
+  await writeFile(
+    join(cwd, "main.tsx"),
+    "import { SolidPackedInteractions } from './packed-solid-interactions'\n" +
+      source.replace(marker, "  <SolidPackedInteractions />\n" + marker),
+  )
+}
+
 console.log(
   `Created documented ${framework} consumer in ${cwd}. Run npm install, npm run check, npm run build there.`,
 )

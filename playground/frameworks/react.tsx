@@ -1,9 +1,10 @@
 import { createElement, useEffect, useState, type ComponentType } from 'react'
 import { createRoot } from 'react-dom/client'
+import { TooltipComposition } from './react.tooltip-composition'
 import * as components from '../../packages/react/src'
 import { componentFor, controlledProps, initialControlledValue, mountedDemo, type DemoArgs, type Mount } from '../demo-types'
 
-export const mountDemo: Mount = (target, name, { args, child, slots, action, controlled, anchors, scrollContent }) => {
+export const mountDemo: Mount = (target, name, { args, child, slots, action, controlled, anchors, scrollContent, tooltipComposition }) => {
   const Component = componentFor<ComponentType<Record<string, unknown>>>(components, name)
   const root = createRoot(target)
   const controller = action ? components.createToastController() : undefined
@@ -27,7 +28,7 @@ export const mountDemo: Mount = (target, name, { args, child, slots, action, con
     </>
   }
   function update(next: DemoArgs) {
-    root.render(<Consumer next={next} />)
+    root.render(tooltipComposition ? <TooltipComposition /> : <Consumer next={next} />)
   }
 
   update({ ...args })

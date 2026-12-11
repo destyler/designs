@@ -30,6 +30,17 @@ export const overlayContracts = {
     ...sized,
   },
   popover: {
+    compatibleSlotSets: [
+      [
+        "trigger",
+        "positioner",
+        "content",
+        "title",
+        "description",
+        "closeTrigger",
+        "body",
+      ],
+    ],
     targets: { body: ".rd-popover-body" },
     slots: [
       "trigger",
@@ -85,11 +96,26 @@ export const overlayContracts = {
     ...sized,
   },
   tooltip: {
+    compatibleSlotSets: [["root", "trigger", "positioner", "content"]],
     targets: { root: ":scope" },
     slots: ["root", "trigger", "positioner", "content", "arrow", "arrowTip"],
     ...sized,
   },
   tour: {
+    compatibleSlotSets: [
+      [
+        "trigger",
+        "header",
+        "actions",
+        "content",
+        "progress",
+        "closeTrigger",
+        "title",
+        "description",
+        "backTrigger",
+        "nextTrigger",
+      ],
+    ],
     targets: {
       trigger: ".rd-tour-start",
       header: ".rd-tour-head",

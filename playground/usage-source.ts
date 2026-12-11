@@ -21,7 +21,46 @@ export function getImplementationUrl(name: string, framework: Framework): string
   return `https://github.com/destyler/designs/blob/${implementationRevision}/packages/${folder}/src/components/${family}/${family}.${extension}`
 }
 
+function tooltipCompositionSource(framework: Framework): string {
+  const vue = framework === 'Vue'
+  const jsx = framework === 'React' || framework === 'Solid'
+  const items = "const items = [{ id: 'alice', alt: 'Alice' }, { id: 'bob', alt: 'Bob' }, { id: 'carol', alt: 'Carol' }]"
+  const components = "import { Tooltip, AvatarGroup, Dialog, Popover } from '" + packageName + "/" + framework.toLowerCase() + "'"
+  const init = framework === 'React' ? 'const [showOther, setShowOther] = useState(true)' :
+    framework === 'Solid' ? 'const [showOther, setShowOther] = createSignal(true)' :
+    vue ? 'const showOther = ref(true)' : 'let showOther = $state(true)'
+  const hook = framework === 'React' ? "import { useState } from 'react'" :
+    framework === 'Solid' ? "import { createSignal } from 'solid-js'" :
+    vue ? "import { ref } from 'vue'" : ''
+  const toggle = framework === 'React' ? 'onClick={() => setShowOther(!showOther)}' :
+    framework === 'Solid' ? 'onClick={() => setShowOther(!showOther())}' :
+    vue ? '@click="showOther = !showOther"' : 'onclick={() => { showOther = !showOther }}'
+  const tooltip = '<Tooltip trigger="Hover help" text="Pointer help" />'
+  const conditional = framework === 'React' ? '{showOther && ' + tooltip + '}' :
+    framework === 'Solid' ? '{showOther() && ' + tooltip + '}' :
+    vue ? tooltip.replace('<Tooltip ', '<Tooltip v-if="showOther" ') : '{#if showOther}' + tooltip + '{/if}'
+  const layout = jsx ? "style={{display:'grid', gap:'2.5rem'}}" : 'style="display:grid;gap:2.5rem"'
+  const avatars = vue ? '<AvatarGroup :items="items" :max="1" show-overflow-tooltip />' : '<AvatarGroup items={items} max={1} showOverflowTooltip />'
+  const markup = [
+    '<div ' + layout + '>',
+    '  <button type="button" ' + toggle + '>Toggle hover help</button>',
+    '  ' + conditional,
+    '  <Tooltip trigger="Focus help" text="Keyboard help" />',
+    '  ' + avatars,
+    '  <Dialog trigger="Open modal" title="Modal"><Tooltip trigger="Modal help" text="Modal keyboard help" /></Dialog>',
+    '  <Popover trigger="Open popover" title="Popover"><Tooltip trigger="Popover help" text="Popover keyboard help" /></Popover>',
+    '</div>',
+  ].join('\n')
+  const imports = [hook, components, "import 'virtual:destyler.css'"].filter(Boolean).join('\n')
+  const script = [imports, init, items].join('\n')
+  if (jsx) return imports + '\n\nexport default function Example() {\n' +
+    indent(init + '\n' + items, 2) + '\n  return (\n' + indent(markup, 4) + '\n  )\n}\n'
+  return (vue ? '<script setup lang="ts">' : '<script lang="ts">') + '\n' + indent(script, 2) +
+    '\n</script>\n\n' + (vue ? '<template>\n' + indent(markup, 2) + '\n</template>\n' : markup + '\n')
+}
+
 export function getUsageSource(name: string, framework: Framework, demo: Demo): string {
+  if (demo.tooltipComposition) return tooltipCompositionSource(framework)
   const jsx = framework === 'React' || framework === 'Solid'
   const vue = framework === 'Vue'
   const args = { ...demo.args } as Record<string, unknown>
@@ -66,6 +105,7 @@ export function getUsageSource(name: string, framework: Framework, demo: Demo): 
       attributes.push(binding(event, framework === 'Svelte' ? `(next) => ${controlledProp} = next` : setter))
     }
   }
+  if (demo.numberInputVeto) attributes.push(vue ? '@value-change="requestValue"' : binding('onValueChange', 'requestValue'))
   if (demo.action) attributes.push(binding('controller', 'controller'))
   if (jsx) for (const [key, value] of Object.entries(demo.slots ?? {})) attributes.push(binding(key, literal(value)))
 
@@ -104,6 +144,16 @@ ${indent(items.map(item => `<span>${text(item)}</span>`).join('\n'), 2)}
     const expression = `String(${controlledProp}${framework === 'Solid' ? '()' : ''})`
     markup.push(`<output aria-label="Current value">${vue ? `{{ ${expression} }}` : `{${expression}}`}</output>`)
   }
+  if (demo.numberInputVeto) {
+    // Controlled value remains a literal boundary prop; update only request evidence.
+    if (framework === 'React') setup.push("const [requests, setRequests] = useState({ count: 0, last: '' })", 'function requestValue(next: string) { setRequests(previous => ({ count: previous.count + 1, last: next })) }')
+    else if (framework === 'Solid') setup.push("const [requests, setRequests] = createSignal({ count: 0, last: '' })", 'function requestValue(next: string) { setRequests(previous => ({ count: previous.count + 1, last: next })) }')
+    else if (vue) setup.push("const requests = ref({ count: 0, last: '' })", 'function requestValue(next: string) { requests.value = { count: requests.value.count + 1, last: next } }')
+    else setup.push("let requests = $state({ count: 0, last: '' })", 'function requestValue(next: string) { requests = { count: requests.count + 1, last: next } }')
+    const state = framework === 'Solid' ? 'requests()' : 'requests'
+    const expression = `${state}.count ? 'Requests: ' + ${state}.count + '; last: ' + ${state}.last : 'Requests: 0'`
+    markup.push(`<output aria-label="NumberInput requests">${vue ? `{{ ${expression} }}` : `{${expression}}`}</output>`)
+  }
   if (demo.action) {
     setup.push(framework === 'React' ? 'const [controller] = useState(createToastController)' : 'const controller = createToastController()')
     setup.push(`function notify() {\n  controller.show(${indent(literal(demo.action.message), 2).trimStart()})\n}`)
@@ -117,12 +167,12 @@ ${indent(items.map(item => `<span>${text(item)}</span>`).join('\n'), 2)}
   ]
   if (!vue) {
     const library = framework === 'React' ? 'react' : framework === 'Solid' ? 'solid-js' : 'svelte'
-    if (framework === 'React' && (demo.action || controlledProp)) importsCode.unshift(declarations.length
+    if (framework === 'React' && (demo.action || controlledProp || demo.numberInputVeto)) importsCode.unshift(declarations.length
       ? "import { useState, type ComponentProps } from 'react'" : "import { useState } from 'react'")
-    else if (framework === 'Solid' && controlledProp) importsCode.unshift(declarations.length
+    else if (framework === 'Solid' && (controlledProp || demo.numberInputVeto)) importsCode.unshift(declarations.length
       ? "import { createSignal, type ComponentProps } from 'solid-js'" : "import { createSignal } from 'solid-js'")
     else if (declarations.length) importsCode.unshift(`import type { ComponentProps } from '${library}'`)
-  } else if (controlledProp) importsCode.unshift("import { ref } from 'vue'")
+  } else if (controlledProp || demo.numberInputVeto) importsCode.unshift("import { ref } from 'vue'")
   const header = [importsCode.join('\n'), ...declarations].join('\n\n')
   let content = markup.join('\n')
   if (demo.frame) {

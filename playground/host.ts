@@ -33,6 +33,7 @@ class ReadyStory extends HTMLElement {
   #activation = 0
   #mount?: MountedDemo
   #args: DemoArgs = {}
+  #numberInputRequest?: (value: string) => void
   definition?: { name: string; framework: Framework; demo: Demo; initialOnly: readonly string[] }
 
   setArgs(args: DemoArgs) {
@@ -47,7 +48,7 @@ class ReadyStory extends HTMLElement {
       this.connectedCallback()
       return
     }
-    this.#mount?.update(next)
+    this.#mount?.update(this.#numberInputRequest ? { ...next, onValueChange: this.#numberInputRequest } : next)
   }
 
   connectedCallback() {
@@ -72,7 +73,22 @@ class ReadyStory extends HTMLElement {
       if (!this.isConnected || activation !== this.#activation) return
       target.removeAttribute('role')
       target.textContent = ''
-      this.#mount = mountDemo(target, name, { ...demo, args: this.#args })
+      // Consumer-owned veto fixture: observe the actual framework callback,
+      // never infer a request from the controlled input's (unchanged) DOM value.
+      if (demo.numberInputVeto) {
+        const output = document.createElement('output')
+        output.setAttribute('aria-label', 'NumberInput requests')
+        output.dataset.numberInputRequests = '[]'
+        output.value = 'Requests: 0'
+        const requests: { value: string; timestamp: number }[] = []
+        this.#numberInputRequest = value => {
+          requests.push({ value, timestamp: performance.now() })
+          output.dataset.numberInputRequests = JSON.stringify(requests)
+          output.value = `Requests: ${requests.length}; last: ${value}`
+        }
+        this.append(output)
+      }
+      this.#mount = mountDemo(target, name, { ...demo, args: this.#numberInputRequest ? { ...this.#args, onValueChange: this.#numberInputRequest } : this.#args })
       this.dataset.status = 'ready'
     }).catch((error: unknown) => {
       if (!this.isConnected || activation !== this.#activation) return
@@ -88,6 +104,7 @@ class ReadyStory extends HTMLElement {
     ++this.#activation
     const dispose = this.#mount
     this.#mount = undefined
+    this.#numberInputRequest = undefined
     if (dispose) void dispose()
   }
 }

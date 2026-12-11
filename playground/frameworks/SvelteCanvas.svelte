@@ -1,6 +1,7 @@
 <script lang="ts">
   import { createRawSnippet, untrack, type Component } from 'svelte'
   import type { Readable } from 'svelte/store'
+  import TooltipComposition from './TooltipComposition.svelte'
   import * as components from '../../packages/svelte/src'
   import { componentFor, controlledProps, initialControlledValue, type Demo, type DemoArgs } from '../demo-types'
 
@@ -38,6 +39,7 @@
   {/if}
 {/snippet}
 
+{#if demo.tooltipComposition}<TooltipComposition />{:else}
 {#if name === 'Separator'}<p>Workspace details</p>{/if}
 {#if demo.anchors}<div class="rd-demo-anchors">{#each demo.anchors as anchor (anchor.id)}<button type="button" id={anchor.id} class="rd-component rd-button">{anchor.label}</button>{/each}</div>{/if}
 <DemoComponent {...$args} {...controlled} {...slots} {...controller ? { controller } : {}} {...(demo.child || demo.scrollContent) ? { children: content } : {}} />
@@ -46,4 +48,6 @@
 {#if forId}<input id={forId} class="rd-component rd-input" />{/if}
 {#if demo.action}
   <button type="button" class="rd-component rd-button" onclick={() => demo.action && controller?.show(demo.action.message)}>{demo.action.label}</button>
+{/if}
+
 {/if}

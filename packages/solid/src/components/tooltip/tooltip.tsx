@@ -12,7 +12,7 @@ export function Tooltip(props: TooltipProps) {
   onMount(() => { if (root) onCleanup(attachTooltipPolicy(root, setOpen)) })
   const readyRoot = createMemo(() => resolveRootApi(props.rootProps,'rd-component rd-tooltip'))
   createEffect(() => { const callback=props.rootRef;const cleanup=untrack(()=>attachRootRef(callback,root));if(cleanup)onCleanup(cleanup) })
-  return <div ref={root} class={resolveSlotClass(props.slotProps, 'root', readyRoot().className)} {...readyRoot().attributes} {...resolveRecipeApi("tooltip", { size: props.size })}>
+  return <div ref={node => { root = node }} class={resolveSlotClass(props.slotProps, 'root', readyRoot().className)} {...readyRoot().attributes} {...resolveRecipeApi("tooltip", { size: props.size })}>
     <Primitive.Root open={open()} interactive closeOnEscape={false} closeOnClick={false} closeOnPointerDown={false} closeOnScroll={false}
       lazyMount={false} unmountOnExit={false} positioning={tooltipPositioning}>
       <Primitive.Trigger type="button" class={resolveSlotClass(props.slotProps, 'trigger', 'rd-button')}>{copy().trigger}</Primitive.Trigger>

@@ -12,6 +12,17 @@ export const formContracts = {
     defaults,
   },
   "color-picker": {
+    compatibleSlotSets: [
+      [
+        "root",
+        "control",
+        "valueSwatch",
+        "swatchGroup",
+        "swatchTrigger",
+        "label",
+        "input",
+      ],
+    ],
     slots: [
       "root",
       "control",

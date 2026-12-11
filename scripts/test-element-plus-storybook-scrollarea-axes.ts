@@ -8,7 +8,7 @@
 import assert from "node:assert/strict"
 import { mkdir, readFile, writeFile } from "node:fs/promises"
 import { extname, resolve, sep } from "node:path"
-import { chromium, type Page, type Locator } from "playwright"
+import { chromium, firefox, webkit, type Page, type Locator } from "playwright"
 
 const built = resolve(
   process.env.SCROLLAREA_CORE_FIXTURE_DIR ??
@@ -16,7 +16,19 @@ const built = resolve(
     "artifacts/storybook",
 )
 const fixture = Boolean(process.env.SCROLLAREA_CORE_FIXTURE_DIR)
-const output = resolve("artifacts/element-plus-storybook-scrollarea-axes")
+const engines = { chromium, firefox, webkit }
+const requestedBrowser =
+  process.argv.find((arg) => arg.startsWith("--browser="))?.slice(10) ??
+  "chromium"
+assert.ok(
+  Object.hasOwn(engines, requestedBrowser),
+  `Unknown browser ${requestedBrowser}`,
+)
+const browserName = requestedBrowser as keyof typeof engines
+const output = resolve(
+  "artifacts/element-plus-storybook-scrollarea-axes",
+  browserName,
+)
 await mkdir(output, { recursive: true })
 const origin = "http://scrollarea-axes.test"
 const filter = (name: string, values: readonly string[]) =>
@@ -35,11 +47,14 @@ const near = (actual: number, expected: number, tolerance = 1) =>
     Math.abs(actual - expected) <= tolerance,
     `Expected ${actual} near ${expected} ±${tolerance}`,
   )
-const browser = await chromium.launch({
-  executablePath: process.env.CHROMIUM_PATH || undefined,
+const browser = await engines[browserName].launch({
+  executablePath: process.env[browserName.toUpperCase() + "_PATH"] || undefined,
 })
+const browserVersion = browser.version()
 const results: unknown[] = []
 const gaps: string[] = []
+const failures: string[] = []
+const touchResults: unknown[] = []
 const route = async (page: Page) => {
   await page.route(origin + "/**", async (route) => {
     const path = resolve(built, "." + new URL(route.request().url()).pathname)
@@ -105,9 +120,11 @@ try {
     for (const theme of themes)
       for (const width of widths) {
         const key = `${framework}-${theme}-${width}`
-        console.log("Checking", key)
+        console.log("Checking", browserName, key)
         const page = await browser.newPage({
           viewport: { width, height: 800 },
+          hasTouch: false,
+          isMobile: false,
           reducedMotion: "no-preference",
         })
         const errors: string[] = []
@@ -355,19 +372,46 @@ try {
             )
           }
           assert.deepEqual(errors, [])
+        } catch (error) {
+          const message = `${key}: ${String(error)}`
+          failures.push(message)
+          console.error("FAIL", browserName, message)
+          await page
+            .screenshot({ path: resolve(output, key + ".png") })
+            .catch(() => {})
         } finally {
           await page.close()
         }
       }
-  // Touch remains visible and independent of hover.
+  // This is a separate capability/visibility probe, NOT a touch-drag test.
+  // Unsupported emulation (notably Firefox) must be explicit in the evidence;
+  // all engines still exercise both axes with trusted desktop mouse events,
+  // including the 360 CSS px narrow viewport.
   for (const framework of frameworks) {
     if (fixture) break
-    const page = await browser.newPage({
-      viewport: { width: 360, height: 800 },
-      hasTouch: true,
-      isMobile: true,
-    })
+    let page: Page | undefined
+    let emulation: "mobile" | "touch-only" = "mobile"
+    const capabilityNotes: string[] = []
     try {
+      try {
+        page = await browser.newPage({
+          viewport: { width: 360, height: 800 },
+          hasTouch: true,
+          isMobile: true,
+        })
+      } catch (error) {
+        if (
+          browserName !== "firefox" ||
+          !/isMobile.*(not supported|unsupported)/i.test(String(error))
+        )
+          throw error
+        capabilityNotes.push(String(error))
+        emulation = "touch-only"
+        page = await browser.newPage({
+          viewport: { width: 360, height: 800 },
+          hasTouch: true,
+        })
+      }
       await route(page)
       await page.goto(
         origin +
@@ -375,26 +419,147 @@ try {
       )
       const root = page.locator('[data-scope="scroll-area"][data-part="root"]')
       await root.locator("[data-part=corner]").waitFor()
-      for (const axis of ["vertical", "horizontal"] as const) {
-        const bar = await inspect(root, axis)
-        assert.equal(bar.opacity, "1")
-        assert.equal(bar.pointer, "auto")
+      const media = await page.evaluate(() => ({
+        innerWidth: window.innerWidth,
+        innerHeight: window.innerHeight,
+        hoverNone: matchMedia("(hover: none)").matches,
+        hover: matchMedia("(hover: hover)").matches,
+        coarse: matchMedia("(pointer: coarse)").matches,
+        maxTouchPoints: navigator.maxTouchPoints,
+      }))
+      const bars = await Promise.all(
+        (["vertical", "horizontal"] as const).map(async (axis) => ({
+          axis,
+          ...(await inspect(root, axis)),
+        })),
+      )
+      await page.evaluate(() => {
+        document.addEventListener(
+          "pointerdown",
+          (event) => {
+            Reflect.set(window, "scrollAreaTouch", {
+              trusted: event.isTrusted,
+              pointerType: event.pointerType,
+            })
+          },
+          { capture: true, once: true },
+        )
+      })
+      const point = await root.locator("[data-part=viewport]").boundingBox()
+      assert.ok(point)
+      let touch: { trusted: boolean; pointerType: string } | null = null
+      try {
+        await page.touchscreen.tap(
+          point.x + point.width / 2,
+          point.y + point.height / 2,
+        )
+        touch = await page.evaluate(
+          () => Reflect.get(window, "scrollAreaTouch") ?? null,
+        )
+      } catch (error) {
+        // Only explicit browser capability errors are allowed as limitations.
+        // Unexpected event/product errors remain a failing test.
+        if (
+          browserName !== "firefox" ||
+          !/touch.*(not supported|unsupported|not enabled)/i.test(String(error))
+        )
+          throw error
+        capabilityNotes.push(String(error))
       }
+      // The recipe responds to CSS hover media, not navigator.maxTouchPoints.
+      // Linux WebKit/Firefox can deliver a trusted touch event and coarse,
+      // no-hover media while reporting maxTouchPoints=0. Record that fidelity
+      // limitation separately, and still assert every relevant bar property.
+      const touchMedia = media.hoverNone && !media.hover && media.coarse
+      const trustedTouch =
+        touch?.trusted === true && touch.pointerType === "touch"
+      if (!touchMedia)
+        capabilityNotes.push(
+          "Context does not expose equivalent no-hover/coarse-pointer touch media",
+        )
+      if (!trustedTouch)
+        capabilityNotes.push("No trusted touch pointerdown observed")
+      if (media.maxTouchPoints === 0)
+        capabilityNotes.push(
+          "Emulator reports maxTouchPoints=0; not equivalent to physical touch hardware",
+        )
+      if (touchMedia) {
+        for (const bar of bars) {
+          assert.equal(bar.opacity, "1")
+          assert.equal(bar.pointer, "auto")
+        }
+      }
+      if (browserName !== "firefox") {
+        assert.ok(
+          touchMedia,
+          `Expected no-hover touch media for ${browserName}`,
+        )
+        assert.ok(trustedTouch, `Expected trusted touch tap for ${browserName}`)
+      }
+      const status =
+        touchMedia && trustedTouch
+          ? capabilityNotes.length
+            ? "passed-with-capability-note"
+            : "passed"
+          : "capability-gap"
+      touchResults.push({
+        framework,
+        emulation,
+        media,
+        touch,
+        bars,
+        touchMedia,
+        trustedTouch,
+        status,
+        capabilityNotes,
+      })
+      if (touchMedia && trustedTouch)
+        console.log(
+          "PASS",
+          browserName,
+          framework,
+          "touch capability/visibility",
+          capabilityNotes.join("; "),
+        )
+      else
+        console.warn(
+          "CAPABILITY-GAP",
+          browserName,
+          framework,
+          capabilityNotes.join("; "),
+        )
+    } catch (error) {
+      const message = `${framework} touch probe: ${String(error)}`
+      failures.push(message)
+      touchResults.push({
+        framework,
+        emulation,
+        status: "failed",
+        capabilityNotes,
+        error: message,
+      })
+      console.error("FAIL", browserName, message)
+      await page
+        ?.screenshot({ path: resolve(output, framework + "-touch.png") })
+        .catch(() => {})
     } finally {
-      await page.close()
+      await page?.close()
     }
   }
-  await writeFile(
-    resolve(output, "results.json"),
-    JSON.stringify({ results, gaps }, null, 2),
-  )
   console.log(
     "ScrollArea axis groups:",
+    browserName,
     results.length,
     "Known dependency gaps:",
     gaps.length,
   )
   for (const gap of gaps) console.log(gap)
+  assert.deepEqual(failures, [])
+  assert.equal(
+    results.length,
+    frameworks.length * themes.length * widths.length * 3,
+  )
+  if (!fixture) assert.equal(touchResults.length, frameworks.length)
   if (strictEndpoints)
     assert.ok(
       !gaps.some((gap) => gap.includes("measured travel")),
@@ -407,4 +572,19 @@ try {
     )
 } finally {
   await browser.close()
+  await writeFile(
+    resolve(output, "results.json"),
+    JSON.stringify(
+      {
+        browser: browserName,
+        browserVersion,
+        results,
+        gaps,
+        failures,
+        touchResults,
+      },
+      null,
+      2,
+    ),
+  )
 }

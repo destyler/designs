@@ -111,10 +111,30 @@ node scripts/test-element-plus-storybook-form-edges.ts
 node scripts/test-element-plus-storybook-pagination-sizes.ts
 node scripts/test-element-plus-storybook-collection-densities.ts
 node scripts/test-element-plus-storybook-overlay-edges.ts
+node scripts/test-element-plus-storybook-progress-reference.ts
+node scripts/test-storybook-select-empty.ts
+node scripts/test-element-plus-combobox-exit.ts
+node scripts/test-element-plus-floating-panel-geometry.ts --route
+node scripts/test-ready-tour-anchored-browser.ts
+node scripts/test-storybook-calendar-navigation.ts
+node scripts/test-element-plus-storybook-pager-tree-reference.ts
+node scripts/test-element-plus-menu-behavior.ts
+node scripts/test-ready-toast-intrinsic-browser.ts
+node scripts/test-storybook-combobox-focus.ts
+node scripts/test-element-plus-avatar-otp-behavior.ts
+node scripts/test-storybook-number-input-spin.ts
+node scripts/test-element-plus-storybook-scrollarea-axes.ts --require-endpoints --require-overflow-refresh
+node scripts/test-storybook-tooltip-composition.ts
 node scripts/test-element-plus-storybook-scenarios.ts
 node scripts/test-storybook-cross-browser.ts --browser=chromium
 node scripts/test-storybook-cross-browser.ts --browser=firefox
 node scripts/test-storybook-cross-browser.ts --browser=webkit
+node scripts/test-storybook-number-input-spin.ts --browser=firefox
+node scripts/test-storybook-number-input-spin.ts --browser=webkit
+node scripts/test-element-plus-storybook-scrollarea-axes.ts --browser=firefox --require-endpoints --require-overflow-refresh
+node scripts/test-element-plus-storybook-scrollarea-axes.ts --browser=webkit --require-endpoints --require-overflow-refresh
+node scripts/test-storybook-tooltip-composition.ts --browser=firefox
+node scripts/test-storybook-tooltip-composition.ts --browser=webkit
 ```
 
 The browser matrix uses the pinned Playwright browser engines (Chromium 156,
@@ -143,9 +163,14 @@ comparison, behavioral gaps and acceptance requirements.
   the upstream default form-label typography.
 - Pagination: Ready offers labeled previous / next controls, distinct from the
   official icon-only variant. On narrow containers, control widths shrink
-  without changing their semantic height or wrapping navigation onto a second row.
+  without changing their semantic height. The strict responsive matrix verifies
+  a single row at 320px and above; at 240px the navigation wraps without
+  document overflow rather than clipping controls.
 - Tour: Ready accepts optional selector/resolver targets and preferred placement; a missing target at launch falls back to centered text. The highlighted target remains interactive in anchored steps. The existing no-target native dialog remains supported; step progress also retains accessible text. A target that disappears during a run is dismissed by the Kit not-found lifecycle. Anchored overlays stay within recipe scope, so transformed or clipping ancestor containers are not yet an official parity guarantee.
-- Toast uses the official fully visible notification spacing at regular viewport heights, with a compact fallback on short viewports.
+- Toast uses the official spacing when the intrinsic notification stack fits.
+  If the stack exceeds the available viewport height, Ready retains all cards
+  and close controls in a scrollable region (an intentional accessibility
+  extension). Shadcn retains its separate compact fallback.
 - FileUpload uses a CSS opt-in exit duration; the native file selection changes
   immediately, while an inert visual row completes the official 500ms leave motion.
   Unstyled and Shadcn consumers keep synchronous removal.

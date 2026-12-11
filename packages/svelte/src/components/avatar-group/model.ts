@@ -1,3 +1,4 @@
+import { registerTooltipEscape } from "../../utils/tooltip-escape.js"
 import { validateAccessibleText } from "../../utils/accessible-text.js"
 import type { AvatarGroupProps } from "./types.js"
 
@@ -61,6 +62,7 @@ export function attachAvatarOverflowPolicy(
   function set(next: boolean) {
     if (showing === next) return
     showing = next
+    if (next) escape.opened()
     update(next)
   }
   function reconcile() {
@@ -127,18 +129,12 @@ export function attachAvatarOverflowPolicy(
     )
       dismiss()
   }
-  const escape = (event: KeyboardEvent) => {
-    if (
-      !showing ||
-      event.key !== "Escape" ||
-      event.isComposing ||
-      event.defaultPrevented
-    )
-      return
-    event.preventDefault()
-    event.stopPropagation()
-    dismiss()
-  }
+  const escape = registerTooltipEscape(trigger, {
+    visible: () => showing,
+    focused: () => focused,
+    active: () => focused || overTrigger || overContent || tapped,
+    dismiss,
+  })
   trigger.addEventListener("pointerenter", enterTrigger)
   trigger.addEventListener("pointerleave", leaveTrigger)
   trigger.addEventListener("pointercancel", leaveTrigger)
@@ -149,7 +145,6 @@ export function attachAvatarOverflowPolicy(
   content.addEventListener("pointerenter", enterContent)
   content.addEventListener("pointerleave", leaveContent)
   content.addEventListener("pointercancel", leaveContent)
-  doc.addEventListener("keydown", escape, true)
   doc.addEventListener("pointerdown", outside, true)
   return () => {
     cancel()
@@ -163,7 +158,7 @@ export function attachAvatarOverflowPolicy(
     content.removeEventListener("pointerenter", enterContent)
     content.removeEventListener("pointerleave", leaveContent)
     content.removeEventListener("pointercancel", leaveContent)
-    doc.removeEventListener("keydown", escape, true)
+    escape.dispose()
     doc.removeEventListener("pointerdown", outside, true)
   }
 }

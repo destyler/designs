@@ -63,6 +63,25 @@ try {
  const elementPlugin=destyler(elementConfig)
  assert.equal(await elementPlugin.load(elementPlugin.resolveId('virtual:destyler.css')),elementCss)
  assert.throws(()=>import.meta.resolve('@destyler-ui/preset-element-plus/styles.css'),{code:'ERR_PACKAGE_PATH_NOT_EXPORTED'})
+ // A previously valid full anatomy must inherit the current visual preset.
+ for (const preset of [presetShadcn(),presetElementPlus()]) {
+   const oldSlots=['root','track','range','label']
+   const base={track:{outline:'2px solid red'}}
+   const components={progress:{valueText:{opacity:'0.75'}}}
+   const migration={presets:[preset],theme:{slotRecipes:{progress:{slots:oldSlots,base}}},components}
+   const partial={presets:[preset],theme:{slotRecipes:{progress:{base}}},components}
+   const system=createSystem(migration)
+   const generated=system.generateCSS()
+   assert.equal(generated,createSystem(partial).generateCSS())
+   assert.match(generated,/outline:2px solid red;/)
+   assert.match(generated,/opacity:0.75;/)
+   assert.ok(system.getAutocomplete().recipes.progress.slots.includes('valueText'))
+   const integration=destyler(migration)
+   assert.equal(await integration.load(integration.resolveId('virtual:destyler.css')),generated)
+   for (const invalid of [['root','track'],['root','track','label','typo'],['root','track','label','root'],[]]) {
+     assert.throws(()=>createSystem({presets:[preset],theme:{slotRecipes:{progress:{slots:invalid}}}}))
+   }
+ }
  const config={presets:[presetShadcn()],theme:{tokens:{colors:{brand:{500:"#abcd12"}}}}}
  const css=createSystem(config).generateCSS()
  assert.throws(()=>import.meta.resolve('@destyler-ui/preset-shadcn/styles.css'),{code:'ERR_PACKAGE_PATH_NOT_EXPORTED'})
@@ -92,6 +111,7 @@ try {
  const custom=typed.token('colors.brand.500')
  const ref:TokenReference='{colors.brand.500}'
  const style:RecipeStyle<'select'>={trigger:{bg:'brand.500'}}
+ const progressStyle:RecipeStyle<'progress'>={valueText:{opacity:'0.75'}}
  // @ts-expect-error invalid token
  typed.token('colors.nonexistent')
  const recipe=defineSlotRecipe({slots:['root'],variants:{size:{sm:{root:{height:'10px'}},lg:{root:{height:'30px'}}}}})

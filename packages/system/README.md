@@ -194,6 +194,37 @@ arrays replace rather than concatenate; plugin/preset names must be unique.
 Invalid anatomy, token cycles, unresolved references, unknown conditions and
 invalid variant metadata fail instead of emitting incomplete recipes.
 
+### Upgrading custom recipes after additive slot changes
+
+Prefer a partial recipe patch for styles you own, omitting `slots`:
+
+```ts
+export default defineConfig({
+  presets: [presetShadcn()],
+  theme: {
+    slotRecipes: {
+      progress: { base: { track: { borderRadius: '6px' } } },
+    },
+  },
+})
+```
+
+This also works with `presetElementPlus()`. The `Progress` recipe now has
+a `valueText` slot; previous complete declarations of its four old slots
+(and the equivalent prior complete declarations of Slider, Tabs, Calendar,
+AvatarGroup, Popover, Tooltip, Tour and ColorPicker) are recognized only
+when extending an installed complete current component recipe. The compiler
+keeps the current inherited slots and their styles, and applies the custom patch.
+IntelliSense and generated types expose the current complete anatomy.
+
+The exception is explicit, not a general union of slot arrays: contract owners
+can name previously valid complete anatomies in `compatibleSlotSets`.
+Arbitrary incomplete slot lists, duplicates, unknown slots and an incomplete
+new recipe with a registered contract still fail. Custom standalone recipes
+without a contract retain ordinary array replacement semantics. If you define
+a new complete Ready recipe rather than extending one, declare the current
+slots and required variants from the adapter contract.
+
 Theme tokens use `{colors.primary}` references; semantic modes override
 semantic values in `data-rd-theme` scopes. Nested explicit default resets
 inherited mode values. Utility aliases map token categories onto CSS
@@ -204,7 +235,7 @@ layers. Resets are opt-in. Do not use a deliberate important override of
 behavior-critical styles.
 
 Recipes have base, variants, defaultVariants and compoundVariants.
-The shadcn preset registers the anatomy and variant contracts for all 45
+The shadcn preset registers the anatomy and variant contracts for all 46
 Destyler UI families. The generic System accepts unrelated recipe names and
 slot anatomies when no adapter contract has been registered. Most controls
 offer finite size tokens; native geometry props (for example numeric QRCode

@@ -7,7 +7,18 @@ import {
   definePreset,
 } from "../packages/system/dist/index.js"
 import shadcn, { presetShadcn } from "../packages/presets/shadcn/dist/index.js"
-import { readFileSync, readdirSync } from "node:fs"
+import presetElementPlus from "../packages/presets/element-plus/dist/index.js"
+import {
+  readFileSync,
+  readdirSync,
+  mkdtempSync,
+  writeFileSync,
+  rmSync,
+} from "node:fs"
+import { join } from "node:path"
+import { tmpdir } from "node:os"
+import UnoCSS from "../packages/plugins/unocss/dist/index.js"
+import Tailwind from "../packages/plugins/tailwind/dist/index.js"
 import { build } from "esbuild"
 import { fileURLToPath } from "node:url"
 
@@ -159,6 +170,298 @@ test("styles, composition, conditions, utility transforms and typegen", () => {
     /"select": \{ "size"\?: "lg" \| "md" \| "sm"/,
   )
 })
+// Exact full recipe anatomies on main before the additive changes in PR #12.
+const priorSlotSets = {
+  progress: ["root", "track", "range", "label"],
+  slider: [
+    "root",
+    "label",
+    "controlWrap",
+    "control",
+    "track",
+    "range",
+    "thumb",
+  ],
+  tabs: ["root", "list", "trigger", "content"],
+  calendar: [
+    "root",
+    "view",
+    "prevTrigger",
+    "nextTrigger",
+    "table",
+    "tableHead",
+    "tableRow",
+    "tableHeader",
+    "tableBody",
+    "tableCell",
+    "tableCellTrigger",
+    "header",
+    "month",
+  ],
+  "avatar-group": ["root", "count"],
+  popover: [
+    "trigger",
+    "positioner",
+    "content",
+    "title",
+    "description",
+    "closeTrigger",
+    "body",
+  ],
+  tooltip: ["root", "trigger", "positioner", "content"],
+  tour: [
+    "trigger",
+    "header",
+    "actions",
+    "content",
+    "progress",
+    "closeTrigger",
+    "title",
+    "description",
+    "backTrigger",
+    "nextTrigger",
+  ],
+  "color-picker": [
+    "root",
+    "control",
+    "valueSwatch",
+    "swatchGroup",
+    "swatchTrigger",
+    "label",
+    "input",
+  ],
+} as const
+
+test("complete prior anatomies inherit all additive slots of installed presets", () => {
+  for (const factory of [presetShadcn, presetElementPlus]) {
+    for (const [name, prior] of Object.entries(priorSlotSets)) {
+      const preset = factory()
+      const canonical =
+        readyRecipeContracts[name as keyof typeof readyRecipeContracts].slots
+      const added = canonical.filter(
+        (slot) => !(prior as readonly string[]).includes(slot),
+      )
+      assert.ok(added.length > 0, name)
+      const base = { [prior[0]]: { outline: "2px solid red" } }
+      // Existing presets keep their styles on new slots; the current API can
+      // still style those slots directly, even with the old complete declaration.
+      const components = { [name]: { [added[0]]: { opacity: "0.75" } } }
+      const before = JSON.stringify(preset)
+      const explicit = createSystem({
+        presets: [preset],
+        theme: {
+          slotRecipes: { [name]: { slots: [...prior].reverse(), base } },
+        },
+        components,
+      })
+      const partial = createSystem({
+        presets: [preset],
+        theme: { slotRecipes: { [name]: { base } } },
+        components,
+      })
+      const full = createSystem({
+        presets: [preset],
+        theme: { slotRecipes: { [name]: { slots: canonical, base } } },
+        components,
+      })
+      assert.deepEqual(
+        explicit.getAutocomplete(),
+        partial.getAutocomplete(),
+        name,
+      )
+      assert.deepEqual(
+        explicit.getAutocomplete().recipes[name].slots,
+        [...canonical].sort(),
+      )
+      assert.equal(explicit.generateTypes(), partial.generateTypes(), name)
+      assert.equal(
+        explicit.generateCSS({ components: [name] }),
+        partial.generateCSS({ components: [name] }),
+        name,
+      )
+      assert.equal(
+        explicit.generateCSS({ components: [name] }),
+        full.generateCSS({ components: [name] }),
+        name,
+      )
+      assert.match(
+        explicit.generateCSS({ components: [name] }),
+        /outline:2px solid red;/,
+      )
+      assert.match(
+        explicit.generateCSS({ components: [name] }),
+        /opacity:0.75;/,
+      )
+      assert.equal(JSON.stringify(preset), before)
+    }
+  }
+})
+
+test("inherited new slots also accept both native atomic CSS engines", async () => {
+  const root = mkdtempSync(join(tmpdir(), "destyler-compatible-slots-"))
+  try {
+    writeFileSync(
+      join(root, "tailwind.css"),
+      "@utility legacy-progress { opacity: 0.73; }",
+    )
+    const engines = [
+      () => UnoCSS({ rules: [["legacy-progress", { opacity: "0.73" }]] }),
+      () => Tailwind("./tailwind.css"),
+    ]
+    for (const preset of [presetShadcn, presetElementPlus]) {
+      for (const engine of engines) {
+        const config = {
+          presets: [preset()],
+          plugins: [engine()],
+          theme: {
+            slotRecipes: { progress: { slots: priorSlotSets.progress } },
+          },
+          components: { progress: { valueText: "legacy-progress" } },
+        }
+        const system = createSystem(config)
+        const css = await system.generateCSSAsync(
+          { components: ["progress"] },
+          { root, addWatchFile: () => {} },
+        )
+        assert.match(css, /\.rd-progress-value\s*\{\s*opacity:\s*0\.73;/)
+        assert.doesNotMatch(css, /@apply\b/)
+      }
+    }
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+})
+
+test("legacy slot inheritance respects nested preset, plugin and project precedence", () => {
+  const patch = (width: string) => ({
+    theme: {
+      slotRecipes: {
+        progress: {
+          slots: priorSlotSets.progress,
+          base: { track: { outlineWidth: width } },
+        },
+      },
+    },
+  })
+  const nested = definePreset({
+    name: "brand",
+    presets: [presetShadcn()],
+    ...patch("1px"),
+  })
+  const config = {
+    presets: [nested],
+    plugins: [{ name: "brand-defaults", config: () => patch("2px") }],
+    ...patch("3px"),
+  }
+  const system = createSystem(config)
+  const css = system.generateCSS({ components: ["progress"] })
+  assert.match(css, /outline-width:3px;/)
+  assert.match(css, /\.rd-progress-value\{display:none;/)
+  assert.deepEqual(
+    system.getAutocomplete().recipes.progress.slots,
+    [...readyRecipeContracts.progress.slots].sort(),
+  )
+})
+
+test("only declared complete prior slot sets inherit an installed anatomy", () => {
+  for (const factory of [presetShadcn, presetElementPlus]) {
+    const project = (slots: readonly string[]) =>
+      createSystem({
+        presets: [factory()],
+        theme: { slotRecipes: { progress: { slots } } },
+      })
+    assert.throws(
+      () => project(["root", "track"]),
+      /Recipe anatomy mismatch: progress/,
+    )
+    assert.throws(
+      () => project(["root", "track", "label", "typo"]),
+      /Recipe anatomy mismatch: progress/,
+    )
+    assert.throws(
+      () => project(["root", "track", "label", "root"]),
+      /Invalid slots: progress/,
+    )
+    assert.throws(() => project([]), /Invalid slots: progress/)
+    assert.throws(
+      () =>
+        createSystem({
+          presets: [factory()],
+          theme: {
+            slotRecipes: {
+              progress: {
+                slots: priorSlotSets.progress,
+                base: { typo: { color: "red" } },
+              },
+            },
+          },
+        }),
+      /Unknown slot progress.typo/,
+    )
+    assert.throws(
+      () =>
+        createSystem({
+          presets: [factory()],
+          theme: {
+            slotRecipes: {
+              progress: {
+                slots: priorSlotSets.progress,
+                variants: { size: { xl: {} } },
+              },
+            },
+          },
+        }),
+      /Adapter recipe variant contract mismatch: progress.size/,
+    )
+  }
+  // A complete prior declaration cannot stand in for a fresh registered
+  // recipe that never inherited the styles and metadata of its current slots.
+  assert.throws(
+    () =>
+      createSystem({
+        recipeContracts: { progress: readyRecipeContracts.progress },
+        theme: { slotRecipes: { progress: { slots: priorSlotSets.progress } } },
+      }),
+    /Recipe anatomy mismatch: progress/,
+  )
+  // An iterable string is not a valid complete slot array and must not
+  // qualify as inherited anatomy for the explicit migration exception.
+  assert.throws(
+    () =>
+      createSystem({
+        presets: [
+          definePreset({
+            name: "custom-malformed",
+            recipeContracts: {
+              custom: {
+                slots: ["a", "b"],
+                compatibleSlotSets: [["a"]],
+                variants: {},
+                defaults: {},
+              },
+            },
+            theme: {
+              slotRecipes: { custom: { slots: "ab" as unknown as string[] } },
+            },
+          }),
+        ],
+        theme: { slotRecipes: { custom: { slots: ["a"] } } },
+      }),
+    /Recipe anatomy mismatch: custom/,
+  )
+  // An unrelated generic recipe still replaces its slot array as before.
+  const generic = createSystem({
+    presets: [
+      definePreset({
+        name: "custom",
+        theme: { slotRecipes: { progress: { slots: ["root", "track"] } } },
+      }),
+    ],
+    theme: { slotRecipes: { progress: { slots: ["root"] } } },
+  })
+  assert.deepEqual(generic.getAutocomplete().recipes.progress.slots, ["root"])
+})
+
 test("invalid config fails instead of shipping missing CSS or runtime-mismatched variants", () => {
   const invalids = [
     { theme: { tokens: { foo: "{missing.x}" } } },

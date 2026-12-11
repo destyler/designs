@@ -3,6 +3,23 @@ const defaults = { size: "md" } as const
 
 export const collectionContracts = {
   calendar: {
+    compatibleSlotSets: [
+      [
+        "root",
+        "view",
+        "prevTrigger",
+        "nextTrigger",
+        "table",
+        "tableHead",
+        "tableRow",
+        "tableHeader",
+        "tableBody",
+        "tableCell",
+        "tableCellTrigger",
+        "header",
+        "month",
+      ],
+    ],
     targets: {
       root: ":scope",
       header: ".rd-calendar-header",
@@ -88,6 +105,7 @@ export const collectionContracts = {
     defaults,
   },
   tabs: {
+    compatibleSlotSets: [["root", "list", "trigger", "content"]],
     targets: {},
     slots: ["root", "list", "trigger", "content", "indicator"],
     variants: size,

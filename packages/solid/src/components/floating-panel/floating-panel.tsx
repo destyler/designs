@@ -25,7 +25,7 @@ export function FloatingPanel(props: FloatingPanelProps & { children?: JSX.Eleme
 
   const readyRoot = createMemo(() => resolveRootApi(props.rootProps,'rd-component rd-floating-panel'))
   createEffect(() => { const callback=props.rootRef;const cleanup=untrack(()=>attachRootRef(callback,root));if(cleanup)onCleanup(cleanup) })
-  return <div class={readyRoot().className} {...readyRoot().attributes} {...resolveRecipeApi("floating-panel", { size: props.size })} ref={root}>
+  return <div class={readyRoot().className} {...readyRoot().attributes} {...resolveRecipeApi("floating-panel", { size: props.size })} ref={node => { root = node }}>
     <Primitive.Root {...geometry()} ids={ids} open={expanded()} closeOnEscape allowOverflow={false} resizable={false}
       onPositionChange={layout.position} onSizeChange={layout.size}
       onOpenChange={({ open: next }) => { if (props.open === undefined) setLocalOpen(next); props.onOpenChange?.(next) }}>

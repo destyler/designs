@@ -132,3 +132,34 @@ component.
 - These are sampled observations at the baseline, not a declaration that
   unlisted components or all possible states have been certified. Exact fixes
   require real browser regression tests and separate production CI evidence.
+
+## Composition and custom-recipe migration
+
+- Tooltip and AvatarGroup use explicit Escape ownership: when several tooltip
+  surfaces are visible, the keyboard-focused trigger wins, then active
+  pointer/tap sources, then recently opened surfaces. A tooltip outside the
+  topmost native dismissable layer must not consume that layer's Escape.
+  Within the active layer, a tooltip dismisses before its containing Dialog or
+  Popover. This is an intentional accessible interaction policy; the pinned
+  Element Plus 2.14.9 hover/focus tooltip does not promise the same Escape
+  behavior. The composition Storybook uses actual Ready components and both
+  presets so the behavior is not a visual-preset rule.
+- The System recognizes the previous complete anatomy of the nine changed
+  Ready recipes only when extending a complete current recipe. Current
+  slots and inherited styles remain intact. Arbitrary incomplete, duplicate
+  and unknown slots still fail. Prefer a partial override without `slots`;
+  see the System README for migration boundaries.
+- NumberInput's controlled-boundary examples record native change requests
+  and preserve the value supplied by the consumer. The test checks both
+  max/decrement and min/increment, repeat cadence and release rather than
+  inferring valid requests from an unchanged input. NumberInput and ScrollArea
+  now run the strict desktop suites on all three pinned browser engines.
+  Touch emulation capability and visibility are reported separately; a trusted
+  tap does not establish physical-device touch-drag parity.
+- Packed Solid JSX previously retained shorthand refs but lost guarded mount
+  policies during bundling. Tooltip, AvatarGroup overflow, Clipboard and
+  FloatingPanel now assign the DOM ref explicitly. The named UI consumer
+  browser gate exercises the actual packed exports (including an AvatarGroup
+  subpath), verifies composed Escape, clipboard write, narrow-window panel
+  sizing and native focus restoration under both presets. Source-only
+  Storybook tests cannot establish this package boundary on their own.

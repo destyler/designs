@@ -101,7 +101,7 @@ const variants: Partial<Record<Family, Record<string, Record<string, unknown>>>>
   FileUpload: { SingleFile: { maxFiles: 1 }, Disabled: { disabled: true } },
   FloatingPanel: { Open: { defaultOpen: true } },
   Menu: { Hover: { triggerMode: 'hover' }, LongContent: { trigger: longIdentifier, items: [{ label: longIdentifier, value: 'rename' }, { label: 'Duplicate document', value: 'duplicate' }] } },
-  NumberInput: { Decimal: { min: 0, max: 10, step: 0.5, defaultValue: '2.5' }, LongPress: { spinDelay: 600, spinInterval: 100, stopSpinOnPointerLeave: false, max: 100 }, LongPressControlledVeto: { spinDelay: 600, spinInterval: 100, stopSpinOnPointerLeave: false, value: '10' }, SingleStep: { spinOnPress: false }, ReadOnly: { readOnly: true }, Invalid: { error: 'Choose a valid quantity.' }, Disabled: { disabled: true } },
+  NumberInput: { Decimal: { min: 0, max: 10, step: 0.5, defaultValue: '2.5' }, LongPress: { spinDelay: 600, spinInterval: 100, stopSpinOnPointerLeave: false, max: 100 }, LongPressControlledVeto: { spinDelay: 600, spinInterval: 100, stopSpinOnPointerLeave: false, value: '10' }, LongPressControlledVetoMin: { spinDelay: 600, spinInterval: 100, stopSpinOnPointerLeave: false, value: '1' }, SingleStep: { spinOnPress: false }, ReadOnly: { readOnly: true }, Invalid: { error: 'Choose a valid quantity.' }, Disabled: { disabled: true } },
   OTPInput: { Masked: { mask: true }, Disabled: { disabled: true }, FirstEmpty: { entryMode: 'first-empty', defaultValue: ['1','','3'] }, FirstEmptyControlled: { entryMode: 'first-empty', value: ['1','','3'] }, PositionalGap: { defaultValue: ['1','','3'] } },
   NavigationMenu: { ActiveSelection: { defaultActiveId: 'overview' }, ActiveControlled: { activeId: 'overview' }, Hover: { triggerMode: 'hover', defaultActiveId: 'overview', items: [
     { id: 'overview', label: 'Overview', href: '#overview', current: true },
@@ -144,12 +144,16 @@ export function scenariosFor(family: Family): Scenario[] {
     if (family === 'Progress' && typeof overrides.min === 'number' && typeof overrides.max === 'number')
       scenarioControls.value = number('Current progress in configured range', overrides.min, overrides.max)
     result.push({
-      name, demo: { ...base, args: { ...args, ...overrides } }, argTypes: scenarioControls,
+      name, demo: { ...base, args: { ...args, ...overrides }, ...(family === 'NumberInput' && name.startsWith('LongPressControlledVeto') ? { numberInputVeto: true } : {}) }, argTypes: scenarioControls,
       description: family === 'NumberInput' && name.startsWith('LongPress')
-        ? 'Opt in to the Element Plus repeat cadence through public props: press changes immediately, first repeat after 700 ms, then every 100 ms; leaving the trigger does not stop the original pointer. This behavior is independent of the visual preset.'
+        ? 'Opt in to the Element Plus repeat cadence through public props: press changes immediately, first repeat after 700 ms, then every 100 ms; leaving the trigger does not stop the original pointer. This behavior is independent of the visual preset.' + (name.startsWith('LongPressControlledVeto') ? ' The consumer records each requested value but deliberately leaves its controlled boundary value unchanged.' : '')
         : description,
     })
   }
+  if (family === 'Tooltip') result.push({
+    name: 'Composition', demo: { args: {}, tooltipComposition: true, wide: true }, argTypes: {},
+    description: 'Simultaneous pointer and keyboard help, collapsed avatars, and tooltips nested inside Dialog and Popover. Escape dismisses the active context without stealing focus.',
+  })
   if (family === 'Tour') result.push({
     name: 'Anchored', demo: { ...base, anchors: [{ id: 'tour-projects', label: 'Projects' }, { id: 'tour-invite', label: 'Invite' }], args: { ...args, steps: [
       { id: 'projects', target: '#tour-projects', placement: 'bottom', title: 'Find your projects', description: 'All your projects are in the workspace.' },

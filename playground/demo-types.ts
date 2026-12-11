@@ -8,6 +8,10 @@ export type Demo = {
   wide?: boolean
   /** Consumer-owned targets displayed beside a guided tour. */
   anchors?: readonly { id: string; label: string }[]
+  /** Native Tooltip, AvatarGroup, Dialog and Popover composition. */
+  tooltipComposition?: true
+  /** Preserve the controlled NumberInput value while recording every native change request. */
+  numberInputVeto?: boolean
   /** Real consumer-owned state and change callback, not a static value prop. */
   controlled?: ControlledDemo
   /** Fixed-size consumer content demonstrating independent scroll axes. */

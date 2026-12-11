@@ -18,6 +18,7 @@ export const layoutContracts = {
     defaults: { size: "md" },
   },
   "avatar-group": {
+    compatibleSlotSets: [["root", "count"]],
     targets: {
       root: ":scope",
       count: ".rd-avatar-group-count",

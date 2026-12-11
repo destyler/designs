@@ -104,6 +104,8 @@ export const definePlugin = <const T extends SystemPlugin>(plugin: T): T =>
 /** Optional consumer anatomy contract. The generic engine does not reserve UI component names. */
 export interface RecipeContract {
   slots: readonly string[]
+  /** Complete prior anatomy declarations supported when extending a current recipe. */
+  compatibleSlotSets?: readonly (readonly string[])[]
   targets?: Readonly<Record<string, string>>
   variants: Readonly<Record<string, readonly string[]>>
   defaults: Readonly<Record<string, string>>
@@ -152,6 +154,41 @@ function merge(a: Dict, b: Dict): Dict {
     if (Array.isArray(v)) result[k] = [...v]
     else if (plain(v)) result[k] = merge(plain(result[k]) ? result[k] : {}, v)
     else result[k] = v
+  }
+  return result
+}
+function sameSlotSet(a: readonly string[], b: readonly string[]) {
+  if (!Array.isArray(a) || !Array.isArray(b)) return false
+  const slots = new Set(a)
+  return (
+    a.length === slots.size &&
+    a.length === b.length &&
+    b.length === new Set(b).size &&
+    b.every((slot) => slots.has(slot))
+  )
+}
+/** Keep additive contract migrations compatible with overrides of a complete
+ * inherited recipe. New recipes and other explicit slot lists remain strict.
+ */
+function mergeConfig(previous: Config, patch: Config): Config {
+  const result = merge(previous as Dict, patch as Dict) as Config
+  for (const [name, recipe] of Object.entries(patch.theme?.slotRecipes ?? {})) {
+    const slots = recipe.slots
+    if (!Array.isArray(slots) || !slots.length) continue
+    const inherited = previous.theme?.slotRecipes?.[name]?.slots
+    const contract = result.recipeContracts?.[name]
+    if (
+      !inherited ||
+      !contract?.compatibleSlotSets?.length ||
+      !sameSlotSet(inherited, contract.slots) ||
+      slots.length >= contract.slots.length ||
+      !slots.every((slot) => contract.slots.includes(slot)) ||
+      !contract.compatibleSlotSets.some((prior) => sameSlotSet(prior, slots))
+    )
+      continue
+    // Array replacement still applies except for deliberately supported
+    // complete previous contracts. Current inherited slot styles stay intact.
+    result.theme!.slotRecipes![name].slots = [...inherited]
   }
   return result
 }
@@ -212,12 +249,12 @@ export function createSystem(config: Config) {
       plugins: _plugins,
       ...rest
     } = preset
-    resolved = merge(resolved as Dict, rest as Dict) as Config
+    resolved = mergeConfig(resolved, rest)
   }
   for (const preset of config.presets ?? []) install(preset, new Set())
   plugins.push(...(config.plugins ?? []))
   const { presets: _presets, plugins: _plugins, ...root } = config
-  resolved = merge(resolved as Dict, root as Dict) as Config
+  resolved = mergeConfig(resolved, root)
   const pluginNames = new Set<string>()
   for (const plugin of plugins) {
     key(plugin.name)
@@ -241,11 +278,11 @@ export function createSystem(config: Config) {
         throw new Error(
           "Plugin cannot register more presets or plugins: " + plugin.name,
         )
-      resolved = merge(resolved as Dict, extension as Dict) as Config
+      resolved = mergeConfig(resolved, extension)
     }
   }
   // User configuration has final precedence over plugin defaults.
-  resolved = merge(resolved as Dict, root as Dict) as Config
+  resolved = mergeConfig(resolved, root)
   const theme = resolved.theme ?? {}
   const raw = flatten(theme.tokens)
   const semantic = flatten(theme.semanticTokens)

@@ -21,7 +21,7 @@ export function AvatarGroupOverflow(
   const label = () =>
     `${props.hidden.length} more ${props.hidden.length === 1 ? "person" : "people"}`
   return (
-    <div ref={root} class="rd-avatar-group-overflow">
+    <div ref={node => { root = node }} class="rd-avatar-group-overflow">
       <Primitive.Root
         open={open()}
         interactive

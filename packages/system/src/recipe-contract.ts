@@ -39,6 +39,7 @@ export const readyRecipeContracts = {
     defaults: { size: "md", variant: "outline" },
   },
   progress: {
+    compatibleSlotSets: [["root", "track", "range", "label"]],
     targets: {
       root: ":scope",
       label: ".rd-progress-label",
@@ -116,6 +117,9 @@ export const readyRecipeContracts = {
     defaults: { size: "md", orientation: "vertical" },
   },
   slider: {
+    compatibleSlotSets: [
+      ["root", "label", "controlWrap", "control", "track", "range", "thumb"],
+    ],
     targets: { root: ":scope", controlWrap: ".rd-slider-control-wrap" },
     slots: [
       "root",
