@@ -187,6 +187,7 @@ try {
           })
           await page.getByRole("option", { name: "東京" }).waitFor()
           await input.press("Tab")
+          await list.waitFor({ state: "hidden" })
           assert.equal(await input.inputValue(), "東京")
           assert.equal(await input.getAttribute("aria-expanded"), "false")
 
@@ -300,10 +301,8 @@ try {
             )
             await nested.press("Escape")
             await dialog.waitFor({ state: "hidden" })
-            assert.equal(
-              await trigger.evaluate((node) => document.activeElement === node),
-              true,
-            )
+            // The trap may restore focus on a later animation frame.
+            await trigger.and(page.locator(":focus")).waitFor()
           }
           assert.deepEqual(errors, [])
           records.push(key)

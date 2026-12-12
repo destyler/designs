@@ -19,7 +19,7 @@ export const forms = {
     emptyMessage: 'No matching cities',
     getSuggestions: async (query: string) => {
       // Demo data: intentionally delayed to make loading and reordering visible.
-      await new Promise(resolve => setTimeout(resolve, query === 'p' ? 450 : 120))
+      await new Promise(resolve => setTimeout(resolve, query === 'p' ? 650 : 120))
       return ['Paris', 'Porto', 'Seattle', 'Tokyo', '東京']
         .filter(city => city.toLowerCase().startsWith(query.toLowerCase()))
         .map(value => ({ value }))

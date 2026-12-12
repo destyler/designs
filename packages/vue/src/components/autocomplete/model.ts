@@ -133,7 +133,11 @@ export function createAutocomplete(
     )
       return
     const { phase, items, active } = state()
-    if (event.key === "Escape" && popupVisible()) {
+    if (event.key === "Tab" && phase !== "idle") {
+      // Some browsers retain focus when the input is the document's only
+      // tab stop. Dismiss independently of blur, without trapping Tab.
+      close()
+    } else if (event.key === "Escape" && popupVisible()) {
       close()
       event.preventDefault()
       event.stopPropagation()

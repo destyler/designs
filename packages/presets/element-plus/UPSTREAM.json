@@ -369,6 +369,13 @@
         "input"
       ]
     },
+    "autocomplete": {
+      "kind": "reference",
+      "files": [
+        "autocomplete",
+        "input"
+      ]
+    },
     "combobox": {
       "kind": "reference",
       "files": [
