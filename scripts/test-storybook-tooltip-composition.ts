@@ -52,7 +52,9 @@ async function newStory(framework: string, preset: string, test: Case) {
       const trace: unknown[] = []
       Object.assign(window, { __readyOverlayTrace: trace })
       const label = (node: EventTarget | null) =>
-        node instanceof HTMLElement
+        node === document.body
+          ? "BODY"
+          : node instanceof HTMLElement
           ? node.id || node.getAttribute("aria-label") || node.textContent?.trim().slice(0, 64)
           : null
       const record = (event: Event) => {
@@ -245,8 +247,16 @@ async function execute(page: Page, test: Case, progress: { stage: string }) {
   await page.keyboard.press("Enter")
   await state(panel, "open")
   if (inner) {
-    progress.stage = "tab to help within overlay"
-    await tabTo(page, help)
+    if (modal) {
+      progress.stage = "tab to help within Dialog"
+      await tabTo(page, help)
+    } else {
+      // Popover autofocus already targets its first button. Sending a Tab
+      // between the focus check and that deferred autofocus can skip Help
+      // and leave the nonmodal panel, which correctly dismisses on focus-out.
+      progress.stage = "Popover autofocus reaches help"
+      await help.and(page.locator(":focus")).waitFor()
+    }
     progress.stage = "check help focus before first Escape"
     await state(helpTip, "open")
     await focused(help)
@@ -329,7 +339,9 @@ try {
           if (page) {
             evidence = await page
               .evaluate(() => ({
-                focused: document.activeElement?.textContent,
+                focused: document.activeElement === document.body
+                  ? "BODY"
+                  : document.activeElement?.textContent,
                 events: (window as Window & { __readyOverlayTrace?: unknown[] }).__readyOverlayTrace,
                 help: Array.from(
                   document.querySelectorAll<HTMLButtonElement>("[data-composition] button"),
