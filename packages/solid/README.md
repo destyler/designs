@@ -1,6 +1,6 @@
 # Destyler UI for Solid
 
-Private 0.0.0 preview of 46 styled component families, built on `@destyler-kit/solid@0.0.10`.
+Private 0.0.0 preview of 46 styled component families, built on `@destyler-kit/solid@0.0.11`.
 
 ```ts
 import { Select } from '@destyler-ui/solid'

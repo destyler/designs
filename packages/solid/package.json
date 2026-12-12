@@ -257,7 +257,7 @@
   },
   "sideEffects": false,
   "peerDependencies": {
-    "@destyler-kit/solid": "0.0.10",
+    "@destyler-kit/solid": "0.0.11",
     "solid-js": "^1.9.17"
   },
   "scripts": {

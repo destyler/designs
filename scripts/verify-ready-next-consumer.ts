@@ -35,7 +35,7 @@ const manifest = {
     next: "16.4.6",
     react: "19.2.0",
     "react-dom": "19.2.0",
-    "@destyler-kit/react": "0.0.10",
+    "@destyler-kit/react": "0.0.11",
     [packageName]: "file:" + ready,
     ...(date ? { "@destyler/date": "file:" + date } : {}),
   },
@@ -129,7 +129,7 @@ for (const [name, archive] of [
 }
 if (!date) {
   const ui = lock.packages["node_modules/@destyler-kit/react"]
-  assert.equal(ui.version, "0.0.10")
+  assert.equal(ui.version, "0.0.11")
   const core = Object.entries(lock.packages).filter(
     ([name]) =>
       /node_modules\/@destyler\//.test(name) &&
@@ -137,7 +137,7 @@ if (!date) {
   )
   assert.ok(core.length > 0)
   for (const [name, entry] of core) {
-    assert.equal(entry.version, "0.3.8", name)
+    assert.equal(entry.version, "0.3.9", name)
     assert.ok(entry.resolved.startsWith("https://registry.npmjs.org/"), name)
   }
   assert.ok(
@@ -145,9 +145,9 @@ if (!date) {
       core.some(([name]) => name.endsWith("/date")),
   )
   console.log(
-    "PASS registry dependency graph: Kit 0.0.10, " +
+    "PASS registry dependency graph: Kit 0.0.11, " +
       core.length +
-      " Core 0.3.8 packages",
+      " Core 0.3.9 packages",
   )
 }
 async function inspectBrowser(bundler) {

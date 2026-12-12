@@ -43,10 +43,10 @@
     "pack:css-plugins": "node scripts/pack-css-engine-plugins.ts"
   },
   "dependencies": {
-    "@destyler-kit/react": "0.0.10",
-    "@destyler-kit/solid": "0.0.10",
-    "@destyler-kit/svelte": "0.0.10",
-    "@destyler-kit/vue": "0.0.10",
+    "@destyler-kit/react": "0.0.11",
+    "@destyler-kit/solid": "0.0.11",
+    "@destyler-kit/svelte": "0.0.11",
+    "@destyler-kit/vue": "0.0.11",
     "@fontsource-variable/geist": "5.3.0",
     "react": "19.2.0",
     "react-dom": "19.2.0",

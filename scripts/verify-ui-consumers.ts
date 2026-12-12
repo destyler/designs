@@ -85,7 +85,7 @@ for (const pack of packages) {
       assert.match(installed.resolved, /^file:/)
     }
     const kit = lock.packages[`node_modules/@destyler-kit/${framework}`]
-    assert.equal(kit.version, "0.0.10")
+    assert.equal(kit.version, "0.0.11")
     assert.match(kit.resolved, /^https:\/\/registry\.npmjs\.org\//)
     assert.deepEqual(
       Object.keys(lock.packages).filter((k) =>
@@ -97,7 +97,7 @@ for (const pack of packages) {
       k.includes("node_modules/@destyler/"),
     )
     assert.equal(core.length, 69)
-    assert.ok(core.every(([, v]) => v.version === "0.3.8"))
+    assert.ok(core.every(([, v]) => v.version === "0.3.9"))
     return lock
   }
   const flags = [

@@ -65,7 +65,7 @@ Kit remains the unstyled primitive layer.
 The four styled `@destyler-ui/{react,vue,solid,svelte}` packages are currently
 private build artifacts, not published releases. The existing npm 0.0.7
 packages are older headless adapters. The candidate uses published
-`@destyler-kit/*@0.0.10` and Core 0.3.8.
+`@destyler-kit/*@0.0.11` and Core 0.3.9.
 
 ```tsx
 import { Select } from '@destyler-ui/react'

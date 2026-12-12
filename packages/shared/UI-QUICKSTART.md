@@ -2,7 +2,7 @@
 
 Destyler UI is the styled component library built on Destyler Kit. The four independent packages are named `@destyler-ui/react`, `@destyler-ui/vue`, `@destyler-ui/solid` and `@destyler-ui/svelte`; each has only its corresponding Kit and framework peers. Shared style tokens, CSS and component contracts are built from the same source.
 
-**Important:** the current local archives are private previews. The existing npm `@destyler-ui/*@0.0.7` are historical headless primitives, not these styled components. Do not run an unversioned `npm install @destyler-ui/*` expecting these components. Existing primitive consumers can migrate to `@destyler-kit/*@0.0.10`; a styled release needs a deliberate version and migration plan.
+**Important:** the current local archives are private previews. The existing npm `@destyler-ui/*@0.0.7` are historical headless primitives, not these styled components. Do not run an unversioned `npm install @destyler-ui/*` expecting these components. Existing primitive consumers can migrate to `@destyler-kit/*@0.0.11`; a styled release needs a deliberate version and migration plan.
 
 ## Try one framework locally
 

@@ -257,7 +257,7 @@
   },
   "sideEffects": false,
   "peerDependencies": {
-    "@destyler-kit/svelte": "0.0.10",
+    "@destyler-kit/svelte": "0.0.11",
     "svelte": "^5.57.2"
   },
   "scripts": {
