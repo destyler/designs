@@ -55,8 +55,10 @@ async function newStory(framework: string, preset: string, test: Case) {
         node === document.body
           ? "BODY"
           : node instanceof HTMLElement
-          ? node.id || node.getAttribute("aria-label") || node.textContent?.trim().slice(0, 64)
-          : null
+            ? node.id ||
+              node.getAttribute("aria-label") ||
+              node.textContent?.trim().slice(0, 64)
+            : null
       const record = (event: Event) => {
         if (trace.length >= 100) trace.shift()
         trace.push({
@@ -64,9 +66,10 @@ async function newStory(framework: string, preset: string, test: Case) {
           type: event.type,
           key: event instanceof KeyboardEvent ? event.key : undefined,
           target: label(event.target),
-          outsideTarget: event instanceof CustomEvent
-            ? label(event.detail?.originalEvent?.target ?? null)
-            : undefined,
+          outsideTarget:
+            event instanceof CustomEvent
+              ? label(event.detail?.originalEvent?.target ?? null)
+              : undefined,
           active: label(document.activeElement),
           open: Array.from(
             document.querySelectorAll<HTMLElement>(
@@ -79,7 +82,13 @@ async function newStory(framework: string, preset: string, test: Case) {
           ),
         })
       }
-      for (const type of ["keydown", "focusin", "focusout", "focus.outside", "pointerdown.outside"]) {
+      for (const type of [
+        "keydown",
+        "focusin",
+        "focusout",
+        "focus.outside",
+        "pointerdown.outside",
+      ]) {
         document.addEventListener(type, record, true)
       }
     })
@@ -339,18 +348,28 @@ try {
           if (page) {
             evidence = await page
               .evaluate(() => ({
-                focused: document.activeElement === document.body
-                  ? "BODY"
-                  : document.activeElement?.textContent,
-                events: (window as Window & { __readyOverlayTrace?: unknown[] }).__readyOverlayTrace,
+                focused:
+                  document.activeElement === document.body
+                    ? "BODY"
+                    : document.activeElement?.textContent,
+                events: (window as Window & { __readyOverlayTrace?: unknown[] })
+                  .__readyOverlayTrace,
                 help: Array.from(
-                  document.querySelectorAll<HTMLButtonElement>("[data-composition] button"),
+                  document.querySelectorAll<HTMLButtonElement>(
+                    "[data-composition] button",
+                  ),
                 )
-                  .filter((element) => /^(Modal|Popover) help$/.test(element.textContent?.trim() ?? ""))
+                  .filter((element) =>
+                    /^(Modal|Popover) help$/.test(
+                      element.textContent?.trim() ?? "",
+                    ),
+                  )
                   .map((element) => ({
                     text: element.textContent,
                     visible: element.checkVisibility(),
-                    hiddenAncestor: !!element.closest('[hidden],[inert],[aria-hidden="true"]'),
+                    hiddenAncestor: !!element.closest(
+                      '[hidden],[inert],[aria-hidden="true"]',
+                    ),
                   })),
                 layers: Array.from(
                   document.querySelectorAll('[data-part="content"]'),
