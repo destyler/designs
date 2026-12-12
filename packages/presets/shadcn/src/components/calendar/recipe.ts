@@ -16,6 +16,8 @@ export const calendarRecipe = {
     "tableCellTrigger",
     "header",
     "month",
+    "controller",
+    "todayTrigger",
   ],
   base: {
     root: {
@@ -35,6 +37,12 @@ export const calendarRecipe = {
       gap: "{spacing.1}",
       alignItems: "center",
       textAlign: "center",
+      "&[data-rd-navigation=select]": {
+        display: "flex",
+        justifyContent: "space-between",
+        flexWrap: "wrap",
+        gap: "8px",
+      },
     },
     month: {
       fontWeight: "{fontWeights.medium}",
@@ -103,9 +111,9 @@ export const calendarRecipe = {
       "&[data-outside-range]": {
         visibility: "visible",
         color: "{colors.secondary}",
-        pointerEvents: "none",
         textDecoration: "none",
         opacity: "1!important",
+        "&:is([data-disabled],[aria-disabled=true])": { pointerEvents: "none" },
       },
       fontWeight: "normal",
       "&[data-selected]": { fontWeight: "normal" },
@@ -230,6 +238,51 @@ export const calendarRecipe = {
         "&[data-disabled]:hover": { backgroundColor: "transparent" },
       },
     },
+    controller: {
+      display: "inline-flex",
+      flexWrap: "wrap",
+      maxInlineSize: "100%",
+      "& > button:is([data-scope=calendar],.rd-calendar-today)": {
+        boxSizing: "border-box",
+        display: "inline-flex",
+        alignItems: "center",
+        justifyContent: "center",
+        minWidth: 0,
+        minHeight: "{sizes.control.sm}",
+        fontSize: "12px",
+        lineHeight: 1,
+        padding: "0 6px",
+        border: "1px solid {colors.hairline}",
+        bg: "surface",
+        color: "foreground",
+        cursor: "pointer",
+        whiteSpace: "nowrap",
+        borderRadius: 0,
+        "&::after": { display: "none" },
+        "&:not(:first-child)": { marginInlineStart: "-1px" },
+        "&:first-child": {
+          borderStartStartRadius: "{radii.md}",
+          borderEndStartRadius: "{radii.md}",
+        },
+        "&:last-child": {
+          borderStartEndRadius: "{radii.md}",
+          borderEndEndRadius: "{radii.md}",
+        },
+        "&:disabled": {
+          color: "secondary",
+          opacity: 0.5,
+          cursor: "not-allowed",
+        },
+        "&:hover:not(:disabled)": { bg: "highlight" },
+        "&:focus-visible:not(:disabled)": {
+          outline: "2px solid transparent",
+          borderColor: "{colors.ring}",
+          boxShadow: "0 0 0 3px {colors.ringHalf}",
+          _forcedColors: { outline: "2px solid Highlight", boxShadow: "none" },
+        },
+      },
+    },
+    todayTrigger: {},
   },
   variants: {
     size: {

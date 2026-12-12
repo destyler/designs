@@ -6,7 +6,8 @@ import { fileURLToPath } from "node:url"
 import { chromium } from "playwright"
 
 const built = await realpath(
-  fileURLToPath(new URL("../artifacts/storybook", import.meta.url)),
+  process.env.STORYBOOK_DIR ??
+    fileURLToPath(new URL("../artifacts/storybook", import.meta.url)),
 )
 const mime = {
   ".html": "text/html; charset=utf-8",
@@ -120,11 +121,30 @@ try {
         .trim(),
     )
   assert.ok(await surface())
-  await manager.getByRole("button", { name: /Shadcn color mode Light/ }).click()
+  await manager.getByRole("button", { name: /Color mode Light/ }).click()
   await manager.getByText("Dark", { exact: true }).click()
   await canvas.locator('html[data-rd-theme="dark"]').waitFor()
   assert.equal(await checked.count(), 1)
   await snippet.waitFor()
+
+  await manager.getByRole("button", { name: /Design preset Shadcn/ }).click()
+  await manager.getByText("Element Plus", { exact: true }).click()
+  await canvas.locator('html[data-rd-preset="element-plus"]').waitFor()
+  assert.equal(
+    await control.evaluate((node) => getComputedStyle(node).width),
+    "14px",
+  )
+  assert.equal(await checked.count(), 1)
+  assert.equal(await canvas.locator("#destyler-storybook-preset").count(), 1)
+  await manager
+    .getByRole("button", { name: /Design preset Element Plus/ })
+    .click()
+  await manager.getByText("Shadcn", { exact: true }).click()
+  await canvas.locator('html[data-rd-preset="shadcn"]').waitFor()
+  assert.equal(
+    await control.evaluate((node) => getComputedStyle(node).width),
+    "16px",
+  )
 
   // Native controls must change actual props on the existing native component,
   // not reset its unrelated checked state or replace the DOM node.
@@ -308,12 +328,12 @@ try {
   }
   await manager.goto(`${origin}/?path=/docs/react-checkbox--docs`)
   await docs
-    .getByRole("link", { name: "Configure the Shadcn preset" })
+    .getByRole("link", { name: "Configure the design preset" })
     .first()
     .waitFor()
   assert.match(
     await docs
-      .getByRole("link", { name: "Configure the Shadcn preset" })
+      .getByRole("link", { name: "Configure the design preset" })
       .first()
       .getAttribute("href"),
     /packages\/system#configuration-and-integration$/,
@@ -321,31 +341,40 @@ try {
 
   // Each native Docs example runs in a separate iframe. The default 100px
   // height visibly clipped Calendar and Tree while all canvas tests passed.
-  for (const component of ["calendar", "tree", "select", "signature"]) {
-    for (const framework of ["react", "vue", "solid", "svelte"]) {
-      await manager.goto(
-        `${origin}/?path=/docs/${framework}-${component}--docs`,
-      )
-      const frames = manager.frameLocator("#storybook-preview-iframe")
-      await frames
-        .getByRole("link", { name: "Install Ready" })
-        .first()
-        .waitFor()
-      const frame = frames
-        .frameLocator(`iframe[src*="id=${framework}-${component}--default"]`)
-        .last()
-      const story = frame.locator('[data-ready-story][data-status="ready"]')
-      await story.locator(":scope > div > *:visible").first().waitFor()
-      const dimensions = await story.evaluate((node) => ({
-        height: innerHeight,
-        scrollHeight: document.documentElement.scrollHeight,
-        bottom: node.getBoundingClientRect().bottom,
-      }))
-      assert.ok(
-        dimensions.bottom <= dimensions.height &&
-          dimensions.scrollHeight <= dimensions.height,
-        `${component}/${framework} Docs iframe clips content: ${JSON.stringify(dimensions)}`,
-      )
+  for (const preset of ["element-plus", "shadcn"]) {
+    for (const component of [
+      "calendar",
+      "carousel",
+      "tree",
+      "select",
+      "signature",
+    ]) {
+      for (const framework of ["react", "vue", "solid", "svelte"]) {
+        await manager.goto(
+          `${origin}/?path=/docs/${framework}-${component}--docs&globals=readyPreset:${preset};readyTheme:default`,
+        )
+        const frames = manager.frameLocator("#storybook-preview-iframe")
+        await frames
+          .getByRole("link", { name: "Install Ready" })
+          .first()
+          .waitFor()
+        const frame = frames
+          .frameLocator(`iframe[src*="id=${framework}-${component}--default"]`)
+          .last()
+        await frame.locator(`html[data-rd-preset="${preset}"]`).waitFor()
+        const story = frame.locator('[data-ready-story][data-status="ready"]')
+        await story.locator(":scope > div > *:visible").first().waitFor()
+        const dimensions = await story.evaluate((node) => ({
+          height: innerHeight,
+          scrollHeight: document.documentElement.scrollHeight,
+          bottom: node.getBoundingClientRect().bottom,
+        }))
+        assert.ok(
+          dimensions.bottom <= dimensions.height &&
+            dimensions.scrollHeight <= dimensions.height,
+          `${preset}/${component}/${framework} Docs iframe clips content: ${JSON.stringify(dimensions)}`,
+        )
+      }
     }
   }
 
@@ -357,7 +386,7 @@ try {
       .waitFor()
     const sw = canvas.locator('[data-scope="switch"][data-part="control"]')
     if ((await theme.getAttribute("data-rd-theme")) !== "default") {
-      await manager.getByRole("button", { name: /Shadcn color mode/ }).click()
+      await manager.getByRole("button", { name: /Color mode/ }).click()
       await manager.getByText("Light", { exact: true }).click()
       await canvas.locator('html[data-rd-theme="default"]').waitFor()
     }
@@ -403,9 +432,7 @@ try {
     assert.match(await trackColor(), /oklch\(0\.55 0\.016 285\.938\)/)
     await manager.emulateMedia({ contrast: "no-preference" })
 
-    await manager
-      .getByRole("button", { name: /Shadcn color mode Light/ })
-      .click()
+    await manager.getByRole("button", { name: /Color mode Light/ }).click()
     await manager.getByText("Dark", { exact: true }).click()
     await canvas.locator('html[data-rd-theme="dark"]').waitFor()
     assert.notEqual(
@@ -417,9 +444,7 @@ try {
       await sw.evaluate((node) => parseFloat(getComputedStyle(node).width)),
       32,
     )
-    await manager
-      .getByRole("button", { name: /Shadcn color mode Dark/ })
-      .click()
+    await manager.getByRole("button", { name: /Color mode Dark/ }).click()
     await manager.getByText("Light", { exact: true }).click()
     await canvas.locator('html[data-rd-theme="default"]').waitFor()
     assert.equal(await trackColor(), normalTrack)

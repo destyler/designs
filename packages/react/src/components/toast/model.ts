@@ -61,7 +61,7 @@ export const readyToastGroup = {
   placement: "bottom-end" as const,
   max: MAX_VISIBLE,
   gap: 14,
-  removeDelay: 0,
+  removeDelay: 300,
   pauseOnPageIdle: true,
   // v0.0.5 hard-wires a document listener; [] matches every event, so use a
   // sentinel that no native KeyboardEvent.code can produce instead.
@@ -170,14 +170,79 @@ export function bindToastHost(
       }
     })
   }
+  // Measure layout sizes rather than translated paint bounds. The rendering
+  // recipe can use the overflow state to offer a scrollable stack; no
+  // notification is dismissed or hidden just because the viewport is short.
+  const view = doc.defaultView
+  const regionSelector = '[data-scope="toast"][data-part="group"]'
+  const rootSelector = '[data-scope="toast"][data-part="root"]'
+  const measured = new Set<HTMLElement>()
+  let frame: number | undefined
+  const measureStack = () => {
+    frame = undefined
+    const region = element.querySelector<HTMLElement>(regionSelector)
+    if (!region || !view) return
+    const roots = [...region.querySelectorAll<HTMLElement>(rootSelector)]
+    // A classical scrollbar occupies layout space, unlike an overlay
+    // scrollbar. Expose its actual gutter so a recipe can preserve the
+    // normal card width and inline-end alignment in either environment.
+    const scrollbar = Math.max(0, region.offsetWidth - region.clientWidth)
+    const gutter = `${scrollbar}px`
+    if (region.style.getPropertyValue("--rd-toast-scrollbar-width") !== gutter)
+      region.style.setProperty("--rd-toast-scrollbar-width", gutter)
+    const style = view.getComputedStyle(region)
+    const rowGap = Number.parseFloat(style.rowGap)
+    const gap = Number.isFinite(rowGap) ? rowGap : readyToastGroup.gap
+    const bottom = Number.parseFloat(style.bottom) || 0
+    const top =
+      Number.parseFloat(style.getPropertyValue("--rd-toast-stack-top-inset")) ||
+      0
+    const required =
+      roots.reduce((height, root) => height + root.offsetHeight, 0) +
+      Math.max(0, roots.length - 1) * gap
+    const available = Math.max(0, view.innerHeight - bottom - top)
+    const overflow = roots.length > 0 && required > available + 0.5
+    if (region.hasAttribute("data-rd-toast-overflow") !== overflow) {
+      region.toggleAttribute("data-rd-toast-overflow", overflow)
+      // The scrollbar only exists after the overflow recipe takes effect.
+      scheduleMeasure()
+    }
+  }
+  const scheduleMeasure = () => {
+    if (view && frame === undefined)
+      frame = view.requestAnimationFrame(measureStack)
+  }
+  const resizeObserver =
+    typeof ResizeObserver === "undefined"
+      ? undefined
+      : new ResizeObserver(scheduleMeasure)
+  const syncMeasuredRoots = () => {
+    const next = new Set(element.querySelectorAll<HTMLElement>(rootSelector))
+    for (const root of measured) {
+      if (!next.has(root)) {
+        resizeObserver?.unobserve(root)
+        measured.delete(root)
+      }
+    }
+    for (const root of next) {
+      if (!measured.has(root)) {
+        resizeObserver?.observe(root)
+        measured.add(root)
+      }
+    }
+    scheduleMeasure()
+  }
   const observer = new MutationObserver(() => {
-    if (element.querySelector('[data-scope="toast"][data-part="root"]')) return
+    syncMeasuredRoots()
+    if (element.querySelector(rootSelector)) return
     pointerInside = false
     touchExpanded = false
     focusInside = false
     syncExpanded()
   })
   observer.observe(element, { childList: true, subtree: true })
+  syncMeasuredRoots()
+  view?.addEventListener("resize", scheduleMeasure)
   element.addEventListener("pointerover", pointerOver, true)
   element.addEventListener("pointerout", pointerOut, true)
   doc.addEventListener("pointerdown", pointerDown, true)
@@ -189,6 +254,12 @@ export function bindToastHost(
     delete binding.host
     if (mountedHosts.get(doc) === element) mountedHosts.delete(doc)
     observer.disconnect()
+    resizeObserver?.disconnect()
+    if (frame !== undefined) view?.cancelAnimationFrame(frame)
+    view?.removeEventListener("resize", scheduleMeasure)
+    const region = element.querySelector<HTMLElement>(regionSelector)
+    region?.removeAttribute("data-rd-toast-overflow")
+    region?.style.removeProperty("--rd-toast-scrollbar-width")
     element.removeEventListener("pointerover", pointerOver, true)
     element.removeEventListener("pointerout", pointerOut, true)
     doc.removeEventListener("pointerdown", pointerDown, true)

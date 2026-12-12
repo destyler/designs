@@ -20,6 +20,6 @@ import type { TooltipProps } from './types.js'
   <Primitive.Root {open} interactive closeOnEscape={false} closeOnClick={false} closeOnPointerDown={false} closeOnScroll={false}
     lazyMount={false} unmountOnExit={false} positioning={tooltipPositioning}>
     <Primitive.Trigger type="button" class={resolveSlotClass(slotProps, 'trigger', 'rd-button')}>{copy.trigger}</Primitive.Trigger>
-    <Primitive.Positioner class={resolveSlotClass(slotProps, 'positioner')}><Primitive.Content class={resolveSlotClass(slotProps, 'content')}>{copy.text}</Primitive.Content></Primitive.Positioner>
+    <Primitive.Positioner class={resolveSlotClass(slotProps, 'positioner')}><Primitive.Content class={resolveSlotClass(slotProps, 'content')}>{copy.text}</Primitive.Content><Primitive.Arrow class={resolveSlotClass(slotProps, 'arrow')} aria-hidden="true"><Primitive.ArrowTip class={resolveSlotClass(slotProps, 'arrowTip')} /></Primitive.Arrow></Primitive.Positioner>
   </Primitive.Root>
 </div>

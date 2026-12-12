@@ -3,6 +3,10 @@ import { readFile } from "node:fs/promises"
 import { createServer } from "node:http"
 import { join, extname, resolve } from "node:path"
 import { chromium } from "playwright"
+import {
+  checkSolidPackedInteraction,
+  solidPackedCases,
+} from "./test-solid-packed-interactions.ts"
 
 const directory = process.argv[2]
 if (!directory)
@@ -63,6 +67,22 @@ try {
       await page.goto("http://127.0.0.1:" + server.address().port + "/")
       const trigger = page.locator(".workspace-trigger")
       await trigger.waitFor()
+      const selectedPreset = results.find(
+        (result) => result.framework === framework,
+      )?.preset
+      if (selectedPreset === "element-plus") {
+        assert.equal(
+          await page
+            .locator("html")
+            .evaluate((node) =>
+              getComputedStyle(node)
+                .getPropertyValue("--rd-system-colors--primary")
+                .trim(),
+            ),
+          "#409eff",
+        )
+      }
+
       assert.match(await trigger.textContent(), /Studio/)
       assert.equal(
         await trigger.evaluate((e) => getComputedStyle(e).borderRadius),
@@ -96,6 +116,28 @@ try {
       await page
         .getByRole("dialog", { name: "Your workspace" })
         .waitFor({ state: "hidden" })
+      if (framework === "solid") {
+        const packed = page.locator("[data-packed-solid]")
+        if (await packed.count()) {
+          // Fresh page state between policies; the real packaged Clipboard and
+          // FloatingPanel use browser APIs and viewport geometry.
+          for (const test of solidPackedCases) {
+            await page.setViewportSize({ width: 900, height: 840 })
+            await page.reload()
+            await checkSolidPackedInteraction(page, test)
+            console.log(
+              "PASS solid packed " + test + " (" + selectedPreset + ")",
+            )
+          }
+        } else if (
+          selectedPreset === "shadcn" ||
+          selectedPreset === "element-plus"
+        ) {
+          throw Error(
+            "Solid named UI consumer is missing its packed interaction fixture",
+          )
+        }
+      }
       assert.deepEqual(errors, [])
       console.log(
         "PASS " +

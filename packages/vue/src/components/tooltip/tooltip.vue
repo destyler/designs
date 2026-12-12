@@ -22,7 +22,7 @@ watch([()=>props.rootRef,root],([callback,node],_,onCleanup)=>{const cleanup=att
     <Primitive.Root :open="open" interactive :close-on-escape="false" :close-on-click="false" :close-on-pointer-down="false" :close-on-scroll="false"
       :lazy-mount="false" :unmount-on-exit="false" :positioning="tooltipPositioning">
       <Primitive.Trigger type="button" :class="resolveSlotClass(props.slotProps, 'trigger', 'rd-button')">{{ copy.trigger }}</Primitive.Trigger>
-      <Primitive.Positioner :class="resolveSlotClass(props.slotProps, 'positioner')"><Primitive.Content :class="resolveSlotClass(props.slotProps, 'content')">{{ copy.text }}</Primitive.Content></Primitive.Positioner>
+      <Primitive.Positioner :class="resolveSlotClass(props.slotProps, 'positioner')"><Primitive.Content :class="resolveSlotClass(props.slotProps, 'content')">{{ copy.text }}</Primitive.Content><Primitive.Arrow :class="resolveSlotClass(props.slotProps, 'arrow')" aria-hidden="true"><Primitive.ArrowTip :class="resolveSlotClass(props.slotProps, 'arrowTip')" /></Primitive.Arrow></Primitive.Positioner>
     </Primitive.Root>
   </div>
 </template>

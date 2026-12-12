@@ -79,6 +79,11 @@ jobs:
       - name: Install Chromium for Playwright
         id: browser
         run: npx --no-install playwright install --with-deps --only-shell chromium
+      - name: Exercise both presets on the pinned Chromium engine
+        run: node scripts/test-storybook-cross-browser.ts --browser=chromium
+
+      - name: ColorPicker popup, draft and channels
+        run: node scripts/test-storybook-color-picker.ts --browser=chromium
       - name: Compare pinned shadcn source styles
         run: node scripts/test-shadcn-source-parity.ts
       - name: Render actual pinned Base Nova source alongside Destyler
@@ -110,8 +115,12 @@ jobs:
         run: npm run test:system:browser
       - name: Verify native UnoCSS and Tailwind plugins
         run: npm run test:css-plugins && npm run test:css-plugins:browser
-      - name: Verify all 184 native catalog components with generated preset only
+      - name: Verify all native catalog components with generated Shadcn preset only
         run: node scripts/test-system-catalog-browser.ts
+      - name: Preserve Shadcn native Popover geometry
+        run: node scripts/test-element-plus-overlays-reference.ts --shadcn-arrow-only
+      - name: Preserve Shadcn native Tabs appearance
+        run: node scripts/test-element-plus-tabs-motion.ts --shadcn-only
       - name: Verify internal React composition and packed public API
         run: node scripts/test-react-compound-browser.ts
       - name: Verify Vite, Webpack and Rspack integration builds and watch mode
@@ -130,6 +139,269 @@ jobs:
       - name: Verify packed consumer product theme isolation
         if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
         run: node scripts/test-ready-product-theme-browser.ts
+
+  element-plus-storybook:
+    name: Element Plus real Storybook interactions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Check out the proposed code
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Build the deployed Storybook entry
+        id: preview
+        run: npm run build:storybook
+      - name: Install Chromium
+        id: browser
+        run: npx --no-install playwright install --with-deps --only-shell chromium
+      - name: Form controls, popup geometry and slider feedback
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-storybook-element-plus-forms.ts
+      - name: Collections, navigation and responsive controls
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-element-plus-storybook-collections.ts
+      - name: Overlays, placement and real animation
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-element-plus-storybook-overlays.ts
+      - name: Display, layout and keyboard interaction
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-element-plus-storybook-display.ts
+      - name: Extensions and disabled controls
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-element-plus-storybook-extensions.ts
+      - name: FileUpload enters and exits without losing selection or focus
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-element-plus-file-upload-motion.ts
+      - name: Form edge states, density and keyboard behavior
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-element-plus-storybook-form-edges.ts
+      - name: Pagination sizes at mobile and desktop widths
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-element-plus-storybook-pagination-sizes.ts
+      - name: Tree, Tabs, NavigationMenu and Calendar density variants
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-element-plus-storybook-collection-densities.ts
+      - name: Overlay edge states and concurrent notifications
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-element-plus-storybook-overlay-edges.ts
+      - name: Progress line anatomy against pinned upstream
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-element-plus-storybook-progress-reference.ts
+      - name: Select empty popup and accessibility
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-storybook-select-empty.ts
+      - name: Combobox keeps filtered results stable through exit motion
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-element-plus-combobox-exit.ts
+      - name: FloatingPanel fits native draggable geometry to viewport
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-element-plus-floating-panel-geometry.ts --route
+      - name: Tour anchored target, spotlight and modal fallback
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-ready-tour-anchored-browser.ts
+      - name: Carousel optional looping, 400ms motion and legacy scrolling
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-storybook-carousel-motion.ts
+      - name: Calendar month selection, adjacent days and controlled ownership
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-storybook-calendar-navigation.ts
+      - name: Pagination quick jumps and Tree branch interaction
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-element-plus-storybook-pager-tree-reference.ts
+      - name: Menu pointer intent, focus and navigation selection
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-element-plus-menu-behavior.ts
+      - name: Toast real intrinsic stack fit, overflow and focus
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-ready-toast-intrinsic-browser.ts
+      - name: Combobox fresh focus, clear and selection restoration
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-storybook-combobox-focus.ts
+      - name: Verify native free-text Autocomplete and stale suggestions
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-storybook-autocomplete.ts
+      - name: AvatarGroup overflow and OTP gap entry
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-element-plus-avatar-otp-behavior.ts
+      - name: NumberInput trusted pointer spin timing and cancellation
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-storybook-number-input-spin.ts
+      - name: ScrollArea dual-axis endpoints and overflow refresh
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-element-plus-storybook-scrollarea-axes.ts --require-endpoints --require-overflow-refresh
+      - name: Tooltip and native overlay Escape ownership
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-storybook-tooltip-composition.ts
+      - name: Render every named Element Plus story at mobile width
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-element-plus-storybook-scenarios.ts
+      - name: Save real Storybook visual evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: element-plus-real-storybook-evidence
+          path: |
+            artifacts/storybook-element-plus-forms/
+            artifacts/element-plus-reference/storybook-collections/
+            artifacts/storybook-element-plus-overlays/
+            artifacts/element-plus-storybook-display/
+            artifacts/element-plus-storybook-extensions/
+            artifacts/element-plus-file-upload-motion/
+            artifacts/element-plus-storybook-scenarios/
+            artifacts/element-plus-storybook-form-edges/
+            artifacts/element-plus-reference/storybook-pagination-sizes/
+            artifacts/element-plus-reference/storybook-collection-densities/
+            artifacts/element-plus-storybook-overlay-edges/
+            artifacts/element-plus-storybook-progress/
+            artifacts/storybook-select-empty/
+            artifacts/element-plus-combobox-exit/
+            artifacts/floating-panel-geometry/
+            artifacts/tour-anchored-storybook/
+            artifacts/storybook-carousel-motion/
+            artifacts/storybook-calendar-navigation/
+            artifacts/menu-behavior/
+            artifacts/element-plus-storybook-pager-tree/
+            artifacts/toast-intrinsic-storybook/
+            artifacts/storybook-combobox-focus/
+            artifacts/storybook-autocomplete/
+            artifacts/avatar-otp-behavior/
+            artifacts/storybook-number-input-spin/
+            artifacts/element-plus-storybook-scrollarea-axes/
+            artifacts/storybook-tooltip-composition/
+          if-no-files-found: warn
+          retention-days: 7
+
+  cross-browser:
+    name: Storybook cross-browser (${{ matrix.browser }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [firefox, webkit]
+    steps:
+      - name: Check out the proposed code
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Build actual Storybook
+        id: preview
+        run: npm run build:storybook
+      - name: Install browser and Linux runtime dependencies
+        id: browser
+        run: npx --no-install playwright install --with-deps ${{ matrix.browser }}
+      - name: Render both presets in four frameworks and exercise native controls
+        run: node scripts/test-storybook-cross-browser.ts --browser=${{ matrix.browser }}
+
+      - name: ColorPicker popup, draft and channels
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-storybook-color-picker.ts --browser=${{ matrix.browser }}
+      - name: NumberInput trusted pointer spin timing and cancellation
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-storybook-number-input-spin.ts --browser=${{ matrix.browser }}
+      - name: ScrollArea dual-axis endpoints and overflow refresh
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-element-plus-storybook-scrollarea-axes.ts --browser=${{ matrix.browser }} --require-endpoints --require-overflow-refresh
+      - name: Tooltip and native overlay Escape ownership
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-storybook-tooltip-composition.ts --browser=${{ matrix.browser }}
+      - name: Carousel optional looping, 400ms motion and legacy scrolling
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-storybook-carousel-motion.ts --browser=${{ matrix.browser }}
+      - name: Save cross-browser evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: storybook-cross-browser-${{ matrix.browser }}
+          path: |
+            artifacts/storybook-cross-browser/${{ matrix.browser }}/
+            artifacts/storybook-carousel-motion/${{ matrix.browser }}/
+            artifacts/color-picker-storybook/${{ matrix.browser }}/
+            artifacts/storybook-number-input-spin/${{ matrix.browser }}/
+            artifacts/element-plus-storybook-scrollarea-axes/${{ matrix.browser }}/
+            artifacts/storybook-tooltip-composition/${{ matrix.browser }}/
+          if-no-files-found: warn
+          retention-days: 7
+
+  element-plus:
+    name: Element Plus source, visual and motion comparisons
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out the proposed code
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Build generated System presets
+        run: npm run build:system
+      - name: Install Chromium
+        run: npx --no-install playwright install --with-deps --only-shell chromium
+      - name: Render all native families and check motion
+        id: element_catalog
+        run: node scripts/test-system-catalog-browser.ts --preset=element-plus
+      - name: Long consumer strings in a constrained container
+        if: ${{ !cancelled() && steps.element_catalog.outcome == 'success' }}
+        run: node scripts/test-element-plus-long-content.ts
+      - name: Official baseline, Collapse and Dialog
+        if: ${{ !cancelled() && steps.element_catalog.outcome == 'success' }}
+        run: node scripts/test-element-plus-reference.ts
+      - name: Form controls and states
+        if: ${{ !cancelled() && steps.element_catalog.outcome == 'success' }}
+        run: node scripts/test-element-plus-forms-reference.ts
+      - name: Collections and menus
+        if: ${{ !cancelled() && steps.element_catalog.outcome == 'success' }}
+        run: node scripts/test-element-plus-collections-reference.ts
+      - name: Native Tabs indicator animation
+        if: ${{ !cancelled() && steps.element_catalog.outcome == 'success' }}
+        run: node scripts/test-element-plus-tabs-motion.ts
+      - name: Display and layout
+        if: ${{ !cancelled() && steps.element_catalog.outcome == 'success' }}
+        run: node scripts/test-element-plus-display-reference.ts
+      - name: Overlays and motion
+        if: ${{ !cancelled() && steps.element_catalog.outcome == 'success' }}
+        run: node scripts/test-element-plus-overlays-reference.ts
+      - name: Mapped controls and independent extensions
+        if: ${{ !cancelled() && steps.element_catalog.outcome == 'success' }}
+        run: node scripts/test-element-plus-extensions-reference.ts
+      - name: Four-framework visual evidence
+        if: ${{ !cancelled() && steps.element_catalog.outcome == 'success' }}
+        run: node scripts/test-element-plus-catalog-evidence.ts --strict
+      - name: Save Element Plus reference comparisons
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: element-plus-reference-comparisons
+          path: |
+            artifacts/element-plus-reference/comparisons/
+            artifacts/element-plus-reference/display-comparisons/
+            artifacts/element-plus-reference/long-content/
+          if-no-files-found: warn
+          retention-days: 7
 
   ui-packages:
     name: Four named UI package consumers
@@ -152,10 +424,16 @@ jobs:
         run: npm run build:ui
       - name: Verify isolated installs, frozen locks, types, builds and SSR
         run: npm run test:ui:consumers
+      - name: Verify independent Element Plus consumer installs and builds
+        run: node scripts/verify-ui-consumers.ts --preset=element-plus
       - name: Install Chromium for Playwright
         run: npx --no-install playwright install --with-deps --only-shell chromium
       - name: Verify independent consumers in Chromium
-        run: node scripts/test-ready-clean-consumer-browser.ts "$(cat artifacts/ui-consumer-evidence.txt)"
+        run: |
+          node scripts/test-ready-clean-consumer-browser.ts "$(cat artifacts/ui-consumer-evidence.txt)"
+          node scripts/test-ready-clean-consumer-browser.ts "$(cat artifacts/ui-consumer-element-plus-evidence.txt)"
+          node scripts/test-ready-clean-consumer-browser.ts "$(cat artifacts/ui-consumer-evidence.txt)/solid/hydrated" solid
+          node scripts/test-ready-clean-consumer-browser.ts "$(cat artifacts/ui-consumer-element-plus-evidence.txt)/solid/hydrated" solid
       - name: Save the four private preview packages for review
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

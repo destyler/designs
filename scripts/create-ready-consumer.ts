@@ -3,9 +3,18 @@ import { mkdir, readFile, writeFile, readdir, stat } from "node:fs/promises"
 import { resolve, join } from "node:path"
 import { fileURLToPath } from "node:url"
 const root = fileURLToPath(new URL("../", import.meta.url))
-const [framework, destination, archive, mode] = process.argv.slice(2)
+const [framework, destination, archive, mode, presetFlag, ...extra] =
+  process.argv.slice(2)
 const ui = mode === "--ui"
 if (mode && !ui) throw Error("Expected --ui or no mode")
+const preset = presetFlag?.replace(/^--preset=/, "") ?? "shadcn"
+if (
+  extra.length ||
+  (presetFlag && (!ui || !presetFlag.startsWith("--preset="))) ||
+  !["shadcn", "element-plus"].includes(preset)
+)
+  throw Error("Expected --ui [--preset=shadcn|element-plus]")
+const presetName = "@destyler-ui/preset-" + preset
 const configs = {
   react: {
     deps: [
@@ -71,7 +80,7 @@ if (ui) {
       "utf8",
     ),
   )
-  for (const name of ["@destyler-ui/system", "@destyler-ui/preset-shadcn"]) {
+  for (const name of ["@destyler-ui/system", presetName]) {
     const entry = styles.find((record) => record.name === name)
     if (!entry || !(await stat(entry.archive)).isFile())
       throw Error("Run npm run pack:system first")
@@ -79,7 +88,9 @@ if (ui) {
   }
   await writeFile(
     join(cwd, "destyler.config.ts"),
-    "import { defineConfig } from '@destyler-ui/system'\nimport { presetShadcn } from '@destyler-ui/preset-shadcn'\nexport default defineConfig({presets:[presetShadcn()]})\n",
+    "import { defineConfig } from '@destyler-ui/system'\nimport preset from '" +
+      presetName +
+      "'\nexport default defineConfig({presets:[preset()]})\n",
   )
 }
 await writeFile(
@@ -162,6 +173,27 @@ for (const match of markdown.matchAll(
   files++
 }
 if (files < 3) throw Error("Documented consumer source blocks are missing")
+if (ui && framework === "solid") {
+  // The public tarball preserves JSX until the consumer compiler can bind refs.
+  // This fixture uses real root/subpath component exports and catches mount
+  // policies accidentally erased by the package bundler.
+  await writeFile(
+    join(cwd, "packed-solid-interactions.tsx"),
+    await readFile(
+      join(root, "scripts/fixtures/solid-packed-interactions.tsx"),
+    ),
+  )
+  const source = await readFile(join(cwd, "main.tsx"), "utf8")
+  const marker = "</>, document.getElementById('app')!)"
+  if (!source.includes(marker))
+    throw Error("Solid quickstart mount marker missing")
+  await writeFile(
+    join(cwd, "main.tsx"),
+    "import { SolidPackedInteractions } from './packed-solid-interactions'\n" +
+      source.replace(marker, "  <SolidPackedInteractions />\n" + marker),
+  )
+}
+
 console.log(
   `Created documented ${framework} consumer in ${cwd}. Run npm install, npm run check, npm run build there.`,
 )

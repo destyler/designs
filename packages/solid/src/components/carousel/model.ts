@@ -46,6 +46,15 @@ export function notifyCarouselPage(
               `:scope > [data-part="control"] > [data-part="indicator-group"] > [data-index="${page}"]`,
             )
             ?.focus({ preventScroll: true })
+          const active = (current.getRootNode() as Document | ShadowRoot)
+            .activeElement
+          if (
+            current.hasAttribute("data-rd-motion") &&
+            outgoing.contains(active)
+          )
+            current
+              .querySelector<HTMLElement>(':scope > [data-part="item-group"]')
+              ?.focus({ preventScroll: true })
         }
         break
       }
@@ -59,4 +68,173 @@ export function notifyCarouselPage(
 /** Keep the visible ordinal even when custom labels are repeated. */
 export function slideLabel(item: CarouselItem, index: number, count: number) {
   return `${item.label} (${index + 1} of ${count})`
+}
+
+/** Translate two real slides, without cloning their DOM or changing snap geometry. */
+const running = new WeakMap<Element, Animation[]>()
+
+export function slideTo(
+  origin: HTMLElement,
+  page: number,
+  target: number,
+  direction: number,
+) {
+  const group = origin
+    .closest('[data-scope="carousel"][data-part="root"]')
+    ?.querySelector<HTMLElement>(':scope > [data-part="item-group"]')
+  if (!group) return
+  running.get(group)?.forEach((animation) => animation.cancel())
+  running.delete(group)
+  const view = group.ownerDocument.defaultView
+  if (view?.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return
+  const slide = (index: number) =>
+    group.querySelector<HTMLElement>(
+      ':scope > [data-part="item"][data-index="' + index + '"]',
+    )
+  const from = slide(page)
+  const to = slide(target)
+  if (!from?.animate || !to?.animate) return
+  const side =
+    view?.getComputedStyle(group).direction === "rtl" ? -direction : direction
+  const animate = (node: HTMLElement, start: number, end: number) =>
+    node.animate(
+      [
+        { transform: `translateX(${start}%)`, visibility: "visible" },
+        { transform: `translateX(${end}%)`, visibility: "visible" },
+      ],
+      { duration: 400, easing: "ease-in-out", fill: "both" },
+    )
+  const pair = [animate(from, 0, -side * 100), animate(to, side * 100, 0)]
+  running.set(group, pair)
+  pair[1]!.onfinish = () => {
+    if (running.get(group) !== pair) return
+    pair.forEach((animation) => animation.cancel())
+    running.delete(group)
+  }
+}
+
+export function carouselStep(
+  page: number,
+  count: number,
+  delta: number,
+  loop: boolean,
+) {
+  return loop
+    ? (page + delta + count) % count
+    : carouselPage(page + delta, count)
+}
+
+export function carouselKey(
+  event: KeyboardEvent,
+  group: HTMLElement,
+  count: number,
+): { delta: number } | { target: number } | undefined {
+  const node = event.target
+  if (
+    event.defaultPrevented ||
+    !(node instanceof HTMLElement) ||
+    !node.matches('[data-part="indicator"]') ||
+    node.parentElement !== group
+  )
+    return
+  const rtl =
+    group.ownerDocument.defaultView?.getComputedStyle(group).direction === "rtl"
+  if (event.key === "ArrowRight") return { delta: rtl ? -1 : 1 }
+  if (event.key === "ArrowLeft") return { delta: rtl ? 1 : -1 }
+  if (event.key === "Home") return { target: 0 }
+  if (event.key === "End") return { target: count - 1 }
+}
+
+export function createCarouselSwipe() {
+  let start: { id: number; x: number; y: number } | undefined
+  return {
+    down(event: PointerEvent) {
+      start = undefined
+      if (
+        event.defaultPrevented ||
+        event.pointerType !== "touch" ||
+        !event.isPrimary
+      )
+        return
+      const node = event.target
+      if (
+        node instanceof Element &&
+        node.closest("a,button,input,select,textarea,[contenteditable]")
+      )
+        return
+      start = { id: event.pointerId, x: event.clientX, y: event.clientY }
+    },
+    up(event: PointerEvent, group: HTMLElement) {
+      const from = start
+      start = undefined
+      if (!from || from.id !== event.pointerId || event.defaultPrevented) return
+      const x = event.clientX - from.x
+      const y = event.clientY - from.y
+      if (Math.abs(x) < 40 || Math.abs(x) <= Math.abs(y)) return
+      const rtl =
+        group.ownerDocument.defaultView?.getComputedStyle(group).direction ===
+        "rtl"
+      return (x < 0 ? 1 : -1) * (rtl ? -1 : 1)
+    },
+    cancel() {
+      start = undefined
+    },
+  }
+}
+
+export function createCarouselNavigation(options: {
+  page: () => number
+  count: () => number
+  loop: () => boolean
+  change: (page: number) => void
+}) {
+  const { page, count, loop, change } = options
+  const swipe = createCarouselSwipe()
+  const navigate = (
+    origin: HTMLElement,
+    target: number,
+    direction?: number,
+  ) => {
+    const current = page()
+    if (target === current || target < 0 || target >= count()) return
+    slideTo(origin, current, target, direction ?? Math.sign(target - current))
+    change(target)
+  }
+  const step = (origin: HTMLElement, delta: number) =>
+    navigate(origin, carouselStep(page(), count(), delta, loop()), delta)
+  return {
+    slide: (event: { currentTarget: HTMLElement }, target: number) =>
+      navigate(event.currentTarget, target),
+    prev: (event: {
+      currentTarget: HTMLElement
+      defaultPrevented: boolean
+    }) => {
+      if (!event.defaultPrevented) step(event.currentTarget, -1)
+    },
+    next: (event: {
+      currentTarget: HTMLElement
+      defaultPrevented: boolean
+    }) => {
+      if (!event.defaultPrevented) step(event.currentTarget, 1)
+    },
+    key: (event: KeyboardEvent, origin: HTMLElement) => {
+      const key = carouselKey(event, origin, count())
+      if (!key) return
+      event.preventDefault()
+      const target =
+        "delta" in key
+          ? carouselStep(page(), count(), key.delta, loop())
+          : key.target
+      navigate(origin, target, "delta" in key ? key.delta : undefined)
+      origin
+        .querySelector<HTMLElement>(':scope > [data-index="' + target + '"]')
+        ?.focus({ preventScroll: true })
+    },
+    pointerDown: swipe.down,
+    pointerCancel: swipe.cancel,
+    pointerUp: (event: PointerEvent, origin: HTMLElement) => {
+      const delta = swipe.up(event, origin)
+      if (delta) step(origin, delta)
+    },
+  }
 }

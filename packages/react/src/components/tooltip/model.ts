@@ -1,3 +1,4 @@
+import { registerTooltipEscape } from "../../utils/tooltip-escape"
 import { validateAccessibleText } from "../../utils/accessible-text"
 import type { TooltipProps } from "./types"
 
@@ -49,26 +50,21 @@ export function attachTooltipPolicy(
   const publish = (next: boolean) => {
     if (next === visible) return
     visible = next
-    if (next) document.addEventListener("keydown", escape, true)
-    else document.removeEventListener("keydown", escape, true)
+    if (next) escape.opened()
     update(next)
   }
-  function escape(event: KeyboardEvent) {
-    if (
-      !visible ||
-      event.key !== "Escape" ||
-      event.isComposing ||
-      event.defaultPrevented
-    )
-      return
-    event.preventDefault()
-    event.stopPropagation()
-    dismissed = focused || hoveringTrigger
-    // Hidden content may not receive a pointerleave, so discard that source.
-    hoveringContent = false
-    cancel()
-    publish(false)
-  }
+  const escape = registerTooltipEscape(trigger, {
+    visible: () => visible,
+    focused: () => focused,
+    active: () => focused || hoveringTrigger || hoveringContent,
+    dismiss() {
+      dismissed = focused || hoveringTrigger
+      // Hidden content may not receive a pointerleave, so discard that source.
+      hoveringContent = false
+      cancel()
+      publish(false)
+    },
+  })
   function reconcile() {
     const active = focused || hoveringTrigger || hoveringContent
     if (!active) dismissed = false
@@ -119,7 +115,7 @@ export function attachTooltipPolicy(
   if (document.activeElement === trigger) focus()
   return () => {
     cancel()
-    document.removeEventListener("keydown", escape, true)
+    escape.dispose()
     trigger.removeEventListener("pointerenter", enterTrigger)
     trigger.removeEventListener("pointerleave", leaveTrigger)
     trigger.removeEventListener("pointercancel", leaveTrigger)

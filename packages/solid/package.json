@@ -79,6 +79,12 @@
       "solid": "./dist/components/color-picker/index.jsx",
       "default": "./dist/components/color-picker/index.jsx"
     },
+    "./autocomplete": {
+      "types": "./dist/components/autocomplete/index.d.ts",
+      "solid": "./dist/components/autocomplete/index.jsx",
+      "default": "./dist/components/autocomplete/index.jsx"
+    },
+
     "./combobox": {
       "types": "./dist/components/combobox/index.d.ts",
       "solid": "./dist/components/combobox/index.jsx",
@@ -257,7 +263,7 @@
   },
   "sideEffects": false,
   "peerDependencies": {
-    "@destyler-kit/solid": "0.0.9",
+    "@destyler-kit/solid": "0.0.11",
     "solid-js": "^1.9.17"
   },
   "scripts": {

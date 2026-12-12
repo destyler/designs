@@ -1,13 +1,21 @@
 "use client"
 
 import { resolveFieldApi } from "../../hooks/field-api"
-import { resolveSingleSelection, toSingleSelection, validateSelectOptions } from "./model"
+import {
+  resolveSingleSelection,
+  toSingleSelection,
+  validateSelectOptions,
+} from "./model"
 import { validateAccessibleText } from "../../utils/accessible-text"
 import type { SelectProps } from "./types"
 import { HiddenSelect } from "./hidden-select"
 
 import { useState, useId, useEffect, useRef } from "react"
-import { useFieldContext, createListCollection } from "@destyler-kit/react"
+import {
+  useFieldContext,
+  usePresenceContext,
+  createListCollection,
+} from "@destyler-kit/react"
 import * as Parts from "./namespace"
 import {
   SelectRecipeProvider,
@@ -16,6 +24,20 @@ import {
 } from "./slots"
 import { useSlotRecipe } from "../../styled-system/use-slot-recipe"
 import { useNativeControlRef } from "../../hooks/use-component-refs"
+
+// Keep the described-by node mounted, but never model it as a listbox option.
+function EmptyMessage({ id, message }: { id: string; message: string }) {
+  const presence = usePresenceContext()
+  return (
+    <Parts.Empty
+      id={id}
+      hidden={presence.getPresenceProps().hidden}
+      aria-hidden="true"
+    >
+      {message}
+    </Parts.Empty>
+  )
+}
 
 export function Select(props: SelectProps) {
   validateAccessibleText(props.label, "Select", "label")
@@ -113,13 +135,12 @@ export function Select(props: SelectProps) {
               {props.description}
             </Parts.Description>
           )}
-          {props.options.length === 0 && (
-            <Parts.Empty id={emptyId}>
-              {props.emptyMessage ?? "No options available"}
-            </Parts.Empty>
-          )}
           <Parts.Positioner>
-            <Parts.Content>
+            <Parts.Content
+              aria-describedby={
+                props.options.length === 0 ? emptyId : undefined
+              }
+            >
               {props.options.map((option) => (
                 <Parts.Item key={option.value} item={option}>
                   <Parts.ItemText>{option.label}</Parts.ItemText>
@@ -129,6 +150,12 @@ export function Select(props: SelectProps) {
                 </Parts.Item>
               ))}
             </Parts.Content>
+            {props.options.length === 0 && (
+              <EmptyMessage
+                id={emptyId}
+                message={props.emptyMessage ?? "No options available"}
+              />
+            )}
           </Parts.Positioner>
           <HiddenSelect
             value={value}

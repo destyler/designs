@@ -1,6 +1,7 @@
 <script lang="ts">
   import { createRawSnippet, untrack, type Component } from 'svelte'
   import type { Readable } from 'svelte/store'
+  import TooltipComposition from './TooltipComposition.svelte'
   import * as components from '../../packages/svelte/src'
   import { componentFor, controlledProps, initialControlledValue, type Demo, type DemoArgs } from '../demo-types'
 
@@ -27,18 +28,26 @@
 </script>
 
 {#snippet content()}
-  {#if typeof demo.child === 'string'}
+  {#if demo.scrollContent}
+    <div data-demo-scroll-content style:width={`${demo.scrollContent.width}px`} style:height={`${demo.scrollContent.height}px`} style:display="grid" style:grid-template-columns="repeat(2, minmax(0, 1fr))" style:place-items="center">
+      {#each demo.scrollContent.items as item (item)}<span>{item}</span>{/each}
+    </div>
+  {:else if typeof demo.child === 'string'}
     {demo.child}
   {:else if demo.child}
     <components.Field {...demo.child.args} />
   {/if}
 {/snippet}
 
+{#if demo.tooltipComposition}<TooltipComposition />{:else}
 {#if name === 'Separator'}<p>Workspace details</p>{/if}
-<DemoComponent {...$args} {...controlled} {...slots} {...controller ? { controller } : {}} {...demo.child ? { children: content } : {}} />
+{#if demo.anchors}<div class="rd-demo-anchors">{#each demo.anchors as anchor (anchor.id)}<button type="button" id={anchor.id} class="rd-component rd-button">{anchor.label}</button>{/each}</div>{/if}
+<DemoComponent {...$args} {...controlled} {...slots} {...controller ? { controller } : {}} {...(demo.child || demo.scrollContent) ? { children: content } : {}} />
 {#if demo.controlled}<output aria-label="Current value">{String(value)}</output>{/if}
 {#if name === 'Separator'}<p>Notification preferences</p>{/if}
 {#if forId}<input id={forId} class="rd-component rd-input" />{/if}
 {#if demo.action}
   <button type="button" class="rd-component rd-button" onclick={() => demo.action && controller?.show(demo.action.message)}>{demo.action.label}</button>
+{/if}
+
 {/if}

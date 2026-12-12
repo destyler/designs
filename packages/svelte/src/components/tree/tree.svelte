@@ -6,7 +6,7 @@ import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref.js'
   import { treeLabel, treeModel, treeState } from './model.js'
   import type { TreeNode, TreeProps } from './types.js'
 
-  let { label, items, expandedValue, defaultExpandedValue, selectedValue, defaultSelectedValue,
+  let { label, items, expandOnClickNode, expandedValue, defaultExpandedValue, selectedValue, defaultSelectedValue,
     onExpandedChange, onSelectionChange, slotProps, rootProps, rootRef, size }: TreeProps = $props()
   const model = $derived(treeModel(items))
   const collection = $derived(createTreeCollection({ rootNode: model.rootNode }))
@@ -36,7 +36,7 @@ import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref.js'
 {/snippet}
 
 <div bind:this={element} class={readyRoot.className} {...readyRoot.attributes} {...resolveRecipeApi("tree", { size })}>
-  <Primitive.Root class={resolveSlotClass(slotProps, 'root')} {collection} selectionMode="single" expandOnClick={false}
+  <Primitive.Root class={resolveSlotClass(slotProps, 'root')} {collection} selectionMode="single" expandOnClick={expandOnClickNode ?? false}
     expandedValue={treeState(expandedValue, model.branches, 'expanded')}
     defaultExpandedValue={expandedValue === undefined ? treeState(defaultExpandedValue, model.branches, 'expanded') : undefined}
     selectedValue={treeState(selectedValue, model.selectable, 'selected')}

@@ -16,5 +16,6 @@ const resolved = computed(() => resolveProgress(props));
       <Primitive.Track :class="resolveSlotClass(props.slotProps, 'track')" :aria-labelledby="labelId">
         <Primitive.Range :class="resolveSlotClass(props.slotProps, 'range')" />
       </Primitive.Track>
+      <span v-if="resolved.valueText !== null" :class="resolveSlotClass(props.slotProps, 'valueText', 'rd-progress-value')" aria-hidden="true">{{ resolved.valueText }}</span>
   </Primitive.Root>
 </template>

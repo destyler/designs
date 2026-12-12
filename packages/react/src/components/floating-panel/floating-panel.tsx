@@ -2,7 +2,7 @@ import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-c
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { FloatingPanel as Primitive } from '@destyler-kit/react'
-import { connectFloatingPanelFocus, floatingPanelGeometry, floatingPanelText } from './model'
+import { connectFloatingPanelFocus, createFloatingPanelLayout, floatingPanelGeometry, floatingPanelText } from './model'
 import type { FloatingPanelProps } from './types'
 
 export type { FloatingPanelProps } from './types'
@@ -14,19 +14,22 @@ export function FloatingPanel({ trigger, title, moveHint, closeLabel, open, defa
   const ids = { title: `${id}-title` }
   const hintId = `${id}-movement`
   const [localOpen, setLocalOpen] = useState(defaultOpen ?? false)
-  // The locked React hook reapplies supplied geometry on each snapshot.
-  // Reflect native updates so it cannot overwrite a move with the initial rectangle.
-  const [position, setPosition] = useState(floatingPanelGeometry.position)
-  const [size, setSize] = useState(floatingPanelGeometry.size)
+  const [geometry, setGeometry] = useState(floatingPanelGeometry)
+  const [layout] = useState(() => createFloatingPanelLayout(setGeometry))
   const expanded = open ?? localOpen
   const root = useRef<HTMLDivElement>(null)
-  useEffect(() => root.current ? connectFloatingPanelFocus(root.current) : undefined, [])
+  useEffect(() => {
+    if (!root.current) return
+    const disconnectFocus = connectFloatingPanelFocus(root.current)
+    const disconnectLayout = layout.connect(root.current)
+    return () => { disconnectFocus(); disconnectLayout() }
+  }, [layout])
 
   const readyRoot = resolveRootApi(rootProps,'rd-component rd-floating-panel')
   useEffect(() => attachRootRef(rootRef, root.current), [rootRef])
   return <div className={readyRoot.className} {...readyRoot.attributes} {...resolveRecipeApi("floating-panel", { size: visualSize })} ref={root}>
-    <Primitive.Root {...floatingPanelGeometry} ids={ids} position={position} size={size} open={expanded} closeOnEscape allowOverflow={false} resizable={false}
-      onPositionChange={event => setPosition(event.position)} onSizeChange={event => setSize(event.size)}
+    <Primitive.Root {...geometry} ids={ids} open={expanded} closeOnEscape allowOverflow={false} resizable={false}
+      onPositionChange={layout.position} onSizeChange={layout.size}
       onOpenChange={({ open: next }) => { if (open === undefined) setLocalOpen(next); onOpenChange?.(next) }}>
       <Primitive.Trigger className={resolveSlotClass(slotProps, 'trigger', 'rd-button')} aria-haspopup="dialog" aria-expanded={expanded}>{text.trigger}</Primitive.Trigger>
       <Primitive.Positioner className={resolveSlotClass(slotProps, 'positioner')}>

@@ -5,17 +5,17 @@ import { readFile } from "node:fs/promises"
 const json = async (path) =>
   JSON.parse(await readFile(new URL(path, import.meta.url), "utf8"))
 
-test("Ready uses only the four released Kit adapters and locked Core 0.3.7", async () => {
+test("Ready uses only the four released Kit adapters and locked Core 0.3.9", async () => {
   const root = await json("../package.json")
   const ready = await json("../artifacts/ready-source/package.json")
   const lock = await json("../package-lock.json")
   for (const framework of ["react", "vue", "solid", "svelte"]) {
     const name = `@destyler-kit/${framework}`
-    assert.equal(root.dependencies[name], "0.0.9")
-    assert.equal(ready.peerDependencies[name], "0.0.9")
+    assert.equal(root.dependencies[name], "0.0.11")
+    assert.equal(ready.peerDependencies[name], "0.0.11")
     assert.equal(ready.peerDependenciesMeta[name].optional, true)
     const entry = lock.packages[`node_modules/${name}`]
-    assert.equal(entry.version, "0.0.9")
+    assert.equal(entry.version, "0.0.11")
     assert.match(
       entry.resolved,
       /^https:\/\/registry\.npmjs\.org\/@destyler-kit\//,
@@ -44,5 +44,5 @@ test("Ready uses only the four released Kit adapters and locked Core 0.3.7", asy
     key.includes("node_modules/@destyler/"),
   )
   assert.ok(core.length >= 69)
-  assert.ok(core.every(([, entry]) => entry.version === "0.3.7"))
+  assert.ok(core.every(([, entry]) => entry.version === "0.3.9"))
 })

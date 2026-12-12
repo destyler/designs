@@ -1,0 +1,1 @@
+export { collapsibleRecipe } from "./recipe"

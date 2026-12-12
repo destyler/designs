@@ -1,0 +1,1 @@
+export { tabsRecipe } from "./recipe"

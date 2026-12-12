@@ -118,6 +118,8 @@ if (process.argv[2] === "--dom") {
     new win.PointerEvent("pointerdown", {
       button: 0,
       pointerType: "mouse",
+      pointerId: 1,
+      isPrimary: true,
       bubbles: true,
       cancelable: true,
     }),
@@ -126,6 +128,8 @@ if (process.argv[2] === "--dom") {
     new win.PointerEvent("pointerup", {
       button: 0,
       pointerType: "mouse",
+      pointerId: 1,
+      isPrimary: true,
       bubbles: true,
       cancelable: true,
     }),

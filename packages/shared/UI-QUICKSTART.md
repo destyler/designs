@@ -2,7 +2,7 @@
 
 Destyler UI is the styled component library built on Destyler Kit. The four independent packages are named `@destyler-ui/react`, `@destyler-ui/vue`, `@destyler-ui/solid` and `@destyler-ui/svelte`; each has only its corresponding Kit and framework peers. Shared style tokens, CSS and component contracts are built from the same source.
 
-**Important:** the current local archives are private previews. The existing npm `@destyler-ui/*@0.0.7` are historical headless primitives, not these styled components. Do not run an unversioned `npm install @destyler-ui/*` expecting these components. Existing primitive consumers can migrate to `@destyler-kit/*@0.0.9`; a styled release needs a deliberate version and migration plan.
+**Important:** the current local archives are private previews. The existing npm `@destyler-ui/*@0.0.7` are historical headless primitives, not these styled components. Do not run an unversioned `npm install @destyler-ui/*` expecting these components. Existing primitive consumers can migrate to `@destyler-kit/*@0.0.11`; a styled release needs a deliberate version and migration plan.
 
 ## Try one framework locally
 
@@ -20,7 +20,7 @@ npm run build
 npm run dev
 ```
 
-The generator creates an independent application using the actual archived package, its selected Kit peer and runtime dependencies. Keep all three local archives at versioned relative locations for persistent applications and commit the lockfile with the archive. The examples reflect the same 45 component families across the four frameworks.
+The generator creates an independent application using the actual archived package, its selected Kit peer and runtime dependencies. Keep all three local archives at versioned relative locations for persistent applications and commit the lockfile with the archive. The examples reflect the same 47 component families across the four frameworks.
 
 ## Configure System
 
@@ -31,7 +31,11 @@ import { presetShadcn } from '@destyler-ui/preset-shadcn'
 export default defineConfig({ presets: [presetShadcn()] })
 ```
 
-Base Nova is the default shadcn style. For the same typography as the official site, optionally install `@fontsource-variable/geist` and import it in the application entry; or override `theme.tokens.fonts.body` in System. The preset never installs a font or default CSS by itself.
+Shadcn uses a single pinned visual style. For the same typography as the official site, optionally install `@fontsource-variable/geist` and import it in the application entry; or override `theme.tokens.fonts.body` in System. The preset never installs a font or default CSS by itself.
+
+To use Element Plus, add `--preset=element-plus` after `--ui` when running
+the consumer generator. It selects the local Element Plus archive and creates
+a config using that preset instead of Shadcn.
 
 Add the [Vite, Webpack or Rspack plugin](../system/README.md). Import `virtual:destyler.css` once in the entry point.
 

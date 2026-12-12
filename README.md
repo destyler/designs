@@ -8,10 +8,10 @@ accessibility defaults and a pluggable design system.
 
 | Path | Purpose |
 | --- | --- |
-| `packages/react`, `packages/vue`, `packages/solid`, `packages/svelte` | Independent framework packages; each has 46 component families |
+| `packages/react`, `packages/vue`, `packages/solid`, `packages/svelte` | Independent framework packages; each has 47 component families |
 | `packages/shared` | Shared documentation; historical styles live only in test fixtures |
 | `packages/system` | Framework-independent styling engine and build tool integrations |
-| `packages/presets/*` | Independent visual presets; currently `shadcn` |
+| `packages/presets/*` | Independent visual presets; `shadcn` and `element-plus` |
 | `packages/plugins/*` | Optional native atomic-CSS adapters for UnoCSS and Tailwind |
 | `examples/ready` | Four native consumer examples |
 | `playground` | Interactive component catalog and explicit usage examples |
@@ -39,8 +39,8 @@ packages/react/src/
   index.tsx
 ```
 
-All 46 families have dedicated directories and export-only package entries.
-Each framework exposes all 46 independent component subpaths, for example
+All 47 families have dedicated directories and export-only package entries.
+Each framework exposes all 47 independent component subpaths, for example
 `@destyler-ui/react/select` or `@destyler-ui/vue/select`, as well as its root entry.
 Keep framework-native state, controls and accessibility behavior in the
 component; every component owns its public props in a local `types.ts`.
@@ -51,7 +51,7 @@ style engine generates CSS at build time, not each time a component renders.
 The public component API is intentionally closed: consumers pass business
 properties such as options, value, label and slotProps. Internal styled slots
 are not public package exports; Kit already provides composable primitives.
-All 46 families have typed recipe anatomy and static shadcn styles for
+All 47 families have typed recipe anatomy and static shadcn styles for
 React, Vue, Solid and Svelte. Eight React families use internal slot recipe
 contexts; simple and other multi-part components bind the native recipe
 metadata without imposing a new public compound API. The generated CSS is
@@ -65,7 +65,7 @@ Kit remains the unstyled primitive layer.
 The four styled `@destyler-ui/{react,vue,solid,svelte}` packages are currently
 private build artifacts, not published releases. The existing npm 0.0.7
 packages are older headless adapters. The candidate uses published
-`@destyler-kit/*@0.0.9` and Core 0.3.7.
+`@destyler-kit/*@0.0.11` and Core 0.3.9.
 
 ```tsx
 import { Select } from '@destyler-ui/react'
@@ -88,7 +88,7 @@ See the [four-framework quickstart](packages/shared/UI-QUICKSTART.md) and
 ## Styling system
 
 The [System package](packages/system/README.md) supports Vite, Webpack and Rspack
-with the same `destyler.config.ts` and `import 'virtual:destyler.css'`. The repository itself uses that exact configuration for demos and Storybook.
+with the same `destyler.config.ts` and `import 'virtual:destyler.css'`. Consumer demos use that exact configuration. Storybook generates both preset styles through System and activates only one at a time.
 
 ```ts
 import { defineConfig } from '@destyler-ui/system'
@@ -99,7 +99,7 @@ export default defineConfig({
 })
 ```
 
-The optional shadcn preset uses a single shadcn visual style: 33 reference families and 13 Destyler extensions. System is the only source of component CSS; neither framework packages nor presets export precompiled styles. System and Preset are private local packages as well.
+The optional Shadcn preset uses a single shadcn visual style: 33 reference families and 13 Destyler extensions. System is the only source of component CSS; neither framework packages nor presets export precompiled styles. System and Preset are private local packages as well. The independent Element Plus preset uses the pinned Theme Chalk visual language (version 2.14.9) and the same native adapters; select one preset per System configuration.
 
 ## Development
 

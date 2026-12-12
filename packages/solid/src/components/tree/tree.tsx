@@ -32,7 +32,7 @@ export function Tree(props: TreeProps) {
   const readyRoot = createMemo(() => resolveRootApi(props.rootProps,'rd-component rd-tree'))
   createEffect(() => { const callback = props.rootRef; const cleanup = untrack(() => attachRootRef(callback, wrapper)); if (cleanup) onCleanup(cleanup) })
   return <div ref={wrapper} class={readyRoot().className} {...readyRoot().attributes} {...resolveRecipeApi("tree", props)}>
-    <Primitive.Root class={resolveSlotClass(props.slotProps, 'root')} collection={collection()} selectionMode="single" expandOnClick={false}
+    <Primitive.Root class={resolveSlotClass(props.slotProps, 'root')} collection={collection()} selectionMode="single" expandOnClick={props.expandOnClickNode ?? false}
       expandedValue={treeState(props.expandedValue, model().branches, 'expanded')}
       defaultExpandedValue={props.expandedValue === undefined ? treeState(props.defaultExpandedValue, model().branches, 'expanded') : undefined}
       selectedValue={treeState(props.selectedValue, model().selectable, 'selected')}

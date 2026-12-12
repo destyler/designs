@@ -1,7 +1,16 @@
 import type { Recipe } from "@destyler-ui/system"
 
 export const sliderRecipe = {
-  slots: ["root", "label", "controlWrap", "control", "track", "range", "thumb"],
+  slots: [
+    "root",
+    "label",
+    "controlWrap",
+    "control",
+    "track",
+    "range",
+    "thumb",
+    "valueText",
+  ],
   base: {
     root: {
       display: "grid",
@@ -31,6 +40,7 @@ export const sliderRecipe = {
         forcedColorAdjust: "none",
       },
     },
+    valueText: { display: "none" },
     thumb: {
       boxSizing: "border-box",
       width: "var(--rd-slider-thumb)",

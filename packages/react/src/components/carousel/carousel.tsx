@@ -1,3 +1,4 @@
+import { TransformCarousel } from "./transform-carousel"
 import {
   resolveSlotClass,
   resolveRecipeApi,
@@ -16,6 +17,8 @@ export function Carousel({
   label,
   items,
   dots,
+  loop = false,
+  motion = "scroll",
   onPageChange,
   renderSlide,
   slotProps,
@@ -26,6 +29,22 @@ export function Carousel({
   const rootId = useId()
   validateCarousel(label, items)
   if (!items.length) return null
+  if (motion === "slide")
+    return (
+      <TransformCarousel
+        {...{
+          label,
+          items,
+          dots,
+          loop,
+          onPageChange,
+          renderSlide,
+          slotProps,
+          size,
+          rootId,
+        }}
+      />
+    )
   return (
     <Primitive.Root
       {...resolveRecipeApi("carousel", { size })}
@@ -38,7 +57,7 @@ export function Carousel({
       ids={{ root: rootId }}
       slideCount={items.length}
       autoplay={false}
-      loop={false}
+      loop={loop}
       slidesPerPage={1}
       onPageChange={({ page }) =>
         notifyCarouselPage(page, items.length, rootId, onPageChange)
@@ -87,7 +106,9 @@ export function Carousel({
                       className={resolveSlotClass(slotProps, "indicatorGroup")}
                       role="group"
                       aria-label="Choose a slide"
-                      data-rd-dots={dots === undefined ? undefined : String(dots)}
+                      data-rd-dots={
+                        dots === undefined ? undefined : String(dots)
+                      }
                     >
                       {items.map((item, index) => (
                         <Primitive.Indicator

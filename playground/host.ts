@@ -33,6 +33,7 @@ class ReadyStory extends HTMLElement {
   #activation = 0
   #mount?: MountedDemo
   #args: DemoArgs = {}
+  #numberInputRequest?: (value: string) => void
   definition?: { name: string; framework: Framework; demo: Demo; initialOnly: readonly string[] }
 
   setArgs(args: DemoArgs) {
@@ -47,7 +48,7 @@ class ReadyStory extends HTMLElement {
       this.connectedCallback()
       return
     }
-    this.#mount?.update(next)
+    this.#mount?.update(this.#numberInputRequest ? { ...next, onValueChange: this.#numberInputRequest } : next)
   }
 
   connectedCallback() {
@@ -72,7 +73,22 @@ class ReadyStory extends HTMLElement {
       if (!this.isConnected || activation !== this.#activation) return
       target.removeAttribute('role')
       target.textContent = ''
-      this.#mount = mountDemo(target, name, { ...demo, args: this.#args })
+      // Consumer-owned veto fixture: observe the actual framework callback,
+      // never infer a request from the controlled input's (unchanged) DOM value.
+      if (demo.numberInputVeto) {
+        const output = document.createElement('output')
+        output.setAttribute('aria-label', 'NumberInput requests')
+        output.dataset.numberInputRequests = '[]'
+        output.value = 'Requests: 0'
+        const requests: { value: string; timestamp: number }[] = []
+        this.#numberInputRequest = value => {
+          requests.push({ value, timestamp: performance.now() })
+          output.dataset.numberInputRequests = JSON.stringify(requests)
+          output.value = `Requests: ${requests.length}; last: ${value}`
+        }
+        this.append(output)
+      }
+      this.#mount = mountDemo(target, name, { ...demo, args: this.#numberInputRequest ? { ...this.#args, onValueChange: this.#numberInputRequest } : this.#args })
       this.dataset.status = 'ready'
     }).catch((error: unknown) => {
       if (!this.isConnected || activation !== this.#activation) return
@@ -88,6 +104,7 @@ class ReadyStory extends HTMLElement {
     ++this.#activation
     const dispose = this.#mount
     this.#mount = undefined
+    this.#numberInputRequest = undefined
     if (dispose) void dispose()
   }
 }
@@ -99,11 +116,11 @@ if (!customElements.get(tag)) customElements.define(tag, ReadyStory)
 // default 100px iframe clips taller controls and hides open overlays. Reserve
 // enough space for the actual content and its expanded interaction state.
 const docsHeight: Record<string, number> = {
-  AspectRatio: 280, AvatarGroup: 180, Calendar: 420, Carousel: 240, Collapse: 420,
-  Collapsible: 220, Combobox: 360, Dialog: 420, Dynamic: 240,
+  AspectRatio: 280, AvatarGroup: 180, Calendar: 800, Carousel: 360, Collapse: 420,
+  Collapsible: 220, Autocomplete: 360, Combobox: 360, Dialog: 420, Dynamic: 240,
   Edit: 200, Fieldset: 220, FileUpload: 280, FloatingPanel: 440,
   HoverCard: 300, Menu: 300, NavigationMenu: 320, Popover: 380,
-  QRCode: 260, RadioGroup: 220, Select: 340, Signature: 360,
+  QRCode: 300, RadioGroup: 220, Select: 340, Signature: 360,
   Splitter: 230, Steps: 340, Toast: 280, Tooltip: 200, Tour: 420,
   Tree: 290,
 }
@@ -153,7 +170,7 @@ export function nativeStory(name: string, framework: Framework, demo: Demo, opti
           language: framework === 'React' || framework === 'Solid' ? 'tsx' : 'html',
         },
         description: {
-          story: `${options.description ? options.description + '\n\n' : ''}[View implementation on GitHub](${getImplementationUrl(name, framework)}). [Public Props](${getImplementationUrl(name, framework).replace(/[^/]+$/, 'types.ts')}). Code is the reproducible example at its initial settings. [Install Ready](${getInstallUrl()}). [Configure the Shadcn preset](https://github.com/destyler/designs/tree/main/packages/system#configuration-and-integration) and import \`virtual:destyler.css\`. This preview uses the default Base Nova style from \`presetShadcn()\` and the Geist font; the native UnoCSS and Tailwind examples remain independent.`,
+          story: `${options.description ? options.description + '\n\n' : ''}[View implementation on GitHub](${getImplementationUrl(name, framework)}). [Public Props](${getImplementationUrl(name, framework).replace(/[^/]+$/, 'types.ts')}). Code is the reproducible example at its initial settings. [Install Ready](${getInstallUrl()}). [Configure the design preset](https://github.com/destyler/designs/tree/main/packages/system#configuration-and-integration) and import \`virtual:destyler.css\`. Choose Shadcn or Element Plus from the Design preset toolbar; only one preset is active at a time. The native UnoCSS and Tailwind examples remain independent.`,
         },
       },
     },
@@ -162,7 +179,7 @@ export function nativeStory(name: string, framework: Framework, demo: Demo, opti
         host = document.createElement(tag) as ReadyStory
         host.definition = { name, framework, demo: initialDemo, initialOnly: options.initialOnly ?? [] }
       }
-      host.setArgs(current)
+      host.setArgs(name === 'Autocomplete' ? { ...current, getSuggestions: args.getSuggestions } : current)
       return host
     },
   }

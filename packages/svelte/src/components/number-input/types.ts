@@ -19,6 +19,14 @@ export type NumberInputProps = ReadyRootOptions &
     min?: number
     max?: number
     step?: number
+    /** Repeat the step while the pointer is held (default true). */
+    spinOnPress?: boolean
+    /** Delay before the repeating interval starts, in milliseconds (default 300). */
+    spinDelay?: number
+    /** Milliseconds between repeats (default 50). */
+    spinInterval?: number
+    /** Stop repeating when the pointer leaves the trigger (default true). */
+    stopSpinOnPointerLeave?: boolean
     disabled?: boolean
     required?: boolean
     readOnly?: boolean

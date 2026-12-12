@@ -656,7 +656,7 @@ if (process.argv[2] === "--worker") {
         code = existingInstall(framework)
       const peers = setup.peers.split(" ")
       assert.ok(
-        peers.includes(`@destyler-kit/${framework.toLowerCase()}@0.0.9`),
+        peers.includes(`@destyler-kit/${framework.toLowerCase()}@0.0.11`),
       )
       for (const dependency of [...peers, setup.plugin]) {
         const split = dependency.lastIndexOf("@"),

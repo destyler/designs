@@ -1,7 +1,7 @@
 <script lang="ts">
   import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract.js'
   import { Pagination as UI } from '@destyler-kit/svelte'
-  import { paginationState } from './model.js'
+  import { jumpLabel, paginationState, preserveJumpFocus } from './model.js'
 import type { PaginationProps } from './types.js'
 
   const props: PaginationProps = $props()
@@ -12,7 +12,7 @@ import type { PaginationProps } from './types.js'
     if (props.page === undefined && local !== view.page) local = view.page
   })
   function change({ page }: { page: number }) {
-    if (page === view.page) return
+    if (view.disabled || page === view.page) return
     if (props.page === undefined) local = page
     props.onPageChange?.(page)
   }
@@ -26,17 +26,22 @@ import type { PaginationProps } from './types.js'
   translations={view.translations}
   onPageChange={change}
 >
-  <UI.PrevTrigger class={resolveSlotClass(props.slotProps, 'prevTrigger')}>{view.translations.prevTriggerLabel}</UI.PrevTrigger>
+  <UI.PrevTrigger disabled={view.prevDisabled} class={resolveSlotClass(props.slotProps, 'prevTrigger')}>{view.translations.prevTriggerLabel}</UI.PrevTrigger>
   <UI.Context>
     {#snippet render(api)}
-      {#each api().pages as entry, index (entry.type === 'page' ? entry.value : `gap-${index}`)}
+      {#each (view.entries ?? api().pages) as entry, index (entry.type === 'page' ? entry.value : entry.type === 'jump' ? entry.direction : `gap-${index}`)}
         {#if entry.type === 'page'}
-          <UI.Item class={resolveSlotClass(props.slotProps, 'item')} {...entry}>{entry.value}</UI.Item>
+          <UI.Item disabled={view.disabled} class={resolveSlotClass(props.slotProps, 'item')} {...entry}>{entry.value}</UI.Item>
+        {:else if entry.type === 'jump'}
+          <button type="button" data-scope="pagination" data-part="ellipsis" data-rd-jump={entry.direction}
+            class={resolveSlotClass(props.slotProps, 'ellipsis')} disabled={view.disabled}
+            aria-label={jumpLabel(entry.direction, entry.value, view.page)}
+            onclick={event => {preserveJumpFocus(event.currentTarget);change({page:entry.value})}}>…</button>
         {:else}
           <UI.Ellipsis class={resolveSlotClass(props.slotProps, 'ellipsis')} {index} aria-hidden="true">…</UI.Ellipsis>
         {/if}
       {/each}
     {/snippet}
   </UI.Context>
-  <UI.NextTrigger class={resolveSlotClass(props.slotProps, 'nextTrigger')}>{view.translations.nextTriggerLabel}</UI.NextTrigger>
+  <UI.NextTrigger disabled={view.nextDisabled} class={resolveSlotClass(props.slotProps, 'nextTrigger')}>{view.translations.nextTriggerLabel}</UI.NextTrigger>
 </UI.Root>

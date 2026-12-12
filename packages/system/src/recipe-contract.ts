@@ -39,8 +39,13 @@ export const readyRecipeContracts = {
     defaults: { size: "md", variant: "outline" },
   },
   progress: {
-    targets: { root: ":scope", label: ".rd-progress-label" },
-    slots: ["root", "track", "range", "label"],
+    compatibleSlotSets: [["root", "track", "range", "label"]],
+    targets: {
+      root: ":scope",
+      label: ".rd-progress-label",
+      valueText: ".rd-progress-value",
+    },
+    slots: ["root", "track", "range", "label", "valueText"],
     variants: { size: ["sm", "md", "lg"] },
     defaults: { size: "md" },
   },
@@ -112,6 +117,9 @@ export const readyRecipeContracts = {
     defaults: { size: "md", orientation: "vertical" },
   },
   slider: {
+    compatibleSlotSets: [
+      ["root", "label", "controlWrap", "control", "track", "range", "thumb"],
+    ],
     targets: { root: ":scope", controlWrap: ".rd-slider-control-wrap" },
     slots: [
       "root",
@@ -121,6 +129,7 @@ export const readyRecipeContracts = {
       "track",
       "range",
       "thumb",
+      "valueText",
     ],
     variants: {
       size: ["sm", "md", "lg"],
@@ -139,6 +148,24 @@ export const readyRecipeContracts = {
       "incrementTrigger",
       "description",
       "error",
+    ],
+    variants: { size: ["sm", "md", "lg"] },
+    defaults: { size: "md" },
+  },
+  autocomplete: {
+    targets: {},
+    slots: [
+      "root",
+      "label",
+      "control",
+      "input",
+      "anchor",
+      "positioner",
+      "content",
+      "item",
+      "itemText",
+      "empty",
+      "description",
     ],
     variants: { size: ["sm", "md", "lg"] },
     defaults: { size: "md" },
@@ -259,7 +286,7 @@ export type DynamicSlot =
   | "hint"
   | "error"
 
-export type TabsSlot = "root" | "list" | "trigger" | "content"
+export type TabsSlot = "root" | "list" | "trigger" | "content" | "indicator"
 export type PaginationSlot =
   | "root"
   | "prevTrigger"
@@ -267,7 +294,7 @@ export type PaginationSlot =
   | "ellipsis"
   | "nextTrigger"
 export type CollapsibleSlot = "root" | "trigger" | "content"
-export type ProgressSlot = "root" | "track" | "range" | "label"
+export type ProgressSlot = (typeof readyRecipeContracts.progress.slots)[number]
 export type BreadcrumbsSlot = "root" | "list" | "item" | "separator" | "link"
 export type AvatarGroupSlot =
   (typeof readyRecipeContracts)["avatar-group"]["slots"][number]
@@ -276,20 +303,7 @@ export type AvatarSlot =
 export type SeparatorSlot = "root"
 export type AspectRatioSlot = "root" | "content"
 
-export type CalendarSlot =
-  | "root"
-  | "view"
-  | "prevTrigger"
-  | "nextTrigger"
-  | "table"
-  | "tableHead"
-  | "tableRow"
-  | "tableHeader"
-  | "tableBody"
-  | "tableCell"
-  | "tableCellTrigger"
-  | "header"
-  | "month"
+export type CalendarSlot = (typeof readyRecipeContracts.calendar.slots)[number]
 export type CarouselSlot =
   | "root"
   | "itemGroup"
@@ -362,6 +376,8 @@ export type PopoverSlot =
   | "trigger"
   | "positioner"
   | "content"
+  | "arrow"
+  | "arrowTip"
   | "title"
   | "description"
   | "closeTrigger"
@@ -373,7 +389,13 @@ export type ToastSlot =
   | "closeTrigger"
   | "region"
   | "body"
-export type TooltipSlot = "root" | "trigger" | "positioner" | "content"
+export type TooltipSlot =
+  | "root"
+  | "trigger"
+  | "positioner"
+  | "content"
+  | "arrow"
+  | "arrowTip"
 export type HoverCardSlot =
   | "root"
   | "trigger"
@@ -392,6 +414,12 @@ export type TourSlot =
   | "description"
   | "backTrigger"
   | "nextTrigger"
+  | "positioner"
+  | "backdrop"
+  | "spotlight"
+  | "arrow"
+  | "arrowTip"
+  | "indicator"
 
 export type ClipboardSlot =
   | "root"
@@ -404,10 +432,26 @@ export type ColorPickerSlot =
   | "root"
   | "control"
   | "valueSwatch"
+  | "swatchFrame"
   | "swatchGroup"
   | "swatchTrigger"
   | "label"
   | "input"
+  | "trigger"
+  | "positioner"
+  | "content"
+  | "panel"
+  | "area"
+  | "areaBackground"
+  | "areaThumb"
+  | "hueSlider"
+  | "alphaSlider"
+  | "channelSliderTrack"
+  | "channelSliderThumb"
+  | "footer"
+  | "actions"
+  | "clearTrigger"
+  | "confirmTrigger"
 export type EditSlot =
   | "root"
   | "label"

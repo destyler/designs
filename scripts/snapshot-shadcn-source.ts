@@ -51,6 +51,7 @@ const direct = {
 // Such components do not have a 1:1 upstream counterpart. Source patterns
 // guide their extension styling, without claiming parity to a nonexistent part.
 const extensions = {
+  autocomplete: ["combobox", "input-group"],
   clipboard: ["input-group", "button"],
   "color-picker": ["input", "popover", "button"],
   dynamic: ["input-group", "field", "button"],

@@ -43,10 +43,10 @@
     "pack:css-plugins": "node scripts/pack-css-engine-plugins.ts"
   },
   "dependencies": {
-    "@destyler-kit/react": "0.0.9",
-    "@destyler-kit/solid": "0.0.9",
-    "@destyler-kit/svelte": "0.0.9",
-    "@destyler-kit/vue": "0.0.9",
+    "@destyler-kit/react": "0.0.11",
+    "@destyler-kit/solid": "0.0.11",
+    "@destyler-kit/svelte": "0.0.11",
+    "@destyler-kit/vue": "0.0.11",
     "@fontsource-variable/geist": "5.3.0",
     "react": "19.2.0",
     "react-dom": "19.2.0",
@@ -76,7 +76,7 @@
     "esbuild": "0.25.12",
     "eslint": "9.39.5",
     "happy-dom": "21.0.4",
-    "playwright": "1.56.1",
+    "playwright": "1.64.0",
     "prettier": "3.8.3",
     "storybook": "10.6.8",
     "svelte-check": "4.7.8",

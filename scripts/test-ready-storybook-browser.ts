@@ -201,13 +201,13 @@ const verifiers = {
     assert.equal(await overview.getAttribute("aria-selected"), "false")
   },
   async Calendar(page, host) {
-    for (const part of ["prev-trigger", "next-trigger"]) {
+    for (const name of ["Previous Month", "Today", "Next Month"]) {
       const bounds = await host
-        .locator(`[data-scope="calendar"][data-part="${part}"]`)
+        .getByRole("button", { name, exact: true })
         .boundingBox()
       assert.ok(
-        bounds && bounds.width >= 28 && bounds.height >= 28,
-        "Calendar navigation must be a usable square control",
+        bounds && bounds.width >= 24 && bounds.height >= 24,
+        "Calendar selection navigation must expose usable text controls",
       )
     }
     const selected = host
@@ -788,11 +788,7 @@ try {
   assert.ok(index.ok, "Build Storybook before running the browser check.")
   const { entries } = await index.json()
   const names = Object.keys(catalog)
-  assert.equal(
-    names.length,
-    46,
-    "46 Ready component families (45 originals + AvatarGroup)",
-  )
+  assert.equal(names.length, 47, "47 Ready component families")
   const stories = Object.values(entries).filter(
     (entry) =>
       entry.type === "story" && /^(react|vue|solid|svelte)-/.test(entry.id),
@@ -869,6 +865,61 @@ try {
       failures,
       failures.map((error) => error.message).join("\n"),
     )
+
+  // Test the actual Storybook canvas, not a separate component fixture.
+  // Real pointer events and rendered intermediate heights are required.
+  for (const preset of ["shadcn", "element-plus"]) {
+    for (const framework of frameworks) {
+      const page = await watchPage()
+      await page.emulateMedia({ reducedMotion: "no-preference" })
+      await page.goto(
+        storyURL(origin, storyId("Collapse", framework)) +
+          "&globals=readyPreset:" +
+          preset,
+      )
+      const host = await assertRendered(page, "Collapse", framework)
+      assert.equal(
+        await page.locator("html").getAttribute("data-rd-preset"),
+        preset,
+      )
+      const triggers = host.locator('[data-part="item-trigger"]')
+      for (const [index, opening] of [
+        [0, false],
+        [0, true],
+        [1, true],
+      ] as const) {
+        const panel = host.locator('[data-part="item-content"]').nth(index)
+        const start = await panel.evaluate(
+          (node) => node.getBoundingClientRect().height,
+        )
+        const sample = panel.evaluate(async (node) => {
+          const heights: number[] = []
+          const start = performance.now()
+          while (performance.now() - start < 850) {
+            await new Promise(requestAnimationFrame)
+            heights.push(node.getBoundingClientRect().height)
+          }
+          return heights
+        })
+        await triggers.nth(index).click()
+        const frames = await sample
+        const end = await panel.evaluate(
+          (node) => node.getBoundingClientRect().height,
+        )
+        const maximum = Math.max(start, end)
+        assert.ok(
+          opening ? start < 2 && end > 20 : start > 20 && end < 2,
+          `${preset}/${framework}: Collapse did not reach its target height`,
+        )
+        assert.ok(
+          new Set(frames.filter((height) => height > 2 && height < maximum - 2))
+            .size >= 3,
+          `${preset}/${framework}: Collapse must paint intermediate heights`,
+        )
+      }
+      await page.close()
+    }
+  }
 
   // A component's initial desktop render is insufficient: validate narrow
   // layout in each native runtime without masking document overflow.
@@ -947,13 +998,78 @@ try {
     await notice(canvas).waitFor()
   }
 
+  // Docs uses nested isolated iframes. Storybook does not pass toolbar
+  // globals to their URLs, so enforce the actual design preset there as well.
+  // Test the public manager entry and real toolbar actions, not a fixture.
+  for (const framework of frameworks) {
+    await manager.goto(
+      `${origin}/?path=/docs/${framework}-collapse--docs&globals=readyPreset:element-plus;readyTheme:default`,
+    )
+    const docs = manager.frameLocator("#storybook-preview-iframe")
+    const example = docs
+      .frameLocator(`iframe[src*="id=${framework}-collapse--default"]`)
+      .first()
+    await example
+      .locator('html[data-rd-preset="element-plus"][data-rd-theme="default"]')
+      .waitFor()
+    const trigger = example
+      .locator('[data-ready-story="Collapse"] [data-part="item-trigger"]')
+      .first()
+    const panel = example
+      .locator('[data-ready-story="Collapse"] [data-part="item-content"]')
+      .first()
+    await trigger.waitFor()
+    const initialHeight = await panel.evaluate(
+      (node) => node.getBoundingClientRect().height,
+    )
+    const heights = panel.evaluate(async (node) => {
+      const frames: number[] = []
+      const deadline = performance.now() + 850
+      while (performance.now() < deadline) {
+        await new Promise(requestAnimationFrame)
+        frames.push(node.getBoundingClientRect().height)
+      }
+      return frames
+    })
+    await trigger.click()
+    assert.ok(
+      new Set(
+        (await heights).filter(
+          (height) => height > 2 && height < initialHeight - 2,
+        ),
+      ).size >= 3,
+      `Element Plus Docs/${framework}: real collapse animation missing`,
+    )
+    await manager
+      .getByRole("button", { name: "Color mode Light", exact: true })
+      .click()
+    await manager.getByText("Dark", { exact: true }).click()
+    await example
+      .locator('html[data-rd-preset="element-plus"][data-rd-theme="dark"]')
+      .waitFor()
+    await manager
+      .getByRole("button", { name: "Design preset Element Plus", exact: true })
+      .click()
+    await manager.getByText("Shadcn", { exact: true }).click()
+    await example
+      .locator('html[data-rd-preset="shadcn"][data-rd-theme="dark"]')
+      .waitFor()
+    await manager
+      .getByRole("button", { name: "Design preset Shadcn", exact: true })
+      .click()
+    await manager.getByText("Element Plus", { exact: true }).click()
+    await example
+      .locator('html[data-rd-preset="element-plus"][data-rd-theme="dark"]')
+      .waitFor()
+  }
+
   assert.deepEqual(
     errors,
     [],
     "Unexpected errors in the real Storybook and its canvases",
   )
   console.log(
-    `Storybook: all ${expectedCount} native scenarios rendered (184 defaults); ${Object.keys(verifiers).length} interaction and geometry samples passed in all four runtimes; manager remount passed.`,
+    `Storybook: all ${expectedCount} native scenarios rendered (${names.length * frameworks.length} defaults); ${Object.keys(verifiers).length} interaction and geometry samples passed in all four runtimes; manager remount passed.`,
   )
 } finally {
   await browser?.close()

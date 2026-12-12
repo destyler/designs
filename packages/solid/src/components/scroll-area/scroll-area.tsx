@@ -38,9 +38,31 @@ export function ScrollArea(
           {props.children}
         </Primitive.Content>
       </Primitive.Viewport>
-      <Show when={options().orientation !== "horizontal"}><Primitive.Scrollbar orientation="vertical" class={resolveSlotClass(props.slotProps,"scrollbar")}><Primitive.Thumb class={resolveSlotClass(props.slotProps,"thumb")}/></Primitive.Scrollbar></Show>
-      <Show when={options().orientation !== "vertical"}><Primitive.Scrollbar orientation="horizontal" class={resolveSlotClass(props.slotProps,"scrollbar")}><Primitive.Thumb class={resolveSlotClass(props.slotProps,"thumb")}/></Primitive.Scrollbar></Show>
-      <Show when={options().orientation === "both"}><Primitive.Corner class={resolveSlotClass(props.slotProps,"corner")}/></Show>
+      <Show when={options().orientation !== "horizontal"}>
+        <Primitive.Scrollbar
+          orientation="vertical"
+          class={resolveSlotClass(props.slotProps, "scrollbar")}
+        >
+          <Primitive.Thumb
+            orientation="vertical"
+            class={resolveSlotClass(props.slotProps, "thumb")}
+          />
+        </Primitive.Scrollbar>
+      </Show>
+      <Show when={options().orientation !== "vertical"}>
+        <Primitive.Scrollbar
+          orientation="horizontal"
+          class={resolveSlotClass(props.slotProps, "scrollbar")}
+        >
+          <Primitive.Thumb
+            orientation="horizontal"
+            class={resolveSlotClass(props.slotProps, "thumb")}
+          />
+        </Primitive.Scrollbar>
+      </Show>
+      <Show when={options().orientation === "both"}>
+        <Primitive.Corner class={resolveSlotClass(props.slotProps, "corner")} />
+      </Show>
     </Primitive.Root>
   )
 }

@@ -17,11 +17,19 @@ export interface NavigationMenuGroup {
   disabled?: boolean
 }
 export type NavigationMenuItem = NavigationMenuLink | NavigationMenuGroup
-/** One-level disclosure groups and native links; selection uses click or keyboard, not hover. */
+/** One-level disclosure groups and native links. */
 export interface NavigationMenuProps extends ReadyRecipeOptions {
   slotProps?: ReadySlotProps<NavigationMenuSlot>
   label: string
   items: readonly NavigationMenuItem[]
-  /** Active group ID, or null when the disclosure closes. */
+  /** Click/keyboard disclosure by default; hover uses 300ms mouse intent. */
+  triggerMode?: "click" | "hover"
+  /** Controlled current link ID; null means no active link. */
+  activeId?: string | null
+  /** Opt into native link-click selection, initially using this link ID. */
+  defaultActiveId?: string | null
+  /** Fired for ordinary link selection; does not prevent native navigation. */
+  onActiveChange?: (id: string) => void
+  /** Active disclosure group ID, or null when the disclosure closes. */
   onValueChange?: (value: string | null) => void
 }

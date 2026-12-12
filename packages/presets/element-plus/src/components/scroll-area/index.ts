@@ -1,0 +1,1 @@
+export { scrollAreaRecipe } from "./recipe"

@@ -51,10 +51,10 @@ The generated manifest pins the versions from the repository manifest:
 
 | Framework | Runtime/Kit peer | Compiler and types |
 | --- | --- | --- |
-| React | react + react-dom 19.2.0; @destyler-kit/react 0.0.9 | @vitejs/plugin-react 5.0.4; @types/react + @types/react-dom 19.2.2 |
-| Vue | vue 3.5.22; @destyler-kit/vue 0.0.9 | @vitejs/plugin-vue 6.0.1; vue-tsc 3.1.1 |
-| Solid | solid-js 1.9.17; @destyler-kit/solid 0.0.9 | vite-plugin-solid 2.11.14 |
-| Svelte | svelte 5.57.2; @destyler-kit/svelte 0.0.9 | @sveltejs/vite-plugin-svelte 6.2.4; svelte-check 4.7.8 |
+| React | react + react-dom 19.2.0; @destyler-kit/react 0.0.11 | @vitejs/plugin-react 5.0.4; @types/react + @types/react-dom 19.2.2 |
+| Vue | vue 3.5.22; @destyler-kit/vue 0.0.11 | @vitejs/plugin-vue 6.0.1; vue-tsc 3.1.1 |
+| Solid | solid-js 1.9.17; @destyler-kit/solid 0.0.11 | vite-plugin-solid 2.11.14 |
+| Svelte | svelte 5.57.2; @destyler-kit/svelte 0.0.11 | @sveltejs/vite-plugin-svelte 6.2.4; svelte-check 4.7.8 |
 
 Each uses Vite 7.1.12 and TypeScript 5.9.3. Only the chosen framework's peers are
 requested. These are tested versions, not a promise that every version or bundler
