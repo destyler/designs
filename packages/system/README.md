@@ -9,7 +9,7 @@ This is a local, private 0.0.0 preview with all 47 component families. System is
   slot/recipe metadata.
 - `@destyler-ui/system`: framework-independent config resolver, design-token
   dictionary, conditions, utility aliases, slot recipe compiler and type output.
-- `@destyler-ui/preset-shadcn`: Shadcn visual recipes (33 reference families and 13 Destyler extensions).
+- `@destyler-ui/preset-shadcn`: Shadcn visual recipes (33 reference families and 14 Destyler extensions).
 - `@destyler-ui/preset-element-plus`: independent Element Plus Theme Chalk visual recipes. Select one complete visual preset per System configuration.
 
 These packages are not published. `npm run pack:system` creates System and both preset local
