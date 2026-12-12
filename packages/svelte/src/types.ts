@@ -82,6 +82,10 @@ export type {
 export type { CollapsibleProps } from "./components/collapsible/types.js"
 export type { ColorPickerProps } from "./components/color-picker/types.js"
 export type {
+  AutocompleteProps,
+  AutocompleteSuggestion,
+} from "./components/autocomplete/types.js"
+export type {
   ComboboxOption,
   ComboboxProps,
 } from "./components/combobox/types.js"

@@ -271,7 +271,7 @@ async function runProfile(framework: Framework, theme: Theme, width: number) {
   try {
     await init()
     const names: string[] = await page.evaluate(() => window.catalogNames)
-    assert.equal(names.length, 46)
+    assert.equal(names.length, 47)
     for (const family of names) {
       if (selected.size && !selected.has(family)) continue
       const recipe = recipeName(family)

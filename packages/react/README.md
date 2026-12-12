@@ -1,6 +1,6 @@
 # Destyler UI for React
 
-Private 0.0.0 preview of 46 styled component families, built on `@destyler-kit/react@0.0.11`.
+Private 0.0.0 preview of 47 styled component families, built on `@destyler-kit/react@0.0.11`.
 
 ```ts
 import { Select } from '@destyler-ui/react'

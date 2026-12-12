@@ -201,13 +201,13 @@ const verifiers = {
     assert.equal(await overview.getAttribute("aria-selected"), "false")
   },
   async Calendar(page, host) {
-    for (const part of ["prev-trigger", "next-trigger"]) {
+    for (const name of ["Previous Month", "Today", "Next Month"]) {
       const bounds = await host
-        .locator(`[data-scope="calendar"][data-part="${part}"]`)
+        .getByRole("button", { name, exact: true })
         .boundingBox()
       assert.ok(
-        bounds && bounds.width >= 28 && bounds.height >= 28,
-        "Calendar navigation must be a usable square control",
+        bounds && bounds.width >= 24 && bounds.height >= 24,
+        "Calendar selection navigation must expose usable text controls",
       )
     }
     const selected = host
@@ -788,11 +788,7 @@ try {
   assert.ok(index.ok, "Build Storybook before running the browser check.")
   const { entries } = await index.json()
   const names = Object.keys(catalog)
-  assert.equal(
-    names.length,
-    46,
-    "46 Ready component families (45 originals + AvatarGroup)",
-  )
+  assert.equal(names.length, 47, "47 Ready component families")
   const stories = Object.values(entries).filter(
     (entry) =>
       entry.type === "story" && /^(react|vue|solid|svelte)-/.test(entry.id),
@@ -1073,7 +1069,7 @@ try {
     "Unexpected errors in the real Storybook and its canvases",
   )
   console.log(
-    `Storybook: all ${expectedCount} native scenarios rendered (184 defaults); ${Object.keys(verifiers).length} interaction and geometry samples passed in all four runtimes; manager remount passed.`,
+    `Storybook: all ${expectedCount} native scenarios rendered (${names.length * frameworks.length} defaults); ${Object.keys(verifiers).length} interaction and geometry samples passed in all four runtimes; manager remount passed.`,
   )
 } finally {
   await browser?.close()

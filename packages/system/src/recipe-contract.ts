@@ -152,6 +152,24 @@ export const readyRecipeContracts = {
     variants: { size: ["sm", "md", "lg"] },
     defaults: { size: "md" },
   },
+  autocomplete: {
+    targets: {},
+    slots: [
+      "root",
+      "label",
+      "control",
+      "input",
+      "anchor",
+      "positioner",
+      "content",
+      "item",
+      "itemText",
+      "empty",
+      "description",
+    ],
+    variants: { size: ["sm", "md", "lg"] },
+    defaults: { size: "md" },
+  },
   combobox: {
     targets: { description: ".rd-description", empty: ".rd-combobox-empty" },
     slots: [

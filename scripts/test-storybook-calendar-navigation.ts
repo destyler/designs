@@ -105,47 +105,48 @@ try {
           await page.close()
         }
       }
-      await run("selection-navigation", 900, async (page) => {
-        const controls = page.locator(".rd-calendar-controller button")
-        assert.deepEqual(await controls.allTextContents(), [
-          "Previous Month",
-          "Today",
-          "Next Month",
-        ])
-        const prev = controls.nth(0),
-          today = controls.nth(1),
-          next = controls.nth(2)
-        assert.equal(await month(page).textContent(), "May 2026")
-        assert.deepEqual(
-          await page.locator("[data-part=table-header]").allTextContents(),
-          ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
-        )
-        if (preset === "element-plus") {
-          const a = await prev.boundingBox(),
-            b = await today.boundingBox(),
-            c = await next.boundingBox()
-          assert.ok(a && b && c)
-          assert.equal(a.height, 24)
-          assert.ok(
-            Math.abs(a.x + a.width - b.x) <= 1 &&
-              Math.abs(b.x + b.width - c.x) <= 1,
-            "Theme Chalk visually joined controls",
+      for (const story of ["default", "selection-navigation"])
+        await run(story, 900, async (page) => {
+          const controls = page.locator(".rd-calendar-controller button")
+          assert.deepEqual(await controls.allTextContents(), [
+            "Previous Month",
+            "Today",
+            "Next Month",
+          ])
+          const prev = controls.nth(0),
+            today = controls.nth(1),
+            next = controls.nth(2)
+          assert.equal(await month(page).textContent(), "May 2026")
+          assert.deepEqual(
+            await page.locator("[data-part=table-header]").allTextContents(),
+            ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
           )
-        }
-        await next.click()
-        await selected(page, "2026-06-01").waitFor()
-        assert.equal(await month(page).textContent(), "June 2026")
-        await prev.click()
-        await selected(page, "2026-05-01").waitFor()
-        const outside = day(page, "2026-04-26")
-        assert.notEqual(await outside.getAttribute("aria-disabled"), "true")
-        await outside.click()
-        await selected(page, "2026-04-26").waitFor()
-        assert.equal(await month(page).textContent(), "April 2026")
-        await today.click()
-        await selected(page, todayISO).waitFor()
-      })
-      await run("selection-navigation", 320, async (page) => {
+          if (preset === "element-plus") {
+            const a = await prev.boundingBox(),
+              b = await today.boundingBox(),
+              c = await next.boundingBox()
+            assert.ok(a && b && c)
+            assert.equal(a.height, 24)
+            assert.ok(
+              Math.abs(a.x + a.width - b.x) <= 1 &&
+                Math.abs(b.x + b.width - c.x) <= 1,
+              "Theme Chalk visually joined controls",
+            )
+          }
+          await next.click()
+          await selected(page, "2026-06-01").waitFor()
+          assert.equal(await month(page).textContent(), "June 2026")
+          await prev.click()
+          await selected(page, "2026-05-01").waitFor()
+          const outside = day(page, "2026-04-26")
+          assert.notEqual(await outside.getAttribute("aria-disabled"), "true")
+          await outside.click()
+          await selected(page, "2026-04-26").waitFor()
+          assert.equal(await month(page).textContent(), "April 2026")
+          await today.click()
+          await selected(page, todayISO).waitFor()
+        })
+      await run("default", 320, async (page) => {
         const controls = page.locator(".rd-calendar-controller button")
         assert.equal(await controls.count(), 3)
         for (const control of await controls.all()) {
@@ -211,8 +212,15 @@ try {
         await selected(page, "2026-06-01").waitFor()
         assert.equal(await month(page).textContent(), "2026年6月")
       })
-      await run("default", 900, async (page) => {
+      await run("browse-only", 900, async (page) => {
         assert.equal(await page.locator(".rd-calendar-controller").count(), 0)
+        for (const part of ["prev-trigger", "next-trigger"]) {
+          const bounds = await page.locator(`[data-part=${part}]`).boundingBox()
+          const minimum = preset === "element-plus" ? 24 : 28
+          assert.ok(
+            bounds && bounds.width >= minimum && bounds.height >= minimum,
+          )
+        }
         await page.locator("[data-part=next-trigger]").click()
         assert.equal(await month(page).textContent(), "June 2026")
         assert.equal(

@@ -8,7 +8,7 @@ accessibility defaults and a pluggable design system.
 
 | Path | Purpose |
 | --- | --- |
-| `packages/react`, `packages/vue`, `packages/solid`, `packages/svelte` | Independent framework packages; each has 46 component families |
+| `packages/react`, `packages/vue`, `packages/solid`, `packages/svelte` | Independent framework packages; each has 47 component families |
 | `packages/shared` | Shared documentation; historical styles live only in test fixtures |
 | `packages/system` | Framework-independent styling engine and build tool integrations |
 | `packages/presets/*` | Independent visual presets; `shadcn` and `element-plus` |
@@ -39,8 +39,8 @@ packages/react/src/
   index.tsx
 ```
 
-All 46 families have dedicated directories and export-only package entries.
-Each framework exposes all 46 independent component subpaths, for example
+All 47 families have dedicated directories and export-only package entries.
+Each framework exposes all 47 independent component subpaths, for example
 `@destyler-ui/react/select` or `@destyler-ui/vue/select`, as well as its root entry.
 Keep framework-native state, controls and accessibility behavior in the
 component; every component owns its public props in a local `types.ts`.
@@ -51,7 +51,7 @@ style engine generates CSS at build time, not each time a component renders.
 The public component API is intentionally closed: consumers pass business
 properties such as options, value, label and slotProps. Internal styled slots
 are not public package exports; Kit already provides composable primitives.
-All 46 families have typed recipe anatomy and static shadcn styles for
+All 47 families have typed recipe anatomy and static shadcn styles for
 React, Vue, Solid and Svelte. Eight React families use internal slot recipe
 contexts; simple and other multi-part components bind the native recipe
 metadata without imposing a new public compound API. The generated CSS is

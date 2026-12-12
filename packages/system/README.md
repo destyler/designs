@@ -1,6 +1,6 @@
 # System and installable Presets (experimental)
 
-This is a local, private 0.0.0 preview with all 46 component families. System is the only styling entry; the UI packages and preset do not include precompiled CSS.
+This is a local, private 0.0.0 preview with all 47 component families. System is the only styling entry; the UI packages and preset do not include precompiled CSS.
 
 ## Package boundaries
 
@@ -235,7 +235,7 @@ layers. Resets are opt-in. Do not use a deliberate important override of
 behavior-critical styles.
 
 Recipes have base, variants, defaultVariants and compoundVariants.
-The shadcn preset registers the anatomy and variant contracts for all 46
+The shadcn preset registers the anatomy and variant contracts for all 47
 Destyler UI families. The generic System accepts unrelated recipe names and
 slot anatomies when no adapter contract has been registered. Most controls
 offer finite size tokens; native geometry props (for example numeric QRCode

@@ -126,10 +126,10 @@ test("Ready packed source package exposes intentional entries and optional frame
       assert.equal(metadata.optional, true, peer)
     assert.deepEqual(manifest.sideEffects, ["**/*.css"])
     const families =
-      "Checkbox, Select, Dialog, Switch, Pagination, Progress, Collapsible, Tabs, Toggle, Separator, Fieldset, Avatar, AvatarGroup, AspectRatio, Breadcrumbs, RadioGroup, Field, Label, NumberInput, Slider, FileUpload, OTPInput, ScrollArea, Collapse, Splitter, Steps, Carousel, Calendar, Combobox, Dynamic, NavigationMenu, Tree, Popover, Tooltip, HoverCard, Menu, FloatingPanel, Toast, Tour, Clipboard, Edit, QRCode, ToggleGroup, ColorPicker, Signature, Timer".split(
+      "Checkbox, Select, Dialog, Switch, Pagination, Progress, Collapsible, Tabs, Toggle, Separator, Fieldset, Avatar, AvatarGroup, AspectRatio, Breadcrumbs, RadioGroup, Field, Label, NumberInput, Slider, FileUpload, OTPInput, ScrollArea, Collapse, Splitter, Steps, Carousel, Calendar, Combobox, Autocomplete, Dynamic, NavigationMenu, Tree, Popover, Tooltip, HoverCard, Menu, FloatingPanel, Toast, Tour, Clipboard, Edit, QRCode, ToggleGroup, ColorPicker, Signature, Timer".split(
         ", ",
       )
-    assert.equal(new Set(families).size, 46)
+    assert.equal(new Set(families).size, 47)
     const { build } = await import("vite")
     for (const framework of ["react", "vue", "solid", "svelte"]) {
       const plugins =

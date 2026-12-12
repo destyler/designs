@@ -115,7 +115,7 @@ jobs:
         run: npm run test:system:browser
       - name: Verify native UnoCSS and Tailwind plugins
         run: npm run test:css-plugins && npm run test:css-plugins:browser
-      - name: Verify all 184 native catalog components with generated Shadcn preset only
+      - name: Verify all native catalog components with generated Shadcn preset only
         run: node scripts/test-system-catalog-browser.ts
       - name: Preserve Shadcn native Popover geometry
         run: node scripts/test-element-plus-overlays-reference.ts --shadcn-arrow-only
@@ -208,6 +208,9 @@ jobs:
       - name: Tour anchored target, spotlight and modal fallback
         if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
         run: node scripts/test-ready-tour-anchored-browser.ts
+      - name: Carousel optional looping, 400ms motion and legacy scrolling
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-storybook-carousel-motion.ts
       - name: Calendar month selection, adjacent days and controlled ownership
         if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
         run: node scripts/test-storybook-calendar-navigation.ts
@@ -223,6 +226,9 @@ jobs:
       - name: Combobox fresh focus, clear and selection restoration
         if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
         run: node scripts/test-storybook-combobox-focus.ts
+      - name: Verify native free-text Autocomplete and stale suggestions
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-storybook-autocomplete.ts
       - name: AvatarGroup overflow and OTP gap entry
         if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
         run: node scripts/test-element-plus-avatar-otp-behavior.ts
@@ -260,11 +266,13 @@ jobs:
             artifacts/element-plus-combobox-exit/
             artifacts/floating-panel-geometry/
             artifacts/tour-anchored-storybook/
+            artifacts/storybook-carousel-motion/
             artifacts/storybook-calendar-navigation/
             artifacts/menu-behavior/
             artifacts/element-plus-storybook-pager-tree/
             artifacts/toast-intrinsic-storybook/
             artifacts/storybook-combobox-focus/
+            artifacts/storybook-autocomplete/
             artifacts/avatar-otp-behavior/
             artifacts/storybook-number-input-spin/
             artifacts/element-plus-storybook-scrollarea-axes/
@@ -314,6 +322,9 @@ jobs:
       - name: Tooltip and native overlay Escape ownership
         if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
         run: node scripts/test-storybook-tooltip-composition.ts --browser=${{ matrix.browser }}
+      - name: Carousel optional looping, 400ms motion and legacy scrolling
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-storybook-carousel-motion.ts --browser=${{ matrix.browser }}
       - name: Save cross-browser evidence
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -321,6 +332,7 @@ jobs:
           name: storybook-cross-browser-${{ matrix.browser }}
           path: |
             artifacts/storybook-cross-browser/${{ matrix.browser }}/
+            artifacts/storybook-carousel-motion/${{ matrix.browser }}/
             artifacts/color-picker-storybook/${{ matrix.browser }}/
             artifacts/storybook-number-input-spin/${{ matrix.browser }}/
             artifacts/element-plus-storybook-scrollarea-axes/${{ matrix.browser }}/

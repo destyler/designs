@@ -62,7 +62,7 @@ async function assertLinkedContents(path) {
 await access(join(readyPackage, "UI-QUICKSTART.md"))
 assert.equal(
   Object.keys(catalog).length,
-  46,
+  47,
   "Expected the complete Ready catalog",
 )
 await mkdir(artifactDir, { recursive: true })

@@ -24,6 +24,7 @@ checks exercise the same built Canvas and Docs entries users review in previews.
 | Ready family        | Reference or independent design basis                                                                                 |
 | ------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | AspectRatio         | Independent layout utility                                                                                            |
+| Autocomplete        | Free text and asynchronous suggestions; no runtime Element Plus dependency                                            |
 | Avatar, AvatarGroup | Avatar, AvatarGroup                                                                                                   |
 | Breadcrumbs         | Breadcrumb, BreadcrumbItem                                                                                            |
 | Calendar            | Calendar and date-picker day-cell treatments                                                                          |
@@ -33,7 +34,7 @@ checks exercise the same built Canvas and Docs entries users review in previews.
 | Collapse            | Collapse, CollapseItem and collapse transition                                                                        |
 | Collapsible         | Independent single disclosure; Collapse styling                                                                       |
 | ColorPicker         | ColorPicker / ColorPickerPanel popup, saturation-brightness plane, vertical hue, optional alpha, predefine and footer |
-| Combobox            | Autocomplete                                                                                                          |
+| Combobox            | Selection-only; Autocomplete style reference                                                                          |
 | Dialog              | Dialog, Overlay                                                                                                       |
 | Dynamic             | InputTag                                                                                                              |
 | Edit                | Independent inline editing; Input / Button                                                                            |
@@ -117,6 +118,8 @@ node scripts/test-element-plus-combobox-exit.ts
 node scripts/test-element-plus-floating-panel-geometry.ts --route
 node scripts/test-ready-tour-anchored-browser.ts
 node scripts/test-storybook-calendar-navigation.ts
+node scripts/test-storybook-carousel-motion.ts
+node scripts/test-storybook-autocomplete.ts
 node scripts/test-element-plus-storybook-pager-tree-reference.ts
 node scripts/test-element-plus-menu-behavior.ts
 node scripts/test-ready-toast-intrinsic-browser.ts
@@ -144,6 +147,13 @@ uses real Ready adapters, generated CSS and valid consumer strings at 320px,
 including opened popups. It checks document width rather than hiding global
 overflow; long single-line Select and Tabs text is truncated visually while
 the accessible labels remain unchanged.
+
+## Default Storybook examples
+
+Calendar's default example supplies `navigationMode="select"` and Tree's
+supplies `expandOnClickNode`. The code shown in Docs contains the same props.
+Changing visual presets alone never changes either component's behavior;
+the Browse Only and Arrow Only examples show the unconfigured defaults.
 
 ## Known anatomy differences to review
 
@@ -174,8 +184,13 @@ comparison, behavioral gaps and acceptance requirements.
 - FileUpload uses a CSS opt-in exit duration; the native file selection changes
   immediately, while an inert visual row completes the official 500ms leave motion.
   Unstyled and Shadcn consumers keep synchronous removal.
-- Carousel uses Kit native smooth scrolling; exact upstream transform timing is
-  not promised.
+- Carousel keeps Kit native scrolling and no wrapping by default. Set
+  `loop` and `motion="slide"` for a 400ms directed transform and wraparound,
+  as in the Looping Transition story. Reduced motion switches immediately.
+  This example does not autoplay or reproduce Element Plus card mode.
+- Autocomplete accepts free text and requests suggestions with
+  `getSuggestions(query, signal)`. It opens suggestions on focus by default,
+  debounces 300ms, and ignores stale results. Combobox is still selection-only.
 - InputTag and Segmented: the Ready API has different controls or selection semantics.
 - ColorPicker has draft/confirm/clear/cancel semantics and the official panel geometry at desktop widths. Below 342px it contracts to the viewport; Ready uses canonical uppercase hex (eight digits with showAlpha), not every Element Plus color format.
 

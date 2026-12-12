@@ -20,7 +20,7 @@ npm run build
 npm run dev
 ```
 
-The generator creates an independent application using the actual archived package, its selected Kit peer and runtime dependencies. Keep all three local archives at versioned relative locations for persistent applications and commit the lockfile with the archive. The examples reflect the same 46 component families across the four frameworks.
+The generator creates an independent application using the actual archived package, its selected Kit peer and runtime dependencies. Keep all three local archives at versioned relative locations for persistent applications and commit the lockfile with the archive. The examples reflect the same 47 component families across the four frameworks.
 
 ## Configure System
 

@@ -32,6 +32,8 @@ export { Steps } from "./components/steps/index.js"
 export { Carousel } from "./components/carousel/index.js"
 export { Calendar } from "./components/calendar/index.js"
 export type { CalendarProps } from "./components/calendar/index.js"
+export { Autocomplete } from "./components/autocomplete/index.js"
+export type { AutocompleteProps, AutocompleteSuggestion } from "./components/autocomplete/index.js"
 export { Combobox } from "./components/combobox/index.js"
 export type {
   ComboboxProps,

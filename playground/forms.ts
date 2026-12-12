@@ -2,6 +2,7 @@ import type {
   AspectRatioProps, AvatarProps, AvatarGroupProps, BreadcrumbsProps, CarouselProps, CheckboxProps,
   CollapseProps, CollapsibleProps, DialogProps, FieldProps, FieldsetProps,
 } from '../packages/react/src/types'
+import type { AutocompleteProps } from '../packages/react/src/components/autocomplete/types'
 import type { CalendarProps } from '../packages/react/src/components/calendar/types'
 import type { ClipboardProps } from '../packages/react/src/components/clipboard/types'
 import type { ColorPickerProps } from '../packages/react/src/components/color-picker/types'
@@ -13,6 +14,17 @@ import type { EditProps } from '../packages/react/src/components/edit/types'
 type Fixture<Props> = { args: Props; child?: Demo['child']; wide?: true }
 
 export const forms = {
+  Autocomplete: { args: {
+    label: 'City', placeholder: 'Enter or choose a city', name: 'city',
+    emptyMessage: 'No matching cities',
+    getSuggestions: async (query: string) => {
+      // Demo data: intentionally delayed to make loading and reordering visible.
+      await new Promise(resolve => setTimeout(resolve, query === 'p' ? 450 : 120))
+      return ['Paris', 'Porto', 'Seattle', 'Tokyo', '東京']
+        .filter(city => city.toLowerCase().startsWith(query.toLowerCase()))
+        .map(value => ({ value }))
+    },
+  } },
   AspectRatio: { args: { ratio: 16 / 9 }, child: 'Widescreen 16:9' },
   Avatar: { args: { alt: 'Ada Lovelace' } },
   AvatarGroup: { args: {
@@ -125,6 +137,7 @@ export const forms = {
     child: { component: 'Field', args: { label: 'Notification email', type: 'email', name: 'notifications' } },
   },
 } satisfies {
+  Autocomplete: Fixture<AutocompleteProps>
   AspectRatio: Fixture<AspectRatioProps>
   Avatar: Fixture<AvatarProps>
   AvatarGroup: Fixture<AvatarGroupProps>

@@ -47,13 +47,13 @@ test("each framework owns an independent private npm workspace and all component
         /^export (?:\{ (?:default as )?([A-Z]\w+) \} from |function ([A-Z]\w+)\()/gm,
       ),
     ].map((match) => match[1] ?? match[2])
-    assert.equal(new Set(names).size, 46, framework + " component families")
+    assert.equal(new Set(names).size, 47, framework + " component families")
     assert.doesNotMatch(barrel, /^export function /m, "entry point is a barrel")
     const componentRoot = join(dir, "src", "components")
     const families = (
       await readdir(componentRoot, { withFileTypes: true })
     ).filter((item) => item.isDirectory())
-    assert.equal(families.length, 46, framework + " component folders")
+    assert.equal(families.length, 47, framework + " component folders")
     const componentExt =
       framework === "react" || framework === "solid" ? "tsx" : framework
     for (const family of families) {

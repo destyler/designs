@@ -83,13 +83,13 @@ export function getUsageSource(name: string, framework: Framework, demo: Demo): 
       if (typeof value === 'string') {
         return `${vue ? vuePropName(key) : key}="${attrText(value)}"`
       }
-      if (value === null || typeof value !== 'object') return binding(key, literal(value))
+      if (value === null || (typeof value !== 'object' && typeof value !== 'function')) return binding(key, literal(value))
       // Arrays and objects stay individually named and typed: the template still
       // shows exactly which prop receives each value, without a spread object.
       const propType = vue
         ? `InstanceType<typeof ${component}>['$props']['${key}']`
         : `ComponentProps<typeof ${component}>['${key}']`
-      declarations.push(`const ${key}: ${propType} = ${literal(value)}`)
+      declarations.push(`const ${key}: ${propType} = ${typeof value === 'function' ? value.toString() : literal(value)}`)
       return binding(key, key)
     })
   }

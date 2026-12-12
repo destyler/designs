@@ -18,7 +18,7 @@ export type Scenario = {
 }
 const sizes = ['sm', 'md', 'lg'] as const
 const noSemanticSize = new Set<Family>(['AspectRatio', 'QRCode', 'ScrollArea', 'Separator', 'Splitter'])
-export const independentExtensions = new Set<Family>(['Clipboard', 'ColorPicker', 'Dynamic', 'Edit', 'FileUpload', 'FloatingPanel', 'NumberInput', 'QRCode', 'Signature', 'Steps', 'Timer', 'Tour', 'Tree'])
+export const independentExtensions = new Set<Family>(['Autocomplete', 'Clipboard', 'ColorPicker', 'Dynamic', 'Edit', 'FileUpload', 'FloatingPanel', 'NumberInput', 'QRCode', 'Signature', 'Steps', 'Timer', 'Tour', 'Tree'])
 const bool = (description: string): Control => ({ control: 'boolean', description })
 const number = (description: string, min?: number, max?: number, step = 1): Control => ({ control: { type: 'number', min, max, step }, description })
 const choice = (options: readonly (string | number)[], description: string): Control => ({ control: 'select', options, description })
@@ -31,13 +31,14 @@ const controls: Partial<Record<Family, Record<string, Control>>> = {
   AspectRatio: { ratio: choice([1, 4 / 3, 16 / 9, 21 / 9], 'Aspect ratio') },
   Avatar: { fallback: text('Fallback initials'), dot: text('Accessible status dot label') },
   AvatarGroup: { max: number('Maximum visible avatars', 1, 6) },
-  Carousel: { dots: bool('Show clickable slide indicators') },
+  Carousel: { dots: bool('Show clickable slide indicators'), loop: bool('Wrap after the first or last slide'), motion: choice(['scroll', 'slide'], 'Native scroll or a timed slide transition') },
   Breadcrumbs: { separator: text('Separator text') },
   Calendar: { showOutsideDays: bool('Show dates outside current month'), navigationMode: choice(['browse', 'select'], 'Browse months or select a destination date') },
   Checkbox: { disabled: bool('Disable interaction'), required: bool('Required field'), variant: choice(['solid', 'outline'], 'Visual variant') },
   Collapse: { collapsible: bool('Allow closing the active item'), disabled: bool('Disable interaction') },
   Collapsible: { disabled: bool('Disable interaction') },
   ColorPicker: { disabled: bool('Disable interaction'), showAlpha: bool('Enable opacity'), clearable: bool('Allow clearing') },
+  Autocomplete: { openOnFocus: bool('Suggest on focus'), disabled: bool('Disable input'), readOnly: bool('Prevent editing'), placeholder: text('Input placeholder') },
   Combobox: { disabled: bool('Disable interaction'), readOnly: bool('Read-only input'), openOnFocus: bool('Open suggestions when focusing the input'), placeholder: text('Search placeholder') },
   Dynamic: { disabled: bool('Disable interaction') },
   Edit: { disabled: bool('Disable interaction') },
@@ -80,18 +81,35 @@ const initialValues: Partial<Record<Family, Record<string, unknown>>> = {
 
 // Each named scenario passes real native props. The packed-source check compiles
 // every example separately against all four packages, not only the React types.
+// Showcase behavior is explicit and travels with the example source, not the
+// toolbar's visual preset. Keep bare-component behavior as its own story.
+const primaryExamples: Partial<Record<Family, { args: Record<string, unknown>; description: string }>> = {
+  Autocomplete: {
+    args: {},
+    description: 'Free-text input with asynchronous suggestions. Type any city or select a suggestion with the keyboard or pointer; this is not the selection-only Combobox.',
+  },
+  Calendar: {
+    args: { navigationMode: 'select' },
+    description: 'Calendar opts into Element Plus–style date selection with navigationMode="select". Previous Month, Today and Next Month change the selected date. Browse Only shows the unchanged component default.',
+  },
+  Tree: {
+    args: { expandOnClickNode: true },
+    description: 'Tree opts into Element Plus–style expansion with expandOnClickNode. Clicking the branch label toggles its children. Arrow Only shows the unchanged component default.',
+  },
+}
 const longIdentifier = 'DesignSystemWorkspaceInternationalizationAccessibilityResponsiveComponentName'
 const variants: Partial<Record<Family, Record<string, Record<string, unknown>>>> = {
   AspectRatio: { Square: { ratio: 1 }, Portrait: { ratio: 3 / 4 } },
   Avatar: { CustomFallback: { fallback: 'DL' }, StatusDot: { dot: 'Online' }, Image: { src: 'data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Crect%20width=%2232%22%20height=%2232%22%20fill=%22%23d4d4d8%22/%3E%3Ccircle%20cx=%2216%22%20cy=%2211%22%20r=%226%22%20fill=%22%2371717a%22/%3E%3Cpath%20d=%22M5%2032A11%2011%200%200%201%2027%2032%22%20fill=%22%2371717a%22/%3E%3C/svg%3E' } },
   AvatarGroup: { Compact: { max: 2 }, OverflowTooltip: { max: 2, showOverflowTooltip: true }, All: { max: 5 } },
-  Carousel: { Dots: { dots: true } },
-  Calendar: { HideOutsideDays: { showOutsideDays: false }, SelectionNavigation: { navigationMode: 'select' }, ControlledVeto: { navigationMode: 'select', value: '2026-05-15' }, LocalizedNavigation: { navigationMode: 'select', locale: 'zh-CN', previousMonthLabel: '上个月', todayLabel: '今天', nextMonthLabel: '下个月' }, ConstrainedNavigation: { navigationMode: 'select', min: '2026-05-10', max: '2026-06-15', disabledDates: ['2026-06-01'] } },
+  Carousel: { Dots: { dots: true }, LoopingTransition: { dots: true, loop: true, motion: 'slide' } },
+  Calendar: { BrowseOnly: {}, HideOutsideDays: { showOutsideDays: false }, SelectionNavigation: { navigationMode: 'select' }, ControlledVeto: { navigationMode: 'select', value: '2026-05-15' }, LocalizedNavigation: { navigationMode: 'select', locale: 'zh-CN', previousMonthLabel: '上个月', todayLabel: '今天', nextMonthLabel: '下个月' }, ConstrainedNavigation: { navigationMode: 'select', min: '2026-05-10', max: '2026-06-15', disabledDates: ['2026-06-01'] } },
   Checkbox: { LongContent: { label: longIdentifier, description: 'A long identifier must wrap without pushing the checkbox outside its container.' }, Checked: { defaultChecked: true }, Disabled: { disabled: true }, Invalid: { error: 'Select this option to continue.' }, Outline: { variant: 'outline' } },
   Clipboard: { Empty: { value: '' } },
   Collapse: { Multiple: { multiple: true, defaultValue: ['getting-started', 'themes'] }, Disabled: { disabled: true } },
   Collapsible: { Open: { defaultOpen: true }, Disabled: { disabled: true } },
   ColorPicker: { Empty: { defaultValue: '' }, Transparency: { showAlpha: true, defaultValue: '#27AE60CC' }, Predefined: { presets: ['#2563EB', '#7C3AED', '#0F766E'], defaultValue: '#2563EB' }, CustomPresets: { presets: ['#171717', '#525252', '#A3A3A3'], defaultValue: '#525252' }, Disabled: { disabled: true }, NonClearable: { clearable: false } },
+  Autocomplete: { InputOnly: { openOnFocus: false }, Disabled: { disabled: true }, ReadOnly: { readOnly: true, defaultValue: 'Tokyo' } },
   Combobox: { Selected: { defaultValue: 'ada' }, Disabled: { disabled: true }, FocusOpen: { openOnFocus: true }, FocusOpenDisabled: { openOnFocus: true, disabled: true }, FocusOpenReadOnly: { openOnFocus: true, readOnly: true, defaultValue: 'ada' }, FocusOpenSelected: { openOnFocus: true, defaultValue: 'ada' } },
   Dialog: { Open: { defaultOpen: true } },
   Dynamic: { Empty: { defaultValue: [] }, TagLimit: { maxTags: 2 }, Disabled: { disabled: true } },
@@ -126,7 +144,7 @@ const variants: Partial<Record<Family, Record<string, Record<string, unknown>>>>
   Timer: { CustomLabels: { startLabel: 'Start session', pauseLabel: 'Pause session', resetLabel: 'Reset session' } },
   Toggle: { Pressed: { defaultPressed: true }, Solid: { variant: 'solid' }, Disabled: { disabled: true } },
   ToggleGroup: { Vertical: { orientation: 'vertical' }, MultipleSelected: { defaultValue: ['bold', 'italic'] }, Disabled: { disabled: true } },
-  Tree: { Selected: { defaultSelectedValue: ['guide'] }, Expanded: { defaultExpandedValue: ['documents', 'assets'] }, ExpandOnClick: { expandOnClickNode: true }, DisabledBranch: { expandOnClickNode: true, items: [{ value: 'documents', label: 'Documents', children: [{ value: 'guide', label: 'Guide.md' }] }, { value: 'assets', label: 'Assets', disabled: true, children: [{ value: 'logo', label: 'Logo.svg' }] }] } },
+  Tree: { ArrowOnly: {}, Selected: { defaultSelectedValue: ['guide'] }, Expanded: { defaultExpandedValue: ['documents', 'assets'] }, ExpandOnClick: { expandOnClickNode: true }, DisabledBranch: { expandOnClickNode: true, items: [{ value: 'documents', label: 'Documents', children: [{ value: 'guide', label: 'Guide.md' }] }, { value: 'assets', label: 'Assets', disabled: true, children: [{ value: 'logo', label: 'Logo.svg' }] }] } },
 }
 
 export function scenariosFor(family: Family): Scenario[] {
@@ -137,7 +155,13 @@ export function scenariosFor(family: Family): Scenario[] {
     ? 'Framework-native Destyler component. The Shadcn preset is an independent design for this family, not an official shadcn component. Element Plus has a separate visual reference or extension mapping.'
     : 'Framework-native Destyler component. Both presets provide independent styling; the Shadcn preset uses its official visual reference and Element Plus has a separate reference or extension mapping.'
   const args = { ...base.args, ...initialValues[family], ...(semanticSize ? { size: 'md' } : {}) }
-  const result: Scenario[] = [{ name: 'Default', demo: { ...base, args }, argTypes, description }]
+  const primary = primaryExamples[family]
+  const result: Scenario[] = [{
+    name: 'Default',
+    demo: { ...base, args: { ...args, ...primary?.args } },
+    argTypes,
+    description: primary?.description ?? description,
+  }]
   if (semanticSize) for (const [name, size] of [['Small', 'sm'], ['Large', 'lg']]) result.push({ name, demo: { ...base, args: { ...args, size } }, argTypes, description })
   for (const [name, overrides] of Object.entries(variants[family] ?? {})) {
     const scenarioControls = Object.fromEntries(Object.entries(argTypes).filter(([key]) => key !== 'value' || overrides.value !== null))
@@ -147,7 +171,9 @@ export function scenariosFor(family: Family): Scenario[] {
       name, demo: { ...base, args: { ...args, ...overrides }, ...(family === 'NumberInput' && name.startsWith('LongPressControlledVeto') ? { numberInputVeto: true } : {}) }, argTypes: scenarioControls,
       description: family === 'NumberInput' && name.startsWith('LongPress')
         ? 'Opt in to the Element Plus repeat cadence through public props: press changes immediately, first repeat after 700 ms, then every 100 ms; leaving the trigger does not stop the original pointer. This behavior is independent of the visual preset.' + (name.startsWith('LongPressControlledVeto') ? ' The consumer records each requested value but deliberately leaves its controlled boundary value unchanged.' : '')
-        : description,
+        : family === 'Carousel' && name === 'LoopingTransition'
+          ? 'Opt in to wrapping and a timed slide transition. The default Carousel stays on native scrolling and does not wrap.'
+          : family === 'Autocomplete' ? primaryExamples.Autocomplete?.description : description,
     })
   }
   if (family === 'Tooltip') result.push({

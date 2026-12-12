@@ -67,6 +67,11 @@
       "types": "./dist/components/color-picker/index.d.ts",
       "import": "./dist/components/color-picker/index.js"
     },
+    "./autocomplete": {
+      "types": "./dist/components/autocomplete/index.d.ts",
+      "import": "./dist/components/autocomplete/index.js"
+    },
+
     "./combobox": {
       "types": "./dist/components/combobox/index.d.ts",
       "import": "./dist/components/combobox/index.js"

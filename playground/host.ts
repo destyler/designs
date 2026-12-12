@@ -117,7 +117,7 @@ if (!customElements.get(tag)) customElements.define(tag, ReadyStory)
 // enough space for the actual content and its expanded interaction state.
 const docsHeight: Record<string, number> = {
   AspectRatio: 280, AvatarGroup: 180, Calendar: 800, Carousel: 360, Collapse: 420,
-  Collapsible: 220, Combobox: 360, Dialog: 420, Dynamic: 240,
+  Collapsible: 220, Autocomplete: 360, Combobox: 360, Dialog: 420, Dynamic: 240,
   Edit: 200, Fieldset: 220, FileUpload: 280, FloatingPanel: 440,
   HoverCard: 300, Menu: 300, NavigationMenu: 320, Popover: 380,
   QRCode: 300, RadioGroup: 220, Select: 340, Signature: 360,
@@ -179,7 +179,7 @@ export function nativeStory(name: string, framework: Framework, demo: Demo, opti
         host = document.createElement(tag) as ReadyStory
         host.definition = { name, framework, demo: initialDemo, initialOnly: options.initialOnly ?? [] }
       }
-      host.setArgs(current)
+      host.setArgs(name === 'Autocomplete' ? { ...current, getSuggestions: args.getSuggestions } : current)
       return host
     },
   }

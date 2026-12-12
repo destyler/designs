@@ -79,6 +79,12 @@
       "svelte": "./dist/svelte/src/components/color-picker/index.js",
       "default": "./dist/svelte/src/components/color-picker/index.js"
     },
+    "./autocomplete": {
+      "types": "./dist/svelte/src/components/autocomplete/index.d.ts",
+      "svelte": "./dist/svelte/src/components/autocomplete/index.js",
+      "default": "./dist/svelte/src/components/autocomplete/index.js"
+    },
+
     "./combobox": {
       "types": "./dist/svelte/src/components/combobox/index.d.ts",
       "svelte": "./dist/svelte/src/components/combobox/index.js",

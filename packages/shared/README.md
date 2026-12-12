@@ -22,7 +22,7 @@ retained. No library defaults or published packages change.
 
 ## Composed API and customization
 
-All 46 consumer families expose typed `slotProps` for the visible parts of their
+All 47 consumer families expose typed `slotProps` for the visible parts of their
 actual anatomy. These are classes only; they do not replace native roles,
 event handlers, IDs or internal state. The supported families with an existing
 div also accept `rootProps` and `rootRef` for that wrapper, not the native

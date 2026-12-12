@@ -581,7 +581,7 @@ test("compiler anatomy and finite variant contracts match every migrated Ready f
     )
   assert.deepEqual(readyRecipeContracts, adapterContracts)
   const preset = presetShadcn()
-  assert.equal(Object.keys(adapterContracts).length, 46)
+  assert.equal(Object.keys(adapterContracts).length, 47)
   assert.deepEqual(
     Object.keys(preset.theme.slotRecipes).sort(),
     Object.keys(adapterContracts).sort(),

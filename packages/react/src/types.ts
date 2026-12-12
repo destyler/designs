@@ -75,6 +75,10 @@ export type {
 export type { CollapseItem, CollapseProps } from "./components/collapse/types"
 export type { CollapsibleProps } from "./components/collapsible/types"
 export type { ColorPickerProps } from "./components/color-picker/types"
+export type {
+  AutocompleteProps,
+  AutocompleteSuggestion,
+} from "./components/autocomplete/types"
 export type { ComboboxOption, ComboboxProps } from "./components/combobox/types"
 export type { DynamicProps } from "./components/dynamic/types"
 export type { EditProps } from "./components/edit/types"

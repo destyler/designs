@@ -406,9 +406,12 @@ try {
             }
           }
           if (filter("family", "tree")) {
-            for (const policy of [false, true]) {
-              await open("tree", policy ? "expand-on-click" : "default")
-              const scenario = policy ? "expand-on-click" : "default"
+            for (const [scenario, policy] of [
+              ["arrow-only", false],
+              ["default", true],
+              ["expand-on-click", true],
+            ] as const) {
+              await open("tree", scenario)
               await official.goto(
                 `${origin}/reference?family=tree&expand=${policy}&theme=${theme}`,
               )

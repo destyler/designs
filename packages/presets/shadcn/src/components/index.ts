@@ -39,6 +39,7 @@ import { collapsibleRecipe } from "./collapsible/index"
 import { radioGroupRecipe } from "./radio-group/index"
 import { sliderRecipe } from "./slider/index"
 import { numberInputRecipe } from "./number-input/index"
+import { autocompleteRecipe } from "./autocomplete/index"
 import { comboboxRecipe } from "./combobox/index"
 import { selectRecipe } from "./select/index"
 import { checkboxRecipe } from "./checkbox/index"
@@ -87,6 +88,7 @@ export const recipes = {
   "radio-group": radioGroupRecipe,
   slider: sliderRecipe,
   "number-input": numberInputRecipe,
+  autocomplete: autocompleteRecipe,
   combobox: comboboxRecipe,
   select: selectRecipe,
   checkbox: checkboxRecipe,
