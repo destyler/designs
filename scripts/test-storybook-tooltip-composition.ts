@@ -44,9 +44,44 @@ type Case = (typeof names)[number]
 const results: object[] = []
 const failures: string[] = []
 
-async function newStory(framework: string, preset: string) {
+async function newStory(framework: string, preset: string, test: Case) {
   const page = await browser.newPage({ viewport: { width: 900, height: 840 } })
   page.setDefaultTimeout(4000)
+  if (test.startsWith("dialog") || test.startsWith("popover")) {
+    await page.addInitScript(() => {
+      const trace: unknown[] = []
+      Object.assign(window, { __readyOverlayTrace: trace })
+      const label = (node: EventTarget | null) =>
+        node instanceof HTMLElement
+          ? node.id || node.getAttribute("aria-label") || node.textContent?.trim().slice(0, 64)
+          : null
+      const record = (event: Event) => {
+        if (trace.length >= 100) trace.shift()
+        trace.push({
+          at: Math.round(performance.now()),
+          type: event.type,
+          key: event instanceof KeyboardEvent ? event.key : undefined,
+          target: label(event.target),
+          outsideTarget: event instanceof CustomEvent
+            ? label(event.detail?.originalEvent?.target ?? null)
+            : undefined,
+          active: label(document.activeElement),
+          open: Array.from(
+            document.querySelectorAll<HTMLElement>(
+              '[data-part="content"][data-state="open"]',
+            ),
+            (element) => [
+              element.dataset.scope,
+              element.style.getPropertyValue("--layer-index"),
+            ],
+          ),
+        })
+      }
+      for (const type of ["keydown", "focusin", "focusout", "focus.outside", "pointerdown.outside"]) {
+        document.addEventListener(type, record, true)
+      }
+    })
+  }
   await page.route(origin + "/**", async (route) => {
     const path = resolve(root, "." + new URL(route.request().url()).pathname)
     if (!path.startsWith(root + sep)) return route.abort()
@@ -95,7 +130,7 @@ async function tabTo(page: Page, locator: Locator) {
   }
   throw new Error("Keyboard tab did not reach " + (await locator.textContent()))
 }
-async function execute(page: Page, test: Case) {
+async function execute(page: Page, test: Case, progress: { stage: string }) {
   const host = page.locator("[data-composition]")
   const button = (name: string) =>
     host.getByRole("button", { name, exact: true })
@@ -204,20 +239,28 @@ async function execute(page: Page, test: Case) {
     await pointer.hover()
     await state(a, "open")
   }
+  progress.stage = "tab to overlay launcher"
   await tabTo(page, trigger)
+  progress.stage = "open overlay with Enter"
   await page.keyboard.press("Enter")
   await state(panel, "open")
   if (inner) {
+    progress.stage = "tab to help within overlay"
     await tabTo(page, help)
+    progress.stage = "check help focus before first Escape"
     await state(helpTip, "open")
     await focused(help)
+    progress.stage = "first Escape closes only the tooltip"
     await page.keyboard.press("Escape")
     await state(helpTip, "closed")
     await state(panel, "open")
+    progress.stage = "check help focus after first Escape"
     await focused(help)
+    progress.stage = "second Escape closes the overlay"
     await page.keyboard.press("Escape")
     await state(panel, "closed")
   } else {
+    progress.stage = "move to overlay control with unrelated tooltip"
     // If modal pointer blocking closed unrelated content already, that is acceptable.
     // A non-modal popover permits real hover of the outside trigger.
     if (!modal) {
@@ -234,10 +277,12 @@ async function execute(page: Page, test: Case) {
         true,
         "External tooltip remains open before Escape",
       )
+    progress.stage = "Escape closes overlay before unrelated tooltip"
     await page.keyboard.press("Escape")
     await state(panel, "closed")
     console.log("EXTERNAL", test, { externalOpen })
   }
+  progress.stage = "restore focus to overlay launcher"
   await trigger.waitFor()
   // Kit restores focus asynchronously after native dismissable layer cleanup.
   await page.waitForFunction(
@@ -267,23 +312,34 @@ try {
         )
           continue
         const name = [framework, preset, test].join("/")
+        const progress = { stage: "load Storybook composition" }
         let page: Page | undefined
         const errors: string[] = []
         try {
-          page = await newStory(framework, preset)
+          page = await newStory(framework, preset, test)
           page.on("pageerror", (error) => errors.push(error.message))
-          const evidence = await execute(page, test)
+          const evidence = await execute(page, test, progress)
           assert.deepEqual(errors, [])
           console.log("PASS", name)
           results.push({ name, success: true, ...evidence })
         } catch (error) {
-          console.error("FAIL", name, String(error))
+          console.error("FAIL", name, progress.stage, String(error))
           failures.push(name)
           let evidence: unknown
           if (page) {
             evidence = await page
               .evaluate(() => ({
                 focused: document.activeElement?.textContent,
+                events: (window as Window & { __readyOverlayTrace?: unknown[] }).__readyOverlayTrace,
+                help: Array.from(
+                  document.querySelectorAll<HTMLButtonElement>("[data-composition] button"),
+                )
+                  .filter((element) => /^(Modal|Popover) help$/.test(element.textContent?.trim() ?? ""))
+                  .map((element) => ({
+                    text: element.textContent,
+                    visible: element.checkVisibility(),
+                    hiddenAncestor: !!element.closest('[hidden],[inert],[aria-hidden="true"]'),
+                  })),
                 layers: Array.from(
                   document.querySelectorAll('[data-part="content"]'),
                 ).map((node) => ({
@@ -305,6 +361,7 @@ try {
           results.push({
             name,
             success: false,
+            stage: progress.stage,
             error: String(error),
             evidence,
             errors,
