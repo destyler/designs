@@ -1,4 +1,11 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState } from "react"
+import {
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react"
 import { useSlotRecipe } from "../../styled-system/use-slot-recipe"
 import type { RecipeSlot } from "../../styled-system/recipe-contract"
 import {
@@ -6,6 +13,10 @@ import {
   createAutocomplete,
   initialAutocomplete,
 } from "./model"
+import {
+  autocompletePositionStyles,
+  type AutocompletePosition,
+} from "./position"
 import type { AutocompleteProps } from "./types"
 
 export function Autocomplete(props: AutocompleteProps) {
@@ -19,6 +30,7 @@ export function Autocomplete(props: AutocompleteProps) {
   useLayoutEffect(() => {
     options.current = props
   })
+  const [position, setPosition] = useState<AutocompletePosition>()
   const [controller] = useState(() =>
     createAutocomplete(
       () => options.current,
@@ -27,6 +39,7 @@ export function Autocomplete(props: AutocompleteProps) {
         snapshot.current = next
         setState(next)
       },
+      setPosition,
     ),
   )
   useEffect(() => controller.dispose, [controller])
@@ -52,13 +65,6 @@ export function Autocomplete(props: AutocompleteProps) {
     !props.disabled &&
     !props.readOnly &&
     (state.phase === "ready" || message !== undefined)
-  const [placement, setPlacement] = useState<"top" | "bottom">("bottom")
-  function focus(input: HTMLInputElement) {
-    const { top, bottom } = input.getBoundingClientRect()
-    const below = (input.ownerDocument.defaultView?.innerHeight ?? 0) - bottom
-    setPlacement(below < 190 && top > below ? "top" : "bottom")
-    controller.focus(input)
-  }
 
   return (
     <div ref={element} {...rootProps}>
@@ -94,7 +100,7 @@ export function Autocomplete(props: AutocompleteProps) {
               readOnly={props.readOnly}
               placeholder={props.placeholder}
               value={state.composing ?? props.value ?? state.local}
-              onFocus={(e) => focus(e.currentTarget)}
+              onFocus={(e) => controller.focus(e.currentTarget)}
               onBlur={controller.blur}
               onChange={(e) =>
                 controller.input(
@@ -113,13 +119,18 @@ export function Autocomplete(props: AutocompleteProps) {
             />
           </div>
           {open && (
-            <div {...part("positioner")} data-placement={placement}>
+            <div
+              {...part("positioner")}
+              data-placement={position?.side}
+              data-position-strategy={position?.strategy}
+              style={autocompletePositionStyles(position) as CSSProperties}
+            >
               <div
                 {...part("content")}
                 id={listId}
                 role="listbox"
                 aria-label={props.label}
-                data-placement={placement}
+                data-placement={position?.side}
                 data-state="open"
                 aria-busy={state.phase === "loading"}
                 data-empty={message !== undefined ? "" : undefined}

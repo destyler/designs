@@ -31,7 +31,7 @@ const controls: Partial<Record<Family, Record<string, Control>>> = {
   AspectRatio: { ratio: choice([1, 4 / 3, 16 / 9, 21 / 9], 'Aspect ratio') },
   Avatar: { fallback: text('Fallback initials'), dot: text('Accessible status dot label') },
   AvatarGroup: { max: number('Maximum visible avatars', 1, 6) },
-  Carousel: { dots: bool('Show clickable slide indicators'), loop: bool('Wrap after the first or last slide'), motion: choice(['scroll', 'slide'], 'Native scroll or a timed slide transition') },
+  Carousel: { dots: bool('Show clickable slide indicators'), loop: bool('Wrap after the first or last slide'), motion: choice(['scroll', 'slide'], 'Native scroll or a timed slide transition'), autoplay: bool('Automatically advance in slide mode'), interval: number('Milliseconds between slides', 500, 12000), pauseOnHover: bool('Pause while the pointer is inside'), indicatorTrigger: choice(['click', 'hover'], 'Mouse interaction that selects an indicator') },
   Breadcrumbs: { separator: text('Separator text') },
   Calendar: { showOutsideDays: bool('Show dates outside current month'), navigationMode: choice(['browse', 'select'], 'Browse months or select a destination date') },
   Checkbox: { disabled: bool('Disable interaction'), required: bool('Required field'), variant: choice(['solid', 'outline'], 'Visual variant') },
@@ -102,7 +102,7 @@ const variants: Partial<Record<Family, Record<string, Record<string, unknown>>>>
   AspectRatio: { Square: { ratio: 1 }, Portrait: { ratio: 3 / 4 } },
   Avatar: { CustomFallback: { fallback: 'DL' }, StatusDot: { dot: 'Online' }, Image: { src: 'data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Crect%20width=%2232%22%20height=%2232%22%20fill=%22%23d4d4d8%22/%3E%3Ccircle%20cx=%2216%22%20cy=%2211%22%20r=%226%22%20fill=%22%2371717a%22/%3E%3Cpath%20d=%22M5%2032A11%2011%200%200%201%2027%2032%22%20fill=%22%2371717a%22/%3E%3C/svg%3E' } },
   AvatarGroup: { Compact: { max: 2 }, OverflowTooltip: { max: 2, showOverflowTooltip: true }, All: { max: 5 } },
-  Carousel: { Dots: { dots: true }, LoopingTransition: { dots: true, loop: true, motion: 'slide' } },
+  Carousel: { Dots: { dots: true }, LoopingTransition: { dots: true, loop: true, motion: 'slide' }, ElementPlusAutoplay: { dots: true, loop: true, motion: 'slide', autoplay: true, interval: 3000, pauseOnHover: true, indicatorTrigger: 'hover' }, AutoplayWithoutHoverPause: { dots: true, loop: true, motion: 'slide', autoplay: true, interval: 3000, pauseOnHover: false, indicatorTrigger: 'hover' } },
   Calendar: { BrowseOnly: {}, HideOutsideDays: { showOutsideDays: false }, SelectionNavigation: { navigationMode: 'select' }, ControlledVeto: { navigationMode: 'select', value: '2026-05-15' }, LocalizedNavigation: { navigationMode: 'select', locale: 'zh-CN', previousMonthLabel: '上个月', todayLabel: '今天', nextMonthLabel: '下个月' }, ConstrainedNavigation: { navigationMode: 'select', min: '2026-05-10', max: '2026-06-15', disabledDates: ['2026-06-01'] } },
   Checkbox: { LongContent: { label: longIdentifier, description: 'A long identifier must wrap without pushing the checkbox outside its container.' }, Checked: { defaultChecked: true }, Disabled: { disabled: true }, Invalid: { error: 'Select this option to continue.' }, Outline: { variant: 'outline' } },
   Clipboard: { Empty: { value: '' } },
@@ -173,6 +173,8 @@ export function scenariosFor(family: Family): Scenario[] {
         ? 'Opt in to the Element Plus repeat cadence through public props: press changes immediately, first repeat after 700 ms, then every 100 ms; leaving the trigger does not stop the original pointer. This behavior is independent of the visual preset.' + (name.startsWith('LongPressControlledVeto') ? ' The consumer records each requested value but deliberately leaves its controlled boundary value unchanged.' : '')
         : family === 'Carousel' && name === 'LoopingTransition'
           ? 'Opt in to wrapping and a timed slide transition. The default Carousel stays on native scrolling and does not wrap.'
+          : family === 'Carousel' && name.includes('Autoplay')
+            ? 'Three-second autoplay with hover indicators. Pause or restart with the rotation control; keyboard focus stops rotation, and reduced-motion users start paused. The visual preset does not change component behavior.'
           : family === 'Autocomplete' ? primaryExamples.Autocomplete?.description : description,
     })
   }

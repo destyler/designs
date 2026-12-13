@@ -14,6 +14,10 @@ import {
   createAutocomplete,
   initialAutocomplete,
 } from "./model"
+import {
+  autocompletePositionStyles,
+  type AutocompletePosition,
+} from "./position"
 import type { AutocompleteProps } from "./types"
 
 export function Autocomplete(props: AutocompleteProps) {
@@ -22,7 +26,13 @@ export function Autocomplete(props: AutocompleteProps) {
   const [state, setState] = createSignal(
     initialAutocomplete(props.defaultValue),
   )
-  const controller = createAutocomplete(() => props, state, setState)
+  const [position, setPosition] = createSignal<AutocompletePosition>()
+  const controller = createAutocomplete(
+    () => props,
+    state,
+    setState,
+    setPosition,
+  )
   onCleanup(controller.dispose)
   createEffect(() => {
     if (props.disabled || props.readOnly) untrack(controller.unavailable)
@@ -48,13 +58,6 @@ export function Autocomplete(props: AutocompleteProps) {
     !props.disabled &&
     !props.readOnly &&
     (state().phase === "ready" || message() !== undefined)
-  const [placement, setPlacement] = createSignal<"top" | "bottom">("bottom")
-  function focus(input: HTMLInputElement) {
-    const { top, bottom } = input.getBoundingClientRect()
-    const below = (input.ownerDocument.defaultView?.innerHeight ?? 0) - bottom
-    setPlacement(below < 190 && top > below ? "top" : "bottom")
-    controller.focus(input)
-  }
 
   return (
     <div ref={(node) => recipe.ref(node)} {...recipe.rootProps()}>
@@ -90,7 +93,7 @@ export function Autocomplete(props: AutocompleteProps) {
               readOnly={props.readOnly}
               placeholder={props.placeholder}
               value={state().composing ?? props.value ?? state().local}
-              onFocus={(e) => focus(e.currentTarget)}
+              onFocus={(e) => controller.focus(e.currentTarget)}
               onBlur={controller.blur}
               onInput={(e) =>
                 controller.input(e.currentTarget.value, e.isComposing)
@@ -105,13 +108,18 @@ export function Autocomplete(props: AutocompleteProps) {
             />
           </div>
           <Show when={open()}>
-            <div {...part("positioner")} data-placement={placement()}>
+            <div
+              {...part("positioner")}
+              data-placement={position()?.side}
+              data-position-strategy={position()?.strategy}
+              style={autocompletePositionStyles(position())}
+            >
               <div
                 {...part("content")}
                 id={listId}
                 role="listbox"
                 aria-label={props.label}
-                data-placement={placement()}
+                data-placement={position()?.side}
                 data-state="open"
                 aria-busy={state().phase === "loading"}
                 data-empty={message() !== undefined ? "" : undefined}

@@ -211,6 +211,9 @@ jobs:
       - name: Carousel optional looping, 400ms motion and legacy scrolling
         if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
         run: node scripts/test-storybook-carousel-motion.ts
+      - name: Verify Storybook Carousel rotation
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-storybook-carousel-rotation.ts
       - name: Calendar month selection, adjacent days and controlled ownership
         if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
         run: node scripts/test-storybook-calendar-navigation.ts
@@ -229,6 +232,9 @@ jobs:
       - name: Verify native free-text Autocomplete and stale suggestions
         if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
         run: node scripts/test-storybook-autocomplete.ts
+      - name: Autocomplete popup resize and scroll hit testing
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-storybook-autocomplete-positioning.ts
       - name: AvatarGroup overflow and OTP gap entry
         if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
         run: node scripts/test-element-plus-avatar-otp-behavior.ts
@@ -325,6 +331,12 @@ jobs:
       - name: Carousel optional looping, 400ms motion and legacy scrolling
         if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
         run: node scripts/test-storybook-carousel-motion.ts --browser=${{ matrix.browser }}
+      - name: Verify Storybook Carousel rotation
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-storybook-carousel-rotation.ts --browser=${{ matrix.browser }}
+      - name: Autocomplete popup resize and scroll hit testing
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-storybook-autocomplete-positioning.ts --browser=${{ matrix.browser }} --preset=element-plus --theme=default
       - name: Save cross-browser evidence
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -333,6 +345,7 @@ jobs:
           path: |
             artifacts/storybook-cross-browser/${{ matrix.browser }}/
             artifacts/storybook-carousel-motion/${{ matrix.browser }}/
+            artifacts/storybook-carousel-rotation/${{ matrix.browser }}/
             artifacts/color-picker-storybook/${{ matrix.browser }}/
             artifacts/storybook-number-input-spin/${{ matrix.browser }}/
             artifacts/element-plus-storybook-scrollarea-axes/${{ matrix.browser }}/

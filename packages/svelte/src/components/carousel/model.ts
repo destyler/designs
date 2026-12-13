@@ -186,7 +186,8 @@ export function createCarouselNavigation(options: {
   page: () => number
   count: () => number
   loop: () => boolean
-  change: (page: number) => void
+  change: (page: number, automatic: boolean) => void
+  resetRotation?: () => void
 }) {
   const { page, count, loop, change } = options
   const swipe = createCarouselSwipe()
@@ -194,28 +195,39 @@ export function createCarouselNavigation(options: {
     origin: HTMLElement,
     target: number,
     direction?: number,
+    automatic = false,
   ) => {
     const current = page()
     if (target === current || target < 0 || target >= count()) return
     slideTo(origin, current, target, direction ?? Math.sign(target - current))
-    change(target)
+    change(target, automatic)
   }
-  const step = (origin: HTMLElement, delta: number) =>
-    navigate(origin, carouselStep(page(), count(), delta, loop()), delta)
+  const step = (origin: HTMLElement, delta: number, automatic = false) =>
+    navigate(
+      origin,
+      carouselStep(page(), count(), delta, loop()),
+      delta,
+      automatic,
+    )
+  const manualStep = (origin: HTMLElement, delta: number) => {
+    step(origin, delta)
+    options.resetRotation?.()
+  }
   return {
+    advance: (origin: HTMLElement) => step(origin, 1, true),
     slide: (event: { currentTarget: HTMLElement }, target: number) =>
       navigate(event.currentTarget, target),
     prev: (event: {
       currentTarget: HTMLElement
       defaultPrevented: boolean
     }) => {
-      if (!event.defaultPrevented) step(event.currentTarget, -1)
+      if (!event.defaultPrevented) manualStep(event.currentTarget, -1)
     },
     next: (event: {
       currentTarget: HTMLElement
       defaultPrevented: boolean
     }) => {
-      if (!event.defaultPrevented) step(event.currentTarget, 1)
+      if (!event.defaultPrevented) manualStep(event.currentTarget, 1)
     },
     key: (event: KeyboardEvent, origin: HTMLElement) => {
       const key = carouselKey(event, origin, count())
@@ -226,6 +238,7 @@ export function createCarouselNavigation(options: {
           ? carouselStep(page(), count(), key.delta, loop())
           : key.target
       navigate(origin, target, "delta" in key ? key.delta : undefined)
+      options.resetRotation?.()
       origin
         .querySelector<HTMLElement>(':scope > [data-index="' + target + '"]')
         ?.focus({ preventScroll: true })
@@ -234,7 +247,7 @@ export function createCarouselNavigation(options: {
     pointerCancel: swipe.cancel,
     pointerUp: (event: PointerEvent, origin: HTMLElement) => {
       const delta = swipe.up(event, origin)
-      if (delta) step(origin, delta)
+      if (delta) manualStep(origin, delta)
     },
   }
 }

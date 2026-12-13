@@ -26,7 +26,12 @@ export const autocompleteRecipe = {
     input,
     content,
     item,
-    empty,
+    empty: {
+      ...empty,
+      maxBlockSize: "var(--available-height,none)",
+      overflow: "auto",
+      overflowWrap: "anywhere",
+    },
     description,
     itemText: {
       minWidth: 0,
@@ -45,6 +50,16 @@ export const autocompleteRecipe = {
       "&[data-placement=top]": {
         insetBlockStart: "auto",
         insetBlockEnd: "calc(100% + 6px)",
+      },
+      "&[data-position-strategy=fixed]": {
+        position: "fixed",
+        inset: "auto",
+        insetInline: "auto",
+        insetBlock: "auto",
+        left: "var(--rd-autocomplete-left)",
+        top: "var(--rd-autocomplete-top)",
+        width: "var(--rd-autocomplete-width)",
+        "&[data-placement=top]": { transform: "translateY(-100%)" },
       },
     },
   },

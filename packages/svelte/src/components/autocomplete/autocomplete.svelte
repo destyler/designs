@@ -4,6 +4,7 @@
   import { createRootRef } from '../../hooks/create-component-refs.svelte.js'
   import type { RecipeSlot } from '../../styled-system/recipe-contract.js'
   import { autocompleteStatus, createAutocomplete, initialAutocomplete } from './model.js'
+  import { autocompletePositionStyles, type AutocompletePosition } from './position.js'
   import type { AutocompleteProps } from './types.js'
 
   let props: AutocompleteProps = $props()
@@ -11,7 +12,8 @@
   const id = componentId + '-autocomplete'
   const listId = id + '-list'
   let snapshot = $state.raw(untrack(() => initialAutocomplete(props.defaultValue)))
-  const controller = createAutocomplete(() => props, () => snapshot, next => { snapshot = next })
+  let position = $state.raw<AutocompletePosition>()
+  const controller = createAutocomplete(() => props, () => snapshot, next => { snapshot = next }, next => { position = next })
   onDestroy(controller.dispose)
   $effect(() => {
     if (props.disabled || props.readOnly) untrack(controller.unavailable)
@@ -27,13 +29,7 @@
   })
   const message = $derived(autocompleteStatus(snapshot, props))
   const open = $derived(!props.disabled && !props.readOnly && (snapshot.phase === 'ready' || message !== undefined))
-  let placement = $state<'top' | 'bottom'>('bottom')
-  function focus(input: HTMLInputElement) {
-    const { top, bottom } = input.getBoundingClientRect()
-    const below = (input.ownerDocument.defaultView?.innerHeight ?? 0) - bottom
-    placement = below < 190 && top > below ? 'top' : 'bottom'
-    controller.focus(input)
-  }
+  const positionCss = $derived(Object.entries(autocompletePositionStyles(position) ?? {}).map(([key, value]) => key + ':' + value).join(';'))
 </script>
 
 <div bind:this={element} class={recipe.root.className} {...recipe.root.attributes} {...recipe.root.recipe}>
@@ -48,7 +44,7 @@
           autocomplete="off" spellcheck={false} name={props.name} required={props.required}
           disabled={props.disabled} readonly={props.readOnly} placeholder={props.placeholder}
           value={snapshot.composing ?? props.value ?? snapshot.local}
-          onfocus={event => focus(event.currentTarget)} onblur={controller.blur}
+          onfocus={event => controller.focus(event.currentTarget)} onblur={controller.blur}
           oninput={event => controller.input(event.currentTarget.value, "isComposing" in event && event.isComposing === true)}
           onkeydowncapture={event => controller.key(event, event.currentTarget, event.isComposing)}
           oncompositionstart={controller.compositionStart}
@@ -56,9 +52,9 @@
         />
       </div>
       {#if open}
-        <div {...part('positioner')} data-placement={placement}>
+        <div {...part('positioner')} data-placement={position?.side} data-position-strategy={position?.strategy} style={positionCss}>
           <div {...part('content')} id={listId} role="listbox" aria-label={props.label}
-            data-placement={placement} data-state="open" aria-busy={snapshot.phase === 'loading'}
+            data-placement={position?.side} data-state="open" aria-busy={snapshot.phase === 'loading'}
             data-empty={message !== undefined ? '' : undefined}>
             {#each snapshot.items as row, index}
               <!-- svelte-ignore a11y_click_events_have_key_events -->

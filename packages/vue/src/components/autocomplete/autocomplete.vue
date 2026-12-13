@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, ref, shallowRef, useId, watch } from "vue"
 import { useSlotRecipe } from "../../styled-system/use-slot-recipe"
 import type { RecipeSlot } from "../../styled-system/recipe-contract"
 import { autocompleteStatus, createAutocomplete, initialAutocomplete } from "./model"
+import { autocompletePositionStyles, type AutocompletePosition } from "./position"
 import type { AutocompleteProps, AutocompleteSuggestion } from "./types"
 
 const props = withDefaults(defineProps<Omit<AutocompleteProps, "onValueChange" | "onSelect">>(), { openOnFocus: true })
@@ -14,10 +15,11 @@ const emit = defineEmits<{
 const id = useId() + "-autocomplete"
 const listId = id + "-list"
 const state = shallowRef(initialAutocomplete(props.defaultValue))
+const position = ref<AutocompletePosition>()
 const controller = createAutocomplete(() => ({
   ...props, onValueChange(value) { emit("update:value", value); emit("valueChange", value) },
   onSelect(row) { emit("select", row) },
-}), () => state.value, next => { state.value = next })
+}), () => state.value, next => { state.value = next }, next => { position.value = next })
 onBeforeUnmount(controller.dispose)
 watch(() => props.disabled || props.readOnly, unavailable => {
   if (unavailable) controller.unavailable()
@@ -31,13 +33,6 @@ const part = (slot: RecipeSlot<"autocomplete">) => ({
 })
 const message = computed(() => autocompleteStatus(state.value, props))
 const open = computed(() => !props.disabled && !props.readOnly && (state.value.phase === "ready" || message.value !== undefined))
-const placement = ref<"top" | "bottom">("bottom")
-function focus(input: HTMLInputElement) {
-  const { top, bottom } = input.getBoundingClientRect()
-  const below = (input.ownerDocument.defaultView?.innerHeight ?? 0) - bottom
-  placement.value = below < 190 && top > below ? "top" : "bottom"
-  controller.focus(input)
-}
 </script>
 
 <template>
@@ -53,16 +48,17 @@ function focus(input: HTMLInputElement) {
             autocomplete="off" spellcheck="false" :name="name" :required="required"
             :disabled="disabled" :readonly="readOnly" :placeholder="placeholder"
             :value="state.composing ?? value ?? state.local"
-            @focus="focus($event.currentTarget as HTMLInputElement)" @blur="controller.blur"
+            @focus="controller.focus($event.currentTarget as HTMLInputElement)" @blur="controller.blur"
             @input="controller.input(($event.currentTarget as HTMLInputElement).value, ($event as InputEvent).isComposing)"
             @keydown="controller.key($event, $event.currentTarget as HTMLInputElement, $event.isComposing)"
             @compositionstart="controller.compositionStart"
             @compositionend="controller.compositionEnd(($event.currentTarget as HTMLInputElement).value)"
           />
         </div>
-        <div v-if="open" v-bind="part('positioner')" :data-placement="placement">
+        <div v-if="open" v-bind="part('positioner')" :data-placement="position?.side"
+          :data-position-strategy="position?.strategy" :style="autocompletePositionStyles(position)">
           <div v-bind="part('content')" :id="listId" role="listbox" :aria-label="label"
-            :data-placement="placement" data-state="open" :aria-busy="state.phase === 'loading'"
+            :data-placement="position?.side" data-state="open" :aria-busy="state.phase === 'loading'"
             :data-empty="message !== undefined ? '' : undefined">
             <div v-for="(row, index) in state.items" :key="index" v-bind="part('item')"
               :id="listId + '-' + index" role="option" :aria-selected="state.active === index"

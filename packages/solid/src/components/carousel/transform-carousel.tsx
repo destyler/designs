@@ -2,6 +2,8 @@ import {
   createSignal,
   createMemo,
   createEffect,
+  onCleanup,
+  onMount,
   For,
   Show,
   type JSX,
@@ -16,6 +18,7 @@ import {
   notifyCarouselPage,
   slideLabel,
 } from "./model"
+import { createCarouselRotation } from "./rotation"
 import type { CarouselItem, CarouselProps } from "./types"
 
 export function TransformCarousel(
@@ -30,13 +33,33 @@ export function TransformCarousel(
   createEffect(() => {
     if (page() !== active()) setPage(active())
   })
+  let root: HTMLDivElement | undefined
+  const [announced, setAnnounced] = createSignal(0)
+  const [armed, setArmed] = createSignal(false)
+  const rotation = createCarouselRotation(
+    (element) => nav.advance(element),
+    setArmed,
+  )
+  onMount(() => {
+    if (root) onCleanup(rotation.mount(root))
+  })
+  createEffect(() =>
+    rotation.update({
+      enabled: props.autoplay === true,
+      count: count(),
+      interval: props.interval,
+      pauseOnHover: props.pauseOnHover,
+    }),
+  )
   const nav = createCarouselNavigation({
     page: active,
     count,
     loop: () => props.loop ?? false,
-    change: (next) => {
+    resetRotation: rotation.reset,
+    change: (next, automatic) => {
       notifyCarouselPage(next, count(), props.rootId, props.onPageChange)
       setPage(next)
+      if (!automatic) setAnnounced(next)
     },
   })
   const trackId = props.rootId + "-slides"
@@ -48,6 +71,9 @@ export function TransformCarousel(
         "root",
         "rd-component rd-carousel",
       )}
+      ref={(node) => {
+        root = node
+      }}
       id={props.rootId}
       data-scope="carousel"
       data-part="root"
@@ -56,6 +82,15 @@ export function TransformCarousel(
       aria-roledescription="carousel"
       aria-label={props.label}
     >
+      <Show when={props.autoplay && count() > 1}>
+        <button
+          type="button"
+          data-part="rotation-trigger"
+          onClick={rotation.toggle}
+        >
+          {armed() ? "Pause slide rotation" : "Start slide rotation"}
+        </button>
+      </Show>
       <div
         data-scope="carousel"
         data-part="item-group"
@@ -136,6 +171,10 @@ export function TransformCarousel(
                   tabindex={active() === index() ? 0 : -1}
                   aria-current={active() === index() || undefined}
                   onClick={(event) => nav.slide(event, index())}
+                  onMouseEnter={(event) => {
+                    if (props.indicatorTrigger === "hover")
+                      nav.slide(event, index())
+                  }}
                 >
                   {index() + 1}
                 </button>
@@ -163,7 +202,7 @@ export function TransformCarousel(
           )}
           role="status"
         >
-          Slide {active() + 1} of {count()}
+          Slide {carouselPage(announced(), count()) + 1} of {count()}
         </p>
       </Show>
     </div>

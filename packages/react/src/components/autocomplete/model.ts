@@ -1,3 +1,7 @@
+import {
+  observeAutocompletePosition,
+  type AutocompletePosition,
+} from "./position"
 import { registerTooltipEscape } from "../../utils/tooltip-escape"
 import type { AutocompleteProps, AutocompleteSuggestion } from "./types"
 
@@ -16,11 +20,14 @@ export function createAutocomplete(
   props: () => AutocompleteProps,
   state: () => AutocompleteState,
   apply: (next: AutocompleteState) => void,
+  onPosition: (position: AutocompletePosition) => void,
 ) {
   let pending:
     | { abort: AbortController; timer?: ReturnType<typeof setTimeout> }
     | undefined
   let focused = false
+  let inputElement: HTMLInputElement | undefined
+  let stopPosition: (() => void) | undefined
   let escape: ReturnType<typeof registerTooltipEscape> | undefined
   let queryText: string | undefined
   function update(patch: Partial<AutocompleteState>) {
@@ -33,7 +40,12 @@ export function createAutocomplete(
     clearTimeout(timer)
     abort.abort()
   }
+  function releasePosition() {
+    stopPosition?.()
+    stopPosition = undefined
+  }
   function close() {
+    releasePosition()
     queryText = undefined
     invalidate()
     update({ phase: "idle", active: -1, items: [] })
@@ -47,6 +59,8 @@ export function createAutocomplete(
   function query(text: string) {
     invalidate()
     if (!enabled() || !focused) return
+    if (inputElement)
+      stopPosition ??= observeAutocompletePosition(inputElement, onPosition)
     queryText = text
     const abort = new AbortController()
     const request: NonNullable<typeof pending> = { abort }
@@ -181,6 +195,7 @@ export function createAutocomplete(
   return {
     focus(input: HTMLInputElement) {
       focused = true
+      inputElement = input
       releaseEscape()
       escape = registerTooltipEscape(input, {
         visible: popupVisible,
@@ -193,6 +208,7 @@ export function createAutocomplete(
     },
     blur() {
       focused = false
+      inputElement = undefined
       compositionEnd = undefined
       releaseEscape()
       close()
@@ -228,7 +244,9 @@ export function createAutocomplete(
     },
     dispose() {
       focused = false
+      inputElement = undefined
       releaseEscape()
+      releasePosition()
       invalidate()
     },
   }
