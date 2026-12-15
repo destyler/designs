@@ -4,7 +4,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises"
 import { createServer } from "node:http"
 import type { AddressInfo } from "node:net"
 import { extname, resolve, sep } from "node:path"
-import { chromium, type Page, type Locator } from "playwright"
+import { chromium, firefox, webkit, type Page, type Locator } from "playwright"
 
 const root = resolve(process.env.STORYBOOK_DIR ?? "artifacts/storybook")
 const output = resolve("artifacts/menu-behavior")
@@ -39,7 +39,11 @@ if (!routeMode)
 const origin =
   "http://127.0.0.1:" +
   (routeMode ? 8765 : (server.address() as AddressInfo).port)
-const browser = await chromium.launch({
+const browserName = process.env.BROWSER ?? "chromium"
+const engines = { chromium, firefox, webkit }
+if (!(browserName in engines))
+  throw new Error("Unsupported BROWSER: " + browserName)
+const browser = await engines[browserName as keyof typeof engines].launch({
   executablePath: process.env.CHROMIUM_PATH || undefined,
 })
 const errors: string[] = []
@@ -131,6 +135,28 @@ async function openStory(
   return page
 }
 
+async function immediateEscape(framework: string, preset: string) {
+  const page = await openStory(framework, preset, "menu--default")
+  try {
+    const trigger = page.locator(
+      '[data-ready-story] [data-scope="menu"][data-part="trigger"]',
+    )
+    await trigger.hover()
+    await page.waitForTimeout(370)
+    assert.notEqual(await trigger.getAttribute("aria-expanded"), "true")
+    await trigger.click()
+    await expanded(trigger, true)
+    await page.keyboard.press("Escape")
+    await expanded(trigger, false)
+    await page.waitForFunction(
+      (node) => node === document.activeElement,
+      await trigger.elementHandle(),
+    )
+  } finally {
+    await page.close()
+  }
+}
+
 try {
   for (const framework of ["react", "vue", "solid", "svelte"]) {
     if (
@@ -145,6 +171,12 @@ try {
       )
         continue
       const key = framework + "/" + preset
+      if (process.argv.includes("--immediate-only")) {
+        await immediateEscape(framework, preset)
+        results.push(key + "/menu-default-click")
+        console.log(key, "immediate Escape and trigger focus passed")
+        continue
+      }
       if (!process.argv.includes("--navigation-only")) {
         const hover = await openStory(framework, preset, "menu--hover")
         try {
@@ -239,22 +271,8 @@ try {
         } finally {
           await hover.close()
         }
-        const click = await openStory(framework, preset, "menu--default")
-        try {
-          const trigger = click.locator(
-            '[data-ready-story] [data-scope="menu"][data-part="trigger"]',
-          )
-          await trigger.hover()
-          await click.waitForTimeout(370)
-          assert.notEqual(await trigger.getAttribute("aria-expanded"), "true")
-          await trigger.click()
-          await expanded(trigger, true)
-          await click.keyboard.press("Escape")
-          await expanded(trigger, false)
-          results.push(key + "/menu-default-click")
-        } finally {
-          await click.close()
-        }
+        await immediateEscape(framework, preset)
+        results.push(key + "/menu-default-click")
         const touch = await openStory(framework, preset, "menu--hover", true)
         try {
           const trigger = touch.locator(
@@ -437,7 +455,12 @@ try {
   }
   assert.deepEqual(errors, [])
   await writeFile(
-    resolve(output, "results.json"),
+    resolve(
+      output,
+      browserName === "chromium" && !process.argv.includes("--immediate-only")
+        ? "results.json"
+        : `results-${browserName}${process.argv.includes("--immediate-only") ? "-immediate" : ""}.json`,
+    ),
     JSON.stringify(results, null, 2),
   )
   console.log(

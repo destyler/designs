@@ -334,6 +334,11 @@ jobs:
       - name: Verify Storybook Carousel rotation
         if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
         run: node scripts/test-storybook-carousel-rotation.ts --browser=${{ matrix.browser }}
+      - name: Menu closes on first Escape and restores trigger focus
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        env:
+          BROWSER: ${{ matrix.browser }}
+        run: node scripts/test-element-plus-menu-behavior.ts --immediate-only
       - name: Autocomplete popup resize and scroll hit testing
         if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
         run: node scripts/test-storybook-autocomplete-positioning.ts --browser=${{ matrix.browser }} --preset=element-plus --theme=default
@@ -350,6 +355,7 @@ jobs:
             artifacts/storybook-number-input-spin/${{ matrix.browser }}/
             artifacts/element-plus-storybook-scrollarea-axes/${{ matrix.browser }}/
             artifacts/storybook-tooltip-composition/${{ matrix.browser }}/
+            artifacts/menu-behavior/results-${{ matrix.browser }}-immediate.json
           if-no-files-found: warn
           retention-days: 7
 
