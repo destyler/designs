@@ -11,10 +11,10 @@ const repo = fileURLToPath(new URL("../", import.meta.url))
 const ready = join(repo, "artifacts/ready-source")
 const data = `const options = [{value:'apple',label:'Apple'},{value:'disabled',label:'Berry withheld',disabled:true},{value:'berry',label:'Blueberry'},{value:'pear',label:'Pear'}]`
 const fixtures = {
-  react: `import {useState} from 'react';import {Combobox} from '${ready}/react/components/combobox/index';${data};export default function App(){const [request,setRequest]=useState('');return <><Combobox label="Fruit" options={options} description="Choose one" emptyMessage="Nothing fits"/><Combobox label="Controlled" options={options} value="apple" onValueChange={setRequest}/><Combobox label="Disabled" options={options} defaultValue="pear" disabled/><output>{request}</output></>}`,
-  solid: `import {createSignal} from 'solid-js';import {Combobox} from '${ready}/solid/components/combobox/combobox';${data};export default function App(){const [request,setRequest]=createSignal('');return <><Combobox label="Fruit" options={options} description="Choose one" emptyMessage="Nothing fits"/><Combobox label="Controlled" options={options} value="apple" onValueChange={setRequest}/><Combobox label="Disabled" options={options} defaultValue="pear" disabled/><output>{request()}</output></>}`,
-  vue: `<script setup>import {ref} from 'vue';import Combobox from '${ready}/vue/components/combobox/combobox.vue';${data};const request=ref('')</script><template><Combobox label="Fruit" :options="options" description="Choose one" empty-message="Nothing fits"/><Combobox label="Controlled" :options="options" value="apple" @value-change="request=$event"/><Combobox label="Disabled" :options="options" default-value="pear" disabled/><output>{{request}}</output></template>`,
-  svelte: `<script>import Combobox from '${ready}/svelte/components/combobox/combobox.svelte';${data};let request=$state('')</script><Combobox label="Fruit" {options} description="Choose one" emptyMessage="Nothing fits"/><Combobox label="Controlled" {options} value="apple" onValueChange={v=>request=v}/><Combobox label="Disabled" {options} defaultValue="pear" disabled/><output>{request}</output>`,
+  react: `import {useState} from 'react';import {Combobox} from '${ready}/react/components/combobox/index';${data};export default function App(){const [request,setRequest]=useState('');return <><Combobox label="Fruit" options={options} description="Choose one" emptyMessage="Nothing fits"/><Combobox label="Controlled" options={options} value="apple" openOnFocus onValueChange={setRequest}/><Combobox label="Disabled" options={options} defaultValue="pear" disabled/><output>{request}</output></>}`,
+  solid: `import {createSignal} from 'solid-js';import {Combobox} from '${ready}/solid/components/combobox/combobox';${data};export default function App(){const [request,setRequest]=createSignal('');return <><Combobox label="Fruit" options={options} description="Choose one" emptyMessage="Nothing fits"/><Combobox label="Controlled" options={options} value="apple" openOnFocus onValueChange={setRequest}/><Combobox label="Disabled" options={options} defaultValue="pear" disabled/><output>{request()}</output></>}`,
+  vue: `<script setup>import {ref} from 'vue';import Combobox from '${ready}/vue/components/combobox/combobox.vue';${data};const request=ref('')</script><template><Combobox label="Fruit" :options="options" description="Choose one" empty-message="Nothing fits"/><Combobox label="Controlled" :options="options" value="apple" open-on-focus @value-change="request=$event"/><Combobox label="Disabled" :options="options" default-value="pear" disabled/><output>{{request}}</output></template>`,
+  svelte: `<script>import Combobox from '${ready}/svelte/components/combobox/combobox.svelte';${data};let request=$state('')</script><Combobox label="Fruit" {options} description="Choose one" emptyMessage="Nothing fits"/><Combobox label="Controlled" {options} value="apple" openOnFocus onValueChange={v=>request=v}/><Combobox label="Disabled" {options} defaultValue="pear" disabled/><output>{request}</output>`,
 }
 
 const eventually = async (check) => {
@@ -178,6 +178,7 @@ if (process.argv[2] === "--dom") {
   clear.click()
   await eventually(() => assert.equal(input.value, ""))
   controlled.focus()
+  await eventually(() => assert.equal(expanded(controlled), "true"))
   type(controlled, "pea")
   await eventually(() => assert.deepEqual(optionValues(controlled), ["pear"]))
   key(controlled, "ArrowDown")

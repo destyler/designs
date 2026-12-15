@@ -40,13 +40,14 @@ export const menuRecipe = {
       fontSize: "{fontSizes.md}",
       fontWeight: "medium",
       lineHeight: "20px",
-      whiteSpace: "nowrap",
+      whiteSpace: "normal",
       "&[aria-expanded=true]": {
         backgroundColor: "{colors.outlineButtonExpanded}",
         color: "{colors.foreground}",
       },
       paddingInlineEnd: "8px",
       "& > span[aria-hidden=true]": {
+        flexShrink: 0,
         fontSize: 0,
         lineHeight: 0,
         display: "grid",
@@ -119,7 +120,7 @@ export const menuRecipe = {
         root: { fontSize: "{fontSizes.sm}" },
         trigger: {
           minHeight: "{sizes.control.sm}",
-          height: "{sizes.control.sm}",
+          height: "auto",
           fontSize: "0.8rem",
         },
         item: { minHeight: "{sizes.control.sm}" },
@@ -127,7 +128,7 @@ export const menuRecipe = {
       md: {
         root: { fontSize: "{fontSizes.md}" },
         trigger: {
-          height: "{sizes.control.md}",
+          height: "auto",
           minHeight: "{sizes.control.md}",
           fontSize: "{fontSizes.md}",
         },
@@ -136,7 +137,7 @@ export const menuRecipe = {
         root: { fontSize: "{fontSizes.lg}" },
         trigger: {
           minHeight: "{sizes.control.lg}",
-          height: "{sizes.control.lg}",
+          height: "auto",
           fontSize: "{fontSizes.md}",
         },
         item: { minHeight: "{sizes.control.lg}" },

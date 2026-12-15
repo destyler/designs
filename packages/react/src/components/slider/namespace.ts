@@ -7,6 +7,7 @@ export {
   SliderTrack as Track,
   SliderRange as Range,
   SliderThumb as Thumb,
+  SliderValueText as ValueText,
   SliderHiddenInput as HiddenInput,
   SliderContext as Context,
   SliderMarker as Marker,

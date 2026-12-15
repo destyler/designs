@@ -105,6 +105,13 @@
         "aspect-ratio"
       ]
     },
+    "autocomplete": {
+      "kind": "extension",
+      "files": [
+        "combobox",
+        "input-group"
+      ]
+    },
     "avatar": {
       "kind": "reference",
       "files": [

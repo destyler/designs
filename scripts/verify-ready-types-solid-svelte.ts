@@ -344,7 +344,7 @@ const extra:C={label:'C','aria-label':'Alternative'};
     await writeFile(join(folder, "types.log"), log)
     console.log(
       framework,
-      "PASS packed positive markup + 79 expected negative type cases",
+      "PASS packed positive markup + 82 expected negative type cases",
     )
   } catch (e) {
     await writeFile(
@@ -360,7 +360,7 @@ const extra:C={label:'C','aria-label':'Alternative'};
     .flatMap((line, index) =>
       line.includes("@ts-expect-error") ? [index + 2] : [],
     )
-  assert.equal(expectedLines.length, 79)
+  assert.equal(expectedLines.length, 82)
   await writeFile(
     join(folder, "contracts.ts"),
     contract.replaceAll("@ts-expect-error", "negative case"),
@@ -388,12 +388,12 @@ const extra:C={label:'C','aria-label':'Alternative'};
     "Exactly one diagnostic at each intended negative fixture line",
   )
   if (framework === "svelte")
-    assert.match(negative, /found 79 errors and 0 warnings/)
-  else assert.equal((negative.match(/error TS/g) || []).length, 79)
+    assert.match(negative, /found 82 errors and 0 warnings/)
+  else assert.equal((negative.match(/error TS/g) || []).length, 82)
   await writeFile(join(folder, "contracts.ts"), contract)
   console.log(
     framework,
-    "PASS exact 79 diagnostic locations and packed export resolution",
+    "PASS exact 82 diagnostic locations and packed export resolution",
   )
   const pkg = JSON.parse(await readFile(join(ready, "package.json"), "utf8"))
   assert.ok(pkg.exports["./" + framework])

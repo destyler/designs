@@ -153,21 +153,21 @@ import * as Ready from '@destyler/ready-prototype/react'
 import {createElement as h} from 'react'
 import {renderToString} from 'react-dom/server'
 const ref=()=>{throw Error('SSR invoked native ref')}
-assert.equal(${JSON.stringify(readyComponentNames)}.length,46);for(const family of ${JSON.stringify(readyComponentNames)})assert.ok(Ready[family],family+" missing")
+assert.equal(${JSON.stringify(readyComponentNames)}.length,47);for(const family of ${JSON.stringify(readyComponentNames)})assert.ok(Ready[family],family+" missing")
 assert.match(import.meta.resolve('@destyler/ready-prototype/react'),/dist\\/react\\/index\\.js$/)
 const html=renderToString(h('main',null,h(Ready.Checkbox,{label:'Agree',defaultChecked:true,inputRef:ref}),h(Ready.Switch,{label:'Switch',inputRef:ref}),h(Ready.Select,{label:'Workspace',options:[{value:'studio',label:'Studio'}],defaultValue:'studio',triggerRef:ref}),h(Ready.Dialog,{title:'Welcome',trigger:'Open',triggerRef:ref})))
 assert.match(html,/checked=""/);assert.match(html,/Studio/);assert.match(html,/Open/)
-console.log('PASS native Node ESM SSR, 46 components, no native ref invoked')`
+console.log('PASS native Node ESM SSR, 47 components, no native ref invoked')`
       : `import assert from 'node:assert/strict'
 import * as Ready from '@destyler/ready-prototype/vue'
 import {h,createSSRApp} from 'vue'
 import {renderToString} from 'vue/server-renderer'
 const ref=()=>{throw Error('SSR invoked native ref')}
-assert.equal(${JSON.stringify(readyComponentNames)}.length,46);for(const family of ${JSON.stringify(readyComponentNames)})assert.ok(Ready[family],family+" missing")
+assert.equal(${JSON.stringify(readyComponentNames)}.length,47);for(const family of ${JSON.stringify(readyComponentNames)})assert.ok(Ready[family],family+" missing")
 assert.match(import.meta.resolve('@destyler/ready-prototype/vue'),/dist\\/vue\\/index\\.js$/)
 const html=await renderToString(createSSRApp({render:()=>h('main',null,[h(Ready.Checkbox,{label:'Agree',defaultChecked:true,inputRef:ref}),h(Ready.Switch,{label:'Switch',inputRef:ref}),h(Ready.Select,{label:'Workspace',options:[{value:'studio',label:'Studio'}],defaultValue:'studio',triggerRef:ref}),h(Ready.Dialog,{title:'Welcome',trigger:'Open',triggerRef:ref})])}))
 assert.match(html,/checked/);assert.match(html,/Studio/);assert.match(html,/Open/)
-console.log('PASS native Vue Node ESM SSR, 46 components, no native ref invoked')`,
+console.log('PASS native Vue Node ESM SSR, 47 components, no native ref invoked')`,
   )
   await writeFile(
     join(consumer, "node-ssr.log"),

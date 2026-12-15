@@ -45,7 +45,9 @@ export function NumberInput(props: NumberInputProps) {
           </Primitive.DecrementTrigger>
           <Primitive.Input
             class={slotClass("input")}
-            ref={input}
+            ref={(element) => {
+              input = element
+            }}
             aria-describedby={text().describedBy}
           />
           <Primitive.IncrementTrigger class={slotClass("incrementTrigger")}>

@@ -1,0 +1,35 @@
+{
+  "name": "@destyler-ui/preset-element-plus",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./generated": {
+      "types": "./dist/generated.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "ELEMENT-PLUS-NOTICE.md",
+    "UPSTREAM.md",
+    "PARITY.md"
+  ],
+  "peerDependencies": {
+    "@destyler-ui/system": "0.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/destyler/designs.git",
+    "directory": "packages/presets/element-plus"
+  },
+  "scripts": {
+    "check": "tsc -p tsconfig.json",
+    "prebuild": "npm run check",
+    "build": "tsdown",
+    "postbuild": "node ../../../scripts/generate-preset-assets.ts"
+  }
+}

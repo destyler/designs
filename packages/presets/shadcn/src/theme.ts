@@ -16,6 +16,14 @@ export function createShadcnTheme(): Preset {
           from: { opacity: 0, scale: "0.95" },
           to: { opacity: 1, scale: "1" },
         },
+        "rd-shadcn-accordion-down": {
+          from: { height: 0, paddingBlock: 0 },
+          to: { height: "var(--destyler-height)" },
+        },
+        "rd-shadcn-accordion-up": {
+          from: { height: "var(--destyler-height)" },
+          to: { height: 0, paddingBlock: 0 },
+        },
         "rd-shadcn-fade": { from: { opacity: 0 }, to: { opacity: 1 } },
       },
       semanticTokens: semanticTokens,

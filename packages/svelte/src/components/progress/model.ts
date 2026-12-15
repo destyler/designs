@@ -21,5 +21,23 @@ export function resolveProgress({
     throw new RangeError(
       "Ready Progress: value must be null or a finite number within the range.",
     )
-  return { label, value, min, max }
+  // Normalize to a percentage of the configured range, rather than treating
+  // an arbitrary raw value as a percentage. Never round an unfinished value
+  // to 100%, nor present a non-zero value as 0%.
+  const percentage =
+    value === null
+      ? null
+      : value === min
+        ? 0
+        : value === max
+          ? 100
+          : Math.max(
+              0.1,
+              Math.min(
+                99.9,
+                Math.round(((value - min) / (max - min)) * 1000) / 10,
+              ),
+            )
+  const valueText = percentage === null ? null : `${percentage}%`
+  return { label, value, min, max, valueText }
 }

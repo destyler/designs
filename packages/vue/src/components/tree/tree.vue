@@ -56,7 +56,7 @@ watch([()=>props.rootRef,element],([callback,node],_,onCleanup)=>{const cleanup=
 
 <template>
   <div ref="element" :class="readyRoot.className" v-bind="{ ...readyRoot.attributes, ...resolveRecipeApi('tree', props) }">
-    <Primitive.Root :class="resolveSlotClass(props.slotProps, 'root')" :collection="collection" selection-mode="single" :expand-on-click="false"
+    <Primitive.Root :class="resolveSlotClass(props.slotProps, 'root')" :collection="collection" selection-mode="single" :expand-on-click="expandOnClickNode ?? false"
       :expanded-value="treeState(expandedValue, model.branches, 'expanded')"
       :default-expanded-value="expandedValue === undefined ? treeState(defaultExpandedValue, model.branches, 'expanded') : undefined"
       :selected-value="treeState(selectedValue, model.selectable, 'selected')"

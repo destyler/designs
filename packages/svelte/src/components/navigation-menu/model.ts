@@ -115,19 +115,25 @@ export function navigationFocusOut(event: FocusInput, api: Disclosure) {
   })
 }
 
-export function navigationLinkClick(event: LinkInput, api: Disclosure) {
+export function navigationLinkClick(
+  event: LinkInput,
+  api: Disclosure,
+  select?: () => void,
+) {
   if (
     event.defaultPrevented ||
     event.button !== 0 ||
     event.altKey ||
     event.ctrlKey ||
     event.metaKey ||
-    event.shiftKey ||
-    api.value == null
+    event.shiftKey
   )
     return
-  restoreNavigationFocus(event.currentTarget, api.value)
-  api.setValue(null)
+  if (api.value != null) {
+    restoreNavigationFocus(event.currentTarget, api.value)
+    api.setValue(null)
+  }
+  select?.()
   // Do not prevent the browser's Space/Enter/click/modified-link behavior.
 }
 
@@ -184,4 +190,160 @@ export function navigationTriggerDirection(event: KeyInput, api: Disclosure) {
       preventScroll: true,
     })
   })
+}
+
+export function navigationActiveLinks(items: readonly NavigationMenuItem[]) {
+  return items.flatMap((item) => ("href" in item ? [item] : item.links))
+}
+
+/** Only opt-in active selection requires globally unique leaf IDs. */
+export function navigationActiveTracking(
+  items: readonly NavigationMenuItem[],
+  activeId: string | null | undefined,
+  defaultActiveId: string | null | undefined,
+) {
+  const enabled = activeId !== undefined || defaultActiveId !== undefined
+  if (enabled) {
+    const ids = navigationActiveLinks(items).map((link) => link.id)
+    if (new Set(ids).size !== ids.length)
+      throw new Error(
+        "Ready NavigationMenu: active selection requires unique link IDs.",
+      )
+  }
+  return enabled
+}
+
+export function initialNavigationActive(
+  items: readonly NavigationMenuItem[],
+  defaultActiveId: string | null | undefined,
+) {
+  return defaultActiveId !== undefined
+    ? defaultActiveId
+    : (navigationActiveLinks(items).find((link) => link.current)?.id ?? null)
+}
+
+export function navigationLinkCurrent(
+  link: NavigationMenuLink,
+  tracking: boolean,
+  current: string | null,
+) {
+  return (tracking ? link.id === current : link.current)
+    ? ("page" as const)
+    : undefined
+}
+
+type HoverPointer = Pick<
+  PointerEvent,
+  "target" | "relatedTarget" | "currentTarget" | "pointerType"
+>
+type HoverClick = Pick<MouseEvent, "target" | "detail" | "preventDefault"> & {
+  pointerType?: string
+}
+
+/** Horizontal disclosure hover with cancellable 300ms intent, matching the reference interaction. */
+export function createNavigationHoverIntent() {
+  let hover = false
+  let timer: ReturnType<typeof setTimeout> | undefined
+  let pointerType = ""
+  function cancel() {
+    if (timer !== undefined) clearTimeout(timer)
+    timer = undefined
+  }
+  function group(root: Element, target: EventTarget | null) {
+    if (!(target instanceof Element) || !root.contains(target)) return undefined
+    const element = target.closest<HTMLElement>(
+      '[data-scope="navigation-menu"][data-part="trigger"],[data-scope="navigation-menu"][data-part="content"]',
+    )
+    if (
+      !element ||
+      !root.contains(element) ||
+      element.hasAttribute("data-disabled") ||
+      element.matches(":disabled")
+    )
+      return undefined
+    return element.dataset.value
+  }
+  function close(root: HTMLElement, api: Disclosure) {
+    cancel()
+    if (api.value === null) return
+    timer = setTimeout(() => {
+      if (
+        hover &&
+        root.isConnected &&
+        !root.contains(root.ownerDocument.activeElement)
+      )
+        api.setValue(null)
+    }, 300)
+  }
+  return {
+    mode(next: "click" | "hover" | undefined) {
+      hover = next === "hover"
+      cancel()
+    },
+    over(event: HoverPointer, api: Disclosure) {
+      if (
+        !hover ||
+        event.pointerType !== "mouse" ||
+        !(event.currentTarget instanceof HTMLElement)
+      )
+        return
+      const root = event.currentTarget
+      const next = group(root, event.target)
+      if (next === group(root, event.relatedTarget)) return
+      cancel()
+      if (!next) {
+        close(root, api)
+        return
+      }
+      if (api.value === next) return
+      timer = setTimeout(() => {
+        if (!hover || !root.isConnected) return
+        // Never hide a different disclosure under a keyboard-focused link.
+        const focused = root.ownerDocument.activeElement
+        const focusedPanel = focused?.closest<HTMLElement>(
+          '[data-scope="navigation-menu"][data-part="content"]',
+        )
+        if (
+          focusedPanel &&
+          root.contains(focusedPanel) &&
+          focusedPanel.dataset.value !== next
+        )
+          return
+        api.setValue(next)
+      }, 300)
+    },
+    out(event: HoverPointer, api: Disclosure) {
+      if (
+        !hover ||
+        event.pointerType !== "mouse" ||
+        !(event.currentTarget instanceof HTMLElement)
+      )
+        return
+      const root = event.currentTarget
+      const previous = group(root, event.target)
+      if (!previous || previous === group(root, event.relatedTarget)) return
+      close(root, api)
+    },
+    pointerDown(event: Pick<PointerEvent, "pointerType">) {
+      pointerType = event.pointerType
+    },
+    click(event: HoverClick) {
+      if (!hover) return
+      if (
+        event.detail > 0 &&
+        (event.pointerType || pointerType) === "mouse" &&
+        event.target instanceof Element &&
+        event.target.closest(
+          '[data-scope="navigation-menu"][data-part="trigger"]',
+        )
+      ) {
+        event.preventDefault()
+        return
+      }
+      cancel()
+    },
+    keyboard: cancel,
+    changed: cancel,
+    dispose: cancel,
+  }
 }

@@ -32,6 +32,7 @@ export function Slider(props: SliderProps) {
             </Parts.Track>
             <Parts.Thumb index={0}>
               <Parts.HiddenInput disabled={props.disabled} />
+              <Parts.ValueText aria-hidden="true" />
             </Parts.Thumb>
           </Parts.Control>
         </Parts.ControlWrap>

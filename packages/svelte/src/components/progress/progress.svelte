@@ -14,4 +14,7 @@ import type { ProgressProps } from './types.js';
   <Primitive.Track class={resolveSlotClass(slotProps, 'track')} aria-labelledby={labelId}>
     <Primitive.Range class={resolveSlotClass(slotProps, 'range')} />
   </Primitive.Track>
+  {#if resolved.valueText !== null}
+    <span class={resolveSlotClass(slotProps, 'valueText', 'rd-progress-value')} aria-hidden="true">{resolved.valueText}</span>
+  {/if}
 </Primitive.Root>

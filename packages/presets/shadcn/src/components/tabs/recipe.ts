@@ -1,7 +1,7 @@
 import type { Recipe } from "@destyler-ui/system"
 
 export const tabsRecipe = {
-  slots: ["root", "list", "trigger", "content"],
+  slots: ["root", "list", "trigger", "content", "indicator"],
   base: {
     root: {
       display: "flex",
@@ -20,7 +20,7 @@ export const tabsRecipe = {
       alignItems: "center",
       justifyContent: "center",
       boxSizing: "border-box",
-      flexWrap: "wrap",
+      flexWrap: "nowrap",
       gap: 0,
       width: "fit-content",
       maxWidth: "100%",
@@ -35,6 +35,13 @@ export const tabsRecipe = {
       display: "inline-flex",
       alignItems: "center",
       justifyContent: "center",
+      minWidth: 0,
+      "& > [data-rd-tab-label]": {
+        minWidth: 0,
+        overflow: "hidden",
+        textOverflow: "ellipsis",
+        whiteSpace: "nowrap",
+      },
       minHeight: 0,
       border: "1px solid transparent",
       borderRadius: "{radii.md}",
@@ -80,6 +87,8 @@ export const tabsRecipe = {
         },
       },
     },
+    // Shadcn uses the selected trigger itself as the indicator.
+    indicator: { display: "none" },
     content: {
       flex: "1",
       outline: "none",

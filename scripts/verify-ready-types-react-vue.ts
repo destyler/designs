@@ -357,7 +357,7 @@ const wrongOpenCallback:D={trigger:'Open',title:'Title',onOpenChange(value:strin
     .flatMap((line, index) =>
       line.includes("@ts-expect-error") ? [index + 2] : [],
     )
-  assert.equal(expectedLines.length, 78)
+  assert.equal(expectedLines.length, 81)
   await writeFile(
     join(cwd, "contract.ts"),
     contract.replaceAll("@ts-expect-error", "negative case"),
@@ -378,11 +378,11 @@ const wrongOpenCallback:D={trigger:'Open',title:'Title',onOpenChange(value:strin
     expectedLines,
     negative,
   )
-  assert.equal((negative.match(/error TS/g) || []).length, 78, negative)
+  assert.equal((negative.match(/error TS/g) || []).length, 81, negative)
   await writeFile(join(cwd, "contract.ts"), contract)
   console.log(
     framework,
-    "PASS exact 78 negative diagnostic locations and packed exports",
+    "PASS exact 81 negative diagnostic locations and packed exports",
   )
   if (framework === "vue") {
     await writeFile(

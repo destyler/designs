@@ -1,0 +1,1 @@
+export { numberInputRecipe } from "./recipe"

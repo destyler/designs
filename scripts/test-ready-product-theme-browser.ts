@@ -635,7 +635,7 @@ try {
         tabs: ["root", "list", "trigger", "content"],
         pagination: ["root", "prevTrigger", "item", "ellipsis", "nextTrigger"],
         collapsible: ["root", "trigger", "content"],
-        progress: ["root", "label", "track", "range"],
+        progress: ["root", "label", "track", "range", "valueText"],
         breadcrumbs: ["root", "list", "item", "separator", "link"],
         avatar: ["root", "fallback"],
         separator: ["root"],
@@ -998,7 +998,12 @@ try {
       const copy = final.getByRole("textbox", { name: "Copy value" })
       assert.equal(await copy.inputValue(), "Synthetic sample")
       assert.ok(await copy.evaluate((e) => e.readOnly))
-      const color = final.getByRole("textbox", { name: "Color" })
+      const color = final.getByRole("textbox", { name: "Color hex value" })
+      const colorTrigger = final.locator(
+        '[data-scope="color-picker"][data-part="trigger"]',
+      )
+      await colorTrigger.click()
+      await color.waitFor()
       await final.getByRole("button", { name: "Select #445566" }).click()
       await page.waitForFunction(
         () =>
@@ -1008,6 +1013,12 @@ try {
       await color.fill("#BAD")
       await color.press("Enter")
       assert.equal(await color.inputValue(), "#445566")
+      await final.getByRole("button", { name: "OK", exact: true }).click()
+      await color.waitFor({ state: "hidden" })
+      await colorTrigger.click()
+      assert.equal(await color.inputValue(), "#445566")
+      await color.press("Escape")
+      await color.waitFor({ state: "hidden" })
       await final
         .getByRole("button", { name: "Edit Editable", exact: true })
         .click()

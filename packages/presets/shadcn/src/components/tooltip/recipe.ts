@@ -1,7 +1,7 @@
 import type { Recipe } from "@destyler-ui/system"
 
 export const tooltipRecipe = {
-  slots: ["root", "trigger", "positioner", "content"],
+  slots: ["root", "trigger", "positioner", "content", "arrow", "arrowTip"],
   base: {
     root: { display: "inline-block" },
     trigger: {
@@ -58,6 +58,9 @@ export const tooltipRecipe = {
       },
     },
     positioner: { zIndex: "{zIndex.modal}" },
+    // Preserve Base Nova’s 4px gutter and its existing decorative content arrow.
+    arrow: { display: "none", "--arrow-size": "0px" },
+    arrowTip: { display: "none" },
     content: {
       boxSizing: "border-box",
       border: 0,

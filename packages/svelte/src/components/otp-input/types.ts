@@ -19,5 +19,7 @@ export interface OTPInputProps extends ReadyRootOptions {
   disabled?: boolean
   /** Visual masking only: accepted digits are still available to page scripts and the form. */
   mask?: boolean
+  /** Fill an earlier empty cell before writing a later cell. Defaults to positional editing. */
+  entryMode?: "positional" | "first-empty"
   onValueChange?: (digits: string[]) => void
 }

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract.js'
-  import { onDestroy } from 'svelte';
+  import { usePresence } from '@destyler-kit/svelte/presence';
+  import { onDestroy, untrack } from 'svelte';
   import { useHoverCard } from '@destyler-kit/svelte/hover-card';
   import { createHoverCardIntent, hoverCardPart, hoverCardPositioning, hoverCardTiming, resolveHoverCard } from './model.js'
 import type { HoverCardProps } from './types.js';
@@ -12,6 +13,8 @@ import type { HoverCardProps } from './types.js';
   let open = $state(false);
   const intent = createHoverCardIntent(value => { open = value; });
   onDestroy(intent.dispose);
+  const presence = usePresence(() => ({ present: open }));
+  const setNode = (node: Element) => untrack(() => presence().setNode(node));
   const api = useHoverCard(() => ({ id, open, positioning: hoverCardPositioning, ...hoverCardTiming,
     onOpenChange: ({ open: next }) => { if (!next) intent.dismiss(); } }));
 </script>
@@ -26,7 +29,7 @@ import type { HoverCardProps } from './types.js';
   </a>
   <span id={descriptionId} hidden>{config.title ? `${config.title}. ` : ''}{config.description}</span>
   <span {...api().getPositionerProps()} class={resolveSlotClass(props.slotProps, 'positioner')}>
-    <span {...hoverCardPart(api().getContentProps())} class={resolveSlotClass(props.slotProps, 'content')} aria-hidden="true"
+    <span {...hoverCardPart(api().getContentProps())} {...presence().getPresenceProps()} {@attach setNode} inert={!open} class={resolveSlotClass(props.slotProps, 'content')} aria-hidden="true"
       onpointerenter={event => intent.enter('card', event.pointerType)}
       onpointerleave={event => intent.leave('card', event.pointerType)}>
       {#if config.title}<strong data-rd-slot="hover-title" class={resolveSlotClass(props.slotProps, 'title')}>{config.title}</strong>{/if}

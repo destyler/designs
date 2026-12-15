@@ -12,8 +12,49 @@ export const tourRecipe = {
     "description",
     "backTrigger",
     "nextTrigger",
+    "positioner",
+    "backdrop",
+    "spotlight",
+    "arrow",
+    "arrowTip",
+    "indicator",
   ],
   base: {
+    positioner: {
+      zIndex: "{zIndex.modal}",
+      "&[data-type=dialog]": {
+        position: "fixed",
+        inset: 0,
+        display: "grid",
+        placeItems: "center",
+        pointerEvents: "none",
+      },
+    },
+    backdrop: {
+      position: "fixed !important",
+      inset: 0,
+      zIndex: "{zIndex.modal}",
+      bg: "{colors.backdrop}",
+      transition: "clip-path 300ms ease",
+      "&[data-rd-tour-closing]": { pointerEvents: "none" },
+      _reducedMotion: { transition: "none" },
+    },
+    spotlight: {
+      position: "fixed !important",
+      zIndex: "calc({zIndex.modal} + 1)",
+      pointerEvents: "none",
+      transition:
+        "left 300ms ease, top 300ms ease, width 300ms ease, height 300ms ease",
+      _reducedMotion: { transition: "none" },
+    },
+    arrow: {
+      "--arrow-size": "10px",
+      "--arrow-background": "{colors.popover}",
+      pointerEvents: "none",
+      zIndex: 1,
+    },
+    arrowTip: { borderTopLeftRadius: "2px" },
+
     trigger: {
       boxSizing: "border-box",
       display: "inline-flex",
@@ -75,6 +116,14 @@ export const tourRecipe = {
       marginBlockStart: "calc({spacing.md} * 2)",
     },
     content: {
+      "&[data-rd-anchored-tour]": {
+        position: "relative",
+        inset: "auto",
+        margin: 0,
+        maxInlineSize: "calc(100vw - 16px)",
+        pointerEvents: "auto",
+        zIndex: "calc({zIndex.modal} + 1)",
+      },
       boxSizing: "border-box",
       border: 0,
       borderRadius: "{radii.lg}",
@@ -88,12 +137,13 @@ export const tourRecipe = {
       inset: 0,
       margin: "auto",
       blockSize: "fit-content",
-      maxBlockSize: "calc(100% - 2rem)",
+      maxBlockSize: "calc(100dvh - 2rem)",
       overflow: "auto",
       "&::backdrop": { background: "{colors.backdrop}" },
       rounded: "lg",
       backgroundColor: "{colors.popover}",
     },
+    indicator: { display: "none" },
     progress: {
       color: "{colors.secondary}",
       fontSize: "{fontSizes.md}",
@@ -286,7 +336,7 @@ export const tourRecipe = {
         content: {
           padding: "{spacing.sm}",
           fontSize: "{fontSizes.sm}",
-          inlineSize: "min(22rem, calc(100% - 2rem))",
+          inlineSize: "min(22rem, calc(100vw - 2rem))",
         },
       },
       md: {
@@ -317,7 +367,7 @@ export const tourRecipe = {
         content: {
           padding: "{spacing.md}",
           fontSize: "{fontSizes.md}",
-          inlineSize: "min(28rem, calc(100% - 2rem))",
+          inlineSize: "min(28rem, calc(100vw - 2rem))",
         },
       },
       lg: {
@@ -348,7 +398,7 @@ export const tourRecipe = {
         content: {
           padding: "{spacing.lg}",
           fontSize: "{fontSizes.lg}",
-          inlineSize: "min(34rem, calc(100% - 2rem))",
+          inlineSize: "min(34rem, calc(100vw - 2rem))",
         },
       },
     },

@@ -6,8 +6,9 @@ import type {
 
 export type ProgressProps = ReadyRecipeOptions & {
   slotProps?: ReadySlotProps<ProgressSlot>
+  /** Accessible progress name. Presets choose whether the name is visibly displayed. */
   label: string
-  /** Pass null for indeterminate progress. */
+  /** Pass null for indeterminate progress. Determinate values expose a normalized percentage in the valueText slot. */
   value: number | null
   min?: number
   max?: number

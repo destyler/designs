@@ -33,7 +33,9 @@ if (process.argv[2] === "--worker") {
     globalThis[key] = win[key].bind(win)
   globalThis.window = win
   globalThis.document = win.document
-  const { run, popoverText } = await import(pathToFileURL(process.argv[3]))
+  const { run, popoverText, popoverWidth, popoverPositioning } = await import(
+    pathToFileURL(process.argv[3])
+  )
   const settle = () => new Promise((resolve) => setTimeout(resolve, 65))
   const eventually = async (predicate, message) => {
     const deadline = Date.now() + 3000
@@ -144,7 +146,17 @@ if (process.argv[2] === "--worker") {
       )
       trigger.focus()
       trigger.click()
-      await settle()
+      await eventually(
+        () => !hidden() && content().contains(document.activeElement),
+        "reopened dialog focuses its content before pointer dismissal",
+      )
+      // The Kit dismissable layer installs the pointer listener on the next
+      // animation frame; await both frames rather than assume a wall-clock delay.
+      await new Promise<void>((resolve) =>
+        win.requestAnimationFrame(() =>
+          win.requestAnimationFrame(() => resolve()),
+        ),
+      )
       outside.dispatchEvent(
         new win.PointerEvent("pointerdown", {
           bubbles: true,
@@ -153,8 +165,7 @@ if (process.argv[2] === "--worker") {
         }),
       )
       outside.focus()
-      await settle()
-      assert.equal(hidden(), true, "outside pointer dismisses")
+      await eventually(hidden, "outside pointer dismisses")
       assert.equal(document.activeElement, outside)
       trigger.focus()
       trigger.click()
@@ -190,6 +201,12 @@ if (process.argv[2] === "--worker") {
     popoverText("Trigger", "Title", undefined, " ").description,
     undefined,
   )
+  assert.equal(popoverWidth(undefined), undefined)
+  assert.match(popoverWidth(260), /^min\(260px,/)
+  for (const width of [0, -1, Infinity, NaN])
+    assert.throws(() => popoverWidth(width), /positive and finite/)
+  assert.equal(popoverPositioning("top-start").placement, "top-start")
+  assert.throws(() => popoverPositioning("diagonal"), /invalid placement/)
   const initiallyOpen = document.createElement("div")
   document.body.append(initiallyOpen)
   const dispose = run(initiallyOpen, {
@@ -211,6 +228,34 @@ if (process.argv[2] === "--worker") {
   )
   await dispose()
   initiallyOpen.remove()
+  const contentOnly = document.createElement("div")
+  document.body.append(contentOnly)
+  const simpleChanges: boolean[] = []
+  const simpleDispose = run(contentOnly, {
+    trigger: "More information",
+    showClose: false,
+    ownership: "uncontrolled",
+    onOpenChange: (open: boolean) => simpleChanges.push(open),
+  })
+  await settle()
+  const simpleTrigger = contentOnly.querySelector<HTMLButtonElement>(
+    "[data-part=trigger]",
+  )!
+  simpleTrigger.focus()
+  simpleTrigger.click()
+  await settle()
+  const simpleDialog = contentOnly.querySelector<HTMLElement>("[role=dialog]")!
+  assert.equal(simpleDialog.hidden, false)
+  assert.equal(simpleDialog.getAttribute("aria-label"), "More information")
+  assert.equal(simpleDialog.hasAttribute("aria-labelledby"), false)
+  assert.equal(simpleDialog.querySelector("[data-part=title]"), null)
+  assert.equal(simpleDialog.querySelector("[data-part=close-trigger]"), null)
+  await key("Escape")
+  assert.equal(simpleDialog.hidden, true)
+  assert.equal(document.activeElement, simpleTrigger)
+  assert.deepEqual(simpleChanges, [true, false])
+  await simpleDispose()
+  contentOnly.remove()
   await verify("uncontrolled")
   await verify("veto")
   await verify("accept")
@@ -252,7 +297,7 @@ if (process.argv[2] !== "--worker")
             entry,
             code +
               `
-export { popoverText } from '${root}artifacts/ready-source/react/components/popover/model.ts'`,
+export { popoverText, popoverWidth, popoverPositioning } from '${root}artifacts/ready-source/react/components/popover/model.ts'`,
           )
           const { build } = await import("vite")
           await build({

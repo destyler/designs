@@ -75,6 +75,10 @@ export type {
 export type { CollapseItem, CollapseProps } from "./components/collapse/types"
 export type { CollapsibleProps } from "./components/collapsible/types"
 export type { ColorPickerProps } from "./components/color-picker/types"
+export type {
+  AutocompleteProps,
+  AutocompleteSuggestion,
+} from "./components/autocomplete/types"
 export type { ComboboxOption, ComboboxProps } from "./components/combobox/types"
 export type { DynamicProps } from "./components/dynamic/types"
 export type { EditProps } from "./components/edit/types"
@@ -120,7 +124,12 @@ export type {
   ToggleGroupProps,
 } from "./components/toggle-group/types"
 export type { TooltipProps } from "./components/tooltip/types"
-export type { TourStep, TourOutcome, TourProps } from "./components/tour/types"
+export type {
+  TourStep,
+  TourPlacement,
+  TourOutcome,
+  TourProps,
+} from "./components/tour/types"
 export type { TreeNode, TreeProps } from "./components/tree/types"
 export type { SelectProps, Option } from "./components/select/types"
 export type { CheckboxProps } from "./components/checkbox/types"

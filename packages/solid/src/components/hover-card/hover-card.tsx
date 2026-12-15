@@ -1,5 +1,6 @@
 import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { createMemo, createSignal, createUniqueId, onCleanup, Show } from 'solid-js';
+import { usePresence } from '@destyler-kit/solid/presence';
 import { useHoverCard } from '@destyler-kit/solid/hover-card';
 import { createHoverCardIntent, hoverCardPart, hoverCardPositioning, hoverCardTiming, resolveHoverCard } from './model'
 import type { HoverCardProps } from './types';
@@ -10,6 +11,7 @@ export function HoverCard(props: HoverCardProps) {
   const [open, setOpen] = createSignal(false);
   const intent = createHoverCardIntent(setOpen);
   onCleanup(intent.dispose);
+  const presence = usePresence({ get present() { return open(); } });
   const api = useHoverCard({ get open() { return open(); }, positioning: hoverCardPositioning, ...hoverCardTiming,
     onOpenChange: ({ open: next }) => { if (!next) intent.dismiss(); } });
 
@@ -24,7 +26,7 @@ export function HoverCard(props: HoverCardProps) {
       </a>
       <span id={descriptionId} hidden>{config().title ? `${config().title}. ` : ''}{config().description}</span>
       <span {...api().getPositionerProps()} class={resolveSlotClass(props.slotProps, 'positioner')}>
-        <span {...hoverCardPart(api().getContentProps())} class={resolveSlotClass(props.slotProps, 'content')} aria-hidden="true"
+        <span {...hoverCardPart(api().getContentProps())} {...presence().presenceProps} inert={!open()} class={resolveSlotClass(props.slotProps, 'content')} aria-hidden="true"
           on:pointerenter={event => intent.enter('card', event.pointerType)}
           on:pointerleave={event => intent.leave('card', event.pointerType)}>
           <Show when={config().title}>{title => <strong data-rd-slot="hover-title" class={resolveSlotClass(props.slotProps, 'title')}>{title()}</strong>}</Show>

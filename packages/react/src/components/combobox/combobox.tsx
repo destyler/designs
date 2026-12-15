@@ -5,16 +5,47 @@ import {
   useComboboxRecipeProps,
 } from "./slots"
 import { useSlotRecipe } from "../../styled-system/use-slot-recipe"
-import { useId, useMemo, useState } from "react"
-import { createListCollection, useFieldContext } from "@destyler-kit/react"
-import { comboboxOptions, comboboxPosition, comboboxText, comboboxTranslations, filterCombobox, selectedCombobox } from "./model"
-import type { ComboboxProps } from "./types"
+import { useEffect, useId, useMemo, useState } from "react"
+import {
+  createListCollection,
+  useFieldContext,
+  usePresenceContext,
+} from "@destyler-kit/react"
+import {
+  comboboxOptions,
+  comboboxPosition,
+  comboboxText,
+  comboboxTranslations,
+  createComboboxFocusIntent,
+  filterCombobox,
+  selectedCombobox,
+} from "./model"
+import type { ComboboxOption, ComboboxProps } from "./types"
 import { describeField } from "../../hooks/field-api"
 
+function EmptyStatus({ open, message }: { open: boolean; message: string }) {
+  const presence = usePresenceContext()
+  return presence.present ? (
+    <Parts.Empty
+      role="status"
+      aria-live={open ? "polite" : "off"}
+      aria-hidden={!open}
+      data-state={open ? "open" : "closed"}
+    >
+      {message}
+    </Parts.Empty>
+  ) : null
+}
+
 export function Combobox(props: ComboboxProps) {
+  const [intent] = useState(createComboboxFocusIntent)
+  useEffect(() => intent.dispose, [intent])
   const [local, setLocal] = useState(props.defaultValue ?? "")
   const [query, setQuery] = useState<string | null>(null)
   const [open, setOpen] = useState(false)
+  const [exitItems, setExitItems] = useState<readonly ComboboxOption[] | null>(
+    null,
+  )
   const [highlight, setHighlight] = useState<string | null>(null)
   const id = useId()
   const field = useFieldContext()
@@ -28,6 +59,9 @@ export function Combobox(props: ComboboxProps) {
   const options = comboboxOptions(props.options)
   const selected = selectedCombobox(options, props.value ?? local)
   const items = useMemo(() => filterCombobox(options, query), [options, query])
+  // The input may reset before Kit's presence exit completes. Freeze the
+  // visible list separately; the real collection stays current for reopening.
+  const visibleItems = exitItems ?? items
   const collection = useMemo(() => createListCollection({ items }), [items])
   const value = useMemo(
     () => (selected ? [selected.value] : []),
@@ -35,6 +69,7 @@ export function Combobox(props: ComboboxProps) {
   )
   function change(keys: string[]) {
     const next = keys[0] ?? ""
+    if (open) setExitItems((previous) => previous ?? items)
     if (props.value === undefined) setLocal(next)
     setQuery(null)
     props.onValueChange?.(next)
@@ -59,6 +94,8 @@ export function Combobox(props: ComboboxProps) {
             setHighlight(highlightedValue)
           }
           disabled={props.disabled}
+          readOnly={props.readOnly}
+          openOnClick={props.openOnFocus}
           placeholder={props.placeholder}
           selectionBehavior="preserve"
           positioning={comboboxPosition}
@@ -66,23 +103,51 @@ export function Combobox(props: ComboboxProps) {
           onInputValueChange={(details) => setQuery(details.inputValue)}
           onValueChange={(details) => change(details.value)}
           onOpenChange={({ open: next }) => {
+            if (next) setExitItems(null)
+            else {
+              setExitItems((previous) => previous ?? items)
+              setQuery(null)
+            }
             setOpen(next)
-            if (!next) setQuery(null)
           }}
         >
           <Parts.Label>{label}</Parts.Label>
           <Parts.Control>
-            <Parts.Input aria-describedby={description.describedBy} />
-            <Parts.ClearTrigger tabIndex={0}>
+            <Parts.Context>
+              {(api) => (
+                <Parts.Input
+                  aria-describedby={description.describedBy}
+                  onFocus={(event) =>
+                    intent.focus(event, props.openOnFocus, api.setOpen)
+                  }
+                />
+              )}
+            </Parts.Context>
+            <Parts.ClearTrigger
+              tabIndex={0}
+              onPointerDownCapture={(event) =>
+                props.openOnFocus && intent.suppress(event)
+              }
+              onClickCapture={(event) =>
+                props.openOnFocus && intent.suppress(event)
+              }
+            >
               <span aria-hidden="true">×</span>
             </Parts.ClearTrigger>
-            <Parts.Trigger>
+            <Parts.Trigger
+              onPointerDownCapture={(event) =>
+                props.openOnFocus && intent.suppress(event)
+              }
+              onClickCapture={(event) =>
+                props.openOnFocus && intent.suppress(event)
+              }
+            >
               <span aria-hidden="true">⌄</span>
             </Parts.Trigger>
           </Parts.Control>
           <Parts.Positioner>
-            <Parts.Content aria-label={label}>
-              {items.map((item) => (
+            <Parts.Content aria-label={label} inert={!open} aria-hidden={!open}>
+              {visibleItems.map((item) => (
                 <Parts.Item key={item.value} item={item}>
                   <Parts.ItemText>{item.label}</Parts.ItemText>
                   <Parts.ItemIndicator aria-hidden="true">
@@ -91,10 +156,8 @@ export function Combobox(props: ComboboxProps) {
                 </Parts.Item>
               ))}
             </Parts.Content>
-            {open && !items.length && (
-              <Parts.Empty role="status" aria-live="polite">
-                {emptyMessage}
-              </Parts.Empty>
+            {!visibleItems.length && (
+              <EmptyStatus open={open} message={emptyMessage} />
             )}
           </Parts.Positioner>
         </ComboboxRootSlot>

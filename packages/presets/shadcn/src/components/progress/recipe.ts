@@ -1,7 +1,7 @@
 import type { Recipe } from "@destyler-ui/system"
 
 export const progressRecipe = {
-  slots: ["root", "track", "range", "label"],
+  slots: ["root", "track", "range", "label", "valueText"],
   base: {
     root: {
       display: "flex",
@@ -11,6 +11,8 @@ export const progressRecipe = {
       flexWrap: "wrap",
     },
     label: { display: "block", fontWeight: "medium" },
+    // Shadcn retains the existing label-first appearance; no redundant value text.
+    valueText: { display: "none" },
     track: {
       position: "relative",
       width: "100%",

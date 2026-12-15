@@ -33,6 +33,10 @@ export function Slider(props: SliderProps) {
           </Primitive.Track>
           <Primitive.Thumb class={slotClass("thumb")} index={0}>
             <Primitive.HiddenInput disabled={props.disabled} />
+            <Primitive.ValueText
+              class={slotClass("valueText")}
+              aria-hidden="true"
+            />
           </Primitive.Thumb>
         </Primitive.Control>
       </div>

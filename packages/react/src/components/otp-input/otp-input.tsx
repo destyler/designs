@@ -2,12 +2,12 @@ import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-c
 import { resolveRootApi, attachRootRef } from '../../hooks/dom-ref'
 import { useEffect, useId, useRef, useState } from 'react'
 import { OtpInput as Primitive } from '@destyler-kit/react'
-import { otpComplete, otpDigitCount, otpDigits, otpLabel, otpPaste, otpProposedDigits, syncOtpDigits, watchOtpReset } from './model'
+import { otpComplete, otpDigitCount, otpDigits, otpLabel, otpPaste, otpEntryIndex, focusOtpEntry, watchOtpEntry, otpProposedDigits, syncOtpDigits, watchOtpReset } from './model'
 import type { OTPInputProps } from './types'
 
 export type { OTPInputProps } from './types'
 
-export function OTPInput({ label, length, name, value, defaultValue, required, disabled, mask, onValueChange, rootProps, rootRef, slotProps, size }: OTPInputProps) {
+export function OTPInput({ label, length, name, value, defaultValue, required, disabled, mask, entryMode, onValueChange, rootProps, rootRef, slotProps, size }: OTPInputProps) {
   const count = otpDigitCount(length)
   const checkedLabel = otpLabel(label)
   const id = useId()
@@ -30,6 +30,9 @@ export function OTPInput({ label, length, name, value, defaultValue, required, d
     if (value === undefined) setLocal(next)
     onValueChange?.([...next])
   }
+  const entryState = useRef({ mode: entryMode, disabled, digits, change })
+  entryState.current = { mode: entryMode, disabled, digits, change }
+  useEffect(() => element.current ? watchOtpEntry(element.current, () => entryState.current) : undefined, [])
   const complete = otpComplete(digits)
   return <div ref={element} className={readyRoot.className} {...readyRoot.attributes} {...resolveRecipeApi('otp-input', { size })}>
     <Primitive.Root className={resolveSlotClass(slotProps,'root')} value={digits} type="numeric" disabled={Boolean(disabled)} mask={mask}
@@ -40,8 +43,12 @@ export function OTPInput({ label, length, name, value, defaultValue, required, d
         required={required} pattern="[0-9]" autoComplete={index === 0 ? 'one-time-code' : 'off'}
         onPaste={event => {
           if (disabled) return
-          const next = otpPaste(event.nativeEvent, digits, index)
-          if (next) change(next)
+          const next = otpPaste(event.nativeEvent, digits, index, entryMode)
+          if (next) {
+            change(next)
+            const start = otpEntryIndex(digits, index, entryMode)
+            if (start !== index) focusOtpEntry(element.current, start + (event.clipboardData?.getData("text/plain").trim().length ?? 1))
+          }
         }} />)}</Primitive.Control>
       {name && <input type="hidden" name={name} value={!disabled && complete ? digits.join('') : ''} disabled={disabled || !complete} />}
     </Primitive.Root>

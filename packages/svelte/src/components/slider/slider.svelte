@@ -16,6 +16,6 @@ import type { SliderProps } from './types.js';
   <Primitive.Label class={recipe.slotClass('label')}>{resolved.label}</Primitive.Label>
   <div class={recipe.slotClass('controlWrap','rd-slider-control-wrap')}><Primitive.Control class={recipe.slotClass('control')}>
     <Primitive.Track class={recipe.slotClass('track')}><Primitive.Range class={recipe.slotClass('range')} /></Primitive.Track>
-    <Primitive.Thumb class={recipe.slotClass('thumb')} index={0}><Primitive.HiddenInput disabled={props.disabled} /></Primitive.Thumb>
+    <Primitive.Thumb class={recipe.slotClass('thumb')} index={0}><Primitive.HiddenInput disabled={props.disabled} /><Primitive.ValueText class={recipe.slotClass('valueText')} aria-hidden="true" /></Primitive.Thumb>
   </Primitive.Control></div>
 </Primitive.Root>

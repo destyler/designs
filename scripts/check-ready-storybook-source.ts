@@ -62,7 +62,7 @@ async function assertLinkedContents(path) {
 await access(join(readyPackage, "UI-QUICKSTART.md"))
 assert.equal(
   Object.keys(catalog).length,
-  46,
+  47,
   "Expected the complete Ready catalog",
 )
 await mkdir(artifactDir, { recursive: true })
@@ -115,7 +115,9 @@ try {
           opening !== undefined,
           `${name} ${componentName}: missing component markup`,
         )
-        for (const key of Object.keys(args)) {
+        for (const key of Object.keys(args).filter(
+          (key) => args[key] !== undefined,
+        )) {
           const prop =
             componentName === "Label" && name === "React" && key === "for"
               ? "htmlFor"

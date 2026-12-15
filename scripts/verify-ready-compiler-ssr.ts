@@ -5,7 +5,7 @@ import assert from "node:assert/strict"
 import { execFileSync } from "node:child_process"
 import { cp, mkdir, readFile, writeFile } from "node:fs/promises"
 import { join, resolve } from "node:path"
-const [directory, framework, output, mode] = process.argv.slice(2)
+const [directory, framework, output, mode, preset] = process.argv.slice(2)
 const ui = mode === "--ui"
 const name = ui
   ? `@destyler-ui/${framework}`
@@ -42,7 +42,7 @@ import * as Ready from '${name}'
 ${ui ? `import {Select as DirectSelect} from '${name}/select'` : "const DirectSelect = Ready.Select"}
 import {renderToString} from 'solid-js/web'
 const ref=()=>{throw Error('SSR called native ref')}
-assert.equal(${JSON.stringify(readyComponentNames)}.length,46);for(const family of ${JSON.stringify(readyComponentNames)})assert.ok(Ready[family],family+" missing")
+assert.equal(${JSON.stringify(readyComponentNames)}.length,47);for(const family of ${JSON.stringify(readyComponentNames)})assert.ok(Ready[family],family+" missing")
 assert.equal(Ready.Select,DirectSelect)
 const html=renderToString(()=><main><Ready.Checkbox label="Agree" defaultChecked inputRef={ref}/><Ready.Switch label="Switch" inputRef={ref}/><DirectSelect label="Workspace" options={[{label:'Studio',value:'studio'}]} defaultValue="studio" triggerRef={ref}/><Ready.Dialog title="Welcome" trigger="Open" triggerRef={ref}/></main>)
 assert.match(html,/checked/);assert.match(html,/Studio/);assert.match(html,/Open/);console.log('PASS Solid installed package compiler SSR')`,
@@ -54,6 +54,12 @@ assert.match(html,/checked/);assert.match(html,/Studio/);assert.match(html,/Open
     .replace("</>, document.getElementById('app')!)", "</>}")
   assert.ok(app.includes("export default function App()"))
   await write("hydration/App.tsx", app)
+  if (ui) {
+    await cp(
+      join(consumer, "packed-solid-interactions.tsx"),
+      join(hydration, "packed-solid-interactions.tsx"),
+    )
+  }
   await write(
     "hydration/client.tsx",
     `import {hydrate} from 'solid-js/web'
@@ -83,7 +89,7 @@ function ref(){throw Error('SSR invoked ref')}
 import * as Ready from '${name}'
 import {render} from 'svelte/server'
 import SSR from './SSR.svelte'
-assert.equal(${JSON.stringify(readyComponentNames)}.length,46);for(const family of ${JSON.stringify(readyComponentNames)})assert.ok(Ready[family],family+" missing")
+assert.equal(${JSON.stringify(readyComponentNames)}.length,47);for(const family of ${JSON.stringify(readyComponentNames)})assert.ok(Ready[family],family+" missing")
 const {body}=render(SSR)
 assert.match(body,/checked/);assert.match(body,/Studio/);assert.match(body,/Open/);console.log('PASS Svelte installed package compiler SSR')`,
   )
@@ -161,6 +167,6 @@ await cp(join(consumer, "dist-hydrate"), join(hydrated, framework, "dist"), {
 })
 await writeFile(
   join(hydrated, "results.json"),
-  JSON.stringify([{ framework, build: "pass", types: "pass" }]),
+  JSON.stringify([{ framework, preset, build: "pass", types: "pass" }]),
 )
 console.log("PASS compiler SSR and generated hydration fixture")

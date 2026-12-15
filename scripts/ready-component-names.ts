@@ -29,6 +29,7 @@ export const readyComponentNames = [
   "Carousel",
   "Calendar",
   "Combobox",
+  "Autocomplete",
   "Dynamic",
   "NavigationMenu",
   "Tree",

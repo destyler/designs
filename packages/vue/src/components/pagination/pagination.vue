@@ -2,7 +2,7 @@
 import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { Pagination as UI } from '@destyler-kit/vue'
 import { computed, ref, watch } from 'vue'
-import { paginationState } from './model'
+import { jumpLabel, paginationState, preserveJumpFocus } from './model'
 import type { PaginationProps } from './types'
 
 const props = defineProps<Omit<PaginationProps, 'onPageChange'>>()
@@ -13,10 +13,14 @@ watch([() => props.page, () => state.value.page], ([page, resolved]) => {
   if (page === undefined && local.value !== resolved) local.value = resolved
 }, { immediate: true })
 function change({ page }: { page: number }) {
-  if (page === state.value.page) return
+  if (state.value.disabled || page === state.value.page) return
   if (props.page === undefined) local.value = page
   emit('update:page', page)
   emit('pageChange', page)
+}
+function jump(event: MouseEvent, page: number) {
+  preserveJumpFocus(event.currentTarget as HTMLButtonElement)
+  change({page})
 }
 </script>
 
@@ -29,13 +33,16 @@ function change({ page }: { page: number }) {
     :translations="state.translations"
     @page-change="change"
   >
-    <UI.PrevTrigger :class="resolveSlotClass(props.slotProps, 'prevTrigger')">{{ state.translations.prevTriggerLabel }}</UI.PrevTrigger>
+    <UI.PrevTrigger :disabled="state.prevDisabled" :class="resolveSlotClass(props.slotProps, 'prevTrigger')">{{ state.translations.prevTriggerLabel }}</UI.PrevTrigger>
     <UI.Context v-slot="{ pages }">
-      <template v-for="(entry, index) in pages" :key="entry.type === 'page' ? entry.value : `gap-${index}`">
-        <UI.Item :class="resolveSlotClass(props.slotProps, 'item')" v-if="entry.type === 'page'" v-bind="entry">{{ entry.value }}</UI.Item>
+      <template v-for="(entry, index) in (state.entries ?? pages)" :key="entry.type === 'page' ? entry.value : entry.type === 'jump' ? entry.direction : `gap-${index}`">
+        <UI.Item :class="resolveSlotClass(props.slotProps, 'item')" v-if="entry.type === 'page'" :disabled="state.disabled" v-bind="entry">{{ entry.value }}</UI.Item>
+        <button v-else-if="entry.type === 'jump'" type="button" data-scope="pagination" data-part="ellipsis" :data-rd-jump="entry.direction"
+          :class="resolveSlotClass(props.slotProps, 'ellipsis')" :disabled="state.disabled"
+          :aria-label="jumpLabel(entry.direction, entry.value, state.page)" @click="jump($event, entry.value)">…</button>
         <UI.Ellipsis :class="resolveSlotClass(props.slotProps, 'ellipsis')" v-else :index="index" aria-hidden="true">…</UI.Ellipsis>
       </template>
     </UI.Context>
-    <UI.NextTrigger :class="resolveSlotClass(props.slotProps, 'nextTrigger')">{{ state.translations.nextTriggerLabel }}</UI.NextTrigger>
+    <UI.NextTrigger :disabled="state.nextDisabled" :class="resolveSlotClass(props.slotProps, 'nextTrigger')">{{ state.translations.nextTriggerLabel }}</UI.NextTrigger>
   </UI.Root>
 </template>

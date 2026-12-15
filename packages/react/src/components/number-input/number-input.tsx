@@ -16,6 +16,10 @@ export function NumberInput({
   min,
   max,
   step,
+  spinOnPress,
+  spinDelay,
+  spinInterval,
+  stopSpinOnPointerLeave,
   description,
   error,
   onValueChange,
@@ -54,7 +58,7 @@ export function NumberInput({
     >
       <div ref={wrapper} {...wrapperProps}>
         <NumberInputRootSlot
-          {...numberInputOptions({ label, min, max, step })}
+          {...numberInputOptions({ label, min, max, step, spinOnPress, spinDelay, spinInterval, stopSpinOnPointerLeave })}
           name={name}
           form={form}
           value={value}

@@ -18,6 +18,18 @@ export interface CarouselProps extends ReadyRecipeOptions {
   items: readonly CarouselItem[]
   /** Enable visual pagination dots in the preset. Defaults to the preset's normal indicators. */
   dots?: boolean
+  /** Let previous/next wrap between the first and last slide. Off by default. */
+  loop?: boolean
+  /** Native snap scrolling by default; slide mode uses a 400ms transform and respects reduced motion. */
+  motion?: "scroll" | "slide"
+  /** Automatically advance slides in slide motion. Off unless explicitly enabled. */
+  autoplay?: boolean
+  /** Automatic advance interval in milliseconds. Defaults to 3000. */
+  interval?: number
+  /** Pause rotation while hovered. Defaults to true. */
+  pauseOnHover?: boolean
+  /** In slide motion, optionally activate indicators on hover as well as on click. */
+  indicatorTrigger?: "click" | "hover"
   /** Called with the zero-based page after successful navigation. */
   onPageChange?: (page: number) => void
 }

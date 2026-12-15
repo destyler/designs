@@ -1,4 +1,8 @@
-import type { ReadyRecipeOptions, ReadySlotProps, AvatarGroupSlot } from "../../styled-system/recipe-contract.js"
+import type {
+  ReadyRecipeOptions,
+  ReadySlotProps,
+  AvatarGroupSlot,
+} from "../../styled-system/recipe-contract.js"
 
 export interface AvatarGroupItem {
   /** Stable identifier, unique within the group. */
@@ -15,5 +19,7 @@ export interface AvatarGroupProps extends ReadyRecipeOptions {
   items: readonly AvatarGroupItem[]
   /** Maximum visible people; omitted renders all items. */
   max?: number
+  /** Reveal collapsed people on hover, keyboard focus or touch. Defaults to false. */
+  showOverflowTooltip?: boolean
   slotProps?: ReadySlotProps<AvatarGroupSlot>
 }

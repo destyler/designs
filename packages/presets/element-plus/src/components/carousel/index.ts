@@ -1,0 +1,1 @@
+export { carouselRecipe } from "./recipe"

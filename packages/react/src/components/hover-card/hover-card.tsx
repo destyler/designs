@@ -1,6 +1,6 @@
 import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract'
 import { useEffect, useId, useState } from 'react';
-import { useHoverCard } from '@destyler-kit/react';
+import { useHoverCard, usePresence } from '@destyler-kit/react';
 import { createHoverCardIntent, hoverCardPart, hoverCardPositioning, hoverCardTiming, resolveHoverCard } from './model'
 import type { HoverCardProps } from './types';
 
@@ -10,6 +10,7 @@ export function HoverCard(props: HoverCardProps) {
   const [open, setOpen] = useState(false);
   const [intent] = useState(() => createHoverCardIntent(setOpen));
   useEffect(() => intent.dispose, [intent]);
+  const presence = usePresence({ present: open });
   const api = useHoverCard({ open, positioning: hoverCardPositioning, ...hoverCardTiming,
     onOpenChange: ({ open: next }) => { if (!next) intent.dismiss(); } });
 
@@ -24,7 +25,7 @@ export function HoverCard(props: HoverCardProps) {
       </a>
       <span id={descriptionId} hidden>{config.title ? `${config.title}. ` : ''}{config.description}</span>
       <span {...api.getPositionerProps()} className={resolveSlotClass(props.slotProps, 'positioner')}>
-        <span {...hoverCardPart(api.getContentProps())} className={resolveSlotClass(props.slotProps, 'content')} aria-hidden="true"
+        <span {...hoverCardPart(api.getContentProps())} {...presence.getPresenceProps()} ref={presence.ref} inert={!open} className={resolveSlotClass(props.slotProps, 'content')} aria-hidden="true"
           onPointerEnter={event => intent.enter('card', event.pointerType)}
           onPointerLeave={event => intent.leave('card', event.pointerType)}>
           {config.title && <strong data-rd-slot="hover-title" className={resolveSlotClass(props.slotProps, 'title')}>{config.title}</strong>}

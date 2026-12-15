@@ -12,6 +12,8 @@ const props = withDefaults(
     disabled: undefined,
     required: undefined,
     readOnly: undefined,
+    spinOnPress: undefined,
+    stopSpinOnPointerLeave: undefined,
   },
 )
 const emit = defineEmits<{

@@ -1,0 +1,1 @@
+export { breadcrumbsRecipe } from "./recipe"

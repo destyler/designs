@@ -53,6 +53,7 @@ export type SliderRangeProps = Primitive.RangeProps
 export const SliderRange = withContext(Primitive.Range, "range")
 export type SliderThumbProps = Primitive.ThumbProps
 export const SliderThumb = withContext(Primitive.Thumb, "thumb")
+export const SliderValueText = withContext(Primitive.ValueText, "valueText")
 export const SliderHiddenInput: typeof Primitive.HiddenInput =
   Primitive.HiddenInput
 export const SliderContext: typeof Primitive.Context = Primitive.Context

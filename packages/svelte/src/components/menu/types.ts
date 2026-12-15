@@ -15,6 +15,8 @@ export interface MenuProps extends ReadyRecipeOptions {
   /** Visible name of the menu trigger and menu. */
   trigger: string
   items: readonly MenuItem[]
+  /** Native click/keyboard by default; hover uses 150ms mouse intent delays. */
+  triggerMode?: "click" | "hover"
   onSelect?: (value: string) => void
   onOpenChange?: (open: boolean) => void
 }

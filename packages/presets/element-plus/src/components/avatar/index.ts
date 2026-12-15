@@ -1,0 +1,1 @@
+export { avatarRecipe } from "./recipe"

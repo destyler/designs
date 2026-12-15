@@ -71,82 +71,93 @@ if (process.argv[2] === "--ready-fixture") {
       input.dispatchEvent(e)
       return e.defaultPrevented
     }
-    const local = input("local")
-    const fixed = input("fixed")
-    const managed = input("managed")
-    assert.equal(local.labels[0].textContent, "Accent")
+    const trigger = (panel) =>
+      document.querySelector(`#${panel} [data-part="trigger"]`)
+    const content = (panel) =>
+      document.querySelector(`#${panel} [data-part="content"]`)
+    const confirm = (panel) =>
+      document.querySelector(
+        `#${panel} [data-rd-slot="color-picker-confirm-trigger"]`,
+      )
+    const open = async (panel) => {
+      trigger(panel).click()
+      await readyEventually(
+        () => content(panel)?.getAttribute("data-state") === "open",
+      )
+    }
+    const ok = async (panel) => {
+      confirm(panel).click()
+      await readyEventually(
+        () => content(panel)?.getAttribute("data-state") === "closed",
+      )
+    }
+    assert.equal(trigger("local").labels[0].textContent, "Accent")
     assert.equal(
       new Set(
-        Array.from(
-          document.querySelectorAll("main input"),
-          (input) => input.id,
+        ["local", "fixed", "managed", "disabled"].map(
+          (panel) => trigger(panel).id,
         ),
       ).size,
       4,
     )
+    assert.equal(trigger("disabled").disabled, true)
+    trigger("disabled").click()
+    assert.equal(trigger("disabled").getAttribute("aria-expanded"), "false")
+
+    await open("local")
+    const local = input("local")
     assert.equal(local.value, "#123ABC")
     assert.equal(swatch("local"), "#123ABC")
-    assert.equal(document.querySelectorAll("#local button").length, 2)
+    assert.equal(
+      document.querySelectorAll("#local [data-part=swatch-trigger]").length,
+      2,
+    )
     assert.equal(
       preset("local", "#123ABC").getAttribute("aria-pressed"),
       "true",
     )
-
     assert.equal(key(local, "#abcdef", "Enter", { isComposing: true }), false)
-    assert.equal(local.value, "#abcdef")
     assert.equal(received(), "")
     assert.equal(key(local, "#abcdef"), true)
     await readyEventually(
       () => local.value === "#ABCDEF" && swatch("local") === "#ABCDEF",
     )
-    assert.equal(received(), "local:#ABCDEF;")
+    assert.equal(received(), "", "draft must not commit")
     assert.equal(key(local, "#00000080"), true)
     assert.equal(local.value, "#ABCDEF")
-    assert.equal(key(local, "#123", "Escape"), true)
-    assert.equal(local.value, "#ABCDEF")
-    assert.equal(received(), "local:#ABCDEF;")
-
-    local.focus()
-    local.value = "#123abc"
-    local.blur()
-    await readyEventually(
-      () => local.value === "#123ABC" && swatch("local") === "#123ABC",
-    )
+    await ok("local")
+    await readyEventually(() => received() === "local:#ABCDEF;")
+    await open("local")
     preset("local", "#BB7700").click()
-    await readyEventually(
-      () => local.value === "#BB7700" && swatch("local") === "#BB7700",
-    )
-    assert.equal(
-      preset("local", "#BB7700").getAttribute("aria-pressed"),
-      "true",
-    )
+    await readyEventually(() => input("local").value === "#BB7700")
+    await ok("local")
+    await readyEventually(() => received().endsWith("local:#BB7700;"))
 
-    assert.equal(key(fixed, "#abcdef"), true)
-    assert.equal(fixed.value, "#123ABC")
+    await open("fixed")
+    assert.equal(key(input("fixed"), "#abcdef"), true)
+    await ok("fixed")
+    await readyEventually(() => received().includes("fixed:#ABCDEF;"))
+    await open("fixed")
+    assert.equal(input("fixed").value, "#123ABC", "controlled veto")
     preset("fixed", "#BB7700").click()
-    await readyEventually(() =>
-      received().includes("fixed:#ABCDEF;fixed:#BB7700;"),
-    )
+    await readyEventually(() => input("fixed").value === "#BB7700")
+    await ok("fixed")
+    await readyEventually(() => received().includes("fixed:#BB7700;"))
     assert.equal(swatch("fixed"), "#123ABC")
-    assert.equal(
-      preset("fixed", "#BB7700").getAttribute("aria-pressed"),
-      "false",
-    )
 
-    assert.equal(key(managed, "#fedcba"), true)
-    await readyEventually(
-      () => managed.value === "#FEDCBA" && swatch("managed") === "#FEDCBA",
-    )
+    await open("managed")
+    assert.equal(key(input("managed"), "#fedcba"), true)
+    await ok("managed")
+    await readyEventually(() => received().includes("managed:#FEDCBA;"))
+    await open("managed")
+    assert.equal(input("managed").value, "#FEDCBA")
     preset("managed", "#BB7700").click()
-    await readyEventually(
-      () => managed.value === "#BB7700" && swatch("managed") === "#BB7700",
-    )
-    assert.equal(input("disabled").disabled, true)
-    assert.equal(preset("disabled", "#BB7700").disabled, true)
-    preset("disabled", "#BB7700").click()
+    await readyEventually(() => input("managed").value === "#BB7700")
+    await ok("managed")
+    await readyEventually(() => received().includes("managed:#BB7700;"))
     assert.equal(
       received(),
-      "local:#ABCDEF;local:#123ABC;local:#BB7700;fixed:#ABCDEF;fixed:#BB7700;managed:#FEDCBA;managed:#BB7700;",
+      "local:#ABCDEF;local:#BB7700;fixed:#ABCDEF;fixed:#BB7700;managed:#FEDCBA;managed:#BB7700;",
     )
   } finally {
     await close()
@@ -154,7 +165,7 @@ if (process.argv[2] === "--ready-fixture") {
 } else {
   for (const [framework, fixture] of Object.entries(fixtures)) {
     test(
-      `Ready ColorPicker ${framework}: bounded HEX keyboard input, presets, disable and controlled veto`,
+      `Ready ColorPicker ${framework}: popup draft/commit, presets, disabled and controlled veto`,
       { timeout: 120_000 },
       () =>
         runReadyFixture(
@@ -165,7 +176,7 @@ if (process.argv[2] === "--ready-fixture") {
         ),
     )
   }
-  test("Ready ColorPicker rejects unsupported precision and alpha in configuration", async () => {
+  test("Ready ColorPicker validates hex and opt-in alpha in configuration", async () => {
     const { build } = await import("vite")
     const [result] = await build({
       root,
@@ -184,6 +195,15 @@ if (process.argv[2] === "--ready-fixture") {
     const { initialColor, colorPickerModel } = await import(
       `data:text/javascript;base64,${Buffer.from(source).toString("base64")}`
     )
+    assert.equal(initialColor("#12345680", true), "#12345680")
+    assert.equal(initialColor(""), "")
+    assert.equal(
+      colorPickerModel(
+        { label: "Accent", value: "#12345680", showAlpha: true },
+        "",
+      ).color,
+      "#12345680",
+    )
     for (const invalid of [
       "#000",
       "#12345678",
@@ -191,15 +211,15 @@ if (process.argv[2] === "--ready-fixture") {
       "rgb(0, 0, 0)",
       "#000000\n",
     ]) {
-      assert.throws(() => initialColor(invalid), /opaque #RRGGBB/)
+      assert.throws(() => initialColor(invalid), /valid hex color/g)
       assert.throws(
         () => colorPickerModel({ label: "Accent", value: invalid }, "#000000"),
-        /opaque #RRGGBB/,
+        /valid hex color/g,
       )
       assert.throws(
         () =>
           colorPickerModel({ label: "Accent", presets: [invalid] }, "#000000"),
-        /opaque #RRGGBB/,
+        /valid hex color/g,
       )
     }
   })

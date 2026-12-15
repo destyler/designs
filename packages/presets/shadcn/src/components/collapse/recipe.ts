@@ -74,7 +74,19 @@ export const collapseRecipe = {
       lineHeight: 0,
       "&::after": { ...glyph("m6 9 6 6 6-6") },
     },
-    itemContent: { padding: "0 0 10px", overflowWrap: "anywhere" },
+    itemContent: {
+      padding: "0 0 10px",
+      overflowWrap: "anywhere",
+      overflow: "hidden",
+      "&[data-state=open]": {
+        animation: "rd-shadcn-accordion-down 200ms ease-out",
+        _reducedMotion: { animation: "none" },
+      },
+      "&[data-state=closed]:not([hidden])": {
+        animation: "rd-shadcn-accordion-up 200ms ease-out",
+        _reducedMotion: { animation: "none" },
+      },
+    },
   },
   variants: {
     size: {

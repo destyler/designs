@@ -37,6 +37,8 @@ export { Steps } from "./components/steps"
 export { Carousel } from "./components/carousel"
 export { Calendar } from "./components/calendar"
 export type { CalendarProps } from "./components/calendar"
+export { Autocomplete } from "./components/autocomplete"
+export type { AutocompleteProps, AutocompleteSuggestion } from "./components/autocomplete"
 export { Combobox } from "./components/combobox"
 export type { ComboboxProps, ComboboxOption } from "./components/combobox"
 export { Dynamic } from "./components/dynamic"
@@ -67,7 +69,12 @@ export type {
   ToastMessage,
 } from "./components/toast"
 export { Tour } from "./components/tour"
-export type { TourProps, TourStep, TourOutcome } from "./components/tour"
+export type {
+  TourProps,
+  TourStep,
+  TourPlacement,
+  TourOutcome,
+} from "./components/tour"
 export { createToastController } from "./components/toast/model"
 export { Clipboard } from "./components/clipboard"
 export type { ClipboardProps } from "./components/clipboard"

@@ -20,8 +20,15 @@ const pop:Pop={...popShape,onOpenChange(open){const b:boolean=open}};
 const tip:Tip=tipShape;
 const card:Card=cardShape;
 const actions:Actions={...actionShape,onSelect(value){const id:string=value}};
-// @ts-expect-error a popover needs a title
-const noPopoverTitle:Pop={trigger:'Open'};
+const noPopoverTitle:Pop={trigger:'Open',showClose:false,placement:'top-start',width:260};
+// @ts-expect-error width is a CSS pixel number
+const badPopoverWidth:Pop={trigger:'Open',width:'wide'};
+// @ts-expect-error placement must be a valid preferred side/alignment
+const badPopoverPlacement:Pop={trigger:'Open',placement:'diagonal'};
+// @ts-expect-error a popover needs a named trigger
+const noPopoverTrigger:Pop={title:'Details'};
+// @ts-expect-error showClose is a boolean
+const badPopoverClose:Pop={trigger:'Open',showClose:'false'};
 // @ts-expect-error the open event carries a boolean
 const wrongPopoverCallback:Pop={trigger:'Open',title:'Details',onOpenChange:(value:MouseEvent)=>{}};
 // @ts-expect-error a tooltip trigger must be named

@@ -154,6 +154,26 @@ export const paginationRecipe = {
       minBlockSize: "{sizes.control.md}",
       paddingInline: "10px",
       color: "{colors.secondary}",
+      "&[data-rd-jump]": {
+        appearance: "none",
+        boxSizing: "border-box",
+        border: "1px solid transparent",
+        borderRadius: "{radii.lg}",
+        bg: "transparent",
+        font: "inherit",
+        cursor: "pointer",
+        _disabled: { opacity: "{opacity.disabled}", cursor: "not-allowed" },
+        _focusVisible: {
+          outline: "2px solid transparent",
+          outlineOffset: "2px",
+          borderColor: "{colors.ring}",
+          boxShadow: "0 0 0 3px {colors.ringHalf}",
+          _forcedColors: { outline: "2px solid Highlight", boxShadow: "none" },
+        },
+        "@media (hover: hover)": {
+          "&:hover:not(:disabled)": { bg: "{colors.highlight}" },
+        },
+      },
     },
   },
   variants: {
