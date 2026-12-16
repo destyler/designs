@@ -2,9 +2,9 @@
   import type { Snippet } from 'svelte'
   import { resolveRecipeApi, resolveSlotClass } from '../../styled-system/recipe-contract.js'
   import { carouselPage, createCarouselNavigation, notifyCarouselPage, slideLabel } from './model.js'
-  import { createCarouselRotation } from './rotation.js'
+  import { canRotate, createCarouselRotation } from './rotation.js'
   import type { CarouselItem, CarouselProps } from './types.js'
-  let { label, items, dots, loop, autoplay, interval, pauseOnHover, indicatorTrigger, onPageChange, slide, slotProps, size, rootId }: CarouselProps & {
+  let { label, items, dots, loop, autoplay, interval, pauseOnHover, indicatorTrigger, throttleNavigation, onPageChange, slide, slotProps, size, rootId }: CarouselProps & {
     rootId: string, slide?: Snippet<[CarouselItem, number]>,
   } = $props()
   const trackId = $derived(rootId + '-slides')
@@ -16,12 +16,13 @@
   let announced = $state(0)
   let armed = $state(false)
   const rotation = createCarouselRotation(element => nav.advance(element), value => { armed = value })
-  $effect(() => { if (root) return rotation.mount(root) })
-  $effect(() => rotation.update({ enabled: autoplay === true, count, interval, pauseOnHover }))
+  $effect(() => { if (root) { const unmount = rotation.mount(root); return () => { nav.dispose(); unmount() } } })
+  $effect(() => rotation.update({ enabled: canRotate(autoplay, interval), count, interval, pauseOnHover }))
   const nav = createCarouselNavigation({
     page: () => active,
     count: () => count,
     loop: () => loop ?? false,
+    throttleNavigation: () => throttleNavigation === true,
     resetRotation: rotation.reset,
     change: (next, automatic) => {
       notifyCarouselPage(next,count,rootId,onPageChange)
@@ -33,7 +34,7 @@
 
 <div bind:this={root} {...resolveRecipeApi('carousel',{ size })} class={resolveSlotClass(slotProps,'root','rd-component rd-carousel')}
   id={rootId} data-scope="carousel" data-part="root" data-rd-motion="slide" role="region" aria-roledescription="carousel" aria-label={label}>
-  {#if autoplay && count > 1}
+  {#if canRotate(autoplay, interval) && count > 1}
     <button type="button" data-part="rotation-trigger" onclick={rotation.toggle}>{armed ? 'Pause slide rotation' : 'Start slide rotation'}</button>
   {/if}
   <!-- svelte-ignore a11y_no_noninteractive_element_interactions (touch swipe supplements the native navigation buttons) -->
@@ -57,7 +58,7 @@
         {#each items as item,index (item.id)}
           <button class={resolveSlotClass(slotProps,'indicator')} data-scope="carousel" data-part="indicator" data-index={index}
             type="button" aria-controls={trackId} aria-label={`Go to slide ${index + 1}`} tabindex={active === index ? 0 : -1}
-            aria-current={active === index || undefined} onkeydown={event => { const group = event.currentTarget.parentElement; if (group) nav.key(event,group) }} onclick={event => nav.slide(event,index)} onmouseenter={event => { if (indicatorTrigger === "hover") nav.slide(event,index) }}>{index + 1}</button>
+            aria-current={active === index || undefined} onkeydown={event => { const group = event.currentTarget.parentElement; if (group) nav.key(event,group) }} onclick={event => nav.slide(event,index)} onmouseenter={event => { if (indicatorTrigger === "hover") nav.hover(event,index) }}>{index + 1}</button>
         {/each}
       </div>
       <button class={resolveSlotClass(slotProps,'nextTrigger')} data-scope="carousel" data-part="next-trigger" type="button"

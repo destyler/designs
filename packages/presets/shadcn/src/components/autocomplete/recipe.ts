@@ -24,7 +24,13 @@ export const autocompleteRecipe = {
     label,
     control,
     input,
-    content,
+    content: {
+      ...content,
+      "--rd-autocomplete-natural-cap": "252px",
+      "--rd-autocomplete-popup-inset": "0px",
+      maxHeight:
+        "max(0px, min(var(--rd-autocomplete-natural-cap), calc(var(--available-height, 252px) - var(--rd-autocomplete-popup-inset))))",
+    },
     item,
     empty: {
       ...empty,

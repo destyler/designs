@@ -24,12 +24,14 @@ export interface CarouselProps extends ReadyRecipeOptions {
   motion?: "scroll" | "slide"
   /** Automatically advance slides in slide motion. Off unless explicitly enabled. */
   autoplay?: boolean
-  /** Automatic advance interval in milliseconds. Defaults to 3000. */
+  /** Automatic advance interval in milliseconds. Defaults to 3000; non-positive values disable rotation. */
   interval?: number
   /** Pause rotation while hovered. Defaults to true. */
   pauseOnHover?: boolean
   /** In slide motion, optionally activate indicators on hover as well as on click. */
   indicatorTrigger?: "click" | "hover"
+  /** Opt in to Element Plus-style pointer navigation throttling in slide motion. */
+  throttleNavigation?: boolean
   /** Called with the zero-based page after successful navigation. */
   onPageChange?: (page: number) => void
 }

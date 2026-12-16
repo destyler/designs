@@ -182,14 +182,84 @@ export function createCarouselSwipe() {
   }
 }
 
+function createPointerThrottle() {
+  const delay = 300
+  let timer: number | undefined
+  let view: Window | null | undefined
+  let pending: (() => void) | undefined
+  let lastCall: number | undefined
+  let lastInvoke = 0
+  const clear = () => {
+    if (timer !== undefined) view?.clearTimeout(timer)
+    timer = undefined
+    pending = undefined
+    lastCall = undefined
+    lastInvoke = 0
+    view = undefined
+  }
+  const mayInvoke = (now: number) =>
+    lastCall === undefined ||
+    now - lastCall >= delay ||
+    now - lastInvoke >= delay
+  const invoke = (now: number) => {
+    const action = pending
+    pending = undefined
+    if (action) {
+      lastInvoke = now
+      action()
+    }
+  }
+  const release = () => {
+    if (!view) return
+    const now = view.performance.now()
+    if (!mayInvoke(now)) {
+      timer = view.setTimeout(
+        release,
+        Math.min(delay - (now - lastCall!), delay - (now - lastInvoke)),
+      )
+      return
+    }
+    timer = undefined
+    invoke(now)
+  }
+  return {
+    clear,
+    run(origin: HTMLElement, action: () => void) {
+      const nextView = origin.ownerDocument.defaultView
+      if (!nextView) {
+        action()
+        return
+      }
+      if (view !== nextView) clear()
+      view = nextView
+      const now = view.performance.now()
+      const runNow = mayInvoke(now)
+      lastCall = now
+      pending = action
+      if (runNow) {
+        // Like upstream, a new burst after an idle gap can lead immediately,
+        // even if the previous burst just delivered a trailing callback.
+        if (timer !== undefined) view.clearTimeout(timer)
+        timer = view.setTimeout(release, delay)
+        invoke(now)
+      } else if (timer === undefined) {
+        timer = view.setTimeout(release, delay)
+      }
+    },
+  }
+}
+
 export function createCarouselNavigation(options: {
   page: () => number
   count: () => number
   loop: () => boolean
   change: (page: number, automatic: boolean) => void
   resetRotation?: () => void
+  throttleNavigation?: () => boolean
 }) {
   const { page, count, loop, change } = options
+  const arrows = createPointerThrottle()
+  const indicators = createPointerThrottle()
   const swipe = createCarouselSwipe()
   const navigate = (
     origin: HTMLElement,
@@ -213,22 +283,56 @@ export function createCarouselNavigation(options: {
     step(origin, delta)
     options.resetRotation?.()
   }
+  const arrow = (
+    event: {
+      currentTarget: HTMLElement
+      defaultPrevented: boolean
+      detail?: number
+    },
+    delta: number,
+  ) => {
+    if (event.defaultPrevented) return
+    const origin = event.currentTarget
+    if (!options.throttleNavigation?.() || event.detail === 0) {
+      manualStep(origin, delta)
+      return
+    }
+    // Capture the requested index now, not a relative step after the delay.
+    const requested = page() + delta
+    arrows.run(origin, () => {
+      if (!origin.isConnected || !options.throttleNavigation?.() || count() < 2)
+        return
+      const length = count()
+      const target = loop()
+        ? requested < 0
+          ? length - 1
+          : requested >= length
+            ? 0
+            : requested
+        : carouselPage(requested, length)
+      navigate(origin, target, delta)
+      options.resetRotation?.()
+    })
+  }
   return {
+    dispose: () => {
+      arrows.clear()
+      indicators.clear()
+    },
+    hover: (event: { currentTarget: HTMLElement }, target: number) => {
+      const origin = event.currentTarget
+      if (!options.throttleNavigation?.()) navigate(origin, target)
+      else
+        indicators.run(origin, () => {
+          if (origin.isConnected && options.throttleNavigation?.())
+            navigate(origin, target)
+        })
+    },
     advance: (origin: HTMLElement) => step(origin, 1, true),
     slide: (event: { currentTarget: HTMLElement }, target: number) =>
       navigate(event.currentTarget, target),
-    prev: (event: {
-      currentTarget: HTMLElement
-      defaultPrevented: boolean
-    }) => {
-      if (!event.defaultPrevented) manualStep(event.currentTarget, -1)
-    },
-    next: (event: {
-      currentTarget: HTMLElement
-      defaultPrevented: boolean
-    }) => {
-      if (!event.defaultPrevented) manualStep(event.currentTarget, 1)
-    },
+    prev: (event: Parameters<typeof arrow>[0]) => arrow(event, -1),
+    next: (event: Parameters<typeof arrow>[0]) => arrow(event, 1),
     key: (event: KeyboardEvent, origin: HTMLElement) => {
       const key = carouselKey(event, origin, count())
       if (!key) return

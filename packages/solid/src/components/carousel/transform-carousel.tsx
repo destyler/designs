@@ -18,7 +18,7 @@ import {
   notifyCarouselPage,
   slideLabel,
 } from "./model"
-import { createCarouselRotation } from "./rotation"
+import { canRotate, createCarouselRotation } from "./rotation"
 import type { CarouselItem, CarouselProps } from "./types"
 
 export function TransformCarousel(
@@ -41,11 +41,17 @@ export function TransformCarousel(
     setArmed,
   )
   onMount(() => {
-    if (root) onCleanup(rotation.mount(root))
+    if (root) {
+      const unmount = rotation.mount(root)
+      onCleanup(() => {
+        nav.dispose()
+        unmount()
+      })
+    }
   })
   createEffect(() =>
     rotation.update({
-      enabled: props.autoplay === true,
+      enabled: canRotate(props.autoplay, props.interval),
       count: count(),
       interval: props.interval,
       pauseOnHover: props.pauseOnHover,
@@ -55,6 +61,7 @@ export function TransformCarousel(
     page: active,
     count,
     loop: () => props.loop ?? false,
+    throttleNavigation: () => props.throttleNavigation === true,
     resetRotation: rotation.reset,
     change: (next, automatic) => {
       notifyCarouselPage(next, count(), props.rootId, props.onPageChange)
@@ -82,7 +89,7 @@ export function TransformCarousel(
       aria-roledescription="carousel"
       aria-label={props.label}
     >
-      <Show when={props.autoplay && count() > 1}>
+      <Show when={canRotate(props.autoplay, props.interval) && count() > 1}>
         <button
           type="button"
           data-part="rotation-trigger"
@@ -173,7 +180,7 @@ export function TransformCarousel(
                   onClick={(event) => nav.slide(event, index())}
                   onMouseEnter={(event) => {
                     if (props.indicatorTrigger === "hover")
-                      nav.slide(event, index())
+                      nav.hover(event, index())
                   }}
                 >
                   {index() + 1}
