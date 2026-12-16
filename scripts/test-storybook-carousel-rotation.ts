@@ -64,15 +64,17 @@ try {
       }
       const rotation = part("rotation-trigger")
       const next = part("next-trigger")
+      const prev = part("prev-trigger")
       const dots = part("indicator")
       const status = carousel.getByRole("status")
       const outside = async () => page.mouse.move(1, 1)
-      async function open(story: string) {
+      async function open(story: string, canRotate = true) {
         await outside()
         await page.goto(
           `${origin}/iframe.html?id=${framework}-carousel--${story}&viewMode=story&globals=readyPreset:${preset};readyTheme:default`,
         )
-        await rotation.waitFor()
+        if (canRotate) await rotation.waitFor()
+        else await dots.first().waitFor()
         assert.equal(
           await page.locator("html").getAttribute("data-rd-preset"),
           preset,
@@ -133,6 +135,51 @@ try {
         await active(0)
         results.push(
           `${framework}/${preset}: hover without pause and arrow timer reset`,
+        )
+
+        await open("throttled-navigation", false)
+        await next.click()
+        await active(1)
+        await next.click()
+        await next.click()
+        await active(1)
+        await page.clock.runFor(300)
+        await active(2)
+        // After an idle interval, a fresh gesture leads immediately even
+        // when the previous burst has just delivered its trailing target.
+        await prev.click()
+        await active(1)
+        await page.clock.runFor(300)
+        await next.click()
+        await active(2)
+        await next.click()
+        await prev.click()
+        await active(2)
+        await page.clock.runFor(300)
+        await active(1)
+        await outside()
+        await dots.nth(0).hover()
+        await active(0)
+        await dots.nth(1).hover()
+        await dots.nth(2).hover()
+        await active(0)
+        await page.clock.runFor(300)
+        await active(2)
+        await prev.press("Enter")
+        await active(1)
+        results.push(
+          `${framework}/${preset}: absolute trailing arrow and hover targets; keyboard bypass`,
+        )
+
+        await open("disabled-autoplay", false)
+        assert.equal(await rotation.count(), 0)
+        await outside()
+        await page.clock.runFor(9000)
+        await active(0)
+        await next.click()
+        await active(1)
+        results.push(
+          `${framework}/${preset}: zero interval stops rotation without disabling manual navigation`,
         )
 
         await page.emulateMedia({ reducedMotion: "reduce" })

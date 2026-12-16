@@ -1,3 +1,10 @@
+export function canRotate(autoplay?: boolean, interval?: number) {
+  return (
+    autoplay === true &&
+    !(interval !== undefined && Number.isFinite(interval) && interval <= 0)
+  )
+}
+
 type RotationOptions = {
   enabled: boolean
   count: number

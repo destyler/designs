@@ -30,8 +30,8 @@ function establishesFixedContainingBlock(style: CSSStyleDeclaration) {
   )
 }
 
-/** Observe the focused control, not the list: changing popup height must not
- * resize the anchor or cause an observer loop. Keep the popup in recipe scope. */
+/** Keep the popup in recipe scope and size placement from its content demand,
+ * rather than the already-clipped popup rect on the current side. */
 export function observeAutocompletePosition(
   input: HTMLInputElement,
   onPosition: (position: AutocompletePosition) => void,
@@ -40,6 +40,9 @@ export function observeAutocompletePosition(
   if (!win) return () => {}
   const viewport = win.visualViewport
   const control = input.parentElement ?? input
+  const anchor = control.parentElement ?? control
+  let content: HTMLElement | undefined
+  let status: HTMLElement | undefined
   let previous: AutocompletePosition | undefined
   let frame: number | undefined
   const gutter = 8
@@ -54,7 +57,29 @@ export function observeAutocompletePosition(
     const bottom = viewportTop + (viewport?.height ?? win.innerHeight)
     const above = Math.max(0, rect.top - viewportTop - gutter - gap)
     const below = Math.max(0, bottom - rect.bottom - gutter - gap)
-    const side = below < 190 && above > below ? "top" : "bottom"
+    function demand(element: HTMLElement | undefined) {
+      if (!element) return 0
+      const style = win!.getComputedStyle(element)
+      const max = Number.parseFloat(
+        style.getPropertyValue("--rd-autocomplete-natural-cap"),
+      )
+      const room =
+        Number.parseFloat(
+          style.getPropertyValue("--rd-autocomplete-popup-inset"),
+        ) || 0
+      const borders =
+        (Number.parseFloat(style.borderTopWidth) || 0) +
+        (Number.parseFloat(style.borderBottomWidth) || 0)
+      return (
+        Math.min(
+          element.scrollHeight + borders,
+          Number.isFinite(max) ? max : Infinity,
+        ) + room
+      )
+    }
+    const needed = content || status ? demand(content) + demand(status) : 0
+    // scrollHeight is integer-rounded; allow for a sub-pixel difference.
+    const side = below + 1 < needed && above > below ? "top" : "bottom"
     const width = Math.min(rect.width, Math.max(0, right - left - 2 * gutter))
     let strategy: AutocompletePosition["strategy"] = "fixed"
     for (
@@ -93,11 +118,42 @@ export function observeAutocompletePosition(
   function schedule() {
     if (frame === undefined) frame = win!.requestAnimationFrame(read)
   }
-  const observer =
-    typeof ResizeObserver !== "undefined"
-      ? new ResizeObserver(schedule)
-      : undefined
+  const observer = win.ResizeObserver
+    ? new win.ResizeObserver(schedule)
+    : undefined
   observer?.observe(control)
+  function trackPopup() {
+    const nextContent =
+      anchor.querySelector<HTMLElement>(
+        ":scope > [data-part=positioner] > [data-part=content]",
+      ) ?? undefined
+    const nextStatus =
+      anchor.querySelector<HTMLElement>(
+        ":scope > [data-part=positioner] > [data-part=empty]",
+      ) ?? undefined
+    if (nextContent !== content) {
+      if (content) observer?.unobserve(content)
+      content = nextContent
+      if (content) observer?.observe(content)
+    }
+    if (nextStatus !== status) {
+      if (status) observer?.unobserve(status)
+      status = nextStatus
+      if (status) observer?.observe(status)
+    }
+  }
+  // Content can change without changing the visible box (for example, a
+  // clipped result list). Observe DOM changes as well as box changes.
+  const mutations = new win.MutationObserver(() => {
+    trackPopup()
+    schedule()
+  })
+  mutations.observe(anchor, {
+    childList: true,
+    subtree: true,
+    characterData: true,
+  })
+  trackPopup()
   win.addEventListener("resize", schedule, { passive: true })
   win.addEventListener("scroll", schedule, { capture: true, passive: true })
   viewport?.addEventListener("resize", schedule)
@@ -105,6 +161,7 @@ export function observeAutocompletePosition(
   read()
   return () => {
     observer?.disconnect()
+    mutations.disconnect()
     win.removeEventListener("resize", schedule)
     win.removeEventListener("scroll", schedule, true)
     viewport?.removeEventListener("resize", schedule)

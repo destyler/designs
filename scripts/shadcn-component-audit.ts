@@ -572,25 +572,83 @@ async function auditState(
         await click(button("Show long"))
         await wait(page.getByText("Long notification", { exact: true }))
         const long = cards.filter({ hasText: "Long notification" })
+        // Target the new card at its final position: the entrance moves it
+        // away from a stationary pointer before the hover assertion.
+        const settledStack = () =>
+          cards.evaluateAll(async (nodes) => {
+            const read = () =>
+              nodes.map((node) => {
+                const { width, y, height } = node.getBoundingClientRect()
+                return { width, y, height }
+              })
+            const snapshot = () =>
+              nodes.map((node) => ({
+                title: node.getAttribute("aria-labelledby"),
+                state: node.getAttribute("data-state"),
+                mounted: node.hasAttribute("data-mounted"),
+                animations: node
+                  .getAnimations()
+                  .map(({ playState, pending }) => ({ playState, pending })),
+              }))
+            const deadline = performance.now() + 2500
+            let previous = read()
+            let stableFrames = 0
+            do {
+              await new Promise<void>((resolve) =>
+                requestAnimationFrame(() => resolve()),
+              )
+              const current = read()
+              const states = snapshot()
+              const settled =
+                nodes.every((node) => node.isConnected) &&
+                states.every(
+                  ({ state, mounted, animations }) =>
+                    state === "open" &&
+                    mounted &&
+                    !animations.some(
+                      ({ playState, pending }) =>
+                        playState === "running" || pending,
+                    ),
+                ) &&
+                current.every(
+                  ({ width, y, height }, i) =>
+                    Math.abs(width - previous[i].width) < 0.1 &&
+                    Math.abs(y - previous[i].y) < 0.1 &&
+                    Math.abs(height - previous[i].height) < 0.1,
+                )
+              stableFrames = settled ? stableFrames + 1 : 0
+              if (stableFrames >= 3) return current
+              previous = current
+            } while (performance.now() < deadline)
+            throw new Error(
+              "Toast stack did not settle: " +
+                JSON.stringify({
+                  rects: previous,
+                  states: snapshot(),
+                }),
+            )
+          })
+        await settledStack()
         if (touch) await long.tap()
         else await long.hover()
-        await page.waitForTimeout(450)
-        const mixed = await cards.evaluateAll((nodes) =>
-          nodes.map((node) => {
-            const rect = node.getBoundingClientRect()
-            return { width: rect.width, y: rect.y, height: rect.height }
-          }),
-        )
+        const mixed = await settledStack()
         assert.equal(mixed.length, 3)
         assert.ok(
-          mixed[0].height > mixed[1].height,
-          "long message wraps to natural height",
+          mixed.every(({ width }) => Math.abs(width - mixed[0].width) < 1),
+          "mixed-height toast stack remains expanded: " + JSON.stringify(mixed),
         )
-        for (let i = 1; i < mixed.length; i++)
+        assert.ok(
+          mixed[0].height > mixed[1].height,
+          "long message wraps to natural height: " + JSON.stringify(mixed),
+        )
+        for (let i = 1; i < mixed.length; i++) {
+          const gap = mixed[i - 1].y - mixed[i].y - mixed[i].height
           assert.ok(
-            Math.abs(mixed[i - 1].y - mixed[i].y - mixed[i].height - 14) < 1,
-            "variable height stack gap",
+            Math.abs(gap - 14) < 1,
+            "variable height stack gap: " +
+              JSON.stringify({ gap, i, rects: mixed }),
           )
+        }
         await capture("mixed-height")
       }
       break

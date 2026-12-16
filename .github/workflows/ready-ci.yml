@@ -235,6 +235,9 @@ jobs:
       - name: Autocomplete popup resize and scroll hit testing
         if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
         run: node scripts/test-storybook-autocomplete-positioning.ts
+      - name: Compare Autocomplete result-size placement with pinned Element Plus
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-storybook-autocomplete-positioning.ts --query-size --preset=element-plus
       - name: AvatarGroup overflow and OTP gap entry
         if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
         run: node scripts/test-element-plus-avatar-otp-behavior.ts
@@ -342,6 +345,9 @@ jobs:
       - name: Autocomplete popup resize and scroll hit testing
         if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
         run: node scripts/test-storybook-autocomplete-positioning.ts --browser=${{ matrix.browser }} --preset=element-plus --theme=default
+      - name: Compare Autocomplete result-size placement with pinned Element Plus
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-storybook-autocomplete-positioning.ts --query-size --browser=${{ matrix.browser }} --preset=element-plus --theme=default
       - name: Save cross-browser evidence
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
