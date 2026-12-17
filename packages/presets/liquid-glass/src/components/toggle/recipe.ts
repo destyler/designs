@@ -1,4 +1,5 @@
 import type { Recipe } from "@destyler-ui/system"
+import { forcedGlassSurface, glassSheen } from "../../shared/material"
 
 export const toggleRecipe = {
   slots: ["root"],
@@ -17,21 +18,16 @@ export const toggleRecipe = {
       outline: "none",
       overflowWrap: "anywhere",
       border: "1px solid {colors.glassEdge}",
-      shadow: "{shadows.control}",
-      rounded: "{radii.lg}",
-      bg: "transparent",
       color: "{colors.foreground}",
       fontWeight: "{fontWeights.medium}",
       cursor: "pointer",
-      boxShadow: "{shadows.glassControl}",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
-      borderRadius: "{radii.control}",
-      backgroundColor: "{colors.controlSurface}",
+      shadow: "{shadows.glassControl}",
+      backgroundImage: glassSheen,
+      rounded: "{radii.control}",
+      bg: "{colors.controlSurface}",
       '&[data-state="on"]': {
-        bg: "{colors.mutedSurface}",
         color: "{colors.foreground}",
-        backgroundColor: "{colors.glassSelected}",
+        bg: "{colors.glassSelected}",
         borderColor: "{colors.glassEdge}",
         _forcedColors: {
           bg: "Highlight",
@@ -64,13 +60,7 @@ export const toggleRecipe = {
         },
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
       "&:is([data-invalid],[aria-invalid=true])": {
         borderColor: "{colors.destructive}",

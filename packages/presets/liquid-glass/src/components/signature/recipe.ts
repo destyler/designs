@@ -1,4 +1,5 @@
 import type { Recipe } from "@destyler-ui/system"
+import { forcedGlassSurface, glassSheen } from "../../shared/material"
 
 export const signatureRecipe = {
   slots: [
@@ -35,13 +36,11 @@ export const signatureRecipe = {
       minInlineSize: "0",
       overflow: "hidden",
       border: "1px solid {colors.glassEdge}",
-      rounded: "{radii.panel}",
       background: "{colors.surface}",
       color: "{colors.foreground}",
       cursor: "crosshair",
-      borderRadius: "{radii.lg}",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      rounded: "{radii.lg}",
+      backgroundImage: glassSheen,
       shadow: "{shadows.glassControl}",
       bg: "{colors.glassFrame}",
       "&[data-disabled]": {
@@ -49,13 +48,7 @@ export const signatureRecipe = {
         touchAction: "auto !important",
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
     },
     guide: {
@@ -93,7 +86,6 @@ export const signatureRecipe = {
       maxW: "100%",
       border: "1px solid {colors.glassEdge}",
       rounded: "{radii.control}",
-      shadow: "{shadows.glassControl}",
       background: "{colors.surface}",
       color: "{colors.foreground}",
       px: "{spacing.md}",
@@ -109,9 +101,8 @@ export const signatureRecipe = {
       lineHeight: "20px",
       whiteSpace: "nowrap",
       borderColor: "{colors.outlineButtonBorder}",
-      boxShadow: "none",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      shadow: "none",
+      backgroundImage: glassSheen,
       "&:focus-visible": {
         outline: "2px solid {colors.ring}",
         outlineOffset: "2px",
@@ -141,13 +132,7 @@ export const signatureRecipe = {
         },
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
       "&:is([data-invalid],[aria-invalid=true])": {
         borderColor: "{colors.destructive}",

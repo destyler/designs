@@ -1,4 +1,5 @@
 import type { Recipe } from "@destyler-ui/system"
+import { forcedGlassSurface, glassSheen } from "../../shared/material"
 
 export const numberInputRecipe = {
   slots: [
@@ -70,14 +71,12 @@ export const numberInputRecipe = {
       border: "1px solid {colors.glassEdge}",
       borderInlineWidth: "0",
       rounded: "{radii.control}",
-      bg: "transparent",
       color: "{colors.foreground}",
       lineHeight: "20px",
       outline: "none",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      backgroundImage: glassSheen,
       shadow: "{shadows.glassControl}",
-      backgroundColor: "{colors.controlSurface}",
+      bg: "{colors.controlSurface}",
       "&:focus-visible": {
         outline: "2px solid {colors.ring}",
         shadow: "none",
@@ -95,13 +94,7 @@ export const numberInputRecipe = {
         borderColor: "{colors.destructive}",
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
       "&:is([aria-expanded=true],[data-state=open])": {
         bg: "{colors.controlHover}",
@@ -117,15 +110,13 @@ export const numberInputRecipe = {
       border: "1px solid {colors.glassEdge}",
       borderStartStartRadius: "{radii.md}",
       borderEndStartRadius: "{radii.md}",
-      bg: "transparent",
       color: "{colors.foreground}",
       font: "inherit",
       cursor: "pointer",
       rounded: "{radii.control}",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      backgroundImage: glassSheen,
       shadow: "{shadows.glassControl}",
-      backgroundColor: "{colors.controlSurface}",
+      bg: "{colors.controlSurface}",
       "&:is([data-disabled],:disabled)": {
         opacity: "{opacity.disabled}",
         cursor: "not-allowed",
@@ -148,13 +139,7 @@ export const numberInputRecipe = {
         },
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
       "&:is([data-invalid],[aria-invalid=true])": {
         borderColor: "{colors.destructive}",
@@ -168,15 +153,13 @@ export const numberInputRecipe = {
       border: "1px solid {colors.glassEdge}",
       borderStartEndRadius: "{radii.md}",
       borderEndEndRadius: "{radii.md}",
-      bg: "transparent",
       color: "{colors.foreground}",
       font: "inherit",
       cursor: "pointer",
       rounded: "{radii.control}",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      backgroundImage: glassSheen,
       shadow: "{shadows.glassControl}",
-      backgroundColor: "{colors.controlSurface}",
+      bg: "{colors.controlSurface}",
       "&:is([data-disabled],:disabled)": {
         opacity: "{opacity.disabled}",
         cursor: "not-allowed",
@@ -199,13 +182,7 @@ export const numberInputRecipe = {
         },
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
       "&:is([data-invalid],[aria-invalid=true])": {
         borderColor: "{colors.destructive}",

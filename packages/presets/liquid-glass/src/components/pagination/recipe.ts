@@ -1,4 +1,5 @@
 import type { Recipe } from "@destyler-ui/system"
+import { forcedGlassSurface, glassSheen } from "../../shared/material"
 
 export const paginationRecipe = {
   slots: ["root", "prevTrigger", "item", "ellipsis", "nextTrigger"],
@@ -34,8 +35,7 @@ export const paginationRecipe = {
       fontWeight: "{fontWeights.medium}",
       gap: "6px",
       paddingInlineStart: "6px",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      backgroundImage: glassSheen,
       "&:focus-visible": {
         outline: "2px solid {colors.ring}",
         outlineOffset: "2px",
@@ -81,13 +81,7 @@ export const paginationRecipe = {
         },
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
       "&:is([data-invalid],[aria-invalid=true])": {
         borderColor: "{colors.destructive}",
@@ -192,8 +186,7 @@ export const paginationRecipe = {
       fontWeight: "{fontWeights.medium}",
       gap: "6px",
       paddingInlineEnd: "6px",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      backgroundImage: glassSheen,
       "&:focus-visible": {
         outline: "2px solid {colors.ring}",
         outlineOffset: "2px",
@@ -239,13 +232,7 @@ export const paginationRecipe = {
         },
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
       "&:is([data-invalid],[aria-invalid=true])": {
         borderColor: "{colors.destructive}",

@@ -1,4 +1,5 @@
 import type { Recipe } from "@destyler-ui/system"
+import { glassSheen } from "../../shared/material"
 
 export const progressRecipe = {
   slots: ["root", "track", "range", "label", "valueText"],
@@ -24,11 +25,10 @@ export const progressRecipe = {
       overflow: "hidden auto",
       border: "0",
       rounded: "999px",
-      bg: "{colors.mutedSurface}",
       boxSizing: "border-box",
       display: "flex",
       alignItems: "center",
-      backgroundColor: "{colors.glassWell}",
+      bg: "{colors.glassWell}",
       shadow: "{shadows.glassWell}",
     },
     range: {
@@ -36,8 +36,7 @@ export const progressRecipe = {
       bg: "{colors.primary}",
       transitionProperty: "all",
       transitionDuration: "150ms",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      backgroundImage: glassSheen,
       _reducedMotion: {
         transition: "none",
       },

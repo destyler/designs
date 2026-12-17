@@ -1,4 +1,11 @@
 import type { Recipe } from "@destyler-ui/system"
+import {
+  forcedGlassButton,
+  forcedGlassSurface,
+  glassPanelBlur,
+  glassSheen,
+  solidGlassPanel,
+} from "../../shared/material"
 
 export const dialogRecipe = {
   slots: [
@@ -24,7 +31,6 @@ export const dialogRecipe = {
       minH: "{sizes.control.md}",
       px: "16px",
       py: "8px",
-      rounded: "{radii.lg}",
       border: "1px solid {colors.glassEdge}",
       fontFamily: "{fonts.body}",
       fontSize: "{fontSizes.md}",
@@ -35,7 +41,6 @@ export const dialogRecipe = {
       transitionDuration: "150ms",
       outline: "none",
       cursor: "pointer",
-      bg: "{colors.primary}",
       color: "{colors.onPrimary}",
       h: "{sizes.control.md}",
       p: "0 10px",
@@ -44,8 +49,8 @@ export const dialogRecipe = {
       backgroundImage:
         "linear-gradient(178deg,rgb(255 255 255 / 28%),transparent 75%)",
       shadow: "{shadows.glassControl}",
-      borderRadius: "{radii.control}",
-      backgroundColor: "{colors.primary}",
+      rounded: "{radii.control}",
+      bg: "{colors.primary}",
       borderColor: "{colors.primary}",
       "&:focus-visible": {
         outline: "2px solid {colors.ring}",
@@ -78,13 +83,7 @@ export const dialogRecipe = {
         },
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "ButtonFace",
-        color: "ButtonText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassButton,
       },
       "&:is([aria-expanded=true],[data-state=open])": {
         bg: "{colors.actionHover}",
@@ -119,23 +118,18 @@ export const dialogRecipe = {
       maxH: "calc(100dvh - 32px)",
       overflowY: "auto",
       border: "1px solid {colors.glassEdge}",
-      rounded: "{radii.xl}",
-      bg: "{colors.popover}",
       color: "{colors.popoverForeground}",
       fontFamily: "{fonts.body}",
       display: "grid",
       position: "relative",
       gap: "{spacing.4}",
-      shadow: "{shadows.modal}",
       outline: "none",
-      boxShadow: "{shadows.glassPanel}",
+      shadow: "{shadows.glassPanel}",
       fontSize: "{fontSizes.md}",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
-      borderRadius: "{radii.panel}",
-      backgroundColor: "{colors.popover}",
-      backdropFilter: "blur(22px) saturate(155%)",
-      WebkitBackdropFilter: "blur(22px) saturate(155%)",
+      backgroundImage: glassSheen,
+      rounded: "{radii.panel}",
+      bg: "{colors.popover}",
+      ...glassPanelBlur,
       "&[data-state=open]": {
         animation: "rd-liquid-glass-enter 100ms ease-out",
       },
@@ -143,19 +137,10 @@ export const dialogRecipe = {
         animation: "none",
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
       "@media (prefers-reduced-transparency: reduce)": {
-        bg: "{colors.panelSolid}",
-        backgroundImage: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...solidGlassPanel,
       },
     },
     title: {
@@ -201,13 +186,12 @@ export const dialogRecipe = {
       minH: "0",
       p: "0",
       border: "0",
-      rounded: "999px",
       background: "transparent",
       color: "{colors.foreground}",
       opacity: "1",
       fontSize: "0",
       cursor: "pointer",
-      borderRadius: "{radii.md}",
+      rounded: "{radii.md}",
       "&:focus-visible": {
         outline: "2px solid {colors.ring}",
         outlineOffset: "2px",

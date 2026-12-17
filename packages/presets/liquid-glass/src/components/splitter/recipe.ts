@@ -1,4 +1,5 @@
 import type { Recipe } from "@destyler-ui/system"
+import { forcedGlassSurface, glassSheen } from "../../shared/material"
 
 export const splitterRecipe = {
   slots: ["root", "panel", "resizeTrigger"],
@@ -20,20 +21,13 @@ export const splitterRecipe = {
       minInlineSize: "0",
       overflow: "auto !important",
       p: "{spacing.4}",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      backgroundImage: glassSheen,
       border: "1px solid {colors.glassEdge}",
       shadow: "{shadows.glassControl}",
       rounded: "{radii.panel}",
       bg: "{colors.glassFrame}",
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
     },
     resizeTrigger: {

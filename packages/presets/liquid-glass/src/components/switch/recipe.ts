@@ -1,4 +1,5 @@
 import type { Recipe } from "@destyler-ui/system"
+import { forcedGlassSurface, glassSheen } from "../../shared/material"
 
 export const switchRecipe = {
   slots: ["root", "control", "thumb", "label", "description", "error"],
@@ -59,27 +60,19 @@ export const switchRecipe = {
       alignItems: "center",
       flex: "none",
       border: "1px solid {colors.glassEdge}",
-      shadow: "{shadows.control}",
       rounded: "999px",
       px: "0",
       transitionProperty: "all",
       transitionDuration: "150ms",
       bg: "{colors.switchOff}",
-      boxShadow: "{shadows.glassControl}",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      shadow: "{shadows.glassControl}",
+      backgroundImage: glassSheen,
       _contrastMore: {
         bg: "{colors.zincOutline}",
       },
       _forcedColors: {
         transitionProperty: "none",
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
       '&[data-state="checked"]': {
         bg: "{colors.primary}",
@@ -93,8 +86,7 @@ export const switchRecipe = {
       transitionProperty: "transform",
       transitionDuration: "150ms",
       bg: "{colors.switchThumb}",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      backgroundImage: glassSheen,
       borderColor: "{colors.glassEdge}",
       shadow: "{shadows.glassKnob}",
       '&[data-state="checked"]': {

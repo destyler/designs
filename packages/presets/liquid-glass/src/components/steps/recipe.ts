@@ -1,4 +1,9 @@
 import type { Recipe } from "@destyler-ui/system"
+import {
+  forcedGlassButton,
+  forcedGlassSurface,
+  glassSheen,
+} from "../../shared/material"
 
 export const stepsRecipe = {
   slots: [
@@ -97,7 +102,6 @@ export const stepsRecipe = {
       minH: "{sizes.control.md}",
       border: "1px solid {colors.glassEdge}",
       rounded: "{radii.control}",
-      shadow: "{shadows.glassControl}",
       bg: "{colors.controlSurface}",
       color: "{colors.foreground}",
       px: "{spacing.3}",
@@ -111,9 +115,8 @@ export const stepsRecipe = {
       fontWeight: "{fontWeights.medium}",
       lineHeight: "20px",
       whiteSpace: "nowrap",
-      boxShadow: "none",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      shadow: "none",
+      backgroundImage: glassSheen,
       "&:focus-visible": {
         outline: "2px solid {colors.ring}",
         outlineOffset: "2px",
@@ -143,13 +146,7 @@ export const stepsRecipe = {
         },
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
       "&:is([data-invalid],[aria-invalid=true])": {
         borderColor: "{colors.destructive}",
@@ -166,7 +163,6 @@ export const stepsRecipe = {
       minH: "{sizes.control.md}",
       border: "1px solid {colors.glassEdge}",
       rounded: "{radii.control}",
-      shadow: "{shadows.glassControl}",
       bg: "{colors.primary}",
       color: "{colors.onPrimary}",
       px: "{spacing.3}",
@@ -180,7 +176,7 @@ export const stepsRecipe = {
       fontWeight: "{fontWeights.medium}",
       lineHeight: "20px",
       whiteSpace: "nowrap",
-      boxShadow: "none",
+      shadow: "none",
       backgroundImage:
         "linear-gradient(178deg,rgb(255 255 255 / 28%),transparent 75%)",
       "&:focus-visible": {
@@ -213,13 +209,7 @@ export const stepsRecipe = {
         },
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "ButtonFace",
-        color: "ButtonText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassButton,
       },
       "&:is([data-invalid],[aria-invalid=true])": {
         borderColor: "{colors.destructive}",

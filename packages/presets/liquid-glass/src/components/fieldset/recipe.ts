@@ -1,4 +1,5 @@
 import type { Recipe } from "@destyler-ui/system"
+import { forcedGlassSurface, glassSheen } from "../../shared/material"
 
 export const fieldsetRecipe = {
   slots: ["root", "legend", "description"],
@@ -13,8 +14,7 @@ export const fieldsetRecipe = {
       color: "{colors.foreground}",
       fontFamily: "{fonts.body}",
       p: "0",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      backgroundImage: glassSheen,
       shadow: "{shadows.glassControl}",
       rounded: "{radii.panel}",
       bg: "{colors.glassFrame}",
@@ -22,13 +22,7 @@ export const fieldsetRecipe = {
         opacity: "{opacity.disabled}",
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
     },
     legend: {

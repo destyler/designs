@@ -1,4 +1,10 @@
 import type { Recipe } from "@destyler-ui/system"
+import {
+  forcedGlassSurface,
+  glassPanelBlur,
+  glassSheen,
+  solidGlassTooltip,
+} from "../../shared/material"
 
 export const tooltipRecipe = {
   slots: ["root", "trigger", "positioner", "content", "arrow", "arrowTip"],
@@ -18,7 +24,6 @@ export const tooltipRecipe = {
       minH: "{sizes.control.md}",
       px: "16px",
       py: "8px",
-      rounded: "{radii.md}",
       border: "1px solid {colors.outlineButtonBorder}",
       fontFamily: "{fonts.body}",
       fontSize: "{fontSizes.md}",
@@ -29,12 +34,10 @@ export const tooltipRecipe = {
       transitionDuration: "150ms",
       outline: "none",
       cursor: "pointer",
-      shadow: "{shadows.control}",
-      bg: "{colors.surface}",
       color: "{colors.foreground}",
-      borderRadius: "{radii.lg}",
-      boxShadow: "none",
-      backgroundColor: "{colors.outlineButtonSurface}",
+      rounded: "{radii.lg}",
+      shadow: "none",
+      bg: "{colors.outlineButtonSurface}",
       p: "0 10px",
       "&:focus-visible": {
         outline: "2px solid transparent",
@@ -97,11 +100,9 @@ export const tooltipRecipe = {
       alignItems: "center",
       gap: "6px",
       position: "relative",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      backgroundImage: glassSheen,
       bg: "{colors.tooltipSolid}",
-      backdropFilter: "blur(22px) saturate(155%)",
-      WebkitBackdropFilter: "blur(22px) saturate(155%)",
+      ...glassPanelBlur,
       "&[data-state=open]": {
         animation: "rd-liquid-glass-enter 150ms ease-out",
       },
@@ -136,19 +137,10 @@ export const tooltipRecipe = {
         transform: "translateY(-50%) rotate(45deg)",
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
       "@media (prefers-reduced-transparency: reduce)": {
-        bg: "{colors.tooltipSolid}",
-        backgroundImage: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...solidGlassTooltip,
       },
     },
   },

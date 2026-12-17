@@ -1,4 +1,5 @@
 import type { Recipe } from "@destyler-ui/system"
+import { forcedGlassSurface, glassSheen } from "../../shared/material"
 
 export const checkboxRecipe = {
   slots: ["root", "control", "indicator", "label", "description", "error"],
@@ -66,31 +67,22 @@ export const checkboxRecipe = {
       placeItems: "center",
       flex: "none",
       border: "1px solid {colors.glassEdge}",
-      rounded: "{radii.xs}",
-      shadow: "{shadows.control}",
       transitionProperty:
         "color,background-color,border-color,outline-color,text-decoration-color,fill,stroke",
       transitionDuration: "150ms",
       outline: "none",
       bg: "{colors.controlSurface}",
       color: "{colors.primary}",
-      boxShadow: "{shadows.glassControl}",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
-      borderRadius: "{radii.sm}",
+      shadow: "{shadows.glassControl}",
+      backgroundImage: glassSheen,
+      rounded: "{radii.sm}",
       '&[data-state="checked"]': {
         bg: "{colors.primary}",
         color: "{colors.onPrimary}",
         borderColor: "{colors.primary}",
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
     },
     label: {

@@ -1,4 +1,5 @@
 import type { Recipe } from "@destyler-ui/system"
+import { forcedGlassSurface, glassSheen } from "../../shared/material"
 
 export const dynamicRecipe = {
   slots: [
@@ -53,20 +54,13 @@ export const dynamicRecipe = {
     },
     item: {
       maxInlineSize: "100%",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      backgroundImage: glassSheen,
       border: "1px solid {colors.glassEdge}",
       shadow: "{shadows.glassControl}",
       bg: "{colors.glassSelected}",
       rounded: "{radii.control}",
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
     },
     itemPreview: {
@@ -96,12 +90,11 @@ export const dynamicRecipe = {
       minW: "24px",
       minH: "24px",
       border: "1px solid transparent",
-      rounded: "{radii.sm}",
       bg: "transparent",
       color: "inherit",
       font: "inherit",
       cursor: "pointer",
-      borderRadius: "999px",
+      rounded: "999px",
       "&:focus-visible": {
         outline: "2px solid {colors.ring}",
         outlineOffset: "2px",
@@ -133,15 +126,13 @@ export const dynamicRecipe = {
       maxW: "100%",
       p: "4px 6px",
       border: "1px solid {colors.glassEdge}",
-      bg: "transparent",
       color: "{colors.foreground}",
       font: "inherit",
       outline: "none",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      backgroundImage: glassSheen,
       shadow: "{shadows.glassControl}",
       rounded: "{radii.control}",
-      backgroundColor: "{colors.controlSurface}",
+      bg: "{colors.controlSurface}",
       "&:focus-visible": {
         outline: "2px solid {colors.ring}",
         shadow: "none",
@@ -155,13 +146,7 @@ export const dynamicRecipe = {
         cursor: "not-allowed",
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
       "&:is([data-invalid],[aria-invalid=true])": {
         borderColor: "{colors.destructive}",
@@ -179,12 +164,11 @@ export const dynamicRecipe = {
       minW: "24px",
       minH: "24px",
       border: "1px solid transparent",
-      rounded: "{radii.sm}",
       bg: "transparent",
       color: "inherit",
       font: "inherit",
       cursor: "pointer",
-      borderRadius: "999px",
+      rounded: "999px",
       "&:focus-visible": {
         outline: "2px solid {colors.ring}",
         outlineOffset: "2px",
@@ -213,16 +197,13 @@ export const dynamicRecipe = {
       minW: "24px",
       minH: "24px",
       border: "1px solid {colors.glassEdge}",
-      rounded: "{radii.sm}",
-      bg: "transparent",
       color: "{colors.foreground}",
       font: "inherit",
       cursor: "pointer",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      backgroundImage: glassSheen,
       shadow: "{shadows.glassControl}",
-      borderRadius: "{radii.control}",
-      backgroundColor: "{colors.controlSurface}",
+      rounded: "{radii.control}",
+      bg: "{colors.controlSurface}",
       "&:focus-visible": {
         outline: "2px solid {colors.ring}",
         outlineOffset: "2px",
@@ -247,13 +228,7 @@ export const dynamicRecipe = {
         },
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
       "&:is([data-invalid],[aria-invalid=true])": {
         borderColor: "{colors.destructive}",

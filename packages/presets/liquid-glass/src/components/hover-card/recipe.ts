@@ -1,4 +1,10 @@
 import type { Recipe } from "@destyler-ui/system"
+import {
+  forcedGlassSurface,
+  glassPanelBlur,
+  glassSheen,
+  solidGlassPanel,
+} from "../../shared/material"
 
 export const hoverCardRecipe = {
   slots: ["root", "trigger", "positioner", "content", "title", "description"],
@@ -35,7 +41,6 @@ export const hoverCardRecipe = {
     content: {
       boxSizing: "border-box",
       border: "1px solid {colors.glassEdge}",
-      rounded: "{radii.panel}",
       background: "{colors.popover}",
       color: "{colors.popoverForeground}",
       shadow: "{shadows.glassPanel}",
@@ -47,12 +52,10 @@ export const hoverCardRecipe = {
       gap: "0",
       maxInlineSize: "100%",
       lineHeight: "20px",
-      borderRadius: "{radii.lg}",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      rounded: "{radii.lg}",
+      backgroundImage: glassSheen,
       bg: "{colors.popover}",
-      backdropFilter: "blur(22px) saturate(155%)",
-      WebkitBackdropFilter: "blur(22px) saturate(155%)",
+      ...glassPanelBlur,
       "&[data-state=open]": {
         animation: "rd-liquid-glass-enter 100ms ease-out",
       },
@@ -63,19 +66,10 @@ export const hoverCardRecipe = {
         display: "grid",
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
       "@media (prefers-reduced-transparency: reduce)": {
-        bg: "{colors.panelSolid}",
-        backgroundImage: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...solidGlassPanel,
       },
     },
     title: {

@@ -1,4 +1,5 @@
 import type { Recipe } from "@destyler-ui/system"
+import { forcedGlassSurface, glassSheen } from "../../shared/material"
 
 export const collapseRecipe = {
   slots: [
@@ -17,8 +18,7 @@ export const collapseRecipe = {
     },
     item: {
       borderBottom: "1px solid {colors.hairline}",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      backgroundImage: glassSheen,
       border: "1px solid {colors.glassEdge}",
       shadow: "{shadows.glassControl}",
       rounded: "{radii.panel}",
@@ -27,13 +27,7 @@ export const collapseRecipe = {
         borderBottom: "0",
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
     },
     heading: {

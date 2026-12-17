@@ -1,4 +1,10 @@
 import type { Recipe } from "@destyler-ui/system"
+import {
+  forcedGlassSurface,
+  glassPanelBlur,
+  glassSheen,
+  solidGlassPanel,
+} from "../../shared/material"
 
 export const avatarGroupRecipe = {
   slots: ["root", "count", "positioner", "content", "arrow", "arrowTip"],
@@ -18,15 +24,13 @@ export const avatarGroupRecipe = {
       alignItems: "center",
       justifyContent: "center",
       rounded: "999px",
-      bg: "{colors.mutedSurface}",
       color: "{colors.foreground}",
       shadow: "{shadows.glassControl}",
       marginInlineStart: "-8px",
       fontSize: "{fontSizes.md}",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      backgroundImage: glassSheen,
       border: "1px solid {colors.glassEdge}",
-      backgroundColor: "{colors.controlSurface}",
+      bg: "{colors.controlSurface}",
       "&:is(button)": {
         boxSizing: "border-box",
         p: "0",
@@ -39,13 +43,7 @@ export const avatarGroupRecipe = {
         outlineOffset: "2px",
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
       "&:focus-visible": {
         outline: "2px solid {colors.ring}",
@@ -80,30 +78,18 @@ export const avatarGroupRecipe = {
       gap: "4px",
       maxInlineSize: "min(calc(100vw - 16px), var(--available-width, 100vw))",
       p: "6px 10px",
-      bg: "{colors.foreground}",
       color: "{colors.popoverForeground}",
       rounded: "{radii.panel}",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      backgroundImage: glassSheen,
       border: "1px solid {colors.glassEdge}",
       shadow: "{shadows.glassPanel}",
-      backgroundColor: "{colors.popover}",
-      backdropFilter: "blur(22px) saturate(155%)",
-      WebkitBackdropFilter: "blur(22px) saturate(155%)",
+      bg: "{colors.popover}",
+      ...glassPanelBlur,
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
       "@media (prefers-reduced-transparency: reduce)": {
-        bg: "{colors.panelSolid}",
-        backgroundImage: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...solidGlassPanel,
       },
     },
     arrow: {

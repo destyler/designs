@@ -1,4 +1,10 @@
 import type { Recipe } from "@destyler-ui/system"
+import {
+  forcedGlassSurface,
+  glassPanelBlur,
+  glassSheen,
+  solidGlassPanel,
+} from "../../shared/material"
 
 export const toastRecipe = {
   slots: ["root", "title", "description", "closeTrigger", "region", "body"],
@@ -50,11 +56,9 @@ export const toastRecipe = {
         "transform,opacity,height,inline-size,inset-inline-end,box-shadow",
       transitionDuration: "400ms,400ms,400ms,400ms,400ms,200ms",
       transitionTimingFunction: "ease",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      backgroundImage: glassSheen,
       bg: "{colors.popover}",
-      backdropFilter: "blur(22px) saturate(155%)",
-      WebkitBackdropFilter: "blur(22px) saturate(155%)",
+      ...glassPanelBlur,
       "&[data-type=success]": {
         borderInlineStart: "1px solid {colors.hairline}",
       },
@@ -94,19 +98,10 @@ export const toastRecipe = {
         maskPosition: "center",
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
       "@media (prefers-reduced-transparency: reduce)": {
-        bg: "{colors.panelSolid}",
-        backgroundImage: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...solidGlassPanel,
       },
     },
     title: {

@@ -27,3 +27,46 @@ test("Liquid Glass covers the complete Ready catalog and remains opt-in", () => 
     presetLiquidGlass().theme?.slotRecipes?.select,
   )
 })
+
+test("a Select trigger override wins over Liquid Glass material defaults", () => {
+  const system = createSystem({
+    presets: [presetLiquidGlass()],
+    theme: {
+      slotRecipes: {
+        select: {
+          base: { trigger: { bg: "tomato", rounded: "sm", shadow: "none" } },
+        },
+      },
+    },
+  })
+  const css = system.generateCSS({ components: ["select"] })
+  const trigger = css.match(
+    /^:scope \[data-scope="select"\]\[data-part="trigger"\]\{([^}]+)\}/m,
+  )?.[1]
+  assert.ok(trigger)
+  for (const [property, value] of [
+    ["background-color", "tomato"],
+    ["border-radius", "var(--rd-system-radii--sm)"],
+    ["box-shadow", "none"],
+  ]) {
+    assert.deepEqual(
+      [...trigger.matchAll(new RegExp(`(?:^|;)${property}:([^;]+)`, "g"))].map(
+        ([, value]) => value,
+      ),
+      [value],
+      property,
+    )
+  }
+})
+
+test("editing one preset instance cannot mutate another instance's theme", () => {
+  const initial = presetLiquidGlass()
+  const expected = structuredClone(initial.theme)
+  assert.ok(initial.theme?.tokens)
+  assert.ok(initial.theme.semanticTokens)
+  assert.ok(initial.theme.modes)
+  initial.theme.tokens.colors = {}
+  initial.theme.semanticTokens.colors = {}
+  initial.theme.modes.dark = {}
+  assert.deepEqual(presetLiquidGlass().theme, expected)
+})

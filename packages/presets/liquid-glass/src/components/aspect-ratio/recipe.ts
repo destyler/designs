@@ -1,4 +1,5 @@
 import type { Recipe } from "@destyler-ui/system"
+import { forcedGlassSurface, glassSheen } from "../../shared/material"
 
 export const aspectRatioRecipe = {
   slots: ["root", "content"],
@@ -11,20 +12,13 @@ export const aspectRatioRecipe = {
     content: {
       minInlineSize: "0",
       minBlockSize: "0",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      backgroundImage: glassSheen,
       border: "1px solid {colors.glassEdge}",
       shadow: "{shadows.glassControl}",
       rounded: "{radii.panel}",
       bg: "{colors.glassFrame}",
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
     },
   },

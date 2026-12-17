@@ -1,4 +1,5 @@
 import type { Recipe } from "@destyler-ui/system"
+import { glassSheen } from "../../shared/material"
 
 export const sliderRecipe = {
   slots: [
@@ -36,8 +37,7 @@ export const sliderRecipe = {
     },
     track: {
       rounded: "999px",
-      bg: "{colors.mutedSurface}",
-      backgroundColor: "{colors.glassWell}",
+      bg: "{colors.glassWell}",
       shadow: "{shadows.glassWell}",
       _forcedColors: {
         border: "1px solid CanvasText",
@@ -46,8 +46,7 @@ export const sliderRecipe = {
     range: {
       rounded: "999px",
       bg: "{colors.primary}",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      backgroundImage: glassSheen,
       _forcedColors: {
         bg: "Highlight",
         forcedColorAdjust: "none",
@@ -62,15 +61,13 @@ export const sliderRecipe = {
       w: "var(--rd-slider-thumb)",
       h: "var(--rd-slider-thumb)",
       border: "1px solid {colors.ring}",
-      shadow: "{shadows.small}",
       transitionProperty: "color,box-shadow",
       transitionDuration: "150ms",
       rounded: "50%",
       bg: "{colors.white}",
       cursor: "grab",
-      boxShadow: "{shadows.glassKnob}",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      shadow: "{shadows.glassKnob}",
+      backgroundImage: glassSheen,
       borderColor: "{colors.glassEdge}",
       "&[data-dragging]": {
         cursor: "grabbing",

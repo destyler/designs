@@ -1,4 +1,5 @@
 import type { Recipe } from "@destyler-ui/system"
+import { forcedGlassSurface, glassSheen } from "../../shared/material"
 
 export const qrCodeRecipe = {
   slots: ["root", "frame", "pattern"],
@@ -13,19 +14,12 @@ export const qrCodeRecipe = {
       blockSize: "auto",
       bg: "{colors.glassFrame}",
       forcedColorAdjust: "none",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      backgroundImage: glassSheen,
       border: "1px solid {colors.glassEdge}",
       shadow: "{shadows.glassControl}",
       rounded: "{radii.panel}",
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
     },
     pattern: {

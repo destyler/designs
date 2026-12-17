@@ -1,4 +1,5 @@
 import type { Recipe } from "@destyler-ui/system"
+import { forcedGlassSurface, glassSheen } from "../../shared/material"
 
 export const tabsRecipe = {
   slots: ["root", "list", "trigger", "content", "indicator"],
@@ -27,8 +28,7 @@ export const tabsRecipe = {
       p: "3px",
       rounded: "999px",
       bg: "{colors.glassWell}",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      backgroundImage: glassSheen,
       border: "1px solid {colors.glassEdge}",
       shadow: "{shadows.glassControl}",
       "&[data-orientation=vertical]": {
@@ -38,13 +38,7 @@ export const tabsRecipe = {
         h: "32px",
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
     },
     trigger: {
@@ -155,8 +149,7 @@ export const tabsRecipe = {
       outline: "none",
       minW: "0",
       overflowWrap: "anywhere",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      backgroundImage: glassSheen,
       border: "1px solid {colors.glassEdge}",
       shadow: "{shadows.glassControl}",
       rounded: "{radii.panel}",
@@ -172,13 +165,7 @@ export const tabsRecipe = {
         },
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
     },
   },

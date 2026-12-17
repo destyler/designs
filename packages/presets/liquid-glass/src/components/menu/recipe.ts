@@ -1,4 +1,10 @@
 import type { Recipe } from "@destyler-ui/system"
+import {
+  forcedGlassSurface,
+  glassPanelBlur,
+  glassSheen,
+  solidGlassPanel,
+} from "../../shared/material"
 
 export const menuRecipe = {
   slots: ["trigger", "positioner", "content", "item", "root"],
@@ -33,8 +39,7 @@ export const menuRecipe = {
       lineHeight: "20px",
       whiteSpace: "normal",
       paddingInlineEnd: "8px",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      backgroundImage: glassSheen,
       "&:focus-visible": {
         outline: "2px solid {colors.ring}",
         outlineOffset: "2px",
@@ -86,13 +91,7 @@ export const menuRecipe = {
         },
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
       "&:is([data-invalid],[aria-invalid=true])": {
         borderColor: "{colors.destructive}",
@@ -115,16 +114,13 @@ export const menuRecipe = {
       zIndex: "{zIndex.modal}",
       p: "{spacing.1}",
       border: "1px solid {colors.glassEdge}",
-      rounded: "{radii.panel}",
       color: "{colors.popoverForeground}",
       bg: "{colors.popover}",
       shadow: "{shadows.glassPanel}",
-      borderRadius: "{radii.lg}",
+      rounded: "{radii.lg}",
       inlineSize: "var(--reference-width)",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
-      backdropFilter: "blur(22px) saturate(155%)",
-      WebkitBackdropFilter: "blur(22px) saturate(155%)",
+      backgroundImage: glassSheen,
+      ...glassPanelBlur,
       "&[data-state=open]": {
         animation: "rd-liquid-glass-enter 100ms ease-out",
       },
@@ -141,19 +137,10 @@ export const menuRecipe = {
         },
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
       "@media (prefers-reduced-transparency: reduce)": {
-        bg: "{colors.panelSolid}",
-        backgroundImage: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...solidGlassPanel,
       },
     },
     item: {

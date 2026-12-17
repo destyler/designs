@@ -1,4 +1,5 @@
 import type { Recipe } from "@destyler-ui/system"
+import { forcedGlassSurface, glassSheen } from "../../shared/material"
 
 export const fieldRecipe = {
   slots: ["root", "label", "input", "description", "error"],
@@ -27,9 +28,6 @@ export const fieldRecipe = {
       minW: "0",
       maxW: "100%",
       border: "1px solid {colors.glassEdge}",
-      rounded: "{radii.lg}",
-      shadow: "{shadows.control}",
-      bg: "{colors.controlSurface}",
       color: "{colors.foreground}",
       font: "inherit",
       px: "{spacing.md}",
@@ -40,11 +38,10 @@ export const fieldRecipe = {
         "color,background-color,border-color,outline-color,text-decoration-color,fill,stroke",
       transitionDuration: "150ms",
       outline: "none",
-      boxShadow: "{shadows.glassControl}",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
-      borderRadius: "{radii.control}",
-      backgroundColor: "{colors.controlSurface}",
+      shadow: "{shadows.glassControl}",
+      backgroundImage: glassSheen,
+      rounded: "{radii.control}",
+      bg: "{colors.controlSurface}",
       "&:focus-visible": {
         outline: "2px solid {colors.ring}",
         outlineOffset: "2px",
@@ -83,13 +80,7 @@ export const fieldRecipe = {
         opacity: "1",
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
       "&:is([aria-expanded=true],[data-state=open])": {
         bg: "{colors.controlHover}",

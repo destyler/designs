@@ -1,4 +1,9 @@
 import type { Recipe } from "@destyler-ui/system"
+import {
+  forcedGlassButton,
+  forcedGlassSurface,
+  glassSheen,
+} from "../../shared/material"
 
 export const fileUploadRecipe = {
   slots: [
@@ -31,9 +36,6 @@ export const fileUploadRecipe = {
       minW: "0",
       maxW: "100%",
       border: "1px solid {colors.glassEdge}",
-      rounded: "{radii.md}",
-      shadow: "none",
-      bg: "{colors.primary}",
       color: "{colors.onPrimary}",
       font: "inherit",
       px: "{spacing.md}",
@@ -45,9 +47,9 @@ export const fileUploadRecipe = {
       overflowWrap: "anywhere",
       borderColor: "{colors.primary}",
       gap: "6px",
-      borderRadius: "{radii.control}",
-      boxShadow: "{shadows.glassControl}",
-      backgroundColor: "{colors.primary}",
+      rounded: "{radii.control}",
+      shadow: "{shadows.glassControl}",
+      bg: "{colors.primary}",
       p: "0 10px",
       fontSize: "{fontSizes.md}",
       lineHeight: "20px",
@@ -88,13 +90,7 @@ export const fileUploadRecipe = {
         },
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "ButtonFace",
-        color: "ButtonText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassButton,
       },
       "&:is([aria-expanded=true],[data-state=open])": {
         bg: "{colors.actionHover}",
@@ -116,20 +112,13 @@ export const fileUploadRecipe = {
       alignItems: "center",
       minW: "0",
       justifyContent: "space-between",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      backgroundImage: glassSheen,
       border: "1px solid {colors.glassEdge}",
       shadow: "{shadows.glassControl}",
       rounded: "{radii.panel}",
       bg: "{colors.glassFrame}",
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
     },
     itemName: {
@@ -141,9 +130,6 @@ export const fileUploadRecipe = {
       minW: "0",
       maxW: "100%",
       border: "1px solid {colors.outlineButtonBorder}",
-      rounded: "{radii.md}",
-      shadow: "none",
-      bg: "{colors.controlSurface}",
       color: "{colors.foreground}",
       font: "inherit",
       px: "{spacing.md}",
@@ -154,9 +140,9 @@ export const fileUploadRecipe = {
       cursor: "pointer",
       overflowWrap: "anywhere",
       gap: "6px",
-      borderRadius: "999px",
-      boxShadow: "none",
-      backgroundColor: "{colors.outlineButtonSurface}",
+      rounded: "999px",
+      shadow: "none",
+      bg: "{colors.outlineButtonSurface}",
       p: "0 10px",
       fontSize: "{fontSizes.md}",
       lineHeight: "20px",

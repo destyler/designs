@@ -1,4 +1,11 @@
 import type { Recipe } from "@destyler-ui/system"
+import {
+  forcedGlassButton,
+  forcedGlassSurface,
+  glassPanelBlur,
+  glassSheen,
+  solidGlassPanel,
+} from "../../shared/material"
 
 export const colorPickerRecipe = {
   slots: [
@@ -69,8 +76,7 @@ export const colorPickerRecipe = {
       cursor: "pointer",
       outline: "none",
       transition: "border-color 200ms",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      backgroundImage: glassSheen,
       shadow: "{shadows.glassControl}",
       bg: "{colors.controlSurface}",
       color: "{colors.foreground}",
@@ -95,13 +101,7 @@ export const colorPickerRecipe = {
         cursor: "not-allowed",
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
       "&:is([data-invalid],[aria-invalid=true])": {
         borderColor: "{colors.destructive}",
@@ -155,17 +155,14 @@ export const colorPickerRecipe = {
       p: "12px",
       border: "1px solid {colors.glassEdge}",
       rounded: "{radii.panel}",
-      bg: "{colors.popover}",
       color: "{colors.popoverForeground}",
       shadow: "{shadows.glassPanel}",
       fontFamily: "{fonts.body}",
       fontSize: "12px",
       lineHeight: "1",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
-      backgroundColor: "{colors.popover}",
-      backdropFilter: "blur(22px) saturate(155%)",
-      WebkitBackdropFilter: "blur(22px) saturate(155%)",
+      backgroundImage: glassSheen,
+      bg: "{colors.popover}",
+      ...glassPanelBlur,
       "&[hidden]": {
         display: "none",
       },
@@ -176,19 +173,10 @@ export const colorPickerRecipe = {
         },
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
       "@media (prefers-reduced-transparency: reduce)": {
-        bg: "{colors.panelSolid}",
-        backgroundImage: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...solidGlassPanel,
       },
     },
     panel: {
@@ -213,8 +201,7 @@ export const colorPickerRecipe = {
       rounded: "50%",
       shadow: "{shadows.glassKnob}",
       cursor: "pointer",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      backgroundImage: glassSheen,
       borderColor: "{colors.glassEdge}",
       "&:focus-visible": {
         outline: "2px solid {colors.ring}",
@@ -261,8 +248,7 @@ export const colorPickerRecipe = {
       shadow: "{shadows.glassKnob}",
       zIndex: "1",
       cursor: "pointer",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      backgroundImage: glassSheen,
       borderColor: "{colors.glassEdge}",
       "&[data-orientation=vertical]": {
         w: "100%",
@@ -333,15 +319,13 @@ export const colorPickerRecipe = {
       border: "1px solid {colors.glassEdge}",
       rounded: "{radii.control}",
       color: "{colors.foreground}",
-      bg: "{colors.controlSurface}",
       fontSize: "12px",
       px: "7px",
       outline: "none",
       shadow: "{shadows.glassControl}",
       transition: "box-shadow 200ms",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
-      backgroundColor: "{colors.controlSurface}",
+      backgroundImage: glassSheen,
+      bg: "{colors.controlSurface}",
       "&:hover": {
         shadow: "0 0 0 1px {colors.ring} inset",
       },
@@ -349,13 +333,7 @@ export const colorPickerRecipe = {
         shadow: "0 0 0 1px {colors.primary} inset",
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
       "&:focus-visible": {
         outline: "2px solid {colors.ring}",
@@ -381,15 +359,13 @@ export const colorPickerRecipe = {
       h: "28px",
       border: "1px solid {colors.glassEdge}",
       p: "5px 11px",
-      bg: "transparent",
       color: "{colors.foreground}",
       fontSize: "12px",
       rounded: "{radii.control}",
       cursor: "pointer",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      backgroundImage: glassSheen,
       shadow: "{shadows.glassControl}",
-      backgroundColor: "{colors.controlSurface}",
+      bg: "{colors.controlSurface}",
       "&:hover": {
         bg: "{colors.mutedSurface}",
       },
@@ -401,13 +377,7 @@ export const colorPickerRecipe = {
         },
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
       "&:is([data-invalid],[aria-invalid=true])": {
         borderColor: "{colors.destructive}",
@@ -427,14 +397,13 @@ export const colorPickerRecipe = {
       p: "5px 11px",
       border: "1px solid {colors.glassEdge}",
       rounded: "{radii.control}",
-      bg: "{colors.controlSurface}",
       color: "{colors.onPrimary}",
       fontSize: "12px",
       cursor: "pointer",
       backgroundImage:
         "linear-gradient(178deg,rgb(255 255 255 / 28%),transparent 75%)",
       shadow: "{shadows.glassControl}",
-      backgroundColor: "{colors.primary}",
+      bg: "{colors.primary}",
       borderColor: "{colors.primary}",
       "&:hover": {
         borderColor: "{colors.primary}",
@@ -448,13 +417,7 @@ export const colorPickerRecipe = {
         },
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "ButtonFace",
-        color: "ButtonText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassButton,
       },
       "&:is([data-invalid],[aria-invalid=true])": {
         borderColor: "{colors.destructive}",

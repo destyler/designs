@@ -1,4 +1,10 @@
 import type { Recipe } from "@destyler-ui/system"
+import {
+  forcedGlassSurface,
+  glassPanelBlur,
+  glassSheen,
+  solidGlassPanel,
+} from "../../shared/material"
 
 export const comboboxRecipe = {
   slots: [
@@ -32,15 +38,11 @@ export const comboboxRecipe = {
       display: "flex",
       alignItems: "stretch",
       gap: "0",
-      shadow: "{shadows.control}",
       border: "1px solid {colors.glassEdge}",
-      rounded: "{radii.lg}",
+      shadow: "{shadows.glassControl}",
+      backgroundImage: glassSheen,
+      rounded: "{radii.control}",
       bg: "{colors.controlSurface}",
-      boxShadow: "{shadows.glassControl}",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
-      borderRadius: "{radii.control}",
-      backgroundColor: "{colors.controlSurface}",
       color: "{colors.foreground}",
       "&:has([data-part=input]:focus-visible)": {
         borderColor: "{colors.ring}",
@@ -51,13 +53,7 @@ export const comboboxRecipe = {
         },
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
       "&:focus-visible": {
         outline: "2px solid {colors.ring}",
@@ -105,13 +101,12 @@ export const comboboxRecipe = {
     clearTrigger: {
       border: "0",
       rounded: "999px",
-      bg: "{colors.surface}",
       color: "{colors.secondary}",
       cursor: "pointer",
       display: "grid",
       placeItems: "center",
       p: "0",
-      backgroundColor: "transparent",
+      bg: "transparent",
       "&:is([data-disabled],:disabled)": {
         opacity: "{opacity.disabled}",
         cursor: "not-allowed",
@@ -145,13 +140,12 @@ export const comboboxRecipe = {
     trigger: {
       border: "0",
       rounded: "{radii.md}",
-      bg: "{colors.surface}",
       color: "{colors.secondary}",
       cursor: "pointer",
       display: "grid",
       placeItems: "center",
       p: "0",
-      backgroundColor: "transparent",
+      bg: "transparent",
       "&:is([data-disabled],:disabled)": {
         opacity: "{opacity.disabled}",
         cursor: "not-allowed",
@@ -185,17 +179,13 @@ export const comboboxRecipe = {
       overflowY: "auto",
       overscrollBehavior: "contain",
       border: "1px solid {colors.glassEdge}",
-      rounded: "{radii.lg}",
-      bg: "{colors.popover}",
       color: "{colors.popoverForeground}",
       shadow: "{shadows.glassPanel}",
       p: "4px",
-      borderRadius: "{radii.panel}",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
-      backgroundColor: "{colors.popover}",
-      backdropFilter: "blur(22px) saturate(155%)",
-      WebkitBackdropFilter: "blur(22px) saturate(155%)",
+      rounded: "{radii.panel}",
+      backgroundImage: glassSheen,
+      bg: "{colors.popover}",
+      ...glassPanelBlur,
       "&[data-state=open]": {
         animation: "rd-liquid-glass-enter 100ms ease-out",
       },
@@ -208,19 +198,10 @@ export const comboboxRecipe = {
         p: "0",
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
       "@media (prefers-reduced-transparency: reduce)": {
-        bg: "{colors.panelSolid}",
-        backgroundImage: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...solidGlassPanel,
       },
     },
     item: {
@@ -235,13 +216,11 @@ export const comboboxRecipe = {
       w: "100%",
       boxSizing: "border-box",
       p: "4px 32px 4px 6px",
-      rounded: "{radii.md}",
       cursor: "default",
-      borderRadius: "{radii.control}",
+      rounded: "{radii.control}",
       "&[data-highlighted]": {
-        bg: "{colors.highlight}",
         color: "{colors.foreground}",
-        backgroundColor: "{colors.glassSelected}",
+        bg: "{colors.glassSelected}",
         borderColor: "{colors.glassEdge}",
         _forcedColors: {
           bg: "Highlight",

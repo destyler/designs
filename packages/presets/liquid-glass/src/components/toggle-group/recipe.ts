@@ -1,4 +1,5 @@
 import type { Recipe } from "@destyler-ui/system"
+import { forcedGlassSurface, glassSheen } from "../../shared/material"
 
 export const toggleGroupRecipe = {
   slots: ["root", "item"],
@@ -11,8 +12,7 @@ export const toggleGroupRecipe = {
       minW: "0",
       w: "fit-content",
       rounded: "999px",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      backgroundImage: glassSheen,
       border: "1px solid {colors.glassEdge}",
       shadow: "{shadows.glassControl}",
       bg: "{colors.glassWell}",
@@ -20,13 +20,7 @@ export const toggleGroupRecipe = {
         flexDirection: "column",
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
     },
     item: {
@@ -34,8 +28,6 @@ export const toggleGroupRecipe = {
       minW: "0",
       maxW: "100%",
       border: "1px solid {colors.input}",
-      rounded: "{radii.md}",
-      shadow: "{shadows.control}",
       bg: "transparent",
       color: "{colors.foreground}",
       font: "inherit",
@@ -49,8 +41,8 @@ export const toggleGroupRecipe = {
       flexShrink: "0",
       paddingInline: "8px",
       lineHeight: "20px",
-      borderRadius: "999px",
-      boxShadow: "none",
+      rounded: "999px",
+      shadow: "none",
       "&:focus-visible": {
         outline: "2px solid {colors.ring}",
         outlineOffset: "2px",

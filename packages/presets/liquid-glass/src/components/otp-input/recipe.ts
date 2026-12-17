@@ -1,4 +1,5 @@
 import type { Recipe } from "@destyler-ui/system"
+import { forcedGlassSurface, glassSheen } from "../../shared/material"
 
 export const otpInputRecipe = {
   slots: ["root", "label", "control", "input"],
@@ -28,9 +29,6 @@ export const otpInputRecipe = {
       minW: "0",
       maxW: "100%",
       border: "1px solid {colors.glassEdge}",
-      rounded: "{radii.md}",
-      shadow: "{shadows.control}",
-      bg: "{colors.controlSurface}",
       color: "{colors.foreground}",
       font: "inherit",
       px: "{spacing.xs}",
@@ -39,14 +37,13 @@ export const otpInputRecipe = {
       transitionProperty: "all",
       transitionDuration: "150ms",
       outline: "none",
-      borderRadius: "{radii.control}",
+      rounded: "{radii.control}",
       borderInlineEndWidth: "0",
       textAlign: "center",
       fontVariantNumeric: "tabular-nums",
-      boxShadow: "{shadows.glassControl}",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
-      backgroundColor: "{colors.controlSurface}",
+      shadow: "{shadows.glassControl}",
+      backgroundImage: glassSheen,
+      bg: "{colors.controlSurface}",
       "&:focus-visible": {
         outline: "2px solid {colors.ring}",
         outlineOffset: "2px",
@@ -80,13 +77,7 @@ export const otpInputRecipe = {
         color: "transparent",
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
       "&:is([aria-expanded=true],[data-state=open])": {
         bg: "{colors.controlHover}",

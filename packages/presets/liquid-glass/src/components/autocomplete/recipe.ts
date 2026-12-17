@@ -1,4 +1,10 @@
 import type { Recipe } from "@destyler-ui/system"
+import {
+  forcedGlassSurface,
+  glassPanelBlur,
+  glassSheen,
+  solidGlassPanel,
+} from "../../shared/material"
 
 export const autocompleteRecipe = {
   slots: [
@@ -30,11 +36,10 @@ export const autocompleteRecipe = {
       display: "flex",
       alignItems: "stretch",
       gap: "0",
-      shadow: "{shadows.control}",
       border: "1px solid {colors.input}",
       rounded: "{radii.lg}",
       bg: "{colors.controlSurface}",
-      boxShadow: "none",
+      shadow: "none",
       "&:has([data-part=input]:focus-visible)": {
         borderColor: "{colors.ring}",
         shadow: "0 0 0 3px {colors.ringHalf}",
@@ -52,13 +57,11 @@ export const autocompleteRecipe = {
       px: "10px",
       border: "1px solid {colors.glassEdge}",
       rounded: "{radii.control}",
-      bg: "transparent",
       color: "{colors.foreground}",
       outline: "none",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      backgroundImage: glassSheen,
       shadow: "{shadows.glassControl}",
-      backgroundColor: "{colors.controlSurface}",
+      bg: "{colors.controlSurface}",
       "&:is([data-disabled],:disabled)": {
         opacity: "{opacity.disabled}",
         cursor: "not-allowed",
@@ -76,13 +79,7 @@ export const autocompleteRecipe = {
         opacity: "1",
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
       "&:is([data-invalid],[aria-invalid=true])": {
         borderColor: "{colors.destructive}",
@@ -105,17 +102,13 @@ export const autocompleteRecipe = {
       overflowY: "auto",
       overscrollBehavior: "contain",
       border: "1px solid {colors.glassEdge}",
-      rounded: "{radii.lg}",
-      bg: "{colors.popover}",
       color: "{colors.popoverForeground}",
       shadow: "{shadows.glassPanel}",
       p: "4px",
-      borderRadius: "{radii.panel}",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
-      backgroundColor: "{colors.popover}",
-      backdropFilter: "blur(22px) saturate(155%)",
-      WebkitBackdropFilter: "blur(22px) saturate(155%)",
+      rounded: "{radii.panel}",
+      backgroundImage: glassSheen,
+      bg: "{colors.popover}",
+      ...glassPanelBlur,
       "&[data-state=open]": {
         animation: "rd-liquid-glass-enter 100ms ease-out",
       },
@@ -128,19 +121,10 @@ export const autocompleteRecipe = {
         p: "0",
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
       "@media (prefers-reduced-transparency: reduce)": {
-        bg: "{colors.panelSolid}",
-        backgroundImage: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...solidGlassPanel,
       },
     },
     item: {
@@ -155,13 +139,11 @@ export const autocompleteRecipe = {
       w: "100%",
       boxSizing: "border-box",
       p: "4px 32px 4px 6px",
-      rounded: "{radii.md}",
       cursor: "default",
-      borderRadius: "{radii.control}",
+      rounded: "{radii.control}",
       "&[data-highlighted]": {
-        bg: "{colors.highlight}",
         color: "{colors.foreground}",
-        backgroundColor: "{colors.glassSelected}",
+        bg: "{colors.glassSelected}",
         borderColor: "{colors.glassEdge}",
         _forcedColors: {
           bg: "Highlight",

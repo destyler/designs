@@ -1,4 +1,10 @@
 import type { Recipe } from "@destyler-ui/system"
+import {
+  forcedGlassSurface,
+  glassPanelBlur,
+  glassSheen,
+  solidGlassPanel,
+} from "../../shared/material"
 
 export const selectRecipe = {
   slots: [
@@ -43,18 +49,14 @@ export const selectRecipe = {
       w: "fit-content",
       maxW: "100%",
       border: "1px solid {colors.glassEdge}",
-      rounded: "{radii.lg}",
-      shadow: "{shadows.control}",
-      bg: "{colors.controlSurface}",
       color: "{colors.foreground}",
       cursor: "pointer",
       textAlign: "start",
-      boxShadow: "{shadows.glassControl}",
+      shadow: "{shadows.glassControl}",
       userSelect: "none",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
-      borderRadius: "{radii.control}",
-      backgroundColor: "{colors.controlSurface}",
+      backgroundImage: glassSheen,
+      rounded: "{radii.control}",
+      bg: "{colors.controlSurface}",
       "&[data-placeholder-shown]": {
         color: "{colors.secondary}",
       },
@@ -99,13 +101,7 @@ export const selectRecipe = {
         },
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
       "&:is([aria-expanded=true],[data-state=open])": {
         bg: "{colors.controlHover}",
@@ -196,16 +192,12 @@ export const selectRecipe = {
       p: "4px",
       fontSize: "{fontSizes.md}",
       border: "1px solid {colors.glassEdge}",
-      rounded: "{radii.lg}",
-      bg: "{colors.popover}",
       color: "{colors.popoverForeground}",
       shadow: "{shadows.glassPanel}",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
-      borderRadius: "{radii.panel}",
-      backgroundColor: "{colors.popover}",
-      backdropFilter: "blur(22px) saturate(155%)",
-      WebkitBackdropFilter: "blur(22px) saturate(155%)",
+      backgroundImage: glassSheen,
+      rounded: "{radii.panel}",
+      bg: "{colors.popover}",
+      ...glassPanelBlur,
       "&[data-state=open]": {
         animation: "rd-liquid-glass-enter 100ms ease-out",
       },
@@ -213,19 +205,10 @@ export const selectRecipe = {
         animation: "none",
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
       "@media (prefers-reduced-transparency: reduce)": {
-        bg: "{colors.panelSolid}",
-        backgroundImage: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...solidGlassPanel,
       },
     },
     item: {
@@ -234,17 +217,15 @@ export const selectRecipe = {
       boxSizing: "border-box",
       alignItems: "center",
       gap: "6px",
-      rounded: "{radii.md}",
       lineHeight: "20px",
       outline: "none",
       userSelect: "none",
       position: "relative",
       cursor: "default",
-      borderRadius: "{radii.control}",
+      rounded: "{radii.control}",
       "&[data-highlighted]": {
-        bg: "{colors.highlight}",
         color: "{colors.foreground}",
-        backgroundColor: "{colors.glassSelected}",
+        bg: "{colors.glassSelected}",
         borderColor: "{colors.glassEdge}",
         _forcedColors: {
           bg: "Highlight",

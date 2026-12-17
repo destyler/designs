@@ -1,4 +1,9 @@
 import type { Recipe } from "@destyler-ui/system"
+import {
+  forcedGlassButton,
+  forcedGlassSurface,
+  glassSheen,
+} from "../../shared/material"
 
 export const timerRecipe = {
   slots: ["root", "area", "control", "actionTrigger", "resetTrigger"],
@@ -34,7 +39,6 @@ export const timerRecipe = {
       minH: "{sizes.control.md}",
       px: "16px",
       py: "8px",
-      rounded: "{radii.md}",
       border: "1px solid {colors.glassEdge}",
       fontFamily: "{fonts.body}",
       fontSize: "{fontSizes.md}",
@@ -45,14 +49,12 @@ export const timerRecipe = {
       transitionDuration: "150ms",
       outline: "none",
       cursor: "pointer",
-      bg: "{colors.primary}",
       color: "{colors.onPrimary}",
-      borderRadius: "{radii.control}",
-      shadow: "{shadows.glassControl}",
-      backgroundColor: "{colors.primary}",
+      rounded: "{radii.control}",
+      bg: "{colors.primary}",
       p: "0 10px",
       borderColor: "{colors.primary}",
-      boxShadow: "none",
+      shadow: "none",
       backgroundImage:
         "linear-gradient(178deg,rgb(255 255 255 / 28%),transparent 75%)",
       "&:focus-visible": {
@@ -91,13 +93,7 @@ export const timerRecipe = {
         },
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "ButtonFace",
-        color: "ButtonText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassButton,
       },
       "&:is([aria-expanded=true],[data-state=open])": {
         bg: "{colors.actionHover}",
@@ -113,7 +109,6 @@ export const timerRecipe = {
       maxW: "100%",
       border: "1px solid {colors.glassEdge}",
       rounded: "{radii.control}",
-      shadow: "{shadows.glassControl}",
       background: "{colors.surface}",
       color: "{colors.foreground}",
       px: "{spacing.md}",
@@ -129,9 +124,8 @@ export const timerRecipe = {
       lineHeight: "20px",
       whiteSpace: "nowrap",
       borderColor: "{colors.outlineButtonBorder}",
-      boxShadow: "none",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      shadow: "none",
+      backgroundImage: glassSheen,
       "&:focus-visible": {
         outline: "2px solid {colors.ring}",
         outlineOffset: "2px",
@@ -161,13 +155,7 @@ export const timerRecipe = {
         },
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
       "&:is([data-invalid],[aria-invalid=true])": {
         borderColor: "{colors.destructive}",

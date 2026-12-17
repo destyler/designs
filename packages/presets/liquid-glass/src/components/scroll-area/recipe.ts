@@ -1,4 +1,5 @@
 import type { Recipe } from "@destyler-ui/system"
+import { glassSheen } from "../../shared/material"
 
 export const scrollAreaRecipe = {
   slots: ["root", "viewport", "content", "scrollbar", "thumb", "corner"],
@@ -55,8 +56,7 @@ export const scrollAreaRecipe = {
       border: "1px solid transparent",
       backgroundClip: "padding-box",
       rounded: "999px",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      backgroundImage: glassSheen,
       borderColor: "{colors.glassEdge}",
       shadow: "{shadows.glassKnob}",
       "&:focus-visible": {

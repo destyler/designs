@@ -1,4 +1,10 @@
 import type { Recipe } from "@destyler-ui/system"
+import {
+  forcedGlassSurface,
+  glassPanelBlur,
+  glassSheen,
+  solidGlassPanel,
+} from "../../shared/material"
 
 export const popoverRecipe = {
   slots: [
@@ -25,7 +31,6 @@ export const popoverRecipe = {
       minH: "{sizes.control.md}",
       px: "16px",
       py: "8px",
-      rounded: "{radii.md}",
       border: "1px solid {colors.glassEdge}",
       fontFamily: "{fonts.body}",
       fontSize: "{fontSizes.md}",
@@ -36,15 +41,12 @@ export const popoverRecipe = {
       transitionDuration: "150ms",
       outline: "none",
       cursor: "pointer",
-      shadow: "{shadows.control}",
-      bg: "{colors.surface}",
       color: "{colors.foreground}",
-      borderRadius: "{radii.control}",
-      boxShadow: "{shadows.glassControl}",
-      backgroundColor: "{colors.controlSurface}",
+      rounded: "{radii.control}",
+      shadow: "{shadows.glassControl}",
+      bg: "{colors.controlSurface}",
       p: "0 10px",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      backgroundImage: glassSheen,
       "&:focus-visible": {
         outline: "2px solid {colors.ring}",
         outlineOffset: "2px",
@@ -80,13 +82,7 @@ export const popoverRecipe = {
         },
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
       "&:is([aria-expanded=true],[data-state=open])": {
         bg: "{colors.controlHover}",
@@ -106,7 +102,6 @@ export const popoverRecipe = {
     content: {
       boxSizing: "border-box",
       border: "1px solid {colors.glassEdge}",
-      rounded: "{radii.panel}",
       background: "{colors.popover}",
       color: "{colors.popoverForeground}",
       shadow: "{shadows.glassPanel}",
@@ -117,16 +112,14 @@ export const popoverRecipe = {
       outline: "none",
       maxBlockSize: "min(26rem, var(--available-height, calc(100vh - 2rem)))",
       overflow: "auto",
-      borderRadius: "{radii.lg}",
+      rounded: "{radii.lg}",
       display: "flex",
       flexDirection: "column",
       gap: "10px",
       lineHeight: "20px",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      backgroundImage: glassSheen,
       bg: "{colors.popover}",
-      backdropFilter: "blur(22px) saturate(155%)",
-      WebkitBackdropFilter: "blur(22px) saturate(155%)",
+      ...glassPanelBlur,
       "&[data-state=open]": {
         animation: "rd-liquid-glass-enter 100ms ease-out",
       },
@@ -134,19 +127,10 @@ export const popoverRecipe = {
         animation: "none",
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
       "@media (prefers-reduced-transparency: reduce)": {
-        bg: "{colors.panelSolid}",
-        backgroundImage: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...solidGlassPanel,
       },
     },
     title: {

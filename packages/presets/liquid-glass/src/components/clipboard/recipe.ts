@@ -1,4 +1,5 @@
 import type { Recipe } from "@destyler-ui/system"
+import { forcedGlassSurface, glassSheen } from "../../shared/material"
 
 export const clipboardRecipe = {
   slots: ["root", "label", "control", "input", "copyTrigger", "status"],
@@ -28,19 +29,15 @@ export const clipboardRecipe = {
       minW: "0",
       maxW: "100%",
       border: "1px solid {colors.glassEdge}",
-      rounded: "{radii.lg}",
-      shadow: "{shadows.control}",
-      bg: "{colors.controlSurface}",
       color: "{colors.foreground}",
       font: "inherit",
       px: "{spacing.md}",
       flex: "1 1 12ch",
-      boxShadow: "{shadows.glassControl}",
+      shadow: "{shadows.glassControl}",
       paddingInline: "10px",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
-      borderRadius: "{radii.control}",
-      backgroundColor: "{colors.controlSurface}",
+      backgroundImage: glassSheen,
+      rounded: "{radii.control}",
+      bg: "{colors.controlSurface}",
       "&:focus-visible": {
         outline: "2px solid {colors.ring}",
         outlineOffset: "2px",
@@ -64,13 +61,7 @@ export const clipboardRecipe = {
         opacity: "1",
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
       "&:is([aria-expanded=true],[data-state=open])": {
         bg: "{colors.controlHover}",
@@ -86,9 +77,6 @@ export const clipboardRecipe = {
       minW: "0",
       maxW: "100%",
       border: "1px solid {colors.glassEdge}",
-      rounded: "{radii.md}",
-      shadow: "none",
-      bg: "{colors.primary}",
       color: "{colors.foreground}",
       font: "inherit",
       px: "{spacing.md}",
@@ -100,15 +88,14 @@ export const clipboardRecipe = {
       overflowWrap: "anywhere",
       borderColor: "transparent",
       gap: "6px",
-      borderRadius: "{radii.control}",
-      boxShadow: "{shadows.glassControl}",
-      backgroundColor: "{colors.controlSurface}",
+      rounded: "{radii.control}",
+      shadow: "{shadows.glassControl}",
+      bg: "{colors.controlSurface}",
       p: "0 10px",
       fontSize: "{fontSizes.md}",
       lineHeight: "20px",
       whiteSpace: "nowrap",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      backgroundImage: glassSheen,
       "&:focus-visible": {
         outline: "2px solid {colors.ring}",
         outlineOffset: "2px",
@@ -145,13 +132,7 @@ export const clipboardRecipe = {
         },
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
       "&:is([aria-expanded=true],[data-state=open])": {
         bg: "{colors.controlHover}",

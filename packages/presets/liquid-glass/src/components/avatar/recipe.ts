@@ -1,4 +1,5 @@
 import type { Recipe } from "@destyler-ui/system"
+import { forcedGlassSurface, glassSheen } from "../../shared/material"
 
 export const avatarRecipe = {
   slots: ["root", "image", "fallback", "dot"],
@@ -13,8 +14,7 @@ export const avatarRecipe = {
       verticalAlign: "middle",
       rounded: "{radii.panel}",
       fontFamily: "{fonts.body}",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      backgroundImage: glassSheen,
       border: "1px solid {colors.glassEdge}",
       shadow: "{shadows.glassControl}",
       bg: "{colors.glassFrame}",
@@ -34,13 +34,7 @@ export const avatarRecipe = {
         mixBlendMode: "{effects.avatarBlend}",
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
     },
     image: {
@@ -73,7 +67,6 @@ export const avatarRecipe = {
       inlineSize: "100%",
       blockSize: "100%",
       rounded: "{radii.control}",
-      bg: "{colors.mutedSurface}",
       color: "{colors.secondary}",
       minInlineSize: "0",
       maxInlineSize: "100%",
@@ -82,19 +75,12 @@ export const avatarRecipe = {
       whiteSpace: "nowrap",
       fontWeight: "{fontWeights.normal}",
       fontSize: "{fontSizes.md}",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      backgroundImage: glassSheen,
       border: "1px solid {colors.glassEdge}",
       shadow: "{shadows.glassControl}",
-      backgroundColor: "{colors.glassSelected}",
+      bg: "{colors.glassSelected}",
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
     },
   },

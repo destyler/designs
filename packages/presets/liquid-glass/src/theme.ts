@@ -10,7 +10,7 @@ export function createLiquidGlassTheme(): Preset {
     recipeScope: { root: ".rd-component", boundary: ".rd-component" },
     behaviorGuards: { ".rd-component [hidden]": { display: "none!important" } },
     theme: {
-      tokens: tokens,
+      tokens: structuredClone(tokens),
       keyframes: {
         "rd-liquid-glass-enter": {
           from: { opacity: 0, scale: "0.95" },
@@ -26,8 +26,8 @@ export function createLiquidGlassTheme(): Preset {
         },
         "rd-liquid-glass-fade": { from: { opacity: 0 }, to: { opacity: 1 } },
       },
-      semanticTokens: semanticTokens,
-      modes: modes,
+      semanticTokens: structuredClone(semanticTokens),
+      modes: structuredClone(modes),
       breakpoints: { sm: "640px", md: "768px", lg: "1024px", wide: "768px" },
       textStyles: {
         helper: {

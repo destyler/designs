@@ -1,4 +1,5 @@
 import type { Recipe } from "@destyler-ui/system"
+import { forcedGlassSurface, glassSheen } from "../../shared/material"
 
 export const collapsibleRecipe = {
   slots: ["root", "trigger", "content"],
@@ -14,22 +15,19 @@ export const collapsibleRecipe = {
       maxW: "100%",
       px: "12px",
       border: "1px solid {colors.glassEdge}",
-      rounded: "{radii.md}",
-      bg: "{colors.surface}",
       color: "{colors.foreground}",
       cursor: "pointer",
       fontWeight: "{fontWeights.medium}",
       boxSizing: "border-box",
       gap: "6px",
-      borderRadius: "{radii.control}",
+      rounded: "{radii.control}",
       shadow: "{shadows.glassControl}",
-      backgroundColor: "{colors.controlSurface}",
+      bg: "{colors.controlSurface}",
       p: "0 10px",
       fontSize: "{fontSizes.md}",
       lineHeight: "20px",
       whiteSpace: "nowrap",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      backgroundImage: glassSheen,
       "&[data-state=open]": {
         bg: "{colors.highlight}",
       },
@@ -62,13 +60,7 @@ export const collapsibleRecipe = {
         },
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
       "&:is([data-invalid],[aria-invalid=true])": {
         borderColor: "{colors.destructive}",
@@ -79,20 +71,13 @@ export const collapsibleRecipe = {
     },
     content: {
       paddingBlockStart: "0",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      backgroundImage: glassSheen,
       border: "1px solid {colors.glassEdge}",
       shadow: "{shadows.glassControl}",
       rounded: "{radii.panel}",
       bg: "{colors.glassFrame}",
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
     },
   },

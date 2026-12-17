@@ -1,4 +1,5 @@
 import type { Recipe } from "@destyler-ui/system"
+import { forcedGlassSurface, glassSheen } from "../../shared/material"
 
 export const radioGroupRecipe = {
   slots: ["root", "label", "items", "item", "itemControl", "itemText"],
@@ -48,14 +49,12 @@ export const radioGroupRecipe = {
       border: "1px solid {colors.glassEdge}",
       rounded: "{radii.sm}",
       bg: "{colors.controlSurface}",
-      shadow: "{shadows.control}",
       transitionProperty: "color,box-shadow",
       transitionDuration: "150ms",
       outline: "none",
       color: "{colors.primary}",
-      boxShadow: "{shadows.glassControl}",
-      backgroundImage:
-        "linear-gradient(174deg,{colors.glassSheen},transparent 76%)",
+      shadow: "{shadows.glassControl}",
+      backgroundImage: glassSheen,
       '&[data-state="checked"]::before': {
         content: '""',
         w: "50%",
@@ -73,13 +72,7 @@ export const radioGroupRecipe = {
         color: "{colors.onPrimary}",
       },
       _forcedColors: {
-        backgroundImage: "none",
-        bg: "Canvas",
-        color: "CanvasText",
-        borderColor: "ButtonText",
-        shadow: "none",
-        backdropFilter: "none",
-        WebkitBackdropFilter: "none",
+        ...forcedGlassSurface,
       },
     },
     itemText: {
