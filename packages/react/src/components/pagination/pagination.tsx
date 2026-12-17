@@ -4,18 +4,25 @@ import {
 } from "../../styled-system/recipe-contract"
 import { Pagination as UI } from "@destyler-kit/react"
 import { useEffect, useState } from "react"
-import { jumpLabel, paginationState, preserveJumpFocus } from "./model"
+import { createJumpFocus, jumpLabel, paginationState } from "./model"
 import type { PaginationProps } from "./types"
 
 export function Pagination(props: PaginationProps) {
   const [local, setLocal] = useState(() => props.defaultPage ?? 1)
   const state = paginationState(props, local)
+  const [jumpFocus] = useState(createJumpFocus)
+  useEffect(() => jumpFocus.cancel, [jumpFocus])
+  useEffect(() => {
+    jumpFocus.commit(state.page, state.disabled)
+  }, [jumpFocus, state.page, state.disabled, state.entries])
   useEffect(() => {
     if (props.page === undefined && local !== state.page) setLocal(state.page)
   }, [props.page, local, state.page])
 
-  function change({ page }: { page: number }) {
+  function change({ page }: { page: number }, button?: HTMLButtonElement) {
     if (state.disabled || page === state.page) return
+    if (button) jumpFocus.request(button, state.page, page)
+    else jumpFocus.cancel()
     if (props.page === undefined) setLocal(page)
     props.onPageChange?.(page)
   }
@@ -63,8 +70,7 @@ export function Pagination(props: PaginationProps) {
                 disabled={state.disabled}
                 aria-label={jumpLabel(entry.direction, entry.value, state.page)}
                 onClick={(event) => {
-                  preserveJumpFocus(event.currentTarget)
-                  change({ page: entry.value })
+                  change({ page: entry.value }, event.currentTarget)
                 }}
               >
                 …

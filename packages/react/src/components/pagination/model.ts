@@ -59,27 +59,81 @@ export function jumpLabel(
   return `Jump ${Math.abs(target - page)} pages ${direction === "previous" ? "back" : "forward"} to page ${target}`
 }
 
-/** If the focused jump disappears at an endpoint, move focus to the new
- * current page. A controlled veto keeps the original button and its focus. */
-export function preserveJumpFocus(button: HTMLButtonElement) {
-  const root = button.closest('[data-scope="pagination"][data-part="root"]')
-  const doc = button.ownerDocument
-  if (!root || doc.activeElement !== button) return
-  requestAnimationFrame(() =>
-    requestAnimationFrame(() => {
-      if (
-        button.isConnected ||
-        !root.isConnected ||
-        doc.activeElement !== doc.body
+/** Follow a focused quick jump only after its requested page is committed.
+ * Controlled consumers may accept after data loads, or leave focus in place. */
+export function createJumpFocus() {
+  let pending: {
+    button: HTMLButtonElement
+    from: number
+    target: number
+    root: Element
+    cleanup: () => void
+    frame?: number
+  } | undefined
+
+  function cancel() {
+    const request = pending
+    pending = undefined
+    request?.cleanup()
+    if (request?.frame !== undefined)
+      request.button.ownerDocument.defaultView?.cancelAnimationFrame(request.frame)
+  }
+
+  function request(button: HTMLButtonElement, from: number, target: number) {
+    cancel()
+    const root = button.closest('[data-scope="pagination"][data-part="root"]')
+    const doc = button.ownerDocument
+    if (!root || doc.activeElement !== button) return
+    const leave = (event: FocusEvent) => {
+      if (event.target !== button) cancel()
+    }
+    const blur = () => queueMicrotask(() => {
+      // Removing a focused node can fire blur. Only cancel a real departure.
+      if (pending?.button === button && button.isConnected && doc.activeElement !== button)
+        cancel()
+    })
+    doc.addEventListener("focusin", leave, true)
+    button.addEventListener("blur", blur)
+    doc.defaultView?.addEventListener("blur", cancel)
+    pending = {
+      button, from, target, root,
+      cleanup() {
+        doc.removeEventListener("focusin", leave, true)
+        button.removeEventListener("blur", blur)
+        doc.defaultView?.removeEventListener("blur", cancel)
+      },
+    }
+  }
+
+  function commit(page: number, disabled: boolean) {
+    const request = pending
+    if (!request) return
+    const { button, from, target, root } = request
+    if (disabled || !root.isConnected || (page !== from && page !== target)) {
+      cancel()
+      return
+    }
+    if (page === from) {
+      if (!button.isConnected) cancel()
+      return
+    }
+    const doc = button.ownerDocument
+    const finish = () => {
+      if (pending !== request) return
+      const item = root.querySelector<HTMLButtonElement>(
+        `[data-part="item"][data-index="${target}"][aria-current="page"]:not(:disabled)`,
       )
-        return
-      root
-        .querySelector<HTMLButtonElement>(
-          '[aria-current="page"]:not(:disabled)',
-        )
-        ?.focus()
-    }),
-  )
+      const shouldFocus = root.isConnected && !button.isConnected && doc.activeElement === doc.body
+      cancel()
+      if (shouldFocus) item?.focus()
+    }
+    // Let the framework and its Kit provider finish the accepted render.
+    // This frame is tied to the commit, not to when the user requested it.
+    if (request.frame === undefined && doc.defaultView)
+      request.frame = doc.defaultView.requestAnimationFrame(finish)
+  }
+
+  return { request, commit, cancel }
 }
 
 export function paginationState(props: PaginationProps, local: number) {
