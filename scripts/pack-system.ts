@@ -57,6 +57,13 @@ try {
  import { destyler } from '@destyler-ui/system/vite'
  import { presetShadcn } from '@destyler-ui/preset-shadcn'
  import presetElementPlus from '@destyler-ui/preset-element-plus'
+ import presetLiquidGlass from '@destyler-ui/preset-liquid-glass'
+ const glassConfig={presets:[presetLiquidGlass()]}
+ const glassCss=createSystem(glassConfig).generateCSS()
+ const glassPlugin=destyler(glassConfig)
+ assert.match(glassCss,/--rd-system-colors--glassSheen:/)
+ assert.equal(await glassPlugin.load(glassPlugin.resolveId('virtual:destyler.css')),glassCss)
+ assert.throws(()=>import.meta.resolve('@destyler-ui/preset-liquid-glass/styles.css'),{code:'ERR_PACKAGE_PATH_NOT_EXPORTED'})
  const elementConfig={presets:[presetElementPlus()]}
  const elementCss=createSystem(elementConfig).generateCSS()
  assert.match(elementCss,/--rd-system-colors--primary:#409eff/)

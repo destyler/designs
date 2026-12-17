@@ -7,6 +7,7 @@ import { mergeConfig, type Plugin } from 'vite'
 import { createSystem } from '@destyler-ui/system'
 import presetShadcn from '@destyler-ui/preset-shadcn'
 import presetElementPlus from '@destyler-ui/preset-element-plus'
+import presetLiquidGlass from '@destyler-ui/preset-liquid-glass'
 import Destyler from '@destyler-ui/system/vite'
 import { fileURLToPath } from 'node:url'
 
@@ -23,6 +24,7 @@ function storybookPresetStyles(): Plugin {
       return 'export default ' + JSON.stringify({
         shadcn: createSystem({ presets: [presetShadcn()] }).generateCSS(),
         'element-plus': createSystem({ presets: [presetElementPlus()] }).generateCSS(),
+        'liquid-glass': createSystem({ presets: [presetLiquidGlass()] }).generateCSS(),
       })
     },
   }

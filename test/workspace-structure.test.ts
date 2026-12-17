@@ -173,7 +173,24 @@ test("CSS-engine plugins are isolated nested workspaces with optional engine pee
     await readFile("packages/system/package.json", "utf8"),
   )
   assert.ok(root.workspaces.includes("packages/plugins/*"))
-  assert.deepEqual(pluginPackages(), ["plugins/tailwind", "plugins/unocss"])
+  assert.deepEqual(pluginPackages(), [
+    "plugins/liquid-glass",
+    "plugins/tailwind",
+    "plugins/unocss",
+  ])
+  const glass = JSON.parse(
+    await readFile("packages/plugins/liquid-glass/package.json", "utf8"),
+  )
+  assert.equal(glass.name, "@destyler-ui/liquid-glass")
+  assert.equal(glass.private, true)
+  assert.equal(
+    lock.packages["node_modules/@destyler-ui/liquid-glass"].resolved,
+    "packages/plugins/liquid-glass",
+  )
+  for (const engine of ["tailwindcss", "unocss"]) {
+    assert.equal(glass.dependencies?.[engine], undefined)
+    assert.equal(glass.peerDependencies?.[engine], undefined)
+  }
   for (const [name, engine] of [
     ["tailwind", "tailwindcss"],
     ["unocss", "unocss"],

@@ -43,3 +43,20 @@ destyler-ready-story[data-ready-story="Separator"] > div:has([data-orientation="
 
 /* Consumer-owned buttons are tour targets, not packaged component styles. */
 destyler-ready-story .rd-demo-anchors { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+
+/* The preview backdrop makes the glass material visible. It is not shipped by the preset. */
+html[data-rd-preset="liquid-glass"] body {
+  min-height: 100vh;
+  background-color: var(--rd-system-colors--surface);
+  background-image:
+    radial-gradient(ellipse at 12% 20%, rgb(160 196 255 / 38%), transparent 59%),
+    radial-gradient(ellipse at 80% 78%, rgb(154 227 224 / 37%), transparent 57%);
+}
+html[data-rd-preset="liquid-glass"][data-rd-theme="dark"] body {
+  background-image:
+    radial-gradient(ellipse at 12% 20%, rgb(57 99 178 / 35%), transparent 59%),
+    radial-gradient(ellipse at 80% 78%, rgb(36 129 139 / 23%), transparent 57%);
+}
+@media (forced-colors: active), (prefers-reduced-transparency: reduce) {
+  html[data-rd-preset="liquid-glass"] body { background-image: none; }
+}
