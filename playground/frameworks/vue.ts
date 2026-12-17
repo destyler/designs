@@ -3,6 +3,8 @@ import { TooltipComposition } from './tooltip-composition-vue'
 import * as components from '../../packages/vue/src'
 import { componentFor, controlledProps, initialControlledValue, mountedDemo, type DemoArgs, type Mount } from '../demo-types'
 
+let nextAppId = 0
+
 export const mountDemo: Mount = (target, name, { args, child, slots, action, controlled, anchors, scrollContent, tooltipComposition }) => {
   const Component = componentFor<Component>(components, name)
   const controller = action ? components.createToastController() : undefined
@@ -29,7 +31,7 @@ export const mountDemo: Mount = (target, name, { args, child, slots, action, con
       }
     },
   })
-  app.config.idPrefix = 'ready-story'
+  app.config.idPrefix = `ready-story-${++nextAppId}`
   app.mount(target)
   return mountedDemo(() => app.unmount(), next => { current.value = next })
 }

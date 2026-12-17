@@ -49,3 +49,56 @@ The rounded-bezel refraction and analytic spring are adapted from
 [bilalgursen/liquid-glass at eb79ea7](https://github.com/bilalgursen/liquid-glass/tree/eb79ea775ff7f099145a2731c4468dc756337fbf),
 which credits [Glisse](https://github.com/0kzh/glisse) for the bevel model.
 Both upstream MIT notices are included.
+
+## Original control optics
+
+The original Switch, Checkbox, and horizontal Slider are separate from the
+backdrop-lens mode above. They use the pinned upstream tracks, marks, spring
+parameters and shared control renderer, with Destyler still owning native
+state, keyboard, focus and forms. The clear pill Button uses the upstream
+button renderer and spring dynamics with a caller-scoped scene. No React UI
+SDK or atomic CSS engine is required by these mounts.
+
+```ts
+import {
+  mountOriginalGlassButton,
+  mountOriginalGlassSlider,
+  mountOriginalGlassToggle,
+} from "@destyler-ui/liquid-glass"
+
+const toggle = mountOriginalGlassToggle(switchControl, switchInput, {
+  kind: "switch",
+  size: "md",
+})
+const slider = mountOriginalGlassSlider(sliderControl, sliderThumb, "md")
+const button = await mountOriginalGlassButton(buttonElement, buttonScene, {
+  tint: 0,
+})
+
+// Call refresh() after an imperative value/background change with no DOM event.
+toggle.destroy()
+slider.destroy()
+button.destroy()
+```
+
+Use a dedicated public/decorative backdrop region for the button, not the
+document body or a region with private content. Controls fall back to their
+native presentation without WebGL2 and in forced colors. The original optics
+stories demonstrate the default clear pill, horizontal slider and two
+checkbox shapes; broader upstream component variants are not covered.
+
+To match the original horizontal Slider pointer gestures as well as the optics,
+opt in to the fourth argument. Use the same step and update the owning
+component's controlled value in the callback. The adapter does not write the
+hidden form input or replace native keyboard handling. Without this option,
+the Slider keeps its native pointer behavior.
+
+```ts
+const glassSlider = mountOriginalGlassSlider(control, thumb, "md", {
+  step: 1,
+  onValueRequest: setVolume,
+})
+```
+
+The original gesture path is limited to a painted, horizontal left-to-right
+control; when the original optics are unavailable, the native path stays active.

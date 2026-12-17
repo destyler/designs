@@ -210,7 +210,18 @@ const cases: {
       const trigger = button(page, "Review settings")
       await page.keyboard.press("Escape")
       await panel.waitFor({ state: "hidden" })
-      assert.ok(await trigger.evaluate((n) => n === document.activeElement))
+      // Closing the panel and returning focus can complete in separate tasks.
+      // Reduced motion still must close without animation; only the focus assertion waits.
+      const opener = await trigger.elementHandle()
+      try {
+        await page.waitForFunction(
+          (node) => document.activeElement === node,
+          opener,
+          { timeout: 500 },
+        )
+      } finally {
+        await opener.dispose()
+      }
     },
   },
   ...(["element-plus", "shadcn"] as const).flatMap((preset) =>
