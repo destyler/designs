@@ -157,3 +157,10 @@ are verified independently of the preview.
 CI enforces tooling type and syntax checks, lint, formatting, regression
 tests, and framework-specific builds. Source and test fixtures must not
 depend on generated artifacts checked into Git.
+
+### Liquid Glass preset
+
+Select **Liquid Glass** in Storybook’s **Design preset** toolbar to preview
+the same React, Vue, Svelte, and Solid components. In an app, add
+`@destyler-ui/preset-liquid-glass` to your System configuration and keep using
+`virtual:destyler.css`. The optional WebGL plugin demos are separate.

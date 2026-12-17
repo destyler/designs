@@ -12,9 +12,15 @@ function urlGlobals(source: Window): ReadyGlobals {
   return Object.fromEntries(entries.map(value => value.split(':', 2)))
 }
 
+const designPresets = ['shadcn', 'element-plus', 'liquid-glass'] as const
+
+function isDesignPreset(value: unknown): value is (typeof designPresets)[number] {
+  return designPresets.some(preset => preset === value)
+}
+
 function normalizeGlobals(globals: ReadyGlobals) {
   return {
-    readyPreset: globals.readyPreset === 'element-plus' ? 'element-plus' as const : 'shadcn' as const,
+    readyPreset: isDesignPreset(globals.readyPreset) ? globals.readyPreset : 'shadcn' as const,
     readyTheme: globals.readyTheme === 'dark' ? 'dark' as const : 'default' as const,
   }
 }
@@ -87,6 +93,7 @@ const preview: Preview = {
         items: [
           { value: 'shadcn', title: 'Shadcn' },
           { value: 'element-plus', title: 'Element Plus' },
+          { value: 'liquid-glass', title: 'Liquid Glass' },
         ],
       },
     },
