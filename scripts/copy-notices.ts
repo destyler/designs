@@ -16,8 +16,20 @@ let text =
     "packages/presets/element-plus/ELEMENT-PLUS-NOTICE.md",
     "utf8",
   ))
+text +=
+  "\n\nLiquid Glass UI (adapted optics and spring)\nSource: https://github.com/bilalgursen/liquid-glass/tree/eb79ea775ff7f099145a2731c4468dc756337fbf\n\n" +
+  (await readFile(
+    "packages/plugins/liquid-glass/LICENSE.upstream-liquid-glass",
+    "utf8",
+  )) +
+  "\n\nGlisse (bezel model)\nSource: https://github.com/0kzh/glisse\n\n" +
+  (await readFile(
+    "packages/plugins/liquid-glass/LICENSE.upstream-glisse",
+    "utf8",
+  ))
 for (const path of [...new Set(paths)].sort()) {
   const pkg = JSON.parse(await readFile(path + "/package.json", "utf8"))
+  if (pkg.name === "@destyler-ui/liquid-glass") continue // Included above with source attribution.
   const licenses = (await readdir(path)).filter((name) =>
     /^(license|licence|copying)(\..*)?$/i.test(name),
   )

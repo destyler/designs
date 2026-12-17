@@ -76,12 +76,19 @@ jobs:
           path: artifacts/storybook/
           if-no-files-found: error
           retention-days: 7
+      - name: Install and verify the packed Liquid Glass plugin
+        run: node scripts/test-packed-liquid-glass.ts
       - name: Install Chromium for Playwright
         id: browser
         run: npx --no-install playwright install --with-deps --only-shell chromium
       - name: Exercise both presets on the pinned Chromium engine
         run: node scripts/test-storybook-cross-browser.ts --browser=chromium
 
+      - name: Verify the optional Liquid Glass plugin
+        run: |
+          npm run test --workspace @destyler-ui/liquid-glass
+          node scripts/test-storybook-liquid-glass.ts
+          node scripts/test-liquid-glass-lifecycle.ts
       - name: ColorPicker popup, draft and channels
         run: node scripts/test-storybook-color-picker.ts --browser=chromium
       - name: Compare pinned shadcn source styles
