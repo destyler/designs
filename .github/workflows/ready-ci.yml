@@ -220,6 +220,9 @@ jobs:
       - name: Pagination quick jumps and Tree branch interaction
         if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
         run: node scripts/test-element-plus-storybook-pager-tree-reference.ts
+      - name: Pagination focus after asynchronous controlled navigation
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-storybook-pagination-focus.ts
       - name: Menu pointer intent, focus and navigation selection
         if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
         run: node scripts/test-element-plus-menu-behavior.ts
@@ -322,6 +325,9 @@ jobs:
       - name: NumberInput trusted pointer spin timing and cancellation
         if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
         run: node scripts/test-storybook-number-input-spin.ts --browser=${{ matrix.browser }}
+      - name: Pagination focus after asynchronous controlled navigation
+        if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: node scripts/test-storybook-pagination-focus.ts --browser=${{ matrix.browser }}
       - name: ScrollArea dual-axis endpoints and overflow refresh
         if: ${{ !cancelled() && steps.preview.outcome == 'success' && steps.browser.outcome == 'success' }}
         run: node scripts/test-element-plus-storybook-scrollarea-axes.ts --browser=${{ matrix.browser }} --require-endpoints --require-overflow-refresh

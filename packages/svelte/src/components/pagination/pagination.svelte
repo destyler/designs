@@ -1,18 +1,24 @@
 <script lang="ts">
   import { resolveSlotClass, resolveRecipeApi } from '../../styled-system/recipe-contract.js'
   import { Pagination as UI } from '@destyler-kit/svelte'
-  import { jumpLabel, paginationState, preserveJumpFocus } from './model.js'
+  import { onDestroy } from 'svelte'
+  import { createJumpFocus, jumpLabel, paginationState } from './model.js'
 import type { PaginationProps } from './types.js'
 
   const props: PaginationProps = $props()
   let local = $state(initialPage())
   function initialPage() { return props.defaultPage ?? 1 }
   const view = $derived(paginationState(props, local))
+  const jumpFocus = createJumpFocus()
+  onDestroy(jumpFocus.cancel)
+  $effect(() => jumpFocus.commit(view.page, view.disabled))
   $effect(() => {
     if (props.page === undefined && local !== view.page) local = view.page
   })
-  function change({ page }: { page: number }) {
+  function change({ page }: { page: number }, button?: HTMLButtonElement) {
     if (view.disabled || page === view.page) return
+    if (button) jumpFocus.request(button, view.page, page)
+    else jumpFocus.cancel()
     if (props.page === undefined) local = page
     props.onPageChange?.(page)
   }
@@ -36,7 +42,7 @@ import type { PaginationProps } from './types.js'
           <button type="button" data-scope="pagination" data-part="ellipsis" data-rd-jump={entry.direction}
             class={resolveSlotClass(props.slotProps, 'ellipsis')} disabled={view.disabled}
             aria-label={jumpLabel(entry.direction, entry.value, view.page)}
-            onclick={event => {preserveJumpFocus(event.currentTarget);change({page:entry.value})}}>…</button>
+            onclick={event => change({ page: entry.value }, event.currentTarget)}>…</button>
         {:else}
           <UI.Ellipsis class={resolveSlotClass(props.slotProps, 'ellipsis')} {index} aria-hidden="true">…</UI.Ellipsis>
         {/if}
